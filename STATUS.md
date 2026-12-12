@@ -3,15 +3,15 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-12T21:11:24.268034+00:00
-State: **paused**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 28/54.
-Failed: 18; blocked: 0; finished stages: 1/6.
-Native evidence: 37326/66605 applicable artifacts; products 2728/21444; unfinished artifacts 29279.
-Current work: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
-Active workers: 0/4. Last useful progress: 2026-12-12T21:11:19.596296+00:00.
-Repair supervisor: available; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-GitHub: published; last confirmed checkpoint before this report: a1af1af6292b2b30da243ad5838abb4a4bfb4ab9 at 2026-12-12T21:11:24.204804+00:00.
+Updated (UTC): 2026-12-12T21:11:52.280228+00:00
+State: **running**. Stage: **A — acquisition inventory**.
+Sources assessed: **0/55**; inventoried: 0/55; data-bearing sources profiled: 0/54.
+Failed: 0; blocked: 0; finished stages: 0/6.
+Native evidence: 0/0 applicable artifacts; products 0/0; unfinished artifacts 0.
+Current work: Starting acquisition inventory for 55 sources.
+Active workers: 0/8. Last useful progress: 2026-12-12T21:11:52.271799+00:00.
+Repair supervisor: watching; packets 0/40; model calls 0/40. Watching source failures and progress diagnostics; ordinary progress uses no model calls.
+GitHub: pending; last confirmed checkpoint before this report: 7ac7745a9bee1df70d72194140da8f9a97bb3a8a at 2026-12-12T21:11:26.195329+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
