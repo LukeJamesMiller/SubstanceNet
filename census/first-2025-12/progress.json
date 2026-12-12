@@ -6,10 +6,10 @@
   "stage": "B",
   "stage_name": "native tables, fields and coverage",
   "started_utc": "2026-12-12T21:11:51.426903+00:00",
-  "updated_utc": "2026-12-12T21:14:02.473611+00:00",
-  "last_progress_utc": "2026-12-12T21:14:02.076020+00:00",
+  "updated_utc": "2026-12-12T21:14:11.169140+00:00",
+  "last_progress_utc": "2026-12-12T21:14:11.110196+00:00",
   "input_revision": "7ac7745a9bee1df70d72194140da8f9a97bb3a8a",
-  "checkpoint_sequence": 137,
+  "checkpoint_sequence": 139,
   "collection_closed": true,
   "collection_counts": {
     "selected": 55,
@@ -30,9 +30,9 @@
     "artifacts_inventoried": 66605,
     "artifacts_total": 66605,
     "inventory_fixed": true,
-    "assets_profiled": 16928,
+    "assets_profiled": 16984,
     "assets_required": 66605,
-    "assets_pending": 49677,
+    "assets_pending": 49621,
     "products_assessed": 2010,
     "products_total": 21443,
     "products_pending": 19433,
@@ -54,7 +54,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 262,144 decoded bytes",
+      "message": "Reading native evidence: 7,077,888 decoded bytes",
       "assets_total": 66,
       "products_total": 10,
       "issue_count": 0,
@@ -429,7 +429,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 15,736,832 decoded bytes",
+      "message": "Reading native evidence: 26,238,976 decoded bytes",
       "assets_total": 150,
       "products_total": 9,
       "issue_count": 0,
@@ -557,7 +557,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 147,456 decoded bytes",
+      "message": "Reading native evidence: 376,832 decoded bytes",
       "assets_total": 101,
       "products_total": 12,
       "issue_count": 0,
@@ -923,15 +923,15 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Row 46: native evidence complete for 516/1,955 assets; examined 675",
+      "message": "Row 46: native evidence complete for 572/1,955 assets; examined 750",
       "assets_total": 1955,
       "products_total": 156,
       "issue_count": 0,
       "assets_required": 1955,
-      "assets_pending": 1439,
+      "assets_pending": 1383,
       "products_required": 175,
       "products_pending": 175,
-      "assets_profiled": 516
+      "assets_profiled": 572
     },
     {
       "row": 47,
@@ -1173,7 +1173,7 @@
       "state": "running",
       "inventory_complete": true,
       "profile_complete": false,
-      "message": "Reading native evidence: 7,651,328 decoded bytes",
+      "message": "Reading native evidence: 5,242,880 decoded bytes",
       "assets_total": 845,
       "products_total": 429,
       "issue_count": 0,
@@ -1225,15 +1225,15 @@
       "source": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:11:59.289208+00:00",
-      "progress_utc": "2026-12-12T21:14:01.053935+00:00",
-      "updated_utc": "2026-12-12T21:14:01.053935+00:00",
-      "message": "Reading native evidence: 262,144 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:11.110196+00:00",
+      "updated_utc": "2026-12-12T21:14:11.110196+00:00",
+      "message": "Reading native evidence: 7,077,888 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
       "artifact": "all-geocodes-v2023.xlsx#xl/worksheets/sheet1.xml",
-      "done": 262144,
+      "done": 7077888,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 1
+      "progress_age_seconds": 0
     },
     {
       "worker_id": "B-03",
@@ -1241,15 +1241,15 @@
       "source": "CMS Medicare Part D prescribers",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:02.190558+00:00",
-      "progress_utc": "2026-12-12T21:14:00.567110+00:00",
-      "updated_utc": "2026-12-12T21:14:00.567110+00:00",
-      "message": "Reading native evidence: 15,736,832 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:10.607860+00:00",
+      "updated_utc": "2026-12-12T21:14:10.607860+00:00",
+      "message": "Reading native evidence: 26,238,976 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
       "artifact": "address-2019/part-005.jsonl.gz",
-      "done": 15736832,
+      "done": 26238976,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 1
+      "progress_age_seconds": 0
     },
     {
       "worker_id": "B-06",
@@ -1257,15 +1257,15 @@
       "source": "HRSA shortage area designations",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:05.012938+00:00",
-      "progress_utc": "2026-12-12T21:13:57.712126+00:00",
-      "updated_utc": "2026-12-12T21:13:57.712126+00:00",
-      "message": "Reading native evidence: 147,456 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:09.255757+00:00",
+      "updated_utc": "2026-12-12T21:14:09.255757+00:00",
+      "message": "Reading native evidence: 376,832 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
       "artifact": "private-production/execution/e9ec1268e482f85d/workflows/substancenet-first-2025-12/row27-final-targets/replays/20240927231659/F_BCD_HPSA_H7_FederalRegister.xlsx#xl/sharedStrings.xml",
-      "done": 147456,
+      "done": 376832,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 4
+      "progress_age_seconds": 1
     },
     {
       "worker_id": "B-04",
@@ -1281,7 +1281,7 @@
       "done": 1605632,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 0
+      "progress_age_seconds": 9
     },
     {
       "worker_id": "B-02",
@@ -1289,15 +1289,15 @@
       "source": "FBI Crime Data Explorer",
       "operation": "native profile",
       "started_utc": "2026-12-12T21:12:28.994791+00:00",
-      "progress_utc": "2026-12-12T21:14:01.029343+00:00",
-      "updated_utc": "2026-12-12T21:14:01.029343+00:00",
-      "message": "Row 46: native evidence complete for 516/1,955 assets; examined 675",
+      "progress_utc": "2026-12-12T21:14:10.658509+00:00",
+      "updated_utc": "2026-12-12T21:14:10.658509+00:00",
+      "message": "Row 46: native evidence complete for 572/1,955 assets; examined 750",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "MD-2019.zip",
-      "done": 516,
+      "artifact": "MI-2019/suspected-drugs-wide-00000.parquet",
+      "done": 572,
       "total": 1955,
       "unit": "assets",
-      "progress_age_seconds": 1
+      "progress_age_seconds": 0
     },
     {
       "worker_id": "B-05",
@@ -1305,15 +1305,15 @@
       "source": "ACS 5-year county tables",
       "operation": "metadata profile",
       "started_utc": "2026-12-12T21:12:31.597790+00:00",
-      "progress_utc": "2026-12-12T21:13:59.897753+00:00",
-      "updated_utc": "2026-12-12T21:13:59.897753+00:00",
+      "progress_utc": "2026-12-12T21:14:06.645010+00:00",
+      "updated_utc": "2026-12-12T21:14:06.645010+00:00",
       "message": "Row 47: extracting retained schemas and field documentation",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "2012-2016/pr/0048/receipt.json",
-      "done": 14500,
+      "artifact": "2012-2016/sd/0080/receipt.json",
+      "done": 15700,
       "total": 21675,
       "unit": "assets",
-      "progress_age_seconds": 2
+      "progress_age_seconds": 4
     },
     {
       "worker_id": "B-07",
@@ -1321,12 +1321,12 @@
       "source": "LEHD origin-destination files",
       "operation": "metadata profile",
       "started_utc": "2026-12-12T21:12:47.530579+00:00",
-      "progress_utc": "2026-12-12T21:14:01.977961+00:00",
-      "updated_utc": "2026-12-12T21:14:01.977961+00:00",
+      "progress_utc": "2026-12-12T21:14:10.762418+00:00",
+      "updated_utc": "2026-12-12T21:14:10.762418+00:00",
       "message": "Row 56: extracting retained schemas and field documentation",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "ri_od_main_JT04_2018.csv.gz.sidecar.json",
-      "done": 8700,
+      "artifact": "va_od_aux_JT00_2022.csv.gz.sidecar.json",
+      "done": 9700,
       "total": 18440,
       "unit": "assets",
       "progress_age_seconds": 0
@@ -1337,15 +1337,15 @@
       "source": "ACS county-to-county migration flows",
       "operation": "stream native structure",
       "started_utc": "2026-12-12T21:12:47.919806+00:00",
-      "progress_utc": "2026-12-12T21:13:59.172527+00:00",
-      "updated_utc": "2026-12-12T21:13:59.172527+00:00",
-      "message": "Reading native evidence: 7,651,328 decoded bytes",
+      "progress_utc": "2026-12-12T21:14:10.161744+00:00",
+      "updated_utc": "2026-12-12T21:14:10.161744+00:00",
+      "message": "Reading native evidence: 5,242,880 decoded bytes",
       "reader_revision": "a1f659a80b282da99e2695a14b0511810772c9c52683621fbcf46267f88393b1",
-      "artifact": "county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet14.xml",
-      "done": 7651328,
+      "artifact": "county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet16.xml",
+      "done": 5242880,
       "total": null,
       "unit": "decoded bytes",
-      "progress_age_seconds": 3
+      "progress_age_seconds": 0
     }
   ],
   "activity": "native tables, fields and coverage: 8 sources active; 3 queued; 13 unresolved failures. Agent reviewing rows 2, 5, 22, 29, 33, 34, 35, 36, 37, 42, 51, 53.",
@@ -1386,9 +1386,9 @@
     "stall_diagnosis_seconds": 300
   },
   "resource_observation": {
-    "process_cpu_seconds": 153.96,
-    "process_cpu_equivalents": 1.208,
-    "process_resident_bytes": 5300158464,
+    "process_cpu_seconds": 164.3,
+    "process_cpu_equivalents": 1.193,
+    "process_resident_bytes": 5319569408,
     "effective_cpu_count": 4.0,
     "scope": "census process including its worker threads; model/tool subprocesses excluded"
   },
@@ -1427,8 +1427,8 @@
     "version": 1,
     "effective_cpu_count": 4.0,
     "memory_total_bytes": 8326934528,
-    "memory_available_bytes": 2458267648,
-    "load_average_1m": 1.48974609375,
+    "memory_available_bytes": 2456453120,
+    "load_average_1m": 1.568359375,
     "filesystems": [
       {
         "device": 2048,
@@ -1436,7 +1436,7 @@
           "production"
         ],
         "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12",
-        "free_bytes": 133661564928,
+        "free_bytes": 133661532160,
         "total_bytes": 212858806272
       },
       {
@@ -1446,7 +1446,7 @@
           "state"
         ],
         "path": "/home/substancenet/SubstanceNet",
-        "free_bytes": 66448539648,
+        "free_bytes": 66448486400,
         "total_bytes": 165295407104
       }
     ],
@@ -1454,17 +1454,17 @@
     "admitted_workers": 8,
     "requested_workers": 8,
     "memory_additional_workers": 4,
-    "reason": "Requested 8; effective CPUs 4.0 (no worker cap); RAM admission 12; available RAM 2458267648 bytes; production free 133661564928 bytes."
+    "reason": "Requested 8; effective CPUs 4.0 (no worker cap); RAM admission 12; available RAM 2456453120 bytes; production free 133661532160 bytes."
   },
   "profile_budget": {
     "limit_bytes": 0,
-    "reserved_bytes": 210946855,
-    "read_bytes": 210922279,
+    "reserved_bytes": 243958712,
+    "read_bytes": 243942328,
     "remaining_bytes": null,
     "unlimited": true,
     "exhausted": false,
-    "lifetime_reserved_bytes": 11653814615,
-    "lifetime_read_bytes": 11160319733,
+    "lifetime_reserved_bytes": 11686826472,
+    "lifetime_read_bytes": 11193339782,
     "scope": "profile/decoded reads this launch; 0 means no total cutoff; separate from memory admission"
   },
   "probe_allowance": {
@@ -1584,13 +1584,13 @@
   "source_limitation_count": 292,
   "publication": {
     "state": "published",
-    "commit": "368c4756d4d1b715b67bcee74f06005243de2700",
-    "time": "2026-12-12T21:13:57.178520+00:00",
+    "commit": "71c4418dd493170eae4e9a7d1e29ea59a165f8cd",
+    "time": "2026-12-12T21:14:05.841109+00:00",
     "last_confirmed": {
       "state": "published",
-      "commit": "368c4756d4d1b715b67bcee74f06005243de2700",
-      "time": "2026-12-12T21:13:57.178520+00:00",
-      "checkpoint_sequence": 134
+      "commit": "71c4418dd493170eae4e9a7d1e29ea59a165f8cd",
+      "time": "2026-12-12T21:14:05.841109+00:00",
+      "checkpoint_sequence": 137
     }
   },
   "authentication": {
@@ -1602,11 +1602,11 @@
     "verified_utc": "2026-12-12T21:11:52.150597+00:00"
   },
   "model": {
-    "project_usd": 604.1203221,
+    "project_usd": 604.1339237,
     "pending_requests": 1,
-    "run_usd": 0.25725549999999997
+    "run_usd": 0.2708571
   },
-  "census_model_calls": 21,
+  "census_model_calls": 22,
   "routine_model_calls": 0,
   "repair": {
     "state": "repairing",
@@ -1623,7 +1623,7 @@
     "model": "gpt-6.2-sol",
     "reasoning_effort": "low",
     "active_packet": "repair-611961df7017cce67fc2",
-    "updated_utc": "2026-12-12T21:13:59.495001+00:00",
+    "updated_utc": "2026-12-12T21:14:10.851488+00:00",
     "pending_retry_sources": [
       15
     ],
@@ -1639,12 +1639,12 @@
     "new_worker_modules": "substancenet_census_worker_[a-z][a-z0-9_]{0,70}\\.py",
     "scope": "native evidence, measurements and analysis",
     "activation_policy": "New invocations use immutable checked code; running invocations retain their binding.",
-    "run_usd": 0.25725549999999997,
-    "project_usd": 604.1203221,
-    "remaining_usd": 9.1824245,
-    "run_reserved_usd": 0.56032,
-    "project_reserved_usd": 0.56032,
-    "model_calls": 21,
+    "run_usd": 0.2708571,
+    "project_usd": 604.1339237,
+    "remaining_usd": 9.118097899999999,
+    "run_reserved_usd": 0.611045,
+    "project_reserved_usd": 0.611045,
+    "model_calls": 22,
     "api_blocked": null,
     "coordination_model_calls": 0,
     "coordination_usd": 0.0,
