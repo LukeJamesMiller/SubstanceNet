@@ -21,7 +21,7 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 
-VERSION = "2026-12-census-analysis-1"
+VERSION = "2026-12-census-analysis-2"
 CATALOG_SHARD_BYTES = 16 * 1024 * 1024
 KNOWN_EVIDENCE = {"Measured", "Recorded"}
 ORIGINAL_ROLES = {"original", "logical_original"}
@@ -103,7 +103,34 @@ def _catalog(repository, directory, name, records, cancelled=None):
     """Bound complete JSONL records into atomic, independently readable shards."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    shards, lines, byte_count, count, total_count = [], [], 0, 0, 0
+    shards, fragment_shards, lines, byte_count, count, total_count = [], [], [], 0, 0, 0
+
+    def fragment_record(record, serialized):
+        """Keep oversized records intact through lossless JSON text fragments.
+
+        Archive member inventories and large dictionaries are evidence, not
+        permission to truncate metadata or fail the source. The ordinary record
+        carries stable identities and a complete reconstruction descriptor.
+        """
+        digest = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+        references = []
+        for sequence, offset in enumerate(range(0, len(serialized), 1024 * 1024), 1):
+            _check(cancelled)
+            fragment = {"record_sha256": digest, "sequence": sequence,
+                        "json_text": serialized[offset:offset + 1024 * 1024]}
+            payload = _encoded(fragment) + "\n"
+            if len(payload.encode("utf-8")) > CATALOG_SHARD_BYTES:
+                raise ValueError("A metadata text fragment exceeds the catalog shard size")
+            path = directory / f"{name}-record-{digest[:20]}-fragment-{sequence:05d}.jsonl"
+            _atomic_text(path, payload)
+            entry = {"path": _relative(repository, path), "records": 1, "bytes": len(payload.encode("utf-8")), "sequence": sequence}
+            references.append(entry["path"]); fragment_shards.append(entry)
+        identity_keys = ("row", "asset_id", "table_id", "schema_id", "product_id", "object_id", "field_id", "relationship_id", "issue_id", "decision_id", "measurement_id", "name", "path", "role", "format", "row_count", "size_bytes")
+        result = {key: record[key] for key in identity_keys if key in record and isinstance(record[key], (str, int, float, bool, type(None))) and len(str(record[key])) < 4096}
+        result["fragmented_record"] = {"encoding": "JSON text segments", "fragments": references,
+                                       "serialized_utf8_bytes": len(serialized.encode("utf-8")), "sha256": digest,
+                                       "reconstruction": "Read each fragment in listed order, concatenate json_text strings without separators, then parse JSON. The reconstructed object is the complete catalog record."}
+        return _encoded(result) + "\n"
 
     def flush():
         nonlocal lines, byte_count, count
@@ -120,7 +147,8 @@ def _catalog(repository, directory, name, records, cancelled=None):
         text = _encoded(record) + "\n"
         size = len(text.encode("utf-8"))
         if size > CATALOG_SHARD_BYTES:
-            raise ValueError("One " + name + " catalog record exceeds the 16 MiB publication limit; split its nested metadata")
+            text = fragment_record(record, text.rstrip("\n"))
+            size = len(text.encode("utf-8"))
         if lines and byte_count + size > CATALOG_SHARD_BYTES:
             flush()
         lines.append(text)
@@ -132,7 +160,8 @@ def _catalog(repository, directory, name, records, cancelled=None):
         path = directory / (name + "-00001.jsonl")
         _atomic_text(path, "")
         shards = [{"path": _relative(repository, path), "records": 0, "bytes": 0}]
-    return {"name": name, "records": total_count, "shards": shards}
+    return {"name": name, "records": total_count, "shards": shards, "fragment_shards": fragment_shards,
+            "fragmentation": "Oversized complete records use lossless referenced JSON text segments; no metadata fields or members are dropped" if fragment_shards else None}
 
 
 def _asset_records(records):
@@ -238,6 +267,103 @@ def _validate_references(source_records):
     return findings
 
 
+def _evidence_coverage(source_records):
+    """A successful old bounded pass is not a complete native evidence receipt."""
+    rows, pending, findings = [], [], []
+    for source in source_records:
+        row = int(source["row"])
+        coverage = source.get("evidence_completion") or {}
+        excluded = source.get("collection_state") == "Excluded from first version"
+        complete = bool(coverage.get("complete")) if coverage else excluded
+        if complete:
+            rows.append(row)
+            continue
+        pending.append({"row": row, "name": source.get("name"), "assets_pending": coverage.get("assets_pending"),
+                        "products_pending": coverage.get("products_pending"), "metadata_pending": coverage.get("metadata_pending"),
+                        "pending": coverage.get("pending", []), "reason": "Native evidence completion has not been established"})
+        findings.append(_issue("resource" if any(item.get("kind") == "resource" for item in coverage.get("pending", [])) else "execution",
+                               "Native census evidence remains unfinished for source row " + str(row),
+                               "Resume the pending artifact/product work; earlier bounded profiling receipts are not completion evidence",
+                               [item.get("path") or item.get("asset_id") for item in coverage.get("pending", [])], row,
+                               severity="pending", code="unfinished_native_evidence"))
+    return {"complete": not pending, "complete_source_rows": rows, "pending_sources": pending,
+            "sources_complete": len(rows), "sources_pending": len(pending)}, findings
+
+
+def _recorded_domains(source_records):
+    """Use complete, explicitly scoped key summaries; sample counts are not sets."""
+    domains = []
+    for source in source_records:
+        row = int(source["row"])
+        for table in source.get("tables", []):
+            coverage_summary = table.get("coverage_summary")
+            summaries = table.get("key_summaries") or (coverage_summary.get("key_summaries", []) if isinstance(coverage_summary, dict) else [])
+            if isinstance(summaries, dict):
+                summaries = [summaries]
+            for summary in summaries or []:
+                if not isinstance(summary, dict) or summary.get("complete") is not True:
+                    continue
+                values = summary.get("values")
+                namespace = summary.get("namespace")
+                evidence = summary.get("evidence") or table.get("evidence", [])
+                if not namespace or not isinstance(values, list) or not evidence:
+                    continue
+                keys = sorted(set(_encoded(value) for value in values))
+                dimensions = {name: summary.get(name) for name in ("namespace", "geography_vintage", "time_period", "population", "grain")}
+                domains.append({"domain_id": _identity("key-domain", [row, table.get("table_id"), dimensions, keys]),
+                                "row": row, "table_id": table.get("table_id"), "dimensions": dimensions,
+                                "values": keys, "keys": len(keys), "fields": summary.get("fields", []),
+                                "counts": summary.get("counts"), "evidence": evidence,
+                                "evidence_label": "Recorded", "scope": "Complete recorded native key set; no payload join or common cohort selected"})
+    return domains
+
+
+def _coverage_comparisons(source_records, baseline_rows=()):
+    groups = defaultdict(lambda: defaultdict(set))
+    domain_evidence = defaultdict(list)
+    for domain in _recorded_domains(source_records):
+        identity = _encoded(domain["dimensions"])
+        groups[identity][domain["row"]].update(domain["values"])
+        domain_evidence[identity].append(domain["domain_id"])
+    results = []
+    baseline_rows = set(baseline_rows)
+    for scope, by_row in sorted(groups.items()):
+        dimensions = json.loads(scope)
+        unresolved_dimensions = [name for name in ("geography_vintage", "time_period", "population", "grain") if dimensions.get(name) is None]
+        union = set().union(*by_row.values())
+        joint = set.intersection(*by_row.values()) if by_row else set()
+        base_sets = [values for row, values in by_row.items() if row in baseline_rows]
+        baseline = set().union(*base_sets) if base_sets else set()
+        for row, values in sorted(by_row.items()):
+            others = [value for other, value in by_row.items() if other != row]
+            other_union = set().union(*others) if others else set()
+            results.append({"comparison_id": _identity("coverage-effect", [scope, row]), "row": row,
+                            "dimensions": dimensions, "source_keys": len(values), "available_source_rows": sorted(by_row),
+                            "alignment_established": not unresolved_dimensions, "unresolved_alignment_dimensions": unresolved_dimensions,
+                            "union_keys": len(union), "joint_keys": len(joint), "keys_unique_to_source": len(values - other_union),
+                            "new_keys_above_available_baseline": len(values - baseline) if baseline_rows else None,
+                            "baseline_rows_with_complete_domains": sorted(set(by_row) & baseline_rows),
+                            "all_baseline_sources_represented": baseline_rows <= set(by_row) if baseline_rows else None,
+                            "evidence_label": "Recorded", "evidence": domain_evidence[scope],
+                            "scope": "Set counts of complete recorded native key domains in the stated namespace and supplied dimensions. Missing alignment dimensions remain unresolved; lexical key overlap does not establish a geographically or temporally aligned cohort. Counts are keys, not unique observations; row multiplicity and join sizes are not inferred."})
+    return results
+
+
+def _decision_register(issues):
+    groups = {}
+    for finding in issues:
+        key = (finding.get("kind"), finding.get("code"), finding.get("next_action"), bool(finding.get("owner_input_required")))
+        entry = groups.setdefault(key, {"decision_id": _identity("decision", key), "kind": finding.get("kind"),
+                                       "severity": finding.get("severity"), "summary": finding.get("message"),
+                                       "next_action": finding.get("next_action"), "owner_input_required": bool(finding.get("owner_input_required")),
+                                       "source_rows": set(), "issue_ids": [], "affected_findings": 0})
+        if finding.get("row") is not None: entry["source_rows"].add(finding["row"])
+        entry["issue_ids"].append(finding["issue_id"]); entry["affected_findings"] += 1
+    for entry in groups.values():
+        entry["source_rows"] = sorted(entry["source_rows"])
+    return list(groups.values())
+
+
 def _key_family(name):
     clean = re.sub(r"[^a-z0-9]", "", str(name).lower())
     if clean in {"npi", "prscrbrnpi", "provideridnpi", "nationalprovideridentifier"}:
@@ -265,6 +391,7 @@ def build_relationships(source_records):
     groups = defaultdict(list)
     per_source = defaultdict(list)
     known = []
+    recorded_domains = _recorded_domains(source_records)
     for source in source_records:
         row = int(source["row"])
         for relationship in source.get("relationships", []):
@@ -342,16 +469,26 @@ def build_relationships(source_records):
         row = int(source["row"])
         excluded = source.get("collection_state") == "Excluded from first version"
         namespaces = sorted(set(per_source[row]))
+        source_tables = source.get("tables", [])
+        domains = [item for item in recorded_domains if item["row"] == row]
+        recorded_keys = sum(any(isinstance(key, dict) and key.get("status") == "recorded" for key in table.get("keys", [])) for table in source_tables)
         relationships.append({"relationship_id": _identity("source-assessment", row),
                               "kind": "source_assessment", "row": row,
                               "status": "not_applicable" if excluded else ("conditional" if namespaces else "unresolved"),
                               "identifier_families": namespaces,
+                              "native_table_count": len(source_tables), "tables_with_recorded_key_definitions": recorded_keys,
+                              "tables_with_existing_validation": sum(bool(table.get("validation")) for table in source_tables),
+                              "complete_recorded_key_domains": len(domains), "recorded_key_domain_ids": [item["domain_id"] for item in domains],
+                              "available_coverage_descriptions": len({_encoded(table.get("coverage", {})) for table in source_tables if table.get("coverage")}),
+                              "native_key_evidence_selector": {"catalog": "tables", "row": row, "fields": ["keys", "key_summaries", "validation", "coverage", "sampling"]},
                               "role": "disposition_evidence" if excluded else ("native_tables" if source.get("tables") else "documentation_or_unresolved_structure"),
                               "reason": ("No acquired provider dataset is asserted" if excluded else
                                          "Candidate links require namespace, vintage, temporal and population checks" if namespaces else
                                          "No supported shared identifier was established from the available native schemas"),
                               "next_action": None if excluded else "Review native keys and documented crosswalks before selecting a dataset construction",
                               "evidence": source.get("evidence", [])})
+    for item in _coverage_comparisons(source_records):
+        relationships.append({"relationship_id": item["comparison_id"], "kind": "recorded_key_coverage", "status": "established" if item["alignment_established"] else "conditional", **item})
     return relationships
 
 
@@ -364,7 +501,7 @@ def _storage_objects(source_records):
     by_id = {asset["asset_id"]: asset for asset in assets}
     objects, issues = {}, []
     for asset in assets:
-        if asset.get("acquired") is False or asset.get("storage_role") == "archive_member" or not asset.get("registered", True):
+        if asset.get("acquired") is False or asset.get("storage_role") == "archive_member":
             continue
         role = asset.get("role", "unknown")
         parent_id = asset.get("logical_original_id") or asset.get("parent_asset_id")
@@ -552,6 +689,7 @@ def _contributions(source_records, objects, relationships, baseline, emit=None, 
         for row in obj["source_rows"]:
             members[row].append(obj)
     result = []
+    key_comparisons = _coverage_comparisons(source_records, baseline_rows)
     for row, source in sorted(source_by_row.items()):
         _check(cancelled)
         _activity(emit, "Assessing source contribution and recorded coverage", stage="D", row=row, source=source.get("name"), operation="source contribution")
@@ -566,10 +704,18 @@ def _contributions(source_records, objects, relationships, baseline, emit=None, 
                           "scope": "This native table/partition only; overlapping tables are not deduplicated"}
                          for table in tables[:32]]
         coverage_facts = {}
+        grains = {}
         for table in tables:
             coverage = table.get("coverage", {})
             if coverage:
                 coverage_facts.setdefault(_encoded(coverage), coverage)
+            grain = str(table.get("grain") or "Unspecified native grain")
+            grain_summary = grains.setdefault(grain, {"grain": grain, "tables": 0, "tables_with_counts": 0, "partition_record_count_subtotal": 0,
+                                                      "scope": "Sum of described native partitions at this grain; overlapping editions/products are not deduplicated observations"})
+            grain_summary["tables"] += 1
+            if isinstance(table.get("row_count"), int):
+                grain_summary["tables_with_counts"] += 1
+                grain_summary["partition_record_count_subtotal"] += table["row_count"]
         added = [obj for obj in contained if not (set(obj["source_rows"]) & baseline_rows)] if baseline_rows else None
         result.append({"row": row, "name": source.get("name"), "collection_state": source.get("collection_state"),
                        "limitation": source.get("limitation"), "asset_records": len(source.get("assets", [])),
@@ -586,6 +732,9 @@ def _contributions(source_records, objects, relationships, baseline, emit=None, 
                        "example_native_record_counts": native_counts,
                        "all_native_record_counts_selector": {"catalog": "tables", "row": row},
                        "tables_with_recorded_counts": sum(table.get("row_count") is not None for table in tables),
+                       "native_records_by_grain": list(grains.values()),
+                       "recorded_key_coverage_effects": [item for item in key_comparisons if item["row"] == row],
+                       "native_evidence_completion": source.get("evidence_completion"),
                        "distinct_coverage_descriptions": len(coverage_facts),
                        "coverage_examples": list(coverage_facts.values())[:64],
                        "relationship_ids": [relationship["relationship_id"] for relationship in relationships
@@ -708,149 +857,15 @@ def _run_probe(command, cancelled, deadline):
         raise
 
 
+def _representation_plan(source_records, run_context):
+    from substancenet_census_measurements import build_plan
+    return build_plan(source_records, run_context.get("probe_configuration") or {})
+
+
 def _representation_probes(source_records, run_context, emit, cancelled):
-    settings = dict(run_context.get("probe_configuration") or {})
-    configured = {
-        "max_bytes": int(settings.get("max_bytes", 128 * 1024 * 1024)),
-        "per_file_bytes": int(settings.get("per_file_bytes", 16 * 1024 * 1024)),
-        "max_records": int(settings.get("max_records", 10000)),
-        "max_samples": int(settings.get("max_samples", 8)),
-        "max_seconds": float(settings.get("max_seconds", 1800)),
-        "python": str(settings.get("python") or sys.executable),
-        "temporary_directory": str(settings.get("temporary_directory") or tempfile.gettempdir()),
-    }
-    if any(configured[key] < 0 for key in ("max_bytes", "per_file_bytes", "max_records", "max_samples", "max_seconds")):
-        raise ValueError("Representation probe allowances cannot be negative")
-    prior = [dict(item) for item in run_context.get("measurement_probes", []) if isinstance(item, dict)]
-    for source in source_records:
-        prior.extend(dict(item) for item in source.get("measurement_probes", source.get("probes", [])) if isinstance(item, dict))
-    temporary_root = Path(configured["temporary_directory"])
-    checkpoint_path = temporary_root / "representation-probes.json"
-    if checkpoint_path.is_file():
-        saved = json.loads(checkpoint_path.read_text(encoding="utf-8"))
-        if saved.get("version") == VERSION:
-            prior.extend(item for item in saved.get("measurements", []) if isinstance(item, dict))
-    assets = {item["asset_id"]: item for item in _asset_records(source_records)}
-    fingerprints = {}
-    for asset_id, asset in assets.items():
-        path = _available_local_path(asset)
-        if path is not None:
-            stat = path.stat()
-            fingerprints[asset_id] = _identity("probe-input", [asset_id, asset.get("sha256"), str(path), stat.st_size, stat.st_mtime_ns, configured["max_records"], configured["per_file_bytes"]])
-    previous_by_asset = {}
-    for item in prior:
-        if item.get("status") == "measured" and item.get("input_fingerprint") == fingerprints.get(item.get("asset_id")):
-            previous_by_asset[item["asset_id"]] = item
-    prior = list(previous_by_asset.values())
-    completed_ids = set(previous_by_asset)
-    candidates = []
-    for table in _table_records(source_records):
-        asset = assets.get(table.get("asset_id"))
-        if not asset or asset.get("acquired") is False or asset.get("asset_id") in completed_ids:
-            continue
-        path = _available_local_path(asset)
-        if path is None or not re.search(r"\.(?:csv|tsv)(?:\.gz)?$", path.name, re.I):
-            continue
-        row_count = _nonnegative_integer(table.get("row_count"))
-        if row_count is None or table.get("row_count_evidence") not in KNOWN_EVIDENCE:
-            continue
-        if not row_count:
-            continue
-        candidates.append((asset, table, path))
-    candidates.sort(key=lambda value: (value[0].get("role") not in ORIGINAL_ROLES,
-                                       -(value[0].get("size_bytes") or 0), str(value[2])))
-    # Cover different source/format cases before a second sample from one source.
-    unique, repeated, covered = [], [], set()
-    for item in candidates:
-        identity = (item[0]["row"], item[0].get("format"))
-        (repeated if identity in covered else unique).append(item)
-        covered.add(identity)
-    candidates = unique + repeated
-    allowance = {**configured, "eligible_tables": len(candidates), "input_bytes_used": 0,
-                 "samples_attempted": 0, "samples_measured": 0, "elapsed_seconds": 0.0,
-                 "scope": "Local delimited tables with trustworthy full-table row counts; no remote download"}
-    issues, measurements = [], prior
-    if not candidates or any(configured[key] == 0 for key in ("max_bytes", "per_file_bytes", "max_records", "max_samples", "max_seconds")):
-        allowance["reason"] = "No eligible local delimited table requires a probe, or the configured allowance is zero"
-        return measurements, allowance, issues
-    try:
-        check = subprocess.run([configured["python"], "-c", "import pyarrow, pyarrow.parquet"],
-                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                               stderr=subprocess.PIPE, timeout=15, text=True)
-        if check.returncode:
-            raise RuntimeError(check.stderr[-1000:].strip())
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
-        allowance["reason"] = "Existing Parquet interpreter unavailable"
-        issues.append(_issue("representation", "Bounded Parquet representation probes could not use the existing interpreter: " + str(error),
-                             "Use the recorded native package estimate; resume with the existing Parquet interpreter if that alternative is material", severity="limitation"))
-        return measurements, allowance, issues
-    temporary_root.mkdir(parents=True, exist_ok=True)
-    started = time.monotonic()
-    deadline = started + configured["max_seconds"]
-    for asset, table, path in candidates[:configured["max_samples"]]:
-        _check(cancelled)
-        remaining = configured["max_bytes"] - allowance["input_bytes_used"]
-        if remaining <= 0 or time.monotonic() >= deadline:
-            break
-        max_bytes = min(configured["per_file_bytes"], remaining)
-        _activity(emit, "Measuring a bounded lossless string-column Parquet representation", stage="E",
-                  row=asset["row"], artifact=asset.get("path"), operation="representation probe",
-                  input_bytes=allowance["input_bytes_used"], input_byte_limit=configured["max_bytes"])
-        allowance["samples_attempted"] += 1
-        with tempfile.TemporaryDirectory(prefix="census-probe-", dir=temporary_root) as directory:
-            request = {"path": str(path), "directory": directory, "max_bytes": max_bytes,
-                       "max_records": configured["max_records"],
-                       "encoding": table.get("sampling", {}).get("encoding") or "utf-8-sig",
-                       "delimiter": table.get("sampling", {}).get("delimiter") or ("\t" if re.search(r"\.tsv(?:\.gz)?$", path.name, re.I) else ",")}
-            try:
-                measured = _run_probe([configured["python"], "-c", _PARQUET_PROBE_PROGRAM,
-                                       json.dumps(request)], cancelled, deadline)
-                used = int(measured["sample_input_bytes"])
-                allowance["input_bytes_used"] += used
-                allowance["samples_measured"] += 1
-                total_rows = table["row_count"]
-                if measured["complete_input"] and measured["sample_rows"] != total_rows:
-                    issues.append(_issue("representation", "A complete probe read disagrees with the recorded native row count",
-                                         "Resolve the count scope or header convention before extrapolating this table", [table.get("table_id"), asset["asset_id"]], asset["row"]))
-                    continue
-                densities = [measured["payload_bytes_per_record"]] + [item["payload_bytes_per_record"] for item in measured["chunk_statistics"]]
-                partitions = math.ceil(total_rows / measured["sample_rows"])
-                overhead = partitions * measured["empty_schema_bytes"]
-                if measured["complete_input"]:
-                    lower = upper = measured["sample_encoded_bytes"]
-                    evidence_label = "Measured"
-                else:
-                    lower = math.ceil(overhead + total_rows * min(densities))
-                    upper = math.ceil(overhead + total_rows * max(densities))
-                    evidence_label = "Estimated"
-                measurement = {"measurement_id": _identity("probe", [asset["asset_id"], VERSION, configured["max_records"]]),
-                               "status": "measured", "row": asset["row"], "asset_id": asset["asset_id"],
-                               "input_fingerprint": fingerprints[asset["asset_id"]],
-                               "table_id": table["table_id"], "source_sha256": asset.get("sha256"),
-                               "source_path": asset.get("path"), "measurement_date": _now(),
-                               "evidence_label": evidence_label, "native_row_count": total_rows,
-                               "native_row_count_evidence": table["row_count_evidence"], **measured,
-                               "scenario_low_bytes": lower, "scenario_high_bytes": upper,
-                               "partition_rows": measured["sample_rows"],
-                               "assumptions": ["Every native cell remains a string; original field names are carried in schema metadata",
-                                               "The remainder follows the sampled schema and observed encoding densities",
-                                               "Repeated partitions use the measured sample-row partition size"],
-                               "uncertainty": "Convenience-sample scenario range, not a confidence interval or unconditional bound",
-                               "information_preservation": "Originals remain retained; the probe does not establish semantic normalization or replace source files"}
-                measurements.append(measurement)
-                _atomic_json(checkpoint_path, {"version": VERSION, "updated_utc": _now(), "measurements": measurements})
-            except InterruptedError:
-                raise
-            except (OSError, ValueError, RuntimeError, TimeoutError) as error:
-                # The child may have consumed the allowance before failing. Charge
-                # the full reserved budget rather than pretend failed I/O was free.
-                allowance["input_bytes_used"] += max_bytes
-                issues.append(_issue("representation", "Bounded representation probe did not finish: " + str(error),
-                                     "Retain the native asset and inspect the recorded probe failure before refining this representation",
-                                     [table.get("table_id"), asset["asset_id"]], asset["row"]))
-    allowance["elapsed_seconds"] = round(time.monotonic() - started, 3)
-    allowance["remaining_input_bytes"] = max(0, configured["max_bytes"] - allowance["input_bytes_used"])
-    allowance["refinement_passes"] = 0
+    from substancenet_census_measurements import execute_plan
+    plan = run_context.get("_representation_plan") or _representation_plan(source_records, run_context)
+    measurements, allowance, issues = execute_plan(plan, _run_probe, _atomic_json, _issue, _now, emit, cancelled)
     return measurements, allowance, issues
 
 
@@ -872,38 +887,43 @@ def _storage_report(objects, assets, measurements, run_context, generated_bytes=
             summary["unknown_locations"] += 1
         else:
             summary["known_bytes"] += location["size_bytes"]
-    probes = [probe for probe in measurements if probe.get("status") == "measured" and isinstance(probe.get("scenario_low_bytes"), int)]
-    # Several table descriptors can point to the same asset. A materialized
-    # encoding is charged once for a given input identity and codec scenario.
-    probe_by_asset = {}
-    for probe in probes:
-        probe_by_asset.setdefault(probe["asset_id"], probe)
-    probes = list(probe_by_asset.values())
-    low = sum(probe["scenario_low_bytes"] for probe in probes)
-    high = sum(probe["scenario_high_bytes"] for probe in probes)
+    measurement_scope = run_context.get("measurement_scope", {})
+    predictions = measurement_scope.get("predictions", [])
+    # The scenario covers every table in each measured compatible group; it is
+    # not merely the bytes of the handful of probe files. Archive member tables
+    # remain distinct, and repeated descriptors for one table count once.
+    prediction_by_table = {item.get("encoding_identity") or item["table_id"]: item for item in predictions if isinstance(item.get("low_bytes"), int)}
+    encoded = list(prediction_by_table.values())
+    low = sum(item["low_bytes"] for item in encoded)
+    high = sum(item["high_bytes"] for item in encoded)
     source_scope = run_context.get("source_scope", {})
     coverage_complete = source_scope.get("coverage_complete", True)
     native_total = retained["total_bytes"] if coverage_complete else None
-    native_candidate = {"candidate_id": "native_retained_master", "representation": "Reference package of registered source-native objects, existing derived tables and interpretation metadata, indexed without merging observations",
+    native_candidate = {"candidate_id": "native_retained_master", "representation": "Reference package of all source-assigned acquired native objects, existing derived tables and interpretation metadata, indexed without merging observations",
                         "evidence_label": "Recorded", "known_bytes": retained["known_bytes"] + generated_bytes,
                         "total_bytes": native_total + generated_bytes if native_total is not None else None,
                         "unknown_objects": retained["unknown_objects"], "new_catalog_bytes": generated_bytes,
-                        "information_preservation": "Every registered acquired object is retained once with all source references; no claim of a unified analytical table or semantic deduplication. Unregistered private material requires reconciliation.",
+                        "information_preservation": "Every source-assigned acquired object is retained once with all source references, including source-assigned unregistered outputs; no claim of a unified analytical table or semantic deduplication. Unassigned private material remains separately inventoried.",
                         "materialized": False}
     native_candidate["source_scope"] = source_scope
     native_candidate["coverage_complete"] = coverage_complete
-    additive = {"candidate_id": "native_master_plus_probed_encodings",
-                "representation": "Retain the native master and add only the explicitly measured string-column Parquet encodings",
-                "evidence_label": "Estimated" if any(probe.get("evidence_label") == "Estimated" for probe in probes) else "Measured",
-                "encoded_assets": len(probes), "additional_scenario_low_bytes": low,
+    additive = {"candidate_id": "native_master_plus_planned_encodings",
+                "representation": "Retain the complete native master and add lossless native-cell Parquet encodings for every supported table in measured source/schema/format/grain groups; retain other structures natively",
+                "evidence_label": "Estimated" if any(item.get("evidence_label") == "Estimated" for item in encoded) else "Measured",
+                "encoded_assets": len({item["asset_id"] for item in encoded}), "encoded_tables": len(encoded), "additional_scenario_low_bytes": low,
                 "additional_scenario_high_bytes": high,
                 "known_total_scenario_low_bytes": retained["known_bytes"] + generated_bytes + low,
                 "known_total_scenario_high_bytes": retained["known_bytes"] + generated_bytes + high,
-                "total_scenario_low_bytes": native_total + generated_bytes + low if native_total is not None else None,
-                "total_scenario_high_bytes": native_total + generated_bytes + high if native_total is not None else None,
+                "total_scenario_low_bytes": native_total + generated_bytes + low if native_total is not None and measurement_scope.get("complete", False) else None,
+                "total_scenario_high_bytes": native_total + generated_bytes + high if native_total is not None and measurement_scope.get("complete", False) else None,
                 "unknown_native_objects": retained["unknown_objects"],
-                "information_preservation": "Additive storage scenario; originals are retained. Encodings outside the measured set are not assumed.",
-                "uncertainty": "Conditional density ranges; unmeasured conversions and semantic construction costs are outside this finite scenario",
+                "measurement_groups_total": measurement_scope.get("planned_groups", 0),
+                "measurement_groups_complete": measurement_scope.get("groups_completed", 0),
+                "measurement_groups_pending": measurement_scope.get("groups_pending", 0),
+                "tables_retained_native_without_extrapolation": measurement_scope.get("tables_retained_native_without_extrapolation", 0),
+                "native_only_tables": measurement_scope.get("native_retained_tables", 0),
+                "information_preservation": "The all-information native master remains complete. No unknown compressed-size-to-row conversion is invented; unsupported and unbounded conversions remain native in this mixed representation.",
+                "uncertainty": "Conditional representative density ranges across actual same-schema groups; full all-Parquet storage is unknown where complete counts/decoded bytes are absent",
                 "materialized": False}
     largest = sorted((obj for obj in objects if obj.get("size_bytes") is not None), key=lambda obj: obj["size_bytes"], reverse=True)[:20]
     max_object = largest[0]["size_bytes"] if largest else 0
@@ -912,8 +932,8 @@ def _storage_report(objects, assets, measurements, run_context, generated_bytes=
             "retained_native_objects": retained, "existing_derivatives": derivatives,
             "interpretation_metadata": interpretation, "unclassified_registered_objects": unclassified,
             "unregistered_private_objects": {"asset_records": sum(not item.get("registered", True) for item in assets),
-                                             "included_in_master_candidate": False,
-                                             "scope": "Physical inventory only until source/snapshot ownership is reconciled"},
+                                             "included_in_master_candidate": True,
+                                             "scope": "Source-assigned acquired objects retained in the native package; unrelated/unassigned production files are separately inventoried"},
             "archival_package": {**retained, "catalog_bytes": generated_bytes,
                                  "known_bytes_including_catalog": retained["known_bytes"] + generated_bytes,
                                  "note": "Shares retained native objects with the reference-native master; do not add the two totals"},
@@ -980,6 +1000,7 @@ def _source_summaries(records):
                "schemas": len(list(_schema_records([source]))), "schema_field_entries": len(fields),
                "distinct_field_names": len({item.get("name") for item in fields if item.get("name")}),
                "issues": len(source.get("issues", [])), "metrics": source.get("metrics", {}),
+               "evidence_completion": source.get("evidence_completion", {}),
                "evidence": source.get("evidence", []),
                "profiling_state": source.get("status", source.get("state", "recorded"))}
 
@@ -994,13 +1015,14 @@ def _metadata_catalogs(repository, source_records, output_directory, relationshi
         ("schemas", _schema_records(source_records)),
         ("fields", _field_records(source_records)),
         ("relationships", iter(relationships)),
+        ("key_domains", _recorded_domains(source_records)),
         ("unassigned_production", _unassigned_production_records(source_records)),
     ]
     return [_catalog(repository, catalog, name, records, cancelled) for name, records in definitions]
 
 
 def _all_paths(index):
-    return [shard["path"] for component in index for shard in component["shards"]]
+    return [shard["path"] for component in index for shard in [*component["shards"], *component.get("fragment_shards", [])]]
 
 
 def _cell(value, limit=200):
@@ -1025,32 +1047,46 @@ def write_metadata_checkpoint(repository, snapshot, source_records, output_direc
     _check(cancelled)
     _activity(emit, "Building conditional relationships and publishing the metadata catalog", stage="C", operation="metadata checkpoint")
     relationships = build_relationships(source_records)
+    native_coverage, native_findings = _evidence_coverage(source_records)
+    measurement_plan = _representation_plan(source_records, run_context)
+    public_plan = {key: value for key, value in measurement_plan.items() if key not in {"groups", "native_retained"}}
+    public_plan["groups"] = [{key: value for key, value in group.items() if key not in {"tables", "field_names"}} for group in measurement_plan["groups"]]
+    plan_path = output_directory / "MEASUREMENT_PLAN.json"
+    _atomic_json(plan_path, public_plan)
+    resolved = measurement_plan["configuration"]
+    _activity(emit, "Resolved the finite representation measurement plan", stage="C", operation="measurement plan",
+              probe_allowance={key: resolved[key] for key in ("max_bytes", "max_seconds", "max_samples", "per_file_bytes", "max_records", "refinement_bytes", "refinement_records", "temporary_peak_bytes")} |
+              {"planned_groups": measurement_plan["group_count"], "planned_tables": measurement_plan["table_count"],
+               "groups_completed": 0, "groups_pending": measurement_plan["group_count"], "input_bytes_used": 0,
+               "remaining_input_bytes": resolved["max_bytes"], "elapsed_seconds": 0.0, "samples_attempted": 0,
+               "samples_measured": 0, "limits_resolved": True})
     index = _metadata_catalogs(repository, source_records, output_directory, relationships, cancelled)
-    issue_records = _unique_issues(source_records)
+    issue_records = _unique_issues(source_records, native_findings)
     index.append(_catalog(repository, output_directory / "catalog", "metadata_issues", issue_records, cancelled))
     manifest_path = output_directory / "METADATA_MANIFEST.json"
     _atomic_json(manifest_path, {"version": VERSION, "snapshot": snapshot, "created_utc": _now(),
                                 "input": _safe(run_context), "catalogs": index,
+                                "native_evidence_coverage": native_coverage, "measurement_plan": _relative(repository, plan_path),
                                 "scope": "Acquired inventory, recorded native structure, and conditional relationship map"})
     source_count = len(source_records)
     table_count = sum(len(record.get("tables", [])) for record in source_records)
     schema_count = sum(1 for _ in _schema_records(source_records))
     field_count = sum(1 for _ in _field_records(source_records))
     text = ["# Census metadata checkpoint", "",
-            f"Snapshot: {snapshot}. Sources assessed for inventory/native metadata: {source_count}.",
+            f"Snapshot: {snapshot}. Source records: {source_count}; native evidence complete: {native_coverage['sources_complete']}; native evidence pending: {native_coverage['sources_pending']}.",
             f"Tables/partitions: {table_count:,}. Schema variants: {schema_count:,}. Schema-field entries: {field_count:,}.", "",
             "This checkpoint fixes the acquired inventory and available native structure. Identifier-family links are conditional; no joint cohort or analytical join is asserted.", "",
             "[Machine-readable component index](METADATA_MANIFEST.json)", "",
             "## Source inventory", "", "| Row | Source | Collection state | Assets | Tables | Fields |", "|---:|---|---|---:|---:|---:|"]
     for source in _source_summaries(source_records):
         text.append(f"| {source['row']} | {_cell(source['name'])} | {_cell(source['collection_state'])} | {source['assets']:,} | {source['tables']:,} | {source['schema_field_entries']:,} |")
-    configuration = _safe(run_context.get("probe_configuration", {}))
-    text += ["", "## Next measurements", "", "Compute source contributions and recorded storage totals. Measure only eligible local delimited tables within the following finite representation-probe allowance. No collection is reopened.", "", "```json", json.dumps(configuration, indent=2, ensure_ascii=False), "```", "",
+    configuration = _safe(measurement_plan["configuration"])
+    text += ["", "## Next measurements", "", f"The finite plan contains {measurement_plan['group_count']:,} source/schema/format/grain groups covering {measurement_plan['table_count']:,} native tables. Every group receives a primary measurement; one refinement is available where a record does not fit, density differs, or multiple partitions require comparison. Existing typed/native structures outside this conversion retain their recorded representation. Resource exhaustion leaves unfinished work pending.", "", "[Complete measurement plan](MEASUREMENT_PLAN.json)", "", "```json", json.dumps(configuration, indent=2, ensure_ascii=False), "```", "",
              f"Recorded metadata issues: {len(issue_records):,}. Full evidence is retained in the metadata issue catalog.", ""]
     report_path = output_directory / "METADATA_CHECKPOINT.md"
     _atomic_text(report_path, "\n".join(text))
-    output_paths = _all_paths(index) + [_relative(repository, manifest_path), _relative(repository, report_path)]
-    return {"state": "complete_with_limitations" if issue_records else "complete", "stage": "C",
+    output_paths = _all_paths(index) + [_relative(repository, manifest_path), _relative(repository, report_path), _relative(repository, plan_path)]
+    return {"state": "partial" if not native_coverage["complete"] else "complete_with_limitations" if issue_records else "complete", "stage": "C",
             "relationships": relationships, "catalogs": index, "output_paths": output_paths,
             "counts": {"sources": source_count, "tables": table_count, "schemas": schema_count, "schema_field_entries": field_count}}
 
@@ -1063,6 +1099,7 @@ def _report(repository, snapshot, records, run_context, contributions, relations
     tables = sum(len(record.get("tables", [])) for record in records)
     scope = run_context.get("source_scope", {})
     selected_total = scope.get("selected_sources_total", len(records))
+    native_coverage = run_context.get("native_evidence_coverage", {})
     lines = ["# SubstanceNet census", "", f"Snapshot: **{snapshot}**. Census result: **{state}**.",
              f"Input revision: {_cell(run_context.get('input_revision', run_context.get('git_revision', 'Unknown')), 80)}.",
              f"Run: {_cell(run_context.get('run_id', 'Unknown'))}. Report generated: {_now()}.", "",
@@ -1071,24 +1108,28 @@ def _report(repository, snapshot, records, run_context, contributions, relations
              "Collection dispositions: " + "; ".join(f"{key}: {value}" for key, value in sorted(tally.items())) + ".", "",
              "[Catalog and evidence manifest](MANIFEST.json) · [Progress](PROGRESS.md) · [Metadata checkpoint](METADATA_CHECKPOINT.md)", "",
              ("**Incomplete source coverage.** Missing source rows: " + (", ".join(str(row) for row in scope.get("missing_source_rows", [])) or "identities not supplied in the run context") + ". Storage and contribution results below cover only the supplied source records; no complete-snapshot total is asserted." if not scope.get("coverage_complete", True) else "All selected source rows are represented. Evidence limitations remain explicit."), "",
+             f"Native evidence complete: **{native_coverage.get('sources_complete', 0)}/{selected_total} sources**. Pending native sources: **{native_coverage.get('sources_pending', 0)}**. Measurement groups complete: **{allowance.get('groups_completed', 0)}/{allowance.get('planned_groups', 0)}**. These are evidence/work counts, not an elapsed-time percentage.", "",
+             ("Executable work remains unfinished. This report preserves the supported partial results and is not a completed census." if native_coverage.get("sources_pending") or allowance.get("groups_pending") else "The applicable native evidence and planned representation measurements are complete; genuine source/documentation limitations remain in the decision register."), "",
              "## Storage", "", "| Quantity | Known subtotal and unresolved contribution |", "|---|---|"]
-    for title, key in (("Distinct acquired originals", "acquired_originals"), ("Registered retained objects", "retained_native_objects"), ("Existing derived objects", "existing_derivatives"), ("Interpretation/provenance objects", "interpretation_metadata"), ("Registered objects with unresolved role", "unclassified_registered_objects")):
+    for title, key in (("Distinct acquired originals", "acquired_originals"), ("Source-assigned retained objects", "retained_native_objects"), ("Existing derived objects", "existing_derivatives"), ("Interpretation/provenance objects", "interpretation_metadata"), ("Retained objects with unresolved role", "unclassified_registered_objects")):
         lines.append("| " + title + " | " + _size_display(storage[key]) + " |")
     physical = storage["physical_locations"]
     lines += [f"| Cataloged physical locations | {physical['known_bytes']:,} bytes + {physical['unknown_locations']:,} locations without a supported size |", "",
-              "The reference-native package reuses the registered objects and their catalog. It retains originals and existing derived representations separately; it is not a claim that their observations have been merged into one analytical master. Its archival package shares those same objects; adding both totals would double-count them. Unregistered private outputs remain physical inventory pending reconciliation. Git objects and decoded working space are not inferred from registered compressed sizes.", "",
+              "The reference-native package retains every source-assigned acquired object and its catalog, including source-assigned private outputs. Originals and existing derived representations remain separately identifiable. Its archival package shares those same objects; adding both totals would double-count them. Unassigned production material remains separately inventoried. Git objects and decoded working space are not inferred from compressed sizes.", "",
               "### Candidate representations", "", "| Candidate | Scope | Size |", "|---|---|---|"]
     native, additive = storage["candidate_representations"]
     native_size = f"{native['known_bytes']:,} known bytes + {native['unknown_objects']:,} unresolved object sizes"
-    added_size = f"{additive['additional_scenario_low_bytes']:,}–{additive['additional_scenario_high_bytes']:,} additional conditional bytes across {additive['encoded_assets']} encoded assets"
+    added_size = f"{additive['additional_scenario_low_bytes']:,}–{additive['additional_scenario_high_bytes']:,} additional conditional bytes across {additive['encoded_tables']} native tables in {additive['encoded_assets']} acquired objects"
     lines += ["| Reference-native master | Retain every acquired object with explicit identities and interpretation metadata | " + native_size + " |",
-              "| Reference-native master plus measured encodings | Add only the lossless string-column Parquet encodings actually probed; retain originals | " + added_size + " |", "",
-              "No complete master was constructed. The optional encoding scenario does not extrapolate one source's compression to other sources. A material unknown remains an explicit unknown rather than an invented finite upper bound.", "",
+              "| Mixed native/Parquet analytical representation | Add encodings for every supported table in measured compatible groups; retain all other native structures and originals | " + added_size + " |", "",
+              f"The conversion plan covers {allowance.get('planned_tables', 0):,} tables in {allowance.get('planned_groups', 0):,} source/schema/format/grain groups. {allowance.get('tables_retained_native_without_extrapolation', 0):,} tables lack a supported full count or decoded size for extrapolation and remain native in this mixed scenario. Another {allowance.get('native_retained_tables', 0):,} typed, remote-recorded, or non-tabular structures retain their native representation. Their retained bytes remain in the whole-collection native subtotal. An all-Parquet total is not asserted where those conversions are unsupported.", "",
+              "No complete master was constructed. Same-schema representative densities support explicitly conditional size scenarios. Compression ratios are not transferred between sources or schema variants. A material unknown remains explicit rather than receiving an invented finite bound.", "",
               "## Contributions by source", "",
               "Standalone sizes include shared objects. Removal bytes count only objects that no other selected source references. Adding or removing a source from a scientific dataset can have further coverage and alignment consequences that require an explicit construction.", "",
-              "| Row | Source | Assets | Tables | Schema fields | Known retained bytes | Bytes removed with source | Unknown sizes |", "|---:|---|---:|---:|---:|---:|---:|---:|"]
+              "| Row | Source | Native evidence | Assets | Tables | Schema fields | Known retained bytes | Bytes removed with source | Unknown sizes |", "|---:|---|---|---:|---:|---:|---:|---:|---:|"]
     for item in contributions:
-        lines.append(f"| {item['row']} | {_cell(item['name'],100)} | {item['asset_records']:,} | {item['table_records']:,} | {item['schema_field_entries']:,} | {item['standalone_storage']['known_bytes']:,} | {item['removal_from_full_collection']['known_bytes']:,} | {item['standalone_storage']['unknown_objects']:,} |")
+        native_state = "complete" if (item.get("native_evidence_completion") or {}).get("complete") or item.get("collection_state") == "Excluded from first version" else "pending"
+        lines.append(f"| {item['row']} | {_cell(item['name'],100)} | {native_state} | {item['asset_records']:,} | {item['table_records']:,} | {item['schema_field_entries']:,} | {item['standalone_storage']['known_bytes']:,} | {item['removal_from_full_collection']['known_bytes']:,} | {item['standalone_storage']['unknown_objects']:,} |")
     lines += ["", "### Four-source reference", ""]
     if baseline["state"] == "specified":
         lines.append("The explicit baseline source rows are " + ", ".join(str(row) for row in baseline["source_rows"]) + ". The inclusion catalog reports additional object storage for each source relative to this source set. Historical bytes, analytical cohort and construction outcomes are not reconstructed.")
@@ -1099,23 +1140,26 @@ def _report(repository, snapshot, records, run_context, contributions, relations
         if relationship.get("kind") == "identifier_family":
             lines.append("| " + _cell(relationship["namespace"]) + " | " + ", ".join(str(row) for row in relationship["source_rows"]) + " | Conditional; cardinality and joint coverage unmeasured |")
     lines += ["", "Every source has an assessment in the relationship catalog. A shared field name does not establish a shared meaning. County/ZIP/ZCTA namespaces, geography vintage, pooled periods, populations and denominators remain explicit conditions. Native observation coverage and evidence are attached to each table.", "",
+              "Complete recorded key summaries, where retained, are compared as sets within identical explicit namespace/vintage/time/population/grain scopes. The coverage-comparison catalog gives union, intersection, source-only keys, and baseline additions. These are key counts and do not assert a joined cohort, row multiplicity, or crosswalk allocation.", "",
               "## Representation measurements", "",
-              f"Attempted {allowance.get('samples_attempted',0)} new probes; completed {allowance.get('samples_measured',0)}. Charged input allowance: {allowance.get('input_bytes_used',0):,} bytes. Elapsed probe time: {allowance.get('elapsed_seconds',0):.1f} seconds.", "",
+              f"Groups completed: {allowance.get('groups_completed',0)}/{allowance.get('planned_groups',0)}; pending: {allowance.get('groups_pending',0)}; cached groups reused: {allowance.get('cached_groups',0)}. Attempted {allowance.get('samples_attempted',0)} new probes; completed {allowance.get('samples_measured',0)}; refinement passes: {allowance.get('refinement_passes',0)}. Charged input allowance: {allowance.get('input_bytes_used',0):,} bytes. Elapsed probe time: {allowance.get('elapsed_seconds',0):.1f} seconds.", "",
+              "[Measurement plan and limits](MEASUREMENT_PLAN.json) · [Actual allowances and pending work](MEASUREMENT_ALLOWANCE.json). Reaching an allowance leaves the remaining groups pending and prevents census completion.", "",
               "| Row | Asset | Sample records | Encoded sample bytes | Full-table scenario |", "|---:|---|---:|---:|---|"]
     for item in measurements:
         if item.get("status") == "measured":
-            lines.append(f"| {item.get('row','')} | {_cell(item.get('source_path',item.get('asset_id')),100)} | {item.get('sample_rows',0):,} | {item.get('sample_encoded_bytes',0):,} | {item.get('scenario_low_bytes',0):,}–{item.get('scenario_high_bytes',0):,} bytes; {_cell(item.get('evidence_label'))} |")
+            scenario = f"{item['scenario_low_bytes']:,}–{item['scenario_high_bytes']:,} bytes; {item.get('scenario_evidence_label', item.get('evidence_label'))}" if isinstance(item.get("scenario_low_bytes"), int) else "Native retention; full count/decoded bytes unavailable"
+            lines.append(f"| {item.get('row','')} | {_cell(item.get('source_path',item.get('asset_id')),100)} | {item.get('sample_rows',0):,} | {item.get('sample_encoded_bytes',0):,} | {_cell(scenario)} |")
     if not measurements:
         lines.append("| — | No eligible completed conversion measurement | — | — | Native recorded sizes remain available |")
     lines += ["", "Convenience samples support the stated scenarios, not statistical confidence intervals. The catalog records row-count provenance, partition assumptions and all measurement exceptions.", "",
               "## Material limitations and decisions", ""]
-    priorities = {"error":0,"decision":1,"limitation":2,"warning":3,"info":4}
-    ordered = sorted(issues, key=lambda item:(priorities.get(item.get("severity"),3),item.get("row",0),item["issue_id"]))
+    priorities = {"error":0,"pending":0,"decision":1,"limitation":2,"warning":3,"info":4}
+    ordered = sorted(_decision_register(issues), key=lambda item:(priorities.get(item.get("severity"),3),item["decision_id"]))
     for item in ordered[:30]:
-        prefix = f"Row {item['row']}: " if item.get("row") is not None else ""
-        lines.append("- " + prefix + _cell(item.get("message"),500) + " Next: " + _cell(item.get("next_action", "Review linked evidence"),400))
-    if len(issues) > 30:
-        lines.append(f"- The machine-readable decision/issue register contains all {len(issues):,} findings. The first 30 are shown here.")
+        prefix = "Rows " + ", ".join(str(row) for row in item["source_rows"]) + ": " if item["source_rows"] else ""
+        lines.append("- " + prefix + _cell(item.get("summary"),500) + f" ({item['affected_findings']:,} linked findings.) Next: " + _cell(item.get("next_action", "Review linked evidence"),400) + (" Owner decision required." if item["owner_input_required"] else ""))
+    if len(ordered) > 30:
+        lines.append(f"- The decision register contains {len(ordered):,} grouped actions; all {len(issues):,} underlying findings remain linked in the issue catalog. The first 30 actions are shown here.")
     if not issues:
         lines.append("No additional unresolved findings were recorded by the census programs.")
     lines += ["", "## Future snapshots and proposed dispositions", "",
@@ -1148,6 +1192,8 @@ def synthesize(repository, snapshot, source_records, output_directory, run_conte
              "missing_source_rows": missing_rows, "unexpected_source_rows": unexpected_rows,
              "coverage_complete": coverage_complete}
     run_context = {**run_context, "source_scope": scope}
+    native_coverage, native_issues = _evidence_coverage(records)
+    run_context["native_evidence_coverage"] = native_coverage
     coverage_issues = []
     if not coverage_complete:
         coverage_issues.append(_issue("execution", f"Census synthesis received {len(rows)} source records for {selected_total} selected sources; source coverage is incomplete",
@@ -1162,10 +1208,18 @@ def synthesize(repository, snapshot, source_records, output_directory, run_conte
     baseline, baseline_issues = _baseline(repository, records, run_context)
     contributions = _contributions(records, objects, relationships, baseline, emit, cancelled)
     _activity(emit, "Computing recorded storage and measuring selected representation cases", stage="E", operation="storage estimates")
+    measurement_plan = _representation_plan(records, run_context)
+    public_plan = {key: value for key, value in measurement_plan.items() if key not in {"groups", "native_retained"}}
+    public_plan["groups"] = [{key: value for key, value in group.items() if key not in {"tables", "field_names"}} for group in measurement_plan["groups"]]
+    plan_path = output_directory / "MEASUREMENT_PLAN.json"
+    _atomic_json(plan_path, public_plan)
+    run_context["_representation_plan"] = measurement_plan
     measurements, allowance, probe_issues = _representation_probes(records, run_context, emit, cancelled)
+    run_context.pop("_representation_plan", None)
+    run_context["measurement_scope"] = allowance
     storage, locations = _storage_report(objects, assets, measurements, run_context)
     reference_issues = _validate_references(records)
-    additional_issues = storage_issues + baseline_issues + probe_issues + reference_issues + coverage_issues
+    additional_issues = storage_issues + baseline_issues + probe_issues + reference_issues + coverage_issues + native_issues
     unknown_count = storage["retained_native_objects"]["unknown_objects"]
     if unknown_count:
         additional_issues.append(_issue("documentation", f"{unknown_count} retained object sizes remain unsupported",
@@ -1176,17 +1230,21 @@ def synthesize(repository, snapshot, source_records, output_directory, run_conte
                                         "Resolve roles from saved provenance receipts; their known bytes are retained but not silently counted as originals", ["catalog/assets-*.jsonl"]))
     unregistered_count = storage["unregistered_private_objects"]["asset_records"]
     if unregistered_count:
-        additional_issues.append(_issue("documentation", f"{unregistered_count} private production objects are outside the registered master-size subtotal",
-                                        "Reconcile source ownership, registration and recovery value using the physical inventory before choosing a disposition", ["catalog/assets-*.jsonl", "catalog/locations-*.jsonl"]))
+        additional_issues.append(_issue("documentation", f"{unregistered_count} source-assigned private production objects are retained in the native package without a completed publication registration",
+                                        "Preserve these objects and reconcile their authoritative/recovery locations before choosing a disposition", ["catalog/assets-*.jsonl", "catalog/locations-*.jsonl"]))
     issues = _unique_issues(records, additional_issues)
+    decisions = _decision_register(issues)
     _activity(emit, "Writing source contributions, storage scenarios and proposed dispositions", stage="F", operation="catalog publication")
     catalogs = _metadata_catalogs(repository, records, output_directory, relationships, cancelled)
     for name, entries in (("objects", objects), ("locations", locations), ("contributions", contributions),
                           ("measurements", measurements), ("issues", issues),
+                          ("representation_estimates", allowance.get("predictions", [])),
+                          ("coverage_comparisons", _coverage_comparisons(records, baseline.get("source_rows", []))),
+                          ("decisions", decisions),
                           ("dispositions", _cleanup_records(objects, assets))):
         catalogs.append(_catalog(repository, output_directory / "catalog", name, entries, cancelled))
-    outputs = _all_paths(catalogs)
-    catalog_bytes = sum(shard["bytes"] for item in catalogs for shard in item["shards"])
+    outputs = _all_paths(catalogs) + [_relative(repository, plan_path)]
+    catalog_bytes = sum(shard["bytes"] for item in catalogs for shard in [*item["shards"], *item.get("fragment_shards", [])])
     storage, _ = _storage_report(objects, assets, measurements, run_context, catalog_bytes)
     storage_path = output_directory / "STORAGE.json"
     _atomic_json(storage_path, storage)
@@ -1199,8 +1257,10 @@ def synthesize(repository, snapshot, source_records, output_directory, run_conte
     outputs.append(_relative(repository, probe_path))
     # Execution inconsistencies remain failures, not source limitations.
     errors = [item for item in issues if item.get("kind") in {"execution", "publication"} and item.get("severity") == "error"]
+    pending_issues = [item for item in issues if item.get("severity") == "pending"]
+    unfinished = not native_coverage["complete"] or not allowance.get("complete", False) or bool(pending_issues)
     limited = bool(issues or any(source.get("limitation") for source in records))
-    state = "failed" if errors else "complete_with_limitations" if limited else "complete"
+    state = "failed" if errors else "blocked" if unfinished else "complete_with_limitations" if limited else "complete"
     report_path = output_directory / "REPORT.md"
     _atomic_text(report_path, _report(repository, snapshot, records, run_context, contributions,
                                      relationships, baseline, storage, measurements, allowance, issues, catalogs, state))
@@ -1214,6 +1274,9 @@ def synthesize(repository, snapshot, source_records, output_directory, run_conte
               "schemas": next(item["records"] for item in catalogs if item["name"] == "schemas"),
               "schema_field_entries": next(item["records"] for item in catalogs if item["name"] == "fields"),
               "relationships": len(relationships), "issues": len(issues), "execution_errors": len(errors),
+              "native_sources_complete": native_coverage["sources_complete"], "native_sources_pending": native_coverage["sources_pending"],
+              "measurement_groups_total": allowance.get("planned_groups", 0), "measurement_groups_complete": allowance.get("groups_completed", 0),
+              "measurement_groups_pending": allowance.get("groups_pending", 0), "decisions": len(decisions),
               "known_retained_bytes": storage["retained_native_objects"]["known_bytes"],
               "unknown_object_sizes": unknown_count, "new_probe_measurements": allowance["samples_measured"]}
     output_metadata = []
@@ -1231,11 +1294,17 @@ def synthesize(repository, snapshot, source_records, output_directory, run_conte
     if errors:
         for stage in stage_results:
             stage_results[stage]["state"] = "partial" if not coverage_complete else "failed"
+    if unfinished:
+        for stage in stage_results:
+            stage_results[stage]["state"] = "partial"
     substantive_errors = [item for item in errors if item.get("code") != "incomplete_source_coverage"]
-    assessed_rows = rows if not substantive_errors and not unexpected_rows else []
+    failed_rows = {item["row"] for item in substantive_errors if item.get("row") is not None}
+    pending_measurement_rows = set(allowance.get("rows_with_pending_measurements", []))
+    assessed_rows = sorted(set(native_coverage["complete_source_rows"]) - failed_rows - pending_measurement_rows) if not unexpected_rows and not any(item.get("row") is None for item in substantive_errors) else []
     manifest = {"version": VERSION, "snapshot": snapshot, "run_id": run_context.get("run_id"),
-                "generated_utc": _now(), "state": state, "input": _safe(run_context),
+                "generated_utc": _now(), "state": state, "input": _safe({key: value for key, value in run_context.items() if key != "measurement_scope"}),
                 "counts": counts, "coverage_complete": coverage_complete, "source_scope": scope,
+                "native_evidence_coverage": native_coverage, "executable_work_complete": not unfinished and not errors,
                 "assessed_source_rows": assessed_rows, "stage_results": stage_results, "catalogs": catalogs,
                 "output_files": output_metadata, "measurement_allowance": allowance,
                 "evidence_labels": {"Measured": "Completed measurement of a defined object", "Recorded": "Existing receipt, manifest or source metadata", "Estimated": "Explicit conditional scenario", "Unknown": "Evidence insufficient"},
@@ -1246,9 +1315,12 @@ def synthesize(repository, snapshot, source_records, output_directory, run_conte
     manifest_path = output_directory / "MANIFEST.json"
     _atomic_json(manifest_path, manifest)
     outputs.append(_relative(repository, manifest_path))
-    message = "Census catalogs are written; execution inconsistencies remain unresolved" if errors else "Census catalogs and source assessments are complete; final publication is required"
+    message = "Partial census catalogs are written; executable native evidence or measurements remain unfinished" if unfinished or errors else "Census catalogs and source assessments are complete; final publication is required"
     _activity(emit, message, stage="F", operation="final report", sources_cataloged=len(records), issues=len(issues))
-    return {"state": state, "coverage_complete": coverage_complete, "assessed_source_rows": assessed_rows,
+    return {"state": state, "coverage_complete": coverage_complete and native_coverage["complete"], "assessed_source_rows": assessed_rows,
             "missing_source_rows": missing_rows, "issues": issues, "output_paths": sorted(set(outputs)), "counts": counts,
             "stats": counts, "stage_results": stage_results, "contributions": contributions,
-            "storage": storage, "measurement_allowance": allowance}
+            "storage": storage, "measurement_allowance": allowance, "native_evidence_coverage": native_coverage,
+            "repairable_issues": [item for item in errors if item.get("code") == "unfinished_representation_measurement" or item["issue_id"] in {finding["issue_id"] for finding in reference_issues}],
+            "stages_complete": [stage for stage, item in stage_results.items() if item["state"] in {"complete", "complete_with_limitations"}],
+            "executable_work_complete": not unfinished and not errors}

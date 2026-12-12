@@ -33,11 +33,11 @@ from substancenet_execution_state import (
 )
 from substancenet_worker_capacity import probe_capacity
 
-VERSION = "2026-12-census-4"
-# This repair preserves the source-record format and successful profiling
-# semantics. Failed work has no completed receipt; compatible successes reuse
-# their original signature instead of restarting after a runtime version bump.
+VERSION = "2026-12-census-5"
+# Acquisition receipts remain compatible. Native evidence has a separate
+# completion contract: an old bounded pass cannot certify the new census.
 SOURCE_CHECKPOINT_VERSION = "2026-12-census-1"
+NATIVE_EVIDENCE_VERSION = "native-evidence-2"
 STAGES = {
     "A": "acquisition inventory",
     "B": "native tables, fields and coverage",
@@ -49,6 +49,18 @@ STAGES = {
 TERMINAL = {"complete", "complete_with_limitations"}
 STATUS_BEGIN = "<!-- substancenet-census:start -->"
 STATUS_END = "<!-- substancenet-census:end -->"
+
+
+def native_evidence_complete(evidence):
+    """A completion flag cannot override unfinished artifact/product counters."""
+    counters = ("assets_required", "assets_complete", "assets_pending", "products_required", "products_complete", "products_pending")
+    return (all(type(evidence.get(key)) is int and evidence[key] >= 0 for key in counters)
+            and evidence.get("version") == NATIVE_EVIDENCE_VERSION
+            and evidence.get("complete") is True
+            and not evidence.get("pending") and not evidence.get("metadata_pending")
+            and evidence.get("assets_pending") == 0 and evidence.get("products_pending") == 0
+            and evidence.get("assets_complete") == evidence.get("assets_required")
+            and evidence.get("products_complete") == evidence.get("products_required"))
 
 
 def load_json(path, default=None):
@@ -117,13 +129,20 @@ def parser():
     result.add_argument("--batches", type=int, default=24)
     result.add_argument("--minutes", type=float, default=0, help="0 finishes the finite queue; positive limits preserve resumable work.")
     result.add_argument("--reserve-gb", type=float, default=5)
-    result.add_argument("--profile-read-gib", type=float, default=4)
-    result.add_argument("--sample-rows", type=int, default=1000)
-    result.add_argument("--sample-bytes", type=int, default=2 * 1024 * 1024)
-    result.add_argument("--metadata-max-mib", type=float, default=16)
-    result.add_argument("--probe-read-mib", type=float, default=128)
-    result.add_argument("--probe-minutes", type=float, default=30)
-    result.add_argument("--max-probes", type=int, default=8)
+    result.add_argument("--profile-read-gib", type=float, default=0,
+                        help="0 imposes no total profiling read cutoff. A positive per-launch allowance leaves unfinished evidence pending.")
+    result.add_argument("--sample-rows", type=int, default=1000,
+                        help="Rows for explicitly sampled value statistics; does not cap native field/schema enumeration.")
+    result.add_argument("--sample-bytes", type=int, default=2 * 1024 * 1024,
+                        help="Working read size for sampled values; a schema is never completed by truncating required fields.")
+    result.add_argument("--metadata-max-mib", type=float, default=0,
+                        help="0 permits complete retained metadata. A positive document limit leaves oversized metadata pending.")
+    result.add_argument("--probe-read-mib", type=float, default=0,
+                        help="0 derives a finite measurement allowance from all planned representation strata.")
+    result.add_argument("--probe-minutes", type=float, default=0,
+                        help="0 derives finite probe time from the complete measurement plan.")
+    result.add_argument("--max-probes", type=int, default=0,
+                        help="0 admits the complete finite measurement plan. A positive cap leaves remaining probes pending.")
     result.add_argument("--shell-seconds", type=float, default=30)
     result.add_argument("--github-seconds", type=float, default=300)
     result.add_argument("--console-format", choices=("human", "json"), default="human")
@@ -133,7 +152,8 @@ def parser():
     result.add_argument("--budget-usd", type=float, default=10, help="Shared bounded repair allowance; 0 disables model repairs.")
     result.add_argument("--project-budget-usd", type=float, default=650, help="Existing cumulative spending ceiling; the ledger is retained.")
     result.add_argument("--max-model-calls", type=int, default=40)
-    result.add_argument("--max-repair-packets", type=int, default=3)
+    result.add_argument("--max-repair-packets", type=int, default=0,
+                        help="0 uses the model-call ceiling rather than a separate packet cutoff.")
     result.add_argument("--repair-minutes", type=float, default=15, help="Maximum minutes per bounded repair attempt.")
     result.add_argument("--reasoning-effort", choices=("low", "medium", "high"), default="low")
     result.add_argument("--no-development", action="store_true", help="Disable model repairs; deterministic census work continues.")
@@ -141,20 +161,24 @@ def parser():
 
 
 class ByteBudget:
-    """Thread-safe bounded read reservations; actual bytes are reported separately."""
+    """Optional per-launch I/O allowance, separate from RAM and lifetime totals."""
 
     def __init__(self, limit, receipt, previous=None):
         self.limit = int(limit)
         self.receipt = Path(receipt)
         previous = previous or {}
-        self.reserved = int(previous.get("reserved_bytes", 0))
-        self.actual = int(previous.get("read_bytes", 0))
+        self.previous_reserved = int(previous.get("lifetime_reserved_bytes", previous.get("reserved_bytes", 0)))
+        self.previous_actual = int(previous.get("lifetime_read_bytes", previous.get("read_bytes", 0)))
+        self.reserved = 0
+        self.actual = 0
+        self.exhausted = False
         self.lock = threading.RLock()
 
     def reserve(self, amount):
         amount = max(0, int(amount))
         with self.lock:
-            if self.reserved + amount > self.limit:
+            if self.limit and self.reserved + amount > self.limit:
+                self.exhausted = True
                 return False
             self.reserved += amount
             return True
@@ -163,12 +187,24 @@ class ByteBudget:
         with self.lock:
             self.actual += max(0, int(amount))
 
+    def refund(self, amount):
+        """Return an admitted buffer's unread tail without erasing actual I/O."""
+        with self.lock:
+            self.reserved = max(self.actual, self.reserved - max(0, int(amount)))
+
+    def available(self):
+        with self.lock:
+            return max(0, self.limit - self.reserved) if self.limit else None
+
     def snapshot(self):
         with self.lock:
             return {
                 "limit_bytes": self.limit, "reserved_bytes": self.reserved,
-                "read_bytes": self.actual, "remaining_bytes": max(0, self.limit - self.reserved),
-                "scope": "bounded profile/decoded reads; not total physical storage",
+                "read_bytes": self.actual, "remaining_bytes": max(0, self.limit - self.reserved) if self.limit else None,
+                "unlimited": not bool(self.limit), "exhausted": self.exhausted,
+                "lifetime_reserved_bytes": self.previous_reserved + self.reserved,
+                "lifetime_read_bytes": self.previous_actual + self.actual,
+                "scope": "profile/decoded reads this launch; 0 means no total cutoff; separate from memory admission",
             }
 
     def save(self):
@@ -202,6 +238,7 @@ def print_census_status(value, json_console=False):
     spending = report.get("model", {})
     capacity = report.get("capacity", {})
     repair = report.get("repair", {})
+    probe = report.get("probe_allowance", {})
     lines = [
         f"{report.get('updated_utc', 'unknown')} CENSUS {report.get('state', 'unknown')} | stage={stage} {STAGES.get(stage, '')}",
         f"Run: {report.get('run_id', 'unknown')} | snapshot: {report.get('snapshot', 'unknown')}",
@@ -210,6 +247,9 @@ def print_census_status(value, json_console=False):
         f"Artifacts inventoried: {counts.get('artifacts_inventoried', 0)}"
         + (f"/{counts.get('artifacts_total')}" if counts.get("inventory_fixed") else " (total not yet fixed)")
         + f"; tables described: {counts.get('tables_described', 0)}; fields: {counts.get('fields_described', 0)}; stages finished: {len(report.get('stages_finished', []))}/6",
+        f"Native evidence: {counts.get('assets_profiled', 0)}/{counts.get('assets_required', 'not fixed')} applicable artifacts; "
+        f"products {counts.get('products_assessed', 0)}/{counts.get('products_total', 'not fixed')}; "
+        f"unfinished artifacts {counts.get('assets_pending', 0)}.",
         f"Workers: {len(report.get('workers', []))}/{capacity.get('admitted_workers', 0)}; pending: {counts.get('pending', 0)}; "
         f"failed: {counts.get('failed', 0)}; blocked: {counts.get('blocked', 0)}; limited: {counts.get('limited', 0)}",
     ]
@@ -223,6 +263,13 @@ def print_census_status(value, json_console=False):
         )
     if report.get("activity"):
         lines.append("Activity: " + str(report["activity"]))
+    if probe.get("planned_groups") is not None:
+        lines.append(f"Representation measurements: {probe.get('groups_completed', 0)}/{probe['planned_groups']} groups; "
+                     f"probe input {probe.get('input_bytes_used', 0)}/{probe.get('max_bytes', 0)} bytes; "
+                     f"elapsed {probe.get('elapsed_seconds', 0):g}/{probe.get('max_seconds', 0):g} seconds; "
+                     f"pending {probe.get('groups_pending', 0)} groups.")
+    elif probe.get("mode"):
+        lines.append("Representation measurements: " + probe["mode"] + ".")
     if report.get("stop_reason"):
         lines.append("Stop reason: " + str(report["stop_reason"].get("message", report["stop_reason"])))
     retained = report.get("previous_checkpoint", {})
@@ -258,8 +305,8 @@ def print_census_status(value, json_console=False):
         f"Last useful progress: {report.get('last_progress_utc', 'none')} | GitHub: {publication.get('state', 'pending')}; "
         f"last confirmed: {confirmed.get('time', 'none')}/{confirmed.get('commit', 'none')}; "
         f"lag: {age_seconds(confirmed.get('time')) if confirmed.get('time') else 'not yet published'} seconds",
-        f"Profile read allowance: {report.get('profile_budget', {}).get('reserved_bytes', 0)}/"
-        f"{report.get('profile_budget', {}).get('limit_bytes', 0)} bytes reserved; "
+        f"Profile reads this launch: {report.get('profile_budget', {}).get('read_bytes', 0)} bytes; "
+        f"read allowance: {str(report.get('profile_budget', {}).get('limit_bytes', 0)) + ' bytes' if report.get('profile_budget', {}).get('limit_bytes') else 'no total cutoff'}; "
         f"routine model calls: 0; repair model calls: {repair.get('model_calls', 0)}; "
         f"run USD {spending.get('run_usd', 0):.4f}; project USD {spending.get('project_usd', 0):.4f}",
     ])
@@ -332,6 +379,11 @@ class CensusRun:
         self.sources = {}
         self.records = {}
         self.workers = {}
+        self.analysis_work = None
+        self.probe_allowance = {"mode": "finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint",
+                                "requested_bytes": int(args.probe_read_mib * 1024 ** 2),
+                                "requested_seconds": args.probe_minutes * 60, "requested_samples": args.max_probes,
+                                "zero_means": "automatic workload-derived allowance"}
         self.issues = []
         self.stage = "preparation"
         self.state = "preparing"
@@ -396,9 +448,19 @@ class CensusRun:
                 self.publish_requested.set()
             self.activity = redact(message)
             self.last_progress_utc = utc_now()
+            if isinstance(details.get("probe_allowance"), dict):
+                self.probe_allowance = copy.deepcopy(details["probe_allowance"])
             row = details.get("row")
             if row is not None and int(row) in self.sources:
                 self.sources[int(row)]["message"] = redact(message)
+            if self.stage in {"C", "D", "E", "F"}:
+                self.analysis_work = {
+                    "worker_id": "analysis", "row": row,
+                    "source": self.sources.get(int(row), {}).get("name", "Whole collection") if row is not None else "Whole collection",
+                    "message": redact(message), "operation": details.get("operation", redact(message)),
+                    "updated_utc": self.last_progress_utc,
+                    **{key: details[key] for key in ("artifact", "done", "total", "unit", "edition") if key in details},
+                }
         self.logger("census_activity", message=message, **details)
 
     def record_issue(self, kind, message, row=None, next_action="Resume after correcting the recorded failure."):
@@ -428,7 +490,11 @@ class CensusRun:
             "artifacts_total": sum(record.get("assets_total", 0) for record in records) if self.inventory_fixed else None,
             "inventory_fixed": self.inventory_fixed,
             "assets_profiled": sum(record.get("assets_profiled", 0) for record in records),
-            "products_assessed": sum(record.get("products_total", 0) for record in records if record.get("profile_complete")),
+            "assets_required": sum(record.get("assets_required", 0) for record in records),
+            "assets_pending": sum(record.get("assets_pending", 0) for record in records),
+            "products_assessed": sum(record.get("products_profiled", 0) for record in records),
+            "products_total": sum(record.get("products_required", record.get("products_total", 0)) for record in records),
+            "products_pending": sum(record.get("products_pending", 0) for record in records),
             "tables_described": sum(record.get("tables_described", 0) for record in records),
             "schemas_described": sum(record.get("schemas_described", 0) for record in records),
             "fields_described": sum(record.get("fields_described", 0) for record in records),
@@ -455,11 +521,10 @@ class CensusRun:
                 "stages_finished": list(self.stages_finished), "counters": self.counters(),
                 "sources": copy.deepcopy([{key: value for key, value in source.items() if key != "last_failure"}
                                            for source in self.sources.values()]),
-                "workers": copy.deepcopy(list(self.workers.values())), "activity": self.activity,
+                "workers": copy.deepcopy([*self.workers.values(), *([self.analysis_work] if self.analysis_work else [])]), "activity": self.activity,
                 "stop_reason": copy.deepcopy(self.stop_reason), "previous_checkpoint": self.previous_checkpoint,
                 "capacity": copy.deepcopy(self.capacity), "profile_budget": self.profile_budget.snapshot(),
-                "probe_allowance": {"limit_bytes": self.configuration["probe_read_limit_bytes"],
-                                    "seconds": self.configuration["probe_seconds"], "max_samples": self.args.max_probes},
+                "probe_allowance": copy.deepcopy(self.probe_allowance),
                 "active_issues": copy.deepcopy([issue for issue in self.issues if not issue.get("resolved_utc")]),
                 "resolved_issue_count": sum(bool(issue.get("resolved_utc")) for issue in self.issues),
                 "source_limitation_count": sum(record.get("issue_count", 0) for record in self.sources.values()),
@@ -519,6 +584,9 @@ class CensusRun:
             + (f"/{counts['artifacts_total']}." if self.inventory_fixed else "; total not yet fixed."),
             f"Tables described: {counts['tables_described']}; schemas: {counts['schemas_described']}; "
             f"field definitions: {counts['fields_described']}; finished stages: {len(self.stages_finished)}/6.",
+            f"Native evidence: {counts['assets_profiled']}/{counts['assets_required']} applicable artifacts; "
+            f"products {counts['products_assessed']}/{counts['products_total']}; "
+            f"unfinished artifacts {counts['assets_pending']}; unfinished products {counts['products_pending']}.",
             f"Failed: {counts['failed']}; blocked: {counts['blocked']}; pending: {counts['pending']}; limited: {counts['limited']}.", "",
             "Current activity: " + markdown_value(report["activity"], 1000),
             "Stop reason: " + markdown_value((report.get("stop_reason") or {}).get("message", "none"), 1000),
@@ -568,8 +636,9 @@ class CensusRun:
                   "Git authentication route: " + markdown_value(report.get("authentication", {}).get("mode", "unknown"))
                   + "; environment source: " + markdown_value(report.get("authentication", {}).get("credential_environment") or "none")
                   + "; push preflight: " + ("passed" if report.get("authentication", {}).get("authentication_verified") else "not verified") + ".",
-                  f"Profile allowance reserved: {report['profile_budget']['reserved_bytes']}/{report['profile_budget']['limit_bytes']} bytes. "
+                  f"Profile allowance: {str(report['profile_budget']['limit_bytes']) + ' bytes this launch' if report['profile_budget']['limit_bytes'] else 'no total cutoff'}. "
                   f"Reported profile reads: {report['profile_budget']['read_bytes']} bytes.",
+                  "Representation measurement allowance: " + markdown_value(report.get("probe_allowance", {}), 2000),
                   f"Routine census model calls: 0; repair model calls: {repair.get('model_calls', 0)}. "
                   f"Run estimate: USD {report['model'].get('run_usd', 0):.4f}. "
                   f"Cumulative project estimate: USD {report['model'].get('project_usd', 0):.4f}.", ""]
@@ -585,6 +654,8 @@ class CensusRun:
             f"data-bearing sources profiled: {counts['sources_profiled']}/{counts['data_sources_total']}.",
             f"Failed: {counts['failed']}; blocked: {counts['blocked']}; "
             f"finished stages: {len(self.stages_finished)}/6.",
+            f"Native evidence: {counts['assets_profiled']}/{counts['assets_required']} applicable artifacts; "
+            f"products {counts['products_assessed']}/{counts['products_total']}; unfinished artifacts {counts['assets_pending']}.",
             "Current work: " + markdown_value(report["activity"], 1000),
             f"Active workers: {len(report['workers'])}/{report['capacity'].get('admitted_workers', 0)}. "
             f"Last useful progress: {report['last_progress_utc']}.",
@@ -687,7 +758,8 @@ class CensusRun:
         cpu = capacity.get("effective_cpu_count")
         available = capacity.get("memory_available_bytes")
         cpu_limit = max(1, math.floor(cpu)) if cpu is not None else 1
-        # Metadata readers have bounded 16 MiB documents but retain source catalogs.
+        # Streaming readers retain source catalogs. This is scheduling admission,
+        # not a substitute for completing any source's native evidence.
         memory_limit = max(0, int((available - 768 * 1024 ** 2) // (384 * 1024 ** 2))) if available is not None else 1
         requested = self.args.max_workers if self.args.workers == "auto" else self.args.workers
         admitted = min(requested, self.args.max_workers, cpu_limit, memory_limit)
@@ -714,8 +786,10 @@ class CensusRun:
                 text=True, capture_output=True, timeout=30,
             )
             self.source_tree_ids[row] = tree.stdout.strip() if tree.returncode == 0 else None
-        profile_keys = ("sample_rows", "sample_bytes", "metadata_max_bytes", "profile_read_limit_bytes")
+        profile_keys = ("sample_rows", "sample_bytes")
         relevant_configuration = {key: self.configuration[key] for key in profile_keys} if stage == "B" else {}
+        if stage == "B":
+            relevant_configuration["evidence_version"] = NATIVE_EVIDENCE_VERSION
         identity = {"version": SOURCE_CHECKPOINT_VERSION, "snapshot": self.args.snapshot, "source": source, "stage": stage,
                     "manifest_metadata_sha256": digest, "registered_source_tree": self.source_tree_ids[row],
                     "configuration": relevant_configuration}
@@ -740,6 +814,10 @@ class CensusRun:
                 active["message"] = redact(message)
                 active["updated_utc"] = utc_now()
                 self.sources[row]["message"] = redact(message)
+                if stage == "B" and details.get("unit") == "assets" and str(details.get("operation", "")).startswith("native"):
+                    if isinstance(details.get("done"), int) and isinstance(details.get("total"), int):
+                        self.sources[row].update(assets_profiled=details["done"], assets_required=details["total"],
+                                                 assets_pending=max(0, details["total"] - details["done"]))
                 self.last_progress_utc = utc_now()
             # Per-file events are logged, while console traffic is bounded.
             now = time.monotonic()
@@ -754,22 +832,19 @@ class CensusRun:
             workspace.mkdir(parents=True, exist_ok=True)
             signature = self.source_signature(source, stage)
             saved = load_json(receipt_path, {})
-            # Earlier runtimes passed the alternate Parquet interpreter under
-            # an unused option name. Refresh only profiles that recorded that
-            # specific limitation, once per reader revision. Successful asset
-            # caches and every unrelated completed source remain reusable.
-            refresh_parquet_reader = (
-                stage == "B" and saved.get("reader_revision") != VERSION
-                and any(issue.get("kind") == "representation"
-                        and "pyarrow is unavailable in this interpreter" in str(issue.get("message", ""))
-                        for issue in saved.get("record", {}).get("issues", []))
-            )
-            if saved.get("signature") == signature and saved.get("completed") and not refresh_parquet_reader:
+            evidence = saved.get("record", {}).get("evidence_completion", {})
+            incomplete_inventory = stage == "A" and any(
+                item.get("kind") == "representation" and re.search(
+                    r"Metadata exceeds|structural-node allowance|decoded read allowance", str(item.get("message", "")))
+                for item in saved.get("record", {}).get("issues", []))
+            compatible_evidence = ((stage == "A" and not incomplete_inventory)
+                                   or (stage == "B" and native_evidence_complete(evidence)))
+            if saved.get("signature") == signature and saved.get("completed") and compatible_evidence:
                 record = saved["record"]
                 emit("Reusing completed " + ("inventory" if stage == "A" else "native profile") + " receipt")
             else:
-                if refresh_parquet_reader:
-                    emit("Refreshing the prior unavailable-Parquet-reader limitation; successful artifact profiles are retained.")
+                if stage == "B" and saved:
+                    emit("Resuming native evidence; retaining valid artifact profiles and reopening incomplete evidence.")
                 reader = (self.repair_supervisor.reader_for(source, stage) if self.repair_supervisor is not None
                           else inventory_source if stage == "A" else profile_source)
                 if stage == "A":
@@ -781,40 +856,76 @@ class CensusRun:
                         "metadata_max_bytes": int(self.args.metadata_max_mib * 1024 ** 2),
                         "probe_budget": self.profile_budget, "parquet_interpreter": self.parquet_python(),
                     }
-                    record = reader(self.repository, self.args.snapshot, self.records[row],
+                    # The inventory is the immutable input to each B attempt.
+                    # A partial profile contains last attempt's error entries;
+                    # feeding it back would make a repaired error permanent.
+                    inventory_receipt = load_json(workspace / "inventory.json", {})
+                    inventory_record = inventory_receipt.get("record")
+                    if not inventory_receipt.get("completed") or not isinstance(inventory_record, dict):
+                        raise RuntimeError("Native profiling requires the completed inventory receipt for this source.")
+                    record = reader(self.repository, self.args.snapshot, inventory_record,
                                     workspace, options, emit, self.cancelled)
+                evidence = record.get("evidence_completion", {})
                 execution_issues = [item for item in record.get("issues", [])
                                     if item.get("kind") == "execution" and item.get("severity", "error") in {"error", "fatal"}]
-                if execution_issues:
-                    raise RuntimeError("; ".join(
-                        str(item.get("message")) + " | affected evidence: " + ", ".join(map(str, item.get("evidence", [])))
-                        for item in execution_issues[:3]))
-                atomic_json(receipt_path, {"signature": signature, "completed": True, "updated_utc": utc_now(),
+                completed = not execution_issues and (stage == "A" or native_evidence_complete(evidence))
+                # Partial source records retain obtained tables, fields and
+                # exact unfinished work. A failed reader must not erase them.
+                atomic_json(receipt_path, {"signature": signature, "completed": completed, "updated_utc": utc_now(),
                                            "reader_revision": VERSION, "record": record})
             metrics = record.get("metrics", {})
+            evidence = record.get("evidence_completion", {})
+            execution_issues = [item for item in record.get("issues", [])
+                                if item.get("kind") == "execution" and item.get("severity", "error") in {"error", "fatal"}]
+            complete = not execution_issues and (stage == "A" or native_evidence_complete(evidence))
             with self.record_lock:
                 self.records[row] = record
                 target = self.sources[row]
                 target.update(
-                    state="inventoried" if stage == "A" else "profiled",
-                    inventory_complete=True,
+                    state=("inventoried" if stage == "A" else "profiled") if complete else "pending",
+                    inventory_complete=complete if stage == "A" else target.get("inventory_complete", False),
                     assets_total=len(record.get("assets", [])),
                     products_total=len(record.get("products", [])),
                     issue_count=len(record.get("issues", [])),
-                    message="Inventory complete." if stage == "A" else "Native profile complete; shared analysis pending.",
+                    message=("Inventory complete." if stage == "A" else "Native evidence complete; shared analysis pending.")
+                            if complete else "Native evidence remains unfinished; obtained results are retained.",
                 )
-                target.pop("last_failure", None)
-                for issue in self.issues:
-                    if issue.get("row") == row and issue.get("kind") == "execution" and not issue.get("resolved_utc"):
-                        issue.update(resolved_utc=utc_now(), resolution="The source operation completed successfully on retry.")
+                if stage == "A":
+                    product_ids = {asset.get("product_id") for asset in record.get("assets", [])
+                                   if asset.get("acquired", True) and asset.get("role") not in {"metadata", "documentation", "transport_part"}}
+                    target.update(assets_required=len(record.get("assets", [])), assets_pending=len(record.get("assets", [])),
+                                  products_required=len(product_ids), products_pending=len(product_ids))
                 if stage == "B":
                     target.update(
-                        profile_complete=True, assets_profiled=metrics.get("assets_profiled", 0),
+                        profile_complete=complete, assets_profiled=evidence.get("assets_complete", 0),
+                        assets_required=evidence.get("assets_required", 0), assets_pending=evidence.get("assets_pending", 0),
+                        products_profiled=evidence.get("products_complete", 0), products_required=evidence.get("products_required", 0),
+                        products_pending=evidence.get("products_pending", 0),
                         tables_described=len(record.get("tables", [])), schemas_described=len(record.get("schemas", [])),
                         fields_described=len(record.get("fields", [])),
                     )
                     if not target["fields_described"]:
                         target["fields_described"] = sum(len(item.get("fields", [])) for item in record.get("schemas", []))
+                if complete:
+                    target.pop("last_failure", None)
+                    for issue in self.issues:
+                        if issue.get("row") == row and issue.get("kind") in {"execution", "resource"} and not issue.get("resolved_utc"):
+                            issue.update(resolved_utc=utc_now(), resolution="The source operation completed successfully on retry.")
+            if execution_issues:
+                raise RuntimeError("; ".join(
+                    str(item.get("message")) + " | affected evidence: " + ", ".join(map(str, item.get("evidence", [])))
+                    for item in execution_issues[:3]))
+            if not complete:
+                reasons = evidence.get("pending", [])
+                resource_only = bool(reasons) and all(item.get("kind") == "resource" for item in reasons)
+                message = f"{evidence.get('assets_pending', 0)} applicable artifacts still need native evidence. "
+                message += "; ".join(str(item.get("reason", item.get("message", ""))) for item in reasons[:3])
+                if not resource_only:
+                    raise RuntimeError(message or "Native evidence completion contract is absent.")
+                self.record_issue("resource", message, row,
+                                  next_action="Resume with the same command for a fresh per-launch allowance, or use --profile-read-gib 0. Completed artifacts are retained.")
+                self.logger("census_source_pending", task_id=f"row-{row:02d}", message=message)
+                return
             self.logger("census_source_completed", task_id=f"row-{row:02d}", message=source["name"] + ": " + STAGES[stage])
         except InterruptedError:
             with self.record_lock:
@@ -825,6 +936,8 @@ class CensusRun:
             with self.record_lock:
                 self.sources[row].update(state="failed", message=redact(message), last_failure={
                     "stage": stage, "message": redact(message), "traceback": redact(traceback.format_exc())[-12000:],
+                    "evidence": [reference for item in self.records.get(row, {}).get("issues", [])
+                                 if item.get("kind") == "execution" for reference in item.get("evidence", [])],
                 })
             self.record_issue("execution", message, row, next_action=(
                 "The repair supervisor will assess this failure after the current source pass; independent work continues."
@@ -905,7 +1018,11 @@ class CensusRun:
             "updated_utc": utc_now(), "configuration": self.configuration,
             "selected_sources_total": len(self.sources), "selected_source_rows": sorted(self.sources),
             "source_failures": [{"row": row, "state": source["state"], "message": source.get("message", "")}
-                                for row, source in self.sources.items() if source["state"] in {"failed", "blocked"}],
+                                for row, source in self.sources.items() if source["state"] in {"failed", "blocked", "pending"}],
+            "source_completion": {str(row): {key: source.get(key) for key in (
+                "inventory_complete", "profile_complete", "state", "assets_required", "assets_profiled",
+                "assets_pending", "products_required", "products_profiled", "products_pending")}
+                                  for row, source in self.sources.items()},
             "collection_closeout": self.collection,
             "profile_budget": self.profile_budget.snapshot(), "physical_footprint": self.capacity,
             "repair": self.repair_supervisor.summary() if self.repair_supervisor is not None else {},
@@ -915,8 +1032,48 @@ class CensusRun:
                 "max_samples": self.args.max_probes, "max_seconds": self.args.probe_minutes * 60,
                 "temporary_directory": str(self.workspace / "representation-probes"),
                 "python": self.parquet_python(),
+                "reserve_bytes": int(self.args.reserve_gb * 1_000_000_000),
             },
         }
+
+    def analysis_operation(self, name, records):
+        """Retry technical synthesis/measurement failures with the same repair budget."""
+        import substancenet_census_analysis
+        while not self.cancelled():
+            self.withhold_analysis_outputs()
+            operation = (self.repair_supervisor.analysis_for(name) if self.repair_supervisor is not None
+                         else getattr(substancenet_census_analysis, name))
+            try:
+                result = operation(self.repository, self.args.snapshot, records, self.output,
+                                   self.run_context(), self.mark_progress, self.cancelled)
+                repairable = result.get("repairable_issues", [])
+                if not repairable:
+                    if self.repair_supervisor is not None:
+                        self.repair_supervisor.after_analysis(True)
+                    self.analysis_work = None
+                    return result
+                self.register_outputs(result)
+                if self.repair_supervisor is not None:
+                    self.repair_supervisor.after_analysis(False)
+                error = RuntimeError("; ".join(str(item.get("message", item)) for item in repairable[:3]))
+                diagnostic = {"stage": self.stage, "message": str(error), "traceback": "",
+                              "evidence": [str(path) for item in repairable for path in item.get("evidence", [])]}
+                if self.repair_supervisor is None or not self.repair_supervisor.repair_analysis(diagnostic):
+                    self.analysis_work = None
+                    return result
+            except InterruptedError:
+                raise
+            except Exception as error:
+                if self.repair_supervisor is not None:
+                    self.repair_supervisor.after_analysis(False)
+                diagnostic = {"stage": self.stage, "message": f"{type(error).__name__}: {error}",
+                              "traceback": redact(traceback.format_exc())[-12000:],
+                              "evidence": [str(self.output / "MEASUREMENT_ALLOWANCE.json"), str(self.output / "MANIFEST.json")]}
+                if self.repair_supervisor is None or not self.repair_supervisor.repair_analysis(diagnostic):
+                    raise
+            self.state = "running"
+            self.mark_progress("Retrying census analysis with the verified correction; completed measurements are retained.", stage=self.stage)
+        raise InterruptedError("Census analysis stopped; saved evidence is retained.")
 
     def register_outputs(self, result):
         paths = result.get("output_paths", [])
@@ -978,7 +1135,6 @@ class CensusRun:
 
     def execute(self):
         from substancenet_census_inventory import discover_sources
-        from substancenet_census_analysis import write_metadata_checkpoint, synthesize
 
         self.write_local()
         atomic_json(self.execution / "active.json", {
@@ -1037,37 +1193,23 @@ class CensusRun:
                 available = [source for source in sources if self.sources[source["row"]].get("inventory_complete")]
                 self.repair_source_stage(available, "B")
             if not self.cancelled():
-                usable = [record for row, record in sorted(self.records.items()) if self.sources[row].get("profile_complete")]
-                profiles_cover_all_sources = bool(self.sources) and len(usable) == len(self.sources)
+                usable = [record for row, record in sorted(self.records.items())]
+                profiles_cover_all_sources = bool(self.sources) and all(source.get("profile_complete") for source in self.sources.values())
                 self.stage = "C"
                 self.mark_progress("Building relationships and publishing the metadata checkpoint.", stage="C")
                 self.withhold_analysis_outputs()
-                metadata = write_metadata_checkpoint(self.repository, self.args.snapshot, usable, self.output,
-                                                     self.run_context(), self.mark_progress, self.cancelled)
+                metadata = self.analysis_operation("write_metadata_checkpoint", usable)
                 self.register_outputs(metadata)
-                if profiles_cover_all_sources and "C" not in self.stages_finished:
+                if profiles_cover_all_sources and metadata.get("state") in TERMINAL and "C" not in self.stages_finished:
                     self.stages_finished.append("C")
                 self.publish()
                 if self.cancelled():
                     raise InterruptedError("Census stopped at the metadata checkpoint.")
                 self.withhold_analysis_outputs()
-                self.final_summary = synthesize(self.repository, self.args.snapshot, usable, self.output,
-                                                self.run_context(), self.mark_progress, self.cancelled)
+                self.final_summary = self.analysis_operation("synthesize", usable)
                 # Publish diagnostic partial outputs too; their report/manifest
                 # must retain the failure or incomplete-source state.
                 self.register_outputs(self.final_summary)
-                analysis_errors = [issue for issue in self.final_summary.get("issues", [])
-                                   if issue.get("kind") == "execution" and issue.get("severity", "error") in {"error", "fatal"}
-                                   and issue.get("code") != "incomplete_source_coverage"]
-                if analysis_errors:
-                    raise RuntimeError("Census analysis has executable failures: " + "; ".join(str(issue.get("message")) for issue in analysis_errors[:3]))
-                partial_coverage = (not profiles_cover_all_sources
-                                    and self.final_summary.get("coverage_complete") is False
-                                    and self.final_summary.get("state") == "failed")
-                if self.final_summary.get("state") not in TERMINAL and not partial_coverage:
-                    reasons = "; ".join(str(issue.get("message", issue)) for issue in self.final_summary.get("issues", [])[:3])
-                    raise RuntimeError("Census analysis did not finish: " + str(self.final_summary.get("state", "missing state"))
-                                       + ("; " + reasons if reasons else ""))
                 declared_outputs = {str(Path(path).resolve()) if Path(path).is_absolute()
                                     else str((self.repository / path).resolve())
                                     for path in self.final_summary.get("output_paths", [])}
@@ -1075,11 +1217,12 @@ class CensusRun:
                     expected_output = (self.output / name).resolve()
                     if str(expected_output) not in declared_outputs or not expected_output.is_file():
                         raise RuntimeError("Census analysis did not produce the required " + name)
+                completed_analysis_stages = self.final_summary.get("stages_complete", [])
                 if profiles_cover_all_sources:
-                    for stage in ("D", "E", "F"):
-                        if stage not in self.stages_finished:
+                    for stage in completed_analysis_stages:
+                        if stage in {"C", "D", "E", "F"} and stage not in self.stages_finished:
                             self.stages_finished.append(stage)
-                assessed_rows = set(self.final_summary.get("assessed_source_rows", [record["row"] for record in usable]))
+                assessed_rows = set(self.final_summary.get("assessed_source_rows", []))
                 for row, record in self.records.items():
                     if not self.sources[row].get("profile_complete"):
                         continue
@@ -1091,18 +1234,24 @@ class CensusRun:
                     self.sources[row]["state"] = "complete_with_limitations" if limited else "complete"
                     self.sources[row]["message"] = "Census assessment complete" + ("; limitations recorded." if limited else ".")
                 unfinished = [source["row"] for source in self.sources.values() if source["state"] not in TERMINAL]
-                if unfinished:
-                    self.state = "failed"
-                    self.record_issue("execution", "Census source assessments remain unfinished for rows: "
-                                      + ", ".join(str(row) for row in sorted(unfinished)),
-                                      next_action="Resolve the recorded source failures and resume the census; completed work is retained.")
+                if unfinished or self.final_summary.get("state") not in TERMINAL or len(self.stages_finished) != 6:
+                    if any(source.get("state") == "failed" for source in self.sources.values()) or self.final_summary.get("state") == "failed":
+                        self.state = "failed"
+                    elif self.profile_budget.exhausted or self.final_summary.get("state") == "paused":
+                        self.state = "paused"
+                    else:
+                        self.state = "blocked"
+                    message = ("Census source assessments remain unfinished for rows: " + ", ".join(str(row) for row in sorted(unfinished))
+                               if unfinished else "Census measurements or analysis remain unfinished.")
+                    self.record_issue("execution" if self.state == "failed" else "unfinished_work", message,
+                                      next_action="See the exact pending evidence and measurement operations in REPORT.md and the issue catalog. Resume retains completed work.")
                 else:
                     limited = self.final_summary.get("state") == "complete_with_limitations" or bool(self.final_summary.get("issues"))
                     limited |= any(source["state"] == "complete_with_limitations" for source in self.sources.values())
                     self.state = "complete_with_limitations" if limited else "complete"
                 self.activity = ("Census findings and catalogs are complete; final publication status is shown below."
                                  if self.state in TERMINAL else
-                                 "Partial census findings are retained; unresolved source failures remain listed below.")
+                                 "Partial census findings are retained; unfinished evidence and measurements remain explicit in the report.")
         except InterruptedError as error:
             self.request_stop("interrupted_error", f"Census interrupted: {type(error).__name__}: {error}")
         except Exception as error:
@@ -1115,6 +1264,7 @@ class CensusRun:
             self.record_issue("execution", message)
             self.logger("census_failed", message=message, traceback=redact(traceback.format_exc()))
         finally:
+            self.analysis_work = None
             if self.cancelled():
                 self.state = "paused"
                 self.activity = "Stopped: " + self.stop_reason["message"] + " Resume with the same census command; completed work is preserved."
@@ -1160,12 +1310,12 @@ def main(argv=None):
             parser().error(f"--{key.replace('_', '-')} must be finite and nonnegative.")
     if not 1 <= args.max_workers <= 16 or not 1 <= args.batches <= 100:
         parser().error("--max-workers must be 1–16 and --batches 1–100.")
-    if args.sample_rows < 1 or args.sample_bytes < 1024 or args.metadata_max_mib <= 0 or args.max_probes < 0:
+    if args.sample_rows < 1 or args.sample_bytes < 1024 or args.max_probes < 0:
         parser().error("Sample limits must be positive and --max-probes nonnegative.")
     if not 0 < args.shell_seconds <= 30 or not 0 < args.github_seconds <= 300:
         parser().error("Heartbeat must be >0 and <=30 seconds; GitHub interval >0 and <=300 seconds.")
-    if args.project_budget_usd <= 0 or args.repair_minutes <= 0 or not 0 <= args.max_model_calls <= 200 or not 0 <= args.max_repair_packets <= 3:
-        parser().error("Project budget and repair minutes must be positive; model calls 0–200 and repair packets 0–3.")
+    if args.project_budget_usd <= 0 or args.repair_minutes <= 0 or not 0 <= args.max_model_calls <= 200 or not 0 <= args.max_repair_packets <= 200:
+        parser().error("Project budget and repair minutes must be positive; model calls and optional repair packets must be 0–200.")
     args.repo = args.repo.expanduser().resolve()
     args.production_root = args.production_root.expanduser().resolve()
     identity = repository_identity(args.repo)

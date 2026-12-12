@@ -1,9 +1,14 @@
 {
   "files": {
-    "substancenet_census_analysis.py": {
-      "bytes": 86375,
+    "census_update/README.md": {
+      "bytes": 2685,
       "mode": 420,
-      "sha256": "9c181386bef405c5c072762113b2f2cf830e616f154c5e30ce6698b967792d85"
+      "sha256": "2331fd6baef875dbe97945daad48ce55efa7cdd4c15b066af3515ca0af0ee51e"
+    },
+    "substancenet_census_analysis.py": {
+      "bytes": 97260,
+      "mode": 420,
+      "sha256": "e7da0cc52128ab9dbb8fcd23c2bed748c2f2be3fab03a09a45765686b5ab2579"
     },
     "substancenet_census_auth.py": {
       "bytes": 8573,
@@ -11,14 +16,24 @@
       "sha256": "9f424e201708aec04d680a818e291fe2b9d64405deca9a23b433e71debc64446"
     },
     "substancenet_census_inventory.py": {
-      "bytes": 95368,
+      "bytes": 95372,
       "mode": 420,
-      "sha256": "d1848764b440874062983ca3018fadcf1c95b74255ef2b877ff7b4cb35b6dc87"
+      "sha256": "2ccb90ef699987bb413e503601b744db47ec73c3cdd9fc0a626ffe9ca66fc2c7"
+    },
+    "substancenet_census_measurements.py": {
+      "bytes": 31999,
+      "mode": 420,
+      "sha256": "fd24f5285c0b49b1f0548d2c143533ff6a48d7a062e16c8fc511d85bd4fc3545"
+    },
+    "substancenet_census_readers.py": {
+      "bytes": 39433,
+      "mode": 420,
+      "sha256": "02b64589126ebd7f4bf1eed91cbe71c2d7eca4a08a371c2972b7cdcdd23224fb"
     },
     "substancenet_census_repair.py": {
-      "bytes": 37053,
+      "bytes": 34882,
       "mode": 420,
-      "sha256": "4187ae39c4d5a48e89e720d683d03610a0a49eb56d2357b8164370380980d8c8"
+      "sha256": "158f99117a7da3fb5842bebc6ed54b8355be94a9d12aa2140eaa8a02860a8412"
     },
     "substancenet_census_sync.py": {
       "bytes": 9782,
@@ -26,11 +41,16 @@
       "sha256": "80dd730631864c7daaa17bbd03b156339e394c7162cb328d42ad5bf613bf0c8d"
     },
     "substancenet_execution_census.py": {
-      "bytes": 74525,
+      "bytes": 86593,
       "mode": 493,
-      "sha256": "1eeec7f77cb368715213a8bf0c292da1ec1551286d155b2a3a09798215926aa8"
+      "sha256": "075b1901307d95dec6081e3b704f9af0033768fcff6efb0ad621b41eec8bd34b"
     }
   },
+  "reader_setup": {
+    "flag": "--install-readers",
+    "pyarrow": "verify existing runtime or substancenet-parquet interpreter",
+    "xlrd_if_missing": "2.0.2"
+  },
   "requires_runtime": "2026-12-execution-13",
-  "version": "2026-12-census-4"
+  "version": "2026-12-census-5"
 }

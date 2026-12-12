@@ -1,4 +1,4 @@
-"""Read-only inventory and bounded native profiling for the SubstanceNet census.
+"""Read-only inventory and complete native evidence for the SubstanceNet census.
 
 No publisher request, source rewrite, content rehash, or scientific conversion is
 performed here.  Existing receipts supply recorded facts; bounded local reads
@@ -33,6 +33,10 @@ import zipfile
 
 
 VERSION = "2026-12-census-inventory-1"
+# Preserve inventory/document cache identity. Artifact evidence has a separate revision.
+EVIDENCE_VERSION = "native-evidence-2"
+from substancenet_census_readers import ReadAllowanceExhausted, ReaderUnavailable
+import substancenet_census_readers as native_readers
 _PRODUCTION_CACHE = {}
 _PRODUCTION_LOCK = threading.Lock()
 _CSV_FIELD_LIMIT_LOCK = threading.Lock()
@@ -42,12 +46,12 @@ _ROW = re.compile(r"(?:^|[/_-])row[-_]?0*([1-9][0-9]?)(?:[/_.-]|$)", re.I)
 _PART = re.compile(r"(?:\.part[-_]?\d+|[._-]part[._-]?\d+)(?:\.[a-z0-9]+)?$", re.I)
 _METADATA_NAMES = re.compile(r"(?:sidecar|receipt|manifest|inventory|profile|schema|variables|dictionary|native.reader|descriptor|coverage|validation|verification|issues|failures|access.errors|disposition|reassembly|provenance|layout|metadata|checks|diagnostics|checkpoint|api-pages[/\\][^/\\]+\.json$)", re.I)
 _DOC_EXTENSIONS = {".pdf", ".md", ".html", ".htm", ".doc", ".docx", ".rtf", ".png", ".jpg", ".jpeg", ".svg"}
-_FORMAT_SUFFIXES = (".csv.gz", ".tsv.gz", ".jsonl.gz", ".ndjson.gz", ".json.gz", ".tar.gz", ".tar.bz2", ".tar.xz", ".csv.bz2", ".tsv.bz2", ".csv.xz")
+_FORMAT_SUFFIXES = (".csv.gz", ".tsv.gz", ".jsonl.gz", ".ndjson.gz", ".geojson.gz", ".json.gz", ".txt.gz", ".dbf.gz", ".tar.gz", ".tar.bz2", ".tar.xz", ".csv.bz2", ".tsv.bz2", ".csv.xz")
 _METADATA_KEYS = ("source_row", "source_name", "source_address", "source_file", "original_file_name", "file_name", "filename", "path", "staging_path", "source_path", "table_path", "source_sha256", "input_sha256", "table_sha256", "file_bytes", "size_bytes", "bytes", "records", "row_count", "num_rows", "record_count", "table_records", "input_records", "native_records", "block_pair_records", "table_bytes", "coverage_start", "coverage_end", "period_start", "period_end", "observation_date", "observation_period", "extraction_date", "release_date", "release", "edition", "year", "geography", "geography_vintage", "geographic_unit", "grain", "observation_unit", "unit_of_observation", "population", "universe", "units", "denominator", "retrieved_utc", "acquired_utc", "representation", "native_format", "format", "encoding", "reader", "validation", "source_order_preserved", "limitations", "table_note", "notes")
 _COVERAGE_KEYS = ("coverage_start", "coverage_end", "period_start", "period_end", "observation_date", "observation_period", "extraction_date", "release_date", "geography", "geography_vintage", "geographic_unit", "population", "universe", "denominator", "units", "year", "source_markers", "nonnumeric_markers", "flag_to_dependent_fields")
-_FIELD_KEYS = ("fields", "columns", "field_names", "headers", "variables", "schema")
+_FIELD_KEYS = ("fields", "columns", "field_names", "headers", "header", "fieldnames", "column_names", "variables", "schema", "layout", "variable_dictionary", "data_dictionary")
 _COUNT_KEYS = ("row_count", "num_rows", "records", "rows", "record_count", "native_records", "table_records", "following_records", "block_pair_records")
-_METADATA_KEYS = (*_METADATA_KEYS, "rows", "source_observation_date", "native_geography", "native_time_step", "county_vintage")
+_METADATA_KEYS = (*_METADATA_KEYS, "rows", "source_observation_date", "native_geography", "native_time_step", "county_vintage", "key_summaries", "key_values", "coverage_summary", "uniqueness", "missingness", "suppression", "primary_key", "key_fields", "keys", "schema_complete", "complete_schema")
 
 
 def _now():
@@ -82,13 +86,13 @@ def _error_issue(row, error, evidence):
                   "Repair this specific local read/profile failure and resume its artifact checkpoint.", "error")
 
 
-def _read_json(path, maximum=16 * 1024 ** 2):
+def _read_json(path, maximum=0):
     path = Path(path)
     opener = gzip.open if path.name.lower().endswith(".gz") else open
     with opener(path, "rb") as stream:
-        body = stream.read(maximum + 1)
-    if len(body) > maximum:
-        raise MetadataLimit(f"Metadata exceeds the {maximum:,}-byte decoded read allowance: {path}")
+        body = stream.read(int(maximum) + 1) if maximum and maximum > 0 else stream.read()
+    if maximum and maximum > 0 and len(body) > maximum:
+        raise MetadataLimit(f"Required metadata exceeds the explicit {maximum:,}-byte ceiling: {path}")
     return json.loads(body.decode("utf-8-sig")), len(body)
 
 
@@ -192,8 +196,8 @@ def _compact_metadata(document):
         if value is None:
             continue
         if isinstance(value, (str, int, float, bool)):
-            result[key] = value if not isinstance(value, str) else value[:4000]
-        elif isinstance(value, (list, dict)) and len(json.dumps(value, default=str)) <= 4000:
+            result[key] = value
+        elif isinstance(value, (list, dict)):
             result[key] = value
     return result
 
@@ -214,7 +218,7 @@ def discover_sources(repository: Path, snapshot: str) -> list[dict]:
                                 "evidence": [str(progress_path.relative_to(repository))]}
     closeout_path = repository / "collection_records/execution/collection-closeout.json"
     if closeout_path.is_file():
-        closeout, _ = _read_json(closeout_path, 64 * 1024 ** 2)
+        closeout, _ = _read_json(closeout_path)
         if closeout.get("snapshot") != snapshot:
             raise ValueError("Collection closeout identifies a different snapshot")
         for number, record in closeout.get("sources", {}).items():
@@ -363,23 +367,27 @@ class _Checkpoint:
         self.database.close()
 
 
-def _cached_document(path, checkpoints, maximum=16 * 1024 ** 2, budget=None):
+def _cached_document(path, checkpoints, maximum=0, budget=None):
     stat = path.stat()
     fingerprint = _identity(VERSION, stat.st_size, stat.st_mtime_ns, maximum)
     saved = checkpoints.get("documents", str(path), fingerprint)
+    if saved is None and not maximum:
+        # Old successful metadata documents were complete parses; their former
+        # ceiling did not change the content and need not trigger another read.
+        saved = checkpoints.get("documents", str(path), _identity(VERSION, stat.st_size, stat.st_mtime_ns, 16 * 1024 ** 2))
     if saved is not None:
         return saved["document"], 0
-    reserved = min(stat.st_size, maximum + 1) if not path.name.endswith(".gz") else maximum + 1
-    if budget and not budget.reserve(reserved):
-        raise MetadataLimit("The shared metadata/profile read allowance is exhausted")
-    try:
-        document, size = _read_json(path, maximum)
-    except Exception:
-        if budget:
-            budget.record(reserved)
-        raise
-    if budget:
-        budget.record(size)
+    with native_readers.open_binary(path) as stream:
+        counter = native_readers.CountingReader(stream, budget)
+        buffered = io.BufferedReader(counter)
+        if maximum and maximum > 0:
+            body = buffered.read(int(maximum) + 1)
+            if len(body) > maximum:
+                raise MetadataLimit(f"Required metadata exceeds the explicit {maximum:,}-byte ceiling: {path}")
+            document = json.loads(body.decode("utf-8-sig"))
+        else:
+            document = json.load(io.TextIOWrapper(buffered, encoding="utf-8-sig"))
+        size = counter.bytes_read
     checkpoints.put("documents", str(path), fingerprint, {"document": document})
     return document, size
 
@@ -671,7 +679,9 @@ def inventory_source(repository, snapshot, source, production_root, workspace, e
 
 def _normalise_fields(value, evidence):
     if isinstance(value, dict):
-        for container in ("fields", "columns", "field_names", "headers"):
+        if isinstance(value.get("properties"), dict):
+            return _normalise_fields(value["properties"], evidence)
+        for container in ("fields", "columns", "field_names", "headers", "header", "fieldnames", "column_names"):
             if container in value and isinstance(value[container], (dict, list)):
                 return _normalise_fields(value[container], evidence)
         entries = []
@@ -690,7 +700,7 @@ def _normalise_fields(value, evidence):
             item = {"name": item[0], "start": item[1], "end": item[2]} if len(item) > 2 and isinstance(item[1], int) and isinstance(item[2], int) else {"name": item[0], "data_type": item[1] if len(item) > 1 else None}
         if not isinstance(item, dict):
             continue
-        name = next((item.get(key) for key in ("fieldName", "field_name", "variable", "name", "field", "column", "id", "label") if isinstance(item.get(key), str)), None)
+        name = next((item.get(key) for key in ("fieldName", "field_name", "variable", "name", "field", "column", "column_name", "varname", "id", "label") if isinstance(item.get(key), str)), None)
         if name is None:
             continue
         field = {"name": name, "data_type": item.get("data_type") or item.get("dataTypeName") or item.get("type") or item.get("dtype"),
@@ -698,23 +708,32 @@ def _normalise_fields(value, evidence):
                  "unit": item.get("unit") or item.get("units"), "role": item.get("role") or "unspecified",
                  "special_values": item.get("special_values") or item.get("missing_values") or item.get("codes") or {},
                  "evidence": list(evidence), "position": index}
-        for key in ("concept", "universe", "categories", "max_length", "start", "end", "width", "offset", "source_markers"):
+        for key in ("concept", "universe", "categories", "max_length", "start", "end", "width", "offset", "source_markers", "denominator", "flag_for", "uncertainty_for", "nullable", "precision", "scale", "notes", "note"):
             if item.get(key) is not None:
                 field[key] = item[key]
         fields.append(field)
+    occurrences = Counter(field["name"] for field in fields)
+    for field in fields:
+        if occurrences[field["name"]] > 1:
+            field["duplicate_name"] = True
     return fields
 
 
-def _document_nodes(document, evidence, limit=250000):
+def _document_nodes(document, evidence, limit=0):
     """Yield schema-bearing metadata nodes, never scalar data-record arrays."""
     stack = [(document, "", 0)]
     visited = 0
     while stack:
         node, label, depth = stack.pop()
         visited += 1
-        if visited > limit:
+        if limit and visited > limit:
             raise MetadataLimit("Metadata structural-node allowance exceeded")
-        if not isinstance(node, dict) or depth > 12:
+        if isinstance(node, list):
+            for index, child in reversed(list(enumerate(node))):
+                if isinstance(child, (dict, list)):
+                    stack.append((child, str(index), depth + 1))
+            continue
+        if not isinstance(node, dict):
             continue
         fields = []
         for key in _FIELD_KEYS:
@@ -759,6 +778,22 @@ def _count(document):
     return None
 
 
+def _recorded_schema_complete(target, node, document):
+    """Recorded positional layouts differ from field names observed in samples."""
+    documents = [value for value in (document, node) if isinstance(value, dict)]
+    for value in documents:
+        if any(value.get(key) is False for key in ("schema_complete", "complete_schema", "fields_complete")):
+            return False
+        if value.get("fields_from_sample") or value.get("schema_from_sample"):
+            return False
+        schema_scope = str(value.get("schema_scope", "")).lower()
+        if "sample" in schema_scope or "prefix" in schema_scope:
+            return False
+    if target["format"] in {"json", "json.gz", "geojson", "geojson.gz", "jsonl", "jsonl.gz", "ndjson", "ndjson.gz"}:
+        return any(value.get("schema_complete") is True or value.get("complete_schema") is True or value.get("fields_complete") is True for value in documents)
+    return True
+
+
 def _coverage(document):
     keys = (*_COVERAGE_KEYS, "source_observation_date", "native_geography", "native_time_step", "county_vintage")
     return {key: document[key] for key in keys if key in document and document[key] is not None}
@@ -779,6 +814,8 @@ def _schema(row, fields, evidence, method="Recorded"):
     normalized = []
     for field in fields:
         definition = {key: value for key, value in field.items() if key not in {"evidence", "position", "sample", "field_id", "schema_ids"}}
+        if field.get("duplicate_name"):
+            definition["position"] = field.get("position")
         field_id = f"row-{row:02d}-field-{_identity(definition)}"
         normalized.append({**field, "field_id": field_id})
     schema_id = f"row-{row:02d}-schema-{_identity([field['field_id'] for field in normalized])}"
@@ -787,7 +824,7 @@ def _schema(row, fields, evidence, method="Recorded"):
 
 def _table(row, asset, schema, label, count, method, document=None, evidence=None):
     document = document or {}
-    return {"table_id": f"row-{row:02d}-table-{_identity(asset['asset_id'], label)}", "asset_id": asset["asset_id"],
+    table = {"table_id": f"row-{row:02d}-table-{_identity(asset['asset_id'], label)}", "asset_id": asset["asset_id"],
             "product_id": asset["product_id"], "edition": asset.get("edition"), "name": label or asset["path"],
             "format": asset["format"], "row_count": count, "row_count_evidence": method if count is not None else "Unknown",
             "row_count_scope": "Records represented by this table/descriptor; not unique observations across artifacts",
@@ -795,6 +832,11 @@ def _table(row, asset, schema, label, count, method, document=None, evidence=Non
             "grain": document.get("grain") or document.get("observation_unit") or document.get("unit_of_observation") or document.get("native_geography") or "Unspecified in retained metadata",
             "keys": _candidate_keys(schema["fields"], document), "coverage": _coverage({**asset.get("metadata", {}), **document}),
             "evidence": list(evidence or schema["evidence"])}
+    for key in ("validation", "key_values", "key_summaries", "coverage_summary", "uniqueness", "missingness", "suppression", "nonnumeric_markers", "native_geoid_prefixes", "categories", "ranges"):
+        value = document.get(key, asset.get("metadata", {}).get(key))
+        if value is not None:
+            table[key] = value
+    return table
 
 
 def _payload_bytes(path, limit, budget):
@@ -855,98 +897,7 @@ def _field_samples(fields, rows):
 
 
 def _text_table(path, asset, options, budget):
-    limit = int(options.get("sample_bytes", 2 * 1024 ** 2))
-    payload, complete, read_bytes = _payload_bytes(path, limit, budget)
-    text, encoding = _decode(payload)
-    partial_record_omitted = False
-    if not complete and not text.endswith(("\n", "\r")):
-        boundary = max(text.rfind("\n"), text.rfind("\r"))
-        if boundary < 0:
-            raise MetadataLimit("Native header/first record exceeds the bounded prefix; use its retained schema or a targeted larger header read")
-        text = text[:boundary + 1]
-        partial_record_omitted = True
-    lower = asset["format"].lower()
-    sample_rows = max(1, int(options.get("sample_rows", 1000)))
-    rows, headers, exhausted, total_records = [], None, False, 0
-    if lower.startswith(("jsonl", "ndjson")):
-        lines = text.splitlines()
-        if not complete and lines:
-            lines.pop()
-        for line in lines:
-            if not line.strip():
-                continue
-            value = json.loads(line)
-            if headers is None and isinstance(value, list) and all(isinstance(item, str) for item in value):
-                headers = value
-                continue
-            if isinstance(value, dict):
-                if headers is None:
-                    headers = list(value)
-                if set(value) != set(headers):
-                    raise ValueError("JSON Lines record fields change within the bounded sample")
-                values = [json.dumps(value[key], ensure_ascii=False) if isinstance(value[key], (dict, list)) else "" if value[key] is None else str(value[key]) for key in headers]
-            elif isinstance(value, list) and headers is not None:
-                values = ["" if value is None else str(value) for value in value]
-            else:
-                raise ValueError("JSON Lines data has no supported record/header structure")
-            if len(values) != len(headers):
-                raise ValueError("JSON Lines row width differs from its header")
-            total_records += 1
-            if len(rows) < sample_rows:
-                rows.append(values)
-            if len(rows) >= sample_rows and not complete:
-                break
-        else:
-            exhausted = complete
-    else:
-        delimiter = "\t" if lower.startswith("tsv") else ","
-        if lower.startswith("txt"):
-            try:
-                delimiter = csv.Sniffer().sniff(text[:16384], delimiters=",\t|").delimiter
-            except csv.Error:
-                raise MetadataLimit("Text is not established as delimited; preserve its native reader/layout instead of guessing fixed-width fields")
-        stream = io.StringIO(text)
-        _ensure_csv_field_limit(len(text))
-        reader = csv.reader(stream, delimiter=delimiter, strict=True)
-        try:
-            for values in reader:
-                if not values:
-                    continue
-                if headers is None:
-                    if len(values) == 1 and delimiter not in values[0] and values[0].startswith(("#", "Notes", "---")):
-                        continue
-                    headers = values
-                    continue
-                if len(values) != len(headers):
-                    if asset.get("metadata", {}).get("source_name", "").startswith("CDC WONDER") and len(values) == 1:
-                        break
-                    raise ValueError(f"Delimited row {reader.line_num} has {len(values)} fields; header has {len(headers)}")
-                total_records += 1
-                if len(rows) < sample_rows:
-                    rows.append(values)
-                if len(rows) >= sample_rows and not complete:
-                    break
-            else:
-                exhausted = complete
-        except csv.Error as error:
-            if complete or not headers or "unexpected end of data" not in str(error):
-                raise
-            # Only a byte-boundary truncation may end an otherwise readable
-            # sample inside a quoted field. No complete-file error is hidden.
-            exhausted = False
-            partial_record_omitted = True
-    if not headers:
-        raise ValueError("No native header was available in the bounded input")
-    if len(set(headers)) != len(headers):
-        raise ValueError("Native header contains duplicate field names; preserve positions and resolve before assigning identifiers")
-    fields = [{"name": name, "data_type": "string (native spelling retained)", "description": None, "unit": None,
-               "role": "unspecified", "special_values": {}, "evidence": [asset["path"]], "position": index} for index, name in enumerate(headers)]
-    return {"fields": fields, "row_count": total_records if exhausted else None, "evidence_class": "Measured",
-            "sampling": {"rows": len(rows), "decoded_bytes_read": read_bytes, "complete_object": exhausted, "encoding": encoding,
-                         "complete_field_statistics": exhausted and total_records == len(rows),
-                         "partial_record_omitted": partial_record_omitted,
-                         "boundary_note": "The bounded prefix ends before a complete record; the unfinished record was omitted and no full row count was inferred" if partial_record_omitted else None,
-                         "scope": "entire object" if exhausted and total_records == len(rows) else "bounded prefix field statistics; complete byte-bounded record count" if exhausted else "bounded prefix", "fields": _field_samples(fields, rows)}, "bytes_read": read_bytes}
+    return native_readers.text_profile(path, asset, options, budget, options.get("cancelled"))
 
 
 def _parquet_profile(path, asset, options, budget):
@@ -959,8 +910,10 @@ def _parquet_profile(path, asset, options, budget):
     if trailer[4:] != b"PAR1":
         raise ValueError("Parquet footer magic is absent")
     footer_size = struct.unpack("<I", trailer[:4])[0]
-    allowance = int(options.get("metadata_max_bytes", 16 * 1024 ** 2))
-    if footer_size + 8 > size or footer_size > allowance:
+    allowance = int(options.get("metadata_max_bytes", 0))
+    if footer_size + 8 > size:
+        raise ValueError("Parquet footer length exceeds its object size")
+    if allowance and footer_size > allowance:
         raise MetadataLimit(f"Parquet footer needs {footer_size:,} bytes; bounded allowance is {allowance:,}")
     if budget and not budget.reserve(footer_size + 65536):
         raise MetadataLimit("Shared metadata/profile read allowance exhausted before Parquet footer inspection")
@@ -971,7 +924,7 @@ def _parquet_profile(path, asset, options, budget):
         # Different virtual environments can invoke symlinks to the same Python
         # binary while providing different packages. Compare invocation paths.
         if not interpreter or os.path.abspath(interpreter) == os.path.abspath(sys.executable):
-            raise MetadataLimit("pyarrow is unavailable in this interpreter; retain recorded schemas and counts or configure the existing Parquet interpreter")
+            raise ReaderUnavailable("pyarrow is unavailable in this interpreter; retain recorded schemas and counts or configure the existing Parquet interpreter")
         program = "import json,sys; import pyarrow.parquet as p; f=p.ParquetFile(sys.argv[1]); print(json.dumps({'row_count':f.metadata.num_rows,'fields':[{'name':x.name,'data_type':str(x.type)} for x in f.schema_arrow],'row_groups':f.metadata.num_row_groups}))"
         completed = subprocess.run([str(interpreter), "-c", program, str(path)], capture_output=True, text=True, timeout=120, check=False)
         if completed.returncode:
@@ -986,209 +939,80 @@ def _parquet_profile(path, asset, options, budget):
     if budget:
         budget.record(footer_size + 8)
     return {"fields": fields, "row_count": count, "evidence_class": "Measured", "bytes_read": footer_size + 8,
+            "schema_complete": True, "schema_completion_method": "complete Parquet footer",
             "sampling": {"scope": "Parquet footer only", "row_groups": row_groups, "complete_record_count": True}}
 
 
 def _xlsx_profiles(path, asset, options, budget):
-    maximum = int(options.get("metadata_max_bytes", 16 * 1024 ** 2))
-    sample_rows = max(1, int(options.get("sample_rows", 1000)))
-    namespace = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-    total_read, output = 0, []
-    with zipfile.ZipFile(path) as archive:
-        def read_member(name, cap=maximum):
-            nonlocal total_read
-            info = archive.getinfo(name)
-            allowance = min(info.file_size, cap)
-            if budget and not budget.reserve(allowance):
-                raise MetadataLimit("Shared profile allowance exhausted before workbook metadata")
-            with archive.open(info) as source:
-                body = source.read(allowance)
-            total_read += len(body)
-            if budget:
-                budget.record(len(body))
-            return body, info.file_size <= allowance
-        shared = []
-        if "xl/sharedStrings.xml" in archive.namelist():
-            body, complete = read_member("xl/sharedStrings.xml")
-            if complete:
-                shared = ["".join(element.itertext()) for element in ET.fromstring(body).findall("s:si", namespace)]
-        workbook_body, complete = read_member("xl/workbook.xml")
-        if not complete:
-            raise MetadataLimit("Workbook directory exceeds the finite metadata allowance")
-        relationship_body, _ = read_member("xl/_rels/workbook.xml.rels")
-        relationships = {element.attrib["Id"]: element.attrib["Target"] for element in ET.fromstring(relationship_body)}
-        for sheet in ET.fromstring(workbook_body).findall("s:sheets/s:sheet", namespace):
-            reference = sheet.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
-            target = relationships.get(reference)
-            if not target:
-                raise ValueError("Workbook sheet has no XML relationship")
-            member = target.lstrip("/") if target.startswith("/") else "xl/" + target
-            member = str(PurePosixPath(member))
-            body, complete = read_member(member, int(options.get("sample_bytes", 2 * 1024 ** 2)))
-            parser = ET.XMLPullParser(events=("end",))
-            rows, dimension = [], None
-            parse_failed = None
-            try:
-                for offset in range(0, len(body), 65536):
-                    parser.feed(body[offset:offset + 65536])
-                    for _, element in parser.read_events():
-                        if element.tag.endswith("}dimension"):
-                            dimension = element.attrib.get("ref")
-                        if not element.tag.endswith("}row"):
-                            continue
-                        values = {}
-                        for cell in element.findall("s:c", namespace):
-                            reference_text = cell.attrib.get("r", "A1")
-                            letters = re.match(r"[A-Z]+", reference_text)
-                            number = 0
-                            for letter in letters[0] if letters else "A":
-                                number = number * 26 + ord(letter) - 64
-                            value = cell.findtext("s:v", default="", namespaces=namespace)
-                            if cell.attrib.get("t") == "s":
-                                value = shared[int(value)] if value.isdigit() and int(value) < len(shared) else f"[unresolved shared string {value}]"
-                            elif cell.attrib.get("t") == "inlineStr":
-                                value = "".join(cell.find("s:is", namespace).itertext()) if cell.find("s:is", namespace) is not None else ""
-                            values[number - 1] = value
-                        if values:
-                            rows.append([values.get(index, "") for index in range(max(values) + 1)])
-                        element.clear()
-                    if len(rows) >= sample_rows + 1:
-                        break
-                if complete and len(rows) < sample_rows + 1:
-                    parser.close()
-            except ET.ParseError as error:
-                if complete:
-                    raise
-                parse_failed = str(error)
-            if not rows:
-                output.append({"label": sheet.attrib.get("name", member), "fields": [], "row_count": None, "evidence_class": "Measured", "sampling": {"scope": "bounded worksheet XML", "dimension": dimension, "rows": 0}})
-                continue
-            # A sheet's first nonempty row is a candidate header, not necessarily
-            # a dictionary-approved tabular schema (titles/preambles are common).
-            headers = rows[0]
-            fields = [{"name": f"column_{index + 1}", "data_type": "workbook cell", "description": None, "unit": None, "role": "unspecified", "special_values": {},
-                       "candidate_header": name, "evidence": [asset["path"] + "#" + sheet.attrib.get("name", member)]} for index, name in enumerate(headers)]
-            output.append({"label": sheet.attrib.get("name", member), "fields": fields, "row_count": None, "evidence_class": "Measured",
-                           "sampling": {"scope": "bounded worksheet XML", "dimension": dimension, "sampled_rows": len(rows), "header_status": "candidate first nonempty row; worksheet titles are not silently treated as field definitions", "truncated_xml": parse_failed}})
-    return output, total_read
+    return native_readers.xlsx_profiles(path, asset, options, budget, options.get("cancelled"))
 
 
 def _archive_profile(path, asset, options, budget, cancelled):
-    maximum = int(options.get("metadata_max_bytes", 16 * 1024 ** 2))
-    entries, total_read, complete, member_profiles = [], 0, True, []
-    if asset["format"] == "zip":
-        # ZipFile reads the central directory, not all member payloads. Bound
-        # that metadata before constructing its Python entry objects.
-        size = path.stat().st_size
-        with path.open("rb") as stream:
-            stream.seek(max(0, size - 65557))
-            tail = stream.read(65557)
-        position = tail.rfind(b"PK\x05\x06")
-        if position < 0 or len(tail) - position < 22:
-            raise ValueError("ZIP has no end-of-central-directory record")
-        directory_size = struct.unpack_from("<I", tail, position + 12)[0]
-        if directory_size == 0xFFFFFFFF or directory_size > maximum:
-            raise MetadataLimit("ZIP64 or oversized archive directory requires its existing recorded member inventory")
-        if budget and not budget.reserve(directory_size + len(tail)):
-            raise MetadataLimit("Shared profile allowance exhausted before archive directory")
-        with zipfile.ZipFile(path) as archive:
-            sampled_families = set()
-            for information in archive.infolist():
-                _check(cancelled)
-                if information.is_dir():
-                    continue
-                entries.append({"name": information.filename, "size_bytes": information.file_size,
-                                "compressed_size_bytes": information.compress_size, "size_evidence": "Recorded",
-                                "crc32": f"{information.CRC:08x}", "format": _format(information.filename)})
-                member_format = _format(information.filename)
-                family = _YEAR.sub("{edition}", re.sub(r"(?:^|/)(?:[a-z]{2}|[0-9]{5})(?=/)", "/{jurisdiction}", information.filename, flags=re.I))
-                if member_format not in {"csv", "tsv"} or family in sampled_families or len(sampled_families) >= 8:
-                    continue
-                allowance = min(information.file_size, int(options.get("sample_bytes", 2 * 1024 ** 2)), 131072)
-                if budget and not budget.reserve(allowance):
-                    continue
-                with archive.open(information) as member:
-                    body = member.read(allowance)
-                if budget:
-                    budget.record(len(body))
-                total_read += len(body)
-                text, encoding = _decode(body)
-                all_member_bytes = len(body) == information.file_size
-                if not all_member_bytes and not text.endswith(("\r", "\n")):
-                    boundary = max(text.rfind("\r"), text.rfind("\n"))
-                    if boundary < 0:
-                        continue
-                    text = text[:boundary + 1]
-                _ensure_csv_field_limit(len(text))
-                reader = csv.reader(io.StringIO(text), delimiter="\t" if member_format == "tsv" else ",", strict=True)
-                fields, sampled, exhausted = None, 0, False
-                try:
-                    for values in reader:
-                        if not values:
-                            continue
-                        if fields is None:
-                            fields = _normalise_fields(values, [asset["path"] + "#" + information.filename])
-                            continue
-                        if len(values) != len(fields):
-                            raise ValueError(f"Archive member row width differs from its header: {information.filename}:{reader.line_num}")
-                        sampled += 1
-                        if sampled >= min(int(options.get("sample_rows", 1000)), 20):
-                            break
-                    else:
-                        exhausted = all_member_bytes
-                except csv.Error as error:
-                    if all_member_bytes or "unexpected end of data" not in str(error):
-                        raise
-                if fields:
-                    member_profiles.append({"label": information.filename, "fields": fields, "row_count": sampled if exhausted else None,
-                                            "evidence_class": "Measured", "sampling": {"scope": "bounded archive member prefix", "rows": sampled,
-                                            "decoded_bytes_read": len(body), "complete_object": exhausted, "encoding": encoding}})
-                    sampled_families.add(family)
-        total_read += directory_size + len(tail)
-        if budget:
-            budget.record(directory_size + len(tail))
-    elif asset["format"] == "tar":
-        with path.open("rb") as stream:
-            offset, count = 0, 0
-            size = path.stat().st_size
-            while offset + 512 <= size:
-                _check(cancelled)
-                if total_read + 512 > maximum or budget and not budget.reserve(512):
-                    complete = False
-                    break
-                stream.seek(offset)
-                block = stream.read(512)
-                total_read += len(block)
-                if budget:
-                    budget.record(len(block))
-                if block == b"\0" * 512:
-                    break
-                information = tarfile.TarInfo.frombuf(block, "utf-8", "surrogateescape")
-                if information.isfile():
-                    entries.append({"name": information.name, "size_bytes": information.size, "size_evidence": "Recorded", "format": _format(information.name)})
-                elif information.type in {tarfile.XHDTYPE, tarfile.XGLTYPE, tarfile.GNUTYPE_LONGNAME, tarfile.GNUTYPE_LONGLINK}:
-                    # Preserve structural inventory conservatively where PAX
-                    # overrides would change the next header interpretation.
-                    complete = False
-                    break
-                offset += 512 + ((information.size + 511) // 512) * 512
-                count += 1
+    return native_readers.archive_profile(path, asset, options, budget, cancelled,
+                                         options.get("checkpoints"), options.get("fingerprint"))
+
+
+def _retained_dictionary_fields(path, asset, options, budget, cancelled):
+    """Extract documented variable definitions from explicit dictionary tables.
+
+    Column meanings must be named in a retained header. No field name or source
+    meaning is inferred from a free-text paragraph or an arbitrary data value.
+    """
+    definitions, headers = [], {}
+    aliases = {"field": "name", "fieldname": "name", "variablename": "name", "variable": "name", "columnname": "name", "column": "name",
+               "description": "description", "definition": "description", "fielddescription": "description", "variabledescription": "description", "label": "description",
+               "units": "unit", "unit": "unit", "datatype": "data_type", "type": "data_type", "universe": "universe", "denominator": "denominator"}
+    def receive(sheet, values):
+        normalized = [re.sub(r"[^a-z]", "", str(value).lower()) for value in values]
+        detected = {index: aliases[name] for index, name in enumerate(normalized) if name in aliases}
+        if "name" in detected.values() and "description" in detected.values():
+            headers[sheet] = detected
+            return
+        header = headers.get(sheet)
+        if not header:
+            return
+        item = {name: values[index] for index, name in header.items() if index < len(values)}
+        if item.get("name") and item.get("description"):
+            item["name"] = str(item["name"]).strip()
+            item["evidence"] = [asset["path"] + "#" + sheet]
+            definitions.append(item)
+    local = {**options, "dictionary_callback": receive}
+    fmt = asset["format"]
+    if fmt in {"xlsx", "xlsm"}:
+        _, read_bytes = native_readers.xlsx_profiles(path, asset, local, budget, cancelled)
+    elif fmt == "xls":
+        _, read_bytes = native_readers.xls_profiles(path, asset, local, budget, cancelled)
     else:
-        raise MetadataLimit("Compressed tar requires recorded member metadata; a census does not decompress the entire archive merely to list it")
-    return {"members": entries, "complete_member_inventory": complete, "bytes_read": total_read, "member_profiles": member_profiles,
-            "member_uncompressed_bytes": sum(item["size_bytes"] for item in entries), "scope": "archive structural metadata"}
+        with native_readers.open_binary(path) as binary:
+            counter = native_readers.CountingReader(binary, budget, cancelled)
+            text = io.TextIOWrapper(io.BufferedReader(counter), encoding="utf-8-sig", errors="replace", newline="")
+            reader = csv.reader(text, delimiter="\t" if fmt.startswith("tsv") else ",")
+            for values in reader:
+                _check(cancelled)
+                receive("dictionary", values)
+            read_bytes = counter.bytes_read
+    return _normalise_fields(definitions, [asset["path"]]), read_bytes
 
 
 def profile_source(repository, snapshot, record, workspace, options, emit, cancelled):
     repository, workspace = Path(repository), Path(workspace)
     options = dict(options or {})
+    options["cancelled"] = cancelled
+    options["workspace"] = str(workspace)
+    options["emit"] = emit
     budget = options.get("probe_budget")
     row = int(record["row"])
     result = dict(record)
     assets = result["assets"]
-    issues = list(result.get("issues", []))
+    # A failed profile can be the seed for an immediate repair retry. Keep A's
+    # findings while recomputing B's current failures; resolved B errors must
+    # not survive solely because they appeared in the preceding partial run.
+    inventory_issues = [dict(issue) for issue in result.get("inventory_issues", result.get("issues", []))]
+    result["inventory_issues"] = inventory_issues
+    issues = [dict(issue) for issue in inventory_issues]
     tables, schemas, field_definitions = {}, {}, {}
     metadata_documents, field_documentation = [], defaultdict(list)
+    metadata_pending, pending_assets, completed_assets = {}, {}, set()
     checkpoints = _Checkpoint(workspace)
     metadata_bytes, payload_bytes, profiled, native_schema_assets, cached_profiles = 0, 0, 0, set(), 0
     assets_by_path = {item["path"]: item for item in assets}
@@ -1245,16 +1069,43 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
         return descriptor
 
     try:
+        for asset in assets:
+            _check(cancelled)
+            if not asset.get("local_path") or asset["format"] not in {"csv", "tsv", "csv.gz", "tsv.gz", "xlsx", "xlsm", "xls"} or not re.search(r"dictionary|codebook|variables|layout", asset["path"], re.I):
+                continue
+            path = Path(asset["local_path"])
+            fingerprint = _identity(EVIDENCE_VERSION, path.stat().st_size, path.stat().st_mtime_ns, "retained-dictionary")
+            cached = checkpoints.get("profiles", asset["asset_id"] + "#dictionary", fingerprint)
+            try:
+                if cached is None:
+                    fields, read_bytes = _retained_dictionary_fields(path, asset, options, budget, cancelled)
+                    metadata_bytes += read_bytes
+                    cached = {"fields": fields, "complete": True}
+                    checkpoints.put("profiles", asset["asset_id"] + "#dictionary", fingerprint, cached)
+                for field in cached["fields"]:
+                    field_documentation[field["name"]].append(field)
+            except InterruptedError:
+                raise
+            except (MetadataLimit, ReadAllowanceExhausted) as error:
+                metadata_pending[asset["asset_id"]] = {"reason": str(error), "kind": "resource"}
+                issues.append(_issue(row, "resource", str(error), [asset["path"]], "Resume the retained dictionary read with sufficient allowance.", "pending"))
+            except Exception as error:
+                metadata_pending[asset["asset_id"]] = {"reason": str(error), "kind": "execution"}
+                issues.append(_error_issue(row, error, [asset["path"]]))
         for index, asset in enumerate(assets):
             _check(cancelled)
             if asset["role"] != "metadata" or asset["format"] not in {"json", "json.gz"} or not asset.get("local_path"):
                 continue
             try:
-                document, read_bytes = _cached_document(Path(asset["local_path"]), checkpoints, int(options.get("metadata_max_bytes", 16 * 1024 ** 2)), budget)
+                document, read_bytes = _cached_document(Path(asset["local_path"]), checkpoints, int(options.get("metadata_max_bytes", 0)), budget)
                 metadata_bytes += read_bytes
                 if not isinstance(document, (dict, list)):
                     raise ValueError("Metadata document is not a JSON object or array")
                 nodes = list(_document_nodes(document, [asset["path"]]))
+                if isinstance(document, dict) and re.search(r"dictionary|variables|schema|layout", asset["path"], re.I):
+                    mapped = {name: definition for name, definition in document.items() if isinstance(definition, dict) and any(definition.get(key) is not None for key in ("definition", "description", "field_description", "unit", "units", "codes", "categories"))}
+                    if mapped:
+                        nodes.append(("", {"schema_only": True}, _normalise_fields(mapped, [asset["path"]])))
                 # Store nodes once; the full native dictionaries are not copied
                 # into each annual data-asset record.
                 metadata_documents.append((asset, document, nodes))
@@ -1262,9 +1113,11 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
                     for _, _, fields in nodes:
                         for field in fields:
                             field_documentation[field["name"]].append(field)
-            except MetadataLimit as error:
-                issues.append(_issue(row, "representation", str(error), [asset["path"]], "Use a targeted metadata read or the retained source dictionary; record any residual unsupported structure."))
+            except (MetadataLimit, ReadAllowanceExhausted) as error:
+                metadata_pending[asset["asset_id"]] = {"reason": str(error), "kind": "resource"}
+                issues.append(_issue(row, "resource", str(error), [asset["path"]], "Resume the required metadata read with sufficient explicit allowance.", "pending"))
             except (OSError, UnicodeError, ValueError, TypeError) as error:
+                metadata_pending[asset["asset_id"]] = {"reason": str(error), "kind": "execution"}
                 issues.append(_error_issue(row, error, [asset["path"]]))
             if index % 100 == 0:
                 _emit(emit, f"Row {row}: extracting retained schemas and field documentation", artifact=asset["path"], operation="metadata profile", done=index, total=len(assets), unit="assets")
@@ -1284,13 +1137,22 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
                     table["row_count_evidence"] = "Recorded" if table["row_count"] is not None else "Unknown"
                     table["coverage"].update(_coverage(document))
                 table["profile_method"] = "retained metadata"
+                table["schema_complete"] = _recorded_schema_complete(target, node, document)
+                table["evidence_version"] = EVIDENCE_VERSION
+                for key in ("validation", "coverage", "key_values", "key_summaries", "unique_keys", "distinct_keys", "uniqueness", "unmatched", "ambiguous", "missingness", "suppression", "nonnumeric_markers", "native_geoid_prefixes", "categories", "ranges"):
+                    if key in node:
+                        table.setdefault("recorded_evidence", {})[key] = node[key]
+                if target["format"] in {"zip", "tar", "tar.gz", "tar.bz2", "tar.xz"} and label:
+                    table["archive_member"] = label
+                    target.setdefault("recorded_archive_members", []).append(label)
                 if label and target is descriptor:
                     table["representation_note"] = "Table described by retained metadata; payload ownership remains explicit in its descriptor"
                 existing = tables.get(table["table_id"])
                 if existing and existing["schema_id"] != table["schema_id"]:
                     table["table_id"] += "-" + _identity(schema["schema_id"])
                 tables[table["table_id"]] = table
-                native_schema_assets.add(target["asset_id"])
+                if table["schema_complete"]:
+                    native_schema_assets.add(target["asset_id"])
                 target.setdefault("recorded_table_ids", []).append(table["table_id"])
             if isinstance(document, dict) and isinstance(document.get("parts"), list) and nodes:
                 # Partition metadata can establish all part schemas/counts from
@@ -1306,8 +1168,11 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
                     table = _table(row, target, schema, target["path"], _count(part), "Recorded", node, [descriptor["path"]])
                     table["logical_table_metadata_id"] = descriptor["asset_id"]
                     table["profile_method"] = "retained partition schema/count"
+                    table["schema_complete"] = _recorded_schema_complete(target, node, document)
+                    table["evidence_version"] = EVIDENCE_VERSION
                     tables[table["table_id"]] = table
-                    native_schema_assets.add(target["asset_id"])
+                    if table["schema_complete"]:
+                        native_schema_assets.add(target["asset_id"])
 
         # ACS collectors retain release-specific E/M sequence dictionaries.
         # Apply those exact schemas to matching registered sequence partitions;
@@ -1346,116 +1211,163 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
                         for target in sequence_assets.get((str(sequence).zfill(4), kind, dictionary_year), []):
                             table = _table(row, target, schema, target["path"], _count(target.get("metadata", {})), "Recorded", target.get("metadata", {}), [descriptor["path"], *target.get("evidence", [])])
                             table["profile_method"] = "Exact ACS release/sequence/E-M dictionary mapping"
+                            table["schema_complete"] = True
+                            table["evidence_version"] = EVIDENCE_VERSION
                             table["coverage"]["native_sequence"] = str(sequence).zfill(4)
                             table["coverage"]["native_estimate_margin_variant"] = kind
                             tables[table["table_id"]] = table
                             native_schema_assets.add(target["asset_id"])
 
-        family_samples = set()
+        # Every acquired payload has its own evidence disposition. Statistical
+        # sampling does not remove files, archive members, or schema variants.
+        archive_formats = {"zip", "tar", "tar.gz", "tar.bz2", "tar.xz"}
+        text_formats = {"csv", "tsv", "txt", "dat", "asc", "csv.gz", "tsv.gz", "txt.gz", "csv.bz2", "tsv.bz2", "csv.xz", "jsonl", "ndjson", "jsonl.gz", "ndjson.gz"}
         for index, asset in enumerate(assets):
             _check(cancelled)
             if index % 25 == 0:
-                _emit(emit, f"Row {row}: profiled or described {profiled:,}/{len(assets):,} assets", artifact=asset["path"], operation="native profile", done=profiled, total=len(assets), unit="assets")
+                _emit(emit, f"Row {row}: native evidence complete for {len(completed_assets):,}/{len(assets):,} assets; examined {index:,}", artifact=asset["path"], operation="native profile", done=len(completed_assets), total=len(assets), unit="assets")
+            identifier = asset["asset_id"]
+            file_format = asset["format"]
+            if identifier in metadata_pending:
+                asset["profile_status"] = "required metadata pending"
+                pending_assets[identifier] = {"asset_id": identifier, "path": asset["path"], **metadata_pending[identifier], "next_action": "Complete the retained metadata read."}
+                continue
+            if not asset.get("acquired", True):
+                asset["profile_status"] = "non-acquired control or exclusion evidence described"
+                completed_assets.add(identifier)
+                continue
             if asset["role"] in {"metadata", "documentation", "transport_part"}:
                 asset["profile_status"] = "documented metadata" if asset["role"] == "metadata" else "documentary evidence" if asset["role"] == "documentation" else "transport part; logical parent inventoried"
-                profiled += 1
+                asset["native_structure"] = {"format": file_format, "role": asset["role"], "evidence": asset.get("evidence", []), "size_bytes": asset.get("size_bytes"), "scope": "retained source evidence; no scientific table inferred"}
+                completed_assets.add(identifier)
                 continue
-            if asset["asset_id"] in native_schema_assets:
+            if identifier in native_schema_assets and file_format not in archive_formats:
                 asset["profile_status"] = "recorded native schema reused"
-                profiled += 1
+                completed_assets.add(identifier)
                 continue
             if not asset.get("local_path"):
-                asset["profile_status"] = "recorded remote object; payload not read"
-                if asset.get("storage_role") != "split_logical_original":
-                    issues.append(_issue(row, "representation", f"Native schema/count not established from retained local metadata: {asset['path']}", asset.get("evidence", []), "Use its existing reader/profile or a targeted authorized read; bulk reacquisition is outside the census."))
-                profiled += 1
+                if identifier in native_schema_assets:
+                    asset["profile_status"] = "recorded native tables and remote object described"
+                    completed_assets.add(identifier)
+                    continue
+                reason = f"Native structure for acquired remote object {asset['path']} is not linked to a retained reader/schema or confirmed local copy"
+                pending_assets[identifier] = {"asset_id": identifier, "path": asset["path"], "reason": reason, "kind": "execution", "next_action": "Resolve the acquired object's existing descriptor or local provenance; repair its reader mapping. Do not bulk reacquire the collection."}
+                issues.append(_issue(row, "execution", reason, asset.get("evidence", []), pending_assets[identifier]["next_action"], "error"))
+                asset["profile_status"] = "native evidence pending"
                 continue
             path = Path(asset["local_path"])
-            fingerprint = _identity(VERSION, asset["asset_id"], asset.get("sha256"), asset.get("size_bytes"), asset.get("local_mtime_ns"),
-                                    options.get("sample_rows", 1000), options.get("sample_bytes", 2 * 1024 ** 2), options.get("metadata_max_bytes", 16 * 1024 ** 2))
-            saved = checkpoints.get("profiles", asset["asset_id"], fingerprint)
-            if saved is not None and saved.get("status") == "complete":
+            fingerprint = _identity(EVIDENCE_VERSION, identifier, asset.get("sha256"), asset.get("size_bytes"), asset.get("local_mtime_ns"),
+                                    options.get("sample_rows", 1000), options.get("sample_bytes", 2 * 1024 ** 2))
+            saved = checkpoints.get("profiles", identifier, fingerprint)
+            if saved is None and file_format in {"csv", "tsv", "csv.gz", "tsv.gz", "csv.bz2", "tsv.bz2", "csv.xz", "parquet"}:
+                # Complete positional headers and complete Parquet footers are
+                # reusable. Old JSON/workbook/archive samples cannot establish
+                # all field variants or members and therefore are re-inspected.
+                for old_maximum in (16 * 1024 ** 2, options.get("metadata_max_bytes", 0)):
+                    legacy = _identity(VERSION, identifier, asset.get("sha256"), asset.get("size_bytes"), asset.get("local_mtime_ns"), options.get("sample_rows", 1000), options.get("sample_bytes", 2 * 1024 ** 2), old_maximum)
+                    candidate = checkpoints.get("profiles", identifier, legacy)
+                    if candidate and candidate.get("status") == "complete" and candidate.get("profiles") and all(profile.get("fields") for profile in candidate["profiles"]):
+                        saved = candidate
+                        saved["schema_complete"] = True
+                        saved["evidence_version"] = EVIDENCE_VERSION
+                        for profile in saved["profiles"]:
+                            profile["schema_complete"] = True
+                        checkpoints.put("profiles", identifier, fingerprint, saved)
+                        break
+            if saved is not None and saved.get("status") == "complete" and saved.get("schema_complete"):
                 cached_profiles += 1
             else:
+                saved = None
                 try:
-                    family = _identity(asset["product_id"], asset["format"])
-                    local_options = dict(options)
-                    if family in family_samples:
-                        # Read only enough to establish the actual header of a
-                        # repeated schema family; do not infer unchanged fields.
-                        local_options["sample_rows"] = 1
-                        local_options["sample_bytes"] = min(int(options.get("sample_bytes", 2 * 1024 ** 2)), 16384)
-                    file_format = asset["format"]
-                    if file_format in {"csv", "tsv", "txt", "csv.gz", "tsv.gz", "csv.bz2", "tsv.bz2", "csv.xz", "jsonl", "ndjson", "jsonl.gz", "ndjson.gz"}:
+                    local_options = {**options, "checkpoints": checkpoints, "fingerprint": fingerprint}
+                    if file_format in text_formats:
                         profile = _text_table(path, asset, local_options, budget)
-                        saved = {"status": "complete", "profiles": [profile], "bytes_read": profile["bytes_read"]}
-                        family_samples.add(family)
+                        profiles = profile.pop("profiles", None)
+                        saved = {"status": "complete", "profiles": profiles if profiles is not None else [profile], "bytes_read": profile.get("bytes_read", 0), "schema_complete": profile.get("schema_complete", False)}
                     elif file_format == "parquet":
-                        profile = _parquet_profile(path, asset, options, budget)
-                        saved = {"status": "complete", "profiles": [profile], "bytes_read": profile["bytes_read"]}
+                        profile = _parquet_profile(path, asset, local_options, budget)
+                        saved = {"status": "complete", "profiles": [profile], "bytes_read": profile["bytes_read"], "schema_complete": True}
                     elif file_format in {"xlsx", "xlsm"}:
-                        profiles, read_bytes = _xlsx_profiles(path, asset, options, budget)
-                        saved = {"status": "complete", "profiles": profiles, "bytes_read": read_bytes}
-                    elif file_format in {"zip", "tar", "tar.gz", "tar.bz2", "tar.xz"}:
-                        profile = _archive_profile(path, asset, options, budget, cancelled)
+                        profiles, read_bytes = _xlsx_profiles(path, asset, local_options, budget)
+                        saved = {"status": "complete", "profiles": profiles, "bytes_read": read_bytes, "schema_complete": True}
+                    elif file_format == "xls":
+                        profiles, read_bytes = native_readers.xls_profiles(path, asset, local_options, budget, cancelled)
+                        saved = {"status": "complete", "profiles": profiles, "bytes_read": read_bytes, "schema_complete": True}
+                    elif file_format in archive_formats:
+                        local_options["recorded_members"] = {table["archive_member"]: {"fields": schemas[table["schema_id"]]["fields"], "row_count": table["row_count"], "evidence_class": "Recorded", "schema_complete": True,
+                                                                         "sampling": {"scope": "retained native reader descriptor", "complete_record_count": table["row_count"] is not None}}
+                                                             for table in tables.values() if table["asset_id"] == identifier and table.get("archive_member") and table.get("schema_complete") and table["schema_id"] in schemas}
+                        profile = _archive_profile(path, asset, local_options, budget, cancelled)
                         member_profiles = profile.pop("member_profiles", [])
-                        saved = {"status": "complete", "archive": profile, "profiles": member_profiles, "bytes_read": profile["bytes_read"]}
-                    elif file_format in {"json", "json.gz", "geojson"}:
-                        body, complete, read_bytes = _payload_bytes(path, int(options.get("sample_bytes", 2 * 1024 ** 2)), budget)
-                        if not complete:
-                            raise MetadataLimit("JSON object exceeds the bounded prefix read; use its existing recorded schema/reader")
-                        data = json.loads(body.decode("utf-8-sig"))
-                        if isinstance(data, dict) and data.get("type") == "FeatureCollection":
-                            values = data.get("features", [])
-                            items = [item.get("properties", {}) for item in values[:int(options.get("sample_rows", 1000))]]
-                            geometry_types = sorted({str(item.get("geometry", {}).get("type")) for item in values if isinstance(item.get("geometry"), dict)})
-                        elif isinstance(data, list):
-                            values = data
-                            items = values[:int(options.get("sample_rows", 1000))]
-                            geometry_types = None
-                        else:
-                            values, items, geometry_types = [data], [data], None
-                        if not all(isinstance(item, dict) for item in items):
-                            raise MetadataLimit("JSON has positional/scalar native structure; retain its reader instead of inventing column meanings")
-                        names = sorted({name for item in items for name in item})
-                        fields = _normalise_fields(names, [asset["path"]])
-                        saved = {"status": "complete", "profiles": [{"fields": fields, "row_count": len(values), "evidence_class": "Measured",
-                                  "sampling": {"scope": "complete JSON object; fields from bounded records", "rows": len(items), "geometry_types": geometry_types}}], "bytes_read": read_bytes}
+                        saved = {"status": "complete" if profile.get("schema_complete") else "pending", "archive": profile, "profiles": member_profiles, "bytes_read": profile["bytes_read"], "schema_complete": profile.get("schema_complete", False),
+                                 "pending_kind": "resource" if profile.get("pending_members") and all(item["kind"] == "resource" for item in profile["pending_members"]) else "execution"}
+                        if profile.get("pending_members"):
+                            for item in profile["pending_members"]:
+                                issues.append(_issue(row, item["kind"], f"{asset['path']}#{item['member']}: {item['reason']}", [asset["path"]], "Complete this archive member's native reader; completed members are cached.", "pending" if item["kind"] == "resource" else "error"))
+                    elif file_format in {"json", "json.gz", "geojson", "geojson.gz"}:
+                        profile = native_readers.json_profile(path, asset, local_options, budget, cancelled)
+                        saved = {"status": "complete", **profile}
+                    elif file_format in {"dbf", "dbf.gz"}:
+                        profile = native_readers.dbf_profile(path, asset, local_options, budget, cancelled)
+                        saved = {"status": "complete", "profiles": [profile], "bytes_read": profile["bytes_read"], "schema_complete": True}
+                    elif file_format == "shp":
+                        profile = native_readers.shapefile_profile(path, asset, local_options, budget, cancelled)
+                        saved = {"status": "complete", "profiles": [profile], "bytes_read": profile["bytes_read"], "schema_complete": True}
+                    elif file_format in {"xml", "gml"}:
+                        profile = native_readers.xml_profile(path, asset, local_options, budget, cancelled)
+                        saved = {"status": "complete", "profiles": [profile], "bytes_read": profile["bytes_read"], "schema_complete": True}
+                    elif file_format in {"sqlite", "sqlite3", "db", "gpkg"}:
+                        profile = native_readers.sqlite_profiles(path, asset, local_options, budget, cancelled)
+                        saved = {"status": "complete", **profile}
+                    elif file_format in native_readers._DOCUMENT_FORMATS:
+                        saved = {"status": "complete", "profiles": [], "bytes_read": 0, "schema_complete": True,
+                                 "native_structure": {"format": file_format, "scope": "format companion or document; scientific table fields not inferred", "evidence": [asset["path"]]}}
                     else:
-                        raise MetadataLimit(f"No bounded native reader for {file_format}; retained object and documentation are inventoried")
-                    checkpoints.put("profiles", asset["asset_id"], fingerprint, saved)
+                        raise ReaderUnavailable(f"A native {file_format} reader or exact retained schema is still required for {asset['path']}")
+                    saved["evidence_version"] = EVIDENCE_VERSION
+                    checkpoints.put("profiles", identifier, fingerprint, saved)
                     payload_bytes += saved.get("bytes_read", 0)
                 except InterruptedError:
                     raise
-                except MetadataLimit as error:
-                    saved = {"status": "limited", "message": str(error), "profiles": []}
-                    asset["profile_status"] = "explicit representation limitation"
-                    issues.append(_issue(row, "representation", f"{asset['path']}: {error}", asset.get("evidence", []) + [asset["path"]], "Use the retained metadata or a targeted format-specific read; preserve the remaining unknown explicitly."))
+                except (MetadataLimit, ReadAllowanceExhausted) as error:
+                    saved = {"status": "pending", "message": str(error), "profiles": [], "schema_complete": False, "pending_kind": "resource"}
+                    issues.append(_issue(row, "resource", f"{asset['path']}: {error}", asset.get("evidence", []) + [asset["path"]], "Resume unfinished evidence with sufficient explicit allowance; valid completed receipts are retained.", "pending"))
                 except Exception as error:
-                    saved = {"status": "failed", "message": str(error), "profiles": []}
-                    asset["profile_status"] = "execution error"
+                    saved = {"status": "failed", "message": str(error), "profiles": [], "schema_complete": False, "pending_kind": "execution"}
                     issues.append(_error_issue(row, error, [asset["path"]]))
             if saved.get("archive"):
                 asset["archive_inventory"] = saved["archive"]
-                asset["profile_status"] = "archive directory described"
-                if not saved["archive"].get("complete_member_inventory"):
-                    issues.append(_issue(row, "representation", f"Partial archive member inventory: {asset['path']}", [asset["path"]], "Use retained member inventory to resolve names outside the bounded directory scan."))
+            if saved.get("native_structure"):
+                asset["native_structure"] = saved["native_structure"]
             for profile in saved.get("profiles", []):
-                if not profile.get("fields"):
-                    issues.append(_issue(row, "representation", f"No established table schema for {asset['path']}#{profile.get('label', '')}", [asset["path"]], "Retain its workbook/native structure and resolve the header from documentation."))
+                if not profile.get("fields") and not profile.get("schema_complete"):
                     continue
-                schema = register_schema(profile["fields"], [asset["path"]], profile.get("evidence_class", "Measured"))
+                schema = register_schema(profile.get("fields", []), [asset["path"]], profile.get("evidence_class", "Measured"))
                 table = _table(row, asset, schema, profile.get("label", asset["path"]), profile.get("row_count"), profile.get("evidence_class", "Measured"), asset.get("metadata", {}))
                 table["sampling"] = profile.get("sampling", {})
-                table["profile_method"] = "bounded local native inspection"
+                table["profile_method"] = "complete native schema; explicitly scoped record statistics"
+                table["schema_complete"] = profile.get("schema_complete", False)
+                table["evidence_version"] = EVIDENCE_VERSION
+                for key in ("native_structure", "archive_member", "member_uncompressed_size_bytes", "json_container"):
+                    if key in profile:
+                        table[key] = profile[key]
+                if profile.get("native_structure", {}).get("row_count_scope"):
+                    table["row_count_scope"] = profile["native_structure"]["row_count_scope"]
                 if table["row_count"] is None:
                     recorded_count = _count(asset.get("metadata", {}))
                     if recorded_count is not None:
                         table.update(row_count=recorded_count, row_count_evidence="Recorded")
                 tables[table["table_id"]] = table
-                native_schema_assets.add(asset["asset_id"])
-                asset["profile_status"] = "native structure described"
-            profiled += 1
+                if profile.get("schema_complete"):
+                    native_schema_assets.add(identifier)
+            if saved.get("schema_complete") and saved.get("status") == "complete":
+                asset["profile_status"] = "native structure complete"
+                completed_assets.add(identifier)
+            else:
+                reason = saved.get("message") or "One or more native archive members still require executable evidence work"
+                pending_assets[identifier] = {"asset_id": identifier, "path": asset["path"], "reason": reason, "kind": saved.get("pending_kind", "execution"), "next_action": "Complete the specific native reader or allowance and resume; completed artifact/member receipts are retained."}
+                asset["profile_status"] = "native evidence pending"
+        profiled = len(completed_assets)
         result["tables"] = sorted(tables.values(), key=lambda item: item["table_id"])
         result["schemas"] = sorted(schemas.values(), key=lambda item: item["schema_id"])
         result["fields"] = sorted(field_definitions.values(), key=lambda item: item["field_id"])
@@ -1489,13 +1401,30 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
         for catalog in (result["assets"], result["tables"], result["schemas"], result["fields"], result["issues"]):
             qualify_evidence(catalog)
         result["profiled_utc"] = _now()
-        result["metrics"] = {**result.get("metrics", {}), "assets_profiled": profiled, "assets_with_native_schema": len(native_schema_assets),
+        product_members = defaultdict(list)
+        for asset in assets:
+            if asset.get("acquired", True) and asset["role"] not in {"metadata", "documentation", "transport_part"}:
+                product_members[asset["product_id"]].append(asset["asset_id"])
+        products_complete = sum(all(identifier in completed_assets for identifier in members) for members in product_members.values())
+        for product in result.get("products", []):
+            members = product_members.get(product["product_id"], [])
+            product["native_evidence_complete"] = bool(members) and all(identifier in completed_assets for identifier in members)
+            product["native_assets_total"] = len(members)
+            product["native_assets_complete"] = sum(identifier in completed_assets for identifier in members)
+        result["evidence_completion"] = {"version": EVIDENCE_VERSION, "complete": not pending_assets and not metadata_pending,
+                                         "assets_required": len(assets), "assets_complete": len(completed_assets), "assets_pending": len(pending_assets),
+                                         "products_required": len(product_members), "products_complete": products_complete,
+                                         "products_pending": len(product_members) - products_complete,
+                                         "metadata_pending": len(metadata_pending), "pending": list(pending_assets.values()),
+                                         "definition": "All acquired objects have complete native schema/structure or a documented non-tabular/exclusion disposition; resource and executable reader gaps remain unfinished"}
+        result["metrics"] = {**result.get("metrics", {}), "assets_profiled": profiled, "assets_examined": len(assets), "assets_pending": len(pending_assets), "assets_with_native_schema": len(native_schema_assets),
+                             "products_total": len(product_members), "products_profiled": products_complete, "products_pending": len(product_members) - products_complete,
                              "tables_described": len(tables), "schemas_described": len(schemas), "fields_described": len(field_definitions),
                              "profile_limitations": sum(item["kind"] in {"representation", "documentation", "source_limitation"} for item in result["issues"]),
                              "profile_execution_errors": sum(item["kind"] == "execution" for item in result["issues"]),
                              "profile_metadata_bytes_read": metadata_bytes, "profile_payload_decoded_or_metadata_bytes_read": payload_bytes,
                              "artifact_profiles_reused": cached_profiles}
-        _emit(emit, f"Row {row}: {profiled:,} assets described; {len(tables):,} tables, {len(schemas):,} distinct schemas", operation="profile complete", done=profiled, total=len(assets), unit="assets")
+        _emit(emit, f"Row {row}: {profiled:,}/{len(assets):,} assets complete; {len(pending_assets):,} pending; {len(tables):,} tables, {len(schemas):,} schemas", operation="native evidence complete" if result["evidence_completion"]["complete"] else "native evidence pending", done=profiled, total=len(assets), unit="assets")
         return result
     finally:
         checkpoints.close()
