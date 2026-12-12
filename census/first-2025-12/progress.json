@@ -1,21 +1,26 @@
 {
-  "version": "2026-12-census-3",
-  "run_id": "20261212T181114Z-census-5fec7782",
+  "version": "2026-12-census-4",
+  "run_id": "20261212T184143Z-census-1f19819f",
   "snapshot": "first-2025-12",
-  "state": "failed",
-  "stage": "preparation",
-  "stage_name": "preparation",
-  "started_utc": "2026-12-12T18:11:14.530655+00:00",
-  "updated_utc": "2026-12-12T18:11:15.841085+00:00",
-  "last_progress_utc": "2026-12-12T18:11:14.530655+00:00",
-  "input_revision": null,
+  "state": "running",
+  "stage": "A",
+  "stage_name": "acquisition inventory",
+  "started_utc": "2026-12-12T18:41:43.881851+00:00",
+  "updated_utc": "2026-12-12T18:41:46.066304+00:00",
+  "last_progress_utc": "2026-12-12T18:41:46.056657+00:00",
+  "input_revision": "4fc09ddef7a693a4480c91a5747d6f4d13827484",
   "checkpoint_sequence": 3,
-  "collection_closed": null,
-  "collection_counts": {},
+  "collection_closed": true,
+  "collection_counts": {
+    "selected": 55,
+    "Complete with limitations": 39,
+    "Complete": 15,
+    "Excluded from first version": 1
+  },
   "stages_finished": [],
   "counters": {
-    "sources_total": 0,
-    "data_sources_total": 0,
+    "sources_total": 55,
+    "data_sources_total": 54,
     "sources_assessed": 0,
     "sources_inventoried": 0,
     "sources_profiled": 0,
@@ -28,15 +33,511 @@
     "tables_described": 0,
     "schemas_described": 0,
     "fields_described": 0,
-    "pending": 0,
+    "pending": 55,
     "running": 0,
     "failed": 0,
     "blocked": 0,
     "limited": 0
   },
-  "sources": [],
+  "sources": [
+    {
+      "row": 1,
+      "name": "Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk",
+      "collection_state": "Complete with limitations",
+      "limitation": "Annual lists cover every study vintage. Change notes group 2014–2020; release timing is not an effective date. The Connecticut crosswalk supplies identifiers, not weights. [Reconstruction checks](../results/archive/2026-12/20261203T210841Z-8a6345a0.md#annual-census-estimates-geography-workbooks).",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 2,
+      "name": "Census county population estimates",
+      "collection_state": "Complete with limitations",
+      "limitation": "[Annual county totals and joint demographics](census-population/closure.md) cover July 2017–2025. Vintage 2015 is the predecessor. Puerto Rico has no identified joint race and Hispanic-origin file.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 3,
+      "name": "OMB metropolitan and micropolitan delineation files",
+      "collection_state": "Complete",
+      "limitation": "Six delineations and their six bulletins verified, including July 2015.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 4,
+      "name": "HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files",
+      "collection_state": "Complete with limitations",
+      "limitation": "All 36 national HUD quarters reconstruct 1,947,460 relationships. County vintage is unknown. Both decennial Census relationship files (2010 and 2020) reconstruct separately; they describe polygon intersections, not postal ratios.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 5,
+      "name": "HUD Continuum of Care boundary files",
+      "collection_state": "Complete with limitations",
+      "limitation": "[All 136 originals parsed](hud-coc/closure.md). The 2016 vintage is retained; its first publication date is unverified.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 6,
+      "name": "Census Gazetteer county file",
+      "collection_state": "Complete",
+      "limitation": "Inventoried county editions collected; native centroids and area are not derived county distances.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 7,
+      "name": "NCHS Urban-Rural Classification Scheme for Counties",
+      "collection_state": "Complete",
+      "limitation": "Both authorized classification files reconstructed. Unmatched identifiers are documented, not corrected.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 8,
+      "name": "HIDTA county designations",
+      "collection_state": "Complete with limitations",
+      "limitation": "All inventoried notices, report sections and the 2025 announcement are parsed. The [federal catalog search](hidta-designations/catalog-review/HIDTA_JANUARY_2017_FINDING.md) did not verify January 2017 membership. Change notices and later regional descriptions cannot supply that baseline.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 9,
+      "name": "CDC WONDER multiple cause of death",
+      "collection_state": "Complete with limitations",
+      "limitation": "Approved annual and monthly county exports. Source zeros and suppression retained; 2025 provisional. Existing TSV originals are directly usable.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 10,
+      "name": "CDC provisional county overdose counts",
+      "collection_state": "Complete with limitations",
+      "limitation": "Retain the collected county series. January 2017–December 2019 ending months remain unavailable on the tested recovery routes. Closed for this version under the owner's final collection instruction; no new search or coverage claim.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 11,
+      "name": "NCHS model-based county overdose rates",
+      "collection_state": "Complete with limitations",
+      "limitation": "NCHS ends in 2021. The [CDC supplement](cdc-miov/README.md) adds 9,423 county-years for overdose in 2022–2024. Intent coverage and rate methods differ. Its June 2025–May 2026 period is not calendar 2025.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 12,
+      "name": "CDC provisional overdose counts by drug class",
+      "collection_state": "Complete",
+      "limitation": "Both state and regional API resources reconstructed. The regional series starts later.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 13,
+      "name": "NCHS provisional COVID-19 deaths by county",
+      "collection_state": "Complete",
+      "limitation": "All six pages reconstructed, including the suppression footnote. The published series ends in 2023.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 14,
+      "name": "CDC opioid dispensing rates",
+      "collection_state": "Complete with limitations",
+      "limitation": "[County table reconstruction](cdc-opioid-dispensing/closure/disposition.md) covers 2017–2024. Geography changes from pharmacy to prescriber location in 2019. No verified 2025 observations.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 15,
+      "name": "CDC buprenorphine and naloxone dispensing rates",
+      "collection_state": "Complete with limitations",
+      "limitation": "Both 2019–2024 state products reconstruct. The [county search](cdc-treatment-dispensing/coverage.md) found a 2018 map image and urban-rural comparisons, not a numerical county release. No state observations for 2017, 2018 or 2025.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 16,
+      "name": "CMS Medicare Part D opioid prescribing rates by geography",
+      "collection_state": "Complete with limitations",
+      "limitation": "[Medicare county observations](../snapshots/first-2025-12/row_16/geographic-coverage.json) span 2013–2024. Geography follows the prescriber. CMS does not distinguish suppression from other blank measures.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 17,
+      "name": "CMS Medicaid opioid prescribing rates by geography",
+      "collection_state": "Complete with limitations",
+      "limitation": "[Medicaid county observations](../snapshots/first-2025-12/row_17/geographic-coverage.json) span 2016–2024. Geography follows the beneficiary. Earlier records are not county rates; blank measures cannot be assigned a specific suppression reason.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 18,
+      "name": "CMS Medicare Part D prescribers",
+      "collection_state": "Complete with limitations",
+      "limitation": "All eight cataloged 2017–2024 originals are public (5,611,680,182 bytes). Their address tables reconstruct 10,280,914 provider-year records. Each annual manifest checks 84 field names against the CMS dictionary. Prescriber ZIPs and the source disclosure flags remain native. No 2025 edition was verified; no county allocation or missing year was inferred.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 21,
+      "name": "DEA NFLIS-Drug public data",
+      "collection_state": "Complete with limitations",
+      "limitation": "All 16 approved annual ZIPs cover 2007–2022. The [catalog check](dea-nflis/ROW_21_RECOVERY.md) found no 2023–2025 annual state data ZIP. Other reports are not substitutes.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 22,
+      "name": "DEA ARCOS retail drug summary reports",
+      "collection_state": "Complete with limitations",
+      "limitation": "[All 66 reports reconstructed](dea-arcos/closure.md). DEA omitted buprenorphine from 2024 and 2025.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 23,
+      "name": "CBP nationwide drug seizures",
+      "collection_state": "Complete",
+      "limitation": "Six CSVs and the dictionary integrated. Observations begin in October 2018, not January 2017.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 24,
+      "name": "CDC AtlasPlus",
+      "collection_state": "Complete with limitations",
+      "limitation": "[County HIV diagnoses](cdc-atlasplus/county-map/README.md): 29,097 county-years for 2017–2025. The preliminary 2025 records have no numerical rates or denominators. No uniform county vintage is verified. Separate state acute hepatitis C tables cover 2017–2023.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 26,
+      "name": "CMS NPPES provider registry",
+      "collection_state": "Excluded from first version",
+      "limitation": "No study-period raw monthly original was obtainable through the bounded CMS/NBER source discovery and access pass. Row 26 is excluded from this first version on recorded technical access/availability evidence, not on a restriction inferred from NBER boilerplate.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 27,
+      "name": "HRSA shortage area designations",
+      "collection_state": "Complete with limitations",
+      "limitation": "All 11 recovered archive targets are integrated as undated evidence. The usable primary-care and mental-health observations remain dated 2024-10-15; no additional historical or 2025 observation date was established. Archive dates are not observation dates.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 28,
+      "name": "HRSA health center sites",
+      "collection_state": "Complete with limitations",
+      "limitation": "Use the verified point-in-time inventories for 2021–2025. Do not infer intervening dates or 2017–2020 observations. Earlier unverified leads are deferred from this version; collected files are retained.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 29,
+      "name": "CMS Provider of Services file",
+      "collection_state": "Complete with limitations",
+      "limitation": "Recovered Q1 2025 QIES from its CMS versioned API; catalog CLIA filename not used.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 32,
+      "name": "CDC PLACES",
+      "collection_state": "Complete",
+      "limitation": "All six inventoried releases reconstructed. The earliest edition has no county ID; no substitute was assigned.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 33,
+      "name": "Census Small Area Health Insurance Estimates",
+      "collection_state": "Complete with limitations",
+      "limitation": "The 12 CSV products reconstruct 4,064,208 records through estimate year 2024. The 2014 file predates 2017 by creation date; the date of publication remains unverified.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 34,
+      "name": "BLS Local Area Unemployment Statistics",
+      "collection_state": "Complete with limitations",
+      "limitation": "Nine Drive originals; all 6,154,704 county observations reconstructed. The county boundary vintage and pre-2017 release are unverified. Keep 2025 unavailable cells and shortened averages as published.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 35,
+      "name": "BLS Quarterly Census of Employment and Wages",
+      "collection_state": "Complete with limitations",
+      "limitation": "All 39,901 area CSVs for 2017–2025 reconstruct in 516 partitions (130,221,072 records). [Annual coverage and unmatched county-format codes](drive/qcew-coverage.json). The county vintage and dash disclosure code are unverified. N is a group disclosure marker, not a replacement for any published numeric cell.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 36,
+      "name": "BEA county personal income",
+      "collection_state": "Complete with limitations",
+      "limitation": "[Six iTable series](bea-county/coverage.md) cover 2017–2025. Detailed CAINC35 transfers end in 2022. Three CAINC30 broad categories remain separate, not replacements for missing detail. Connecticut changes geography in 2024.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 37,
+      "name": "Census Small Area Income and Poverty Estimates",
+      "collection_state": "Complete with limitations",
+      "limitation": "The December 10, 2026 release adds 2025 income and poverty observations. Native national text, 27-measure layout and reader are registered; earlier 2015–2024 outputs remain usable. Blanks and dots retain source meaning, and geography vintage is not inferred.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 38,
+      "name": "Census County Business Patterns",
+      "collection_state": "Complete",
+      "limitation": "All 20 inventoried county and island archives are registered. Latest verified data year is 2023. The current Census page gives no planned 2024 release date.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 39,
+      "name": "Census SNAP recipient estimates",
+      "collection_state": "Complete with limitations",
+      "limitation": "The [Census layout and catalog check](census-snap/closure.md) confirms July 2017–2023 observations. July 2024 and July 2025 remain absent.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 40,
+      "name": "HUD Fair Market Rents",
+      "collection_state": "Complete with limitations",
+      "limitation": "All ten national base schedules for FY 2017–2026 are registered and parsed. The [FY 2025 workbook](hud-fair-market-rents/archive-recovery/fy2025/README.md) closes the last gap. Standard fiscal dates do not establish local implementation dates. Native listings are not county assignments.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 41,
+      "name": "FHFA House Price Index",
+      "collection_state": "Complete with limitations",
+      "limitation": "The March 2026 workbook reconstructs all eight columns, including 25,103 county-year records for 2017–2025. The 2016 working papers link the current download page, not a dated predecessor.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 42,
+      "name": "Census Building Permits Survey",
+      "collection_state": "Complete with limitations",
+      "limitation": "[Annual county permits](../snapshots/first-2025-12/row_42/issues.json) cover 2015–2025. Balances of states are not individual counties. The 2025 coverage notes do not establish earlier reporting boundaries; the Puerto Rico metro valuation scale is unverified.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 43,
+      "name": "HUD Comprehensive Housing Affordability Strategy",
+      "collection_state": "Complete with limitations",
+      "limitation": "Four verified county ZIP editions added to the earlier 2013–2017, 2014–2018 and 2016–2020 windows. Available pooled windows now extend through 2019–2023. Native estimates, margins and geography remain distinct. No later pooled window is claimed. The 2018–2022 original county ZIP has no bundled dictionary; native column names and values are retained without inferred measure labels.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 44,
+      "name": "HUD Point-in-Time counts",
+      "collection_state": "Complete with limitations",
+      "limitation": "[All 3,486 available local reports parsed](hud-point-in-time/closure.md). Fourteen roster-derived addresses returned HTTP 404. The 2016 local predecessor data are unavailable on the tested routes.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 45,
+      "name": "Eviction Lab",
+      "collection_state": "Complete with limitations",
+      "limitation": "Use the collected national annual series and verified local observations with their geography caveats. Post-2018 local series are not nationwide county estimates. Open-ended searches for newer products are closed for this version.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 46,
+      "name": "FBI Crime Data Explorer",
+      "collection_state": "Complete with limitations",
+      "limitation": "All selected national arrest and incident archives. Drug observations retain agency geography and native quantity units; agencies are not assumed to be counties.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 47,
+      "name": "ACS 5-year county tables",
+      "collection_state": "Complete with limitations",
+      "limitation": "21/21 native originals for the 2017–2023 editions are registered; 7/7 native county-reader descriptors are registered. Previously validated 2016 sequence pairs: 6344/6344; 2024 county tables: 1199/1199. Five-year pooled periods and estimates/margins remain separate. The 2021–2025 five-year edition is scheduled for January 2027 and is excluded from this first collection as unreleased. Unpublished 2015 staging is not unfinished study-period work.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 48,
+      "name": "CDC Social Vulnerability Index",
+      "collection_state": "Complete with limitations",
+      "limitation": "Four county editions span 2016–2022; current publisher pages still identify 2022 as latest. National and jurisdiction rankings remain distinct. Two 2022 margin entries retain an unresolved source marker.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 49,
+      "name": "USDA rural-urban continuum codes",
+      "collection_state": "Complete",
+      "limitation": "Both workbooks reconstructed. Original 2013 release day remains unverified.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 50,
+      "name": "FCC broadband data",
+      "collection_state": "Complete with limitations",
+      "limitation": "All approved historical FCC editions in the saved inventory are registered. The reviewed public Socrata catalog ends in June 2021; no accessible later Form 477 original was established in this finite review. Later observations did exist. BDC uses different coverage units and is not a silent replacement.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 51,
+      "name": "MIT Election Lab county presidential returns",
+      "collection_state": "Complete",
+      "limitation": "The three approved version 17 originals are the entire scope. No earlier revisions due.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 52,
+      "name": "Joint Economic Committee social capital index",
+      "collection_state": "Complete",
+      "limitation": "The static workbook is reconstructed. No annual values inferred.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 53,
+      "name": "Opportunity Insights Social Capital Atlas",
+      "collection_state": "Complete",
+      "limitation": "County file reconstructed; retain the license and both citations with any distribution.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 54,
+      "name": "Census county adjacency file",
+      "collection_state": "Complete",
+      "limitation": "Four inventoried editions reconstructed. No interpolated adjacency for unlisted years.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 55,
+      "name": "ACS county-to-county commuting flows",
+      "collection_state": "Complete",
+      "limitation": "Eight county-pair workbooks reconstructed. Survey windows are pooled periods.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 56,
+      "name": "LEHD origin-destination files",
+      "collection_state": "Complete with limitations",
+      "limitation": "4,764 original archives and all 48 annual job-type county-flow tables are already registered for 2017–2024. Existing post-2020 collection is reused. Alaska and Michigan gaps and the unverified 2025 period remain explicit limitations; the stale progress description is reconciled with usable registered outputs.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 57,
+      "name": "IRS county-to-county migration",
+      "collection_state": "Complete with limitations",
+      "limitation": "Both county directions in all eight listed filing-year bundles reconstruct. The last pair is 2023–2024. The latest release published before January 2017 is unverified.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 58,
+      "name": "ACS county-to-county migration flows",
+      "collection_state": "Complete with limitations",
+      "limitation": "[21 reconstructed workbooks](acs-migration/closure.md). The final county-pair window is 2016–2020. No previous-state substitution under Q-025.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 59,
+      "name": "FHWA National Highway System",
+      "collection_state": "Complete",
+      "limitation": "Both authorized editions reconstructed with complete original metadata. No county overlay at collection.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    },
+    {
+      "row": 61,
+      "name": "NOAA county climate series (nClimDiv)",
+      "collection_state": "Complete with limitations",
+      "limitation": "All four [monthly tables](../snapshots/first-2025-12/row_61/monthly-table-issues.json) reconstruct. Each has 339,336 study-period county-months. No pre-2017 vintage verified; native NOAA codes are not Census codes.",
+      "state": "pending",
+      "inventory_complete": false,
+      "profile_complete": false
+    }
+  ],
   "workers": [],
-  "activity": "Census execution failed; saved findings and checkpoints are retained.",
+  "activity": "Starting acquisition inventory for 55 sources.",
   "stop_reason": null,
   "previous_checkpoint": {
     "run_id": "20261212T173856Z-census-103aebb8",
@@ -65,8 +566,35 @@
     }
   },
   "capacity": {
-    "admitted_workers": 1,
-    "reason": "Capacity is being measured."
+    "version": 1,
+    "effective_cpu_count": 4.0,
+    "memory_total_bytes": 8326934528,
+    "memory_available_bytes": 7625662464,
+    "load_average_1m": 0.080078125,
+    "filesystems": [
+      {
+        "device": 2048,
+        "roles": [
+          "production"
+        ],
+        "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12",
+        "free_bytes": 137685483520,
+        "total_bytes": 212858806272
+      },
+      {
+        "device": 64769,
+        "roles": [
+          "repository",
+          "state"
+        ],
+        "path": "/home/substancenet/SubstanceNet",
+        "free_bytes": 67310895104,
+        "total_bytes": 165295407104
+      }
+    ],
+    "warnings": [],
+    "admitted_workers": 4,
+    "reason": "Requested 8; CPU limit 4; RAM admission 16; available RAM 7625662464 bytes; production free 137685483520 bytes."
   },
   "profile_budget": {
     "limit_bytes": 4294967296,
@@ -80,21 +608,20 @@
     "seconds": 1800,
     "max_samples": 8
   },
-  "active_issues": [
-    {
-      "issue_id": "census-0001",
-      "kind": "execution",
-      "row": null,
-      "message": "RuntimeError: Git publication check failed before census work. Use the existing authenticated Git setup or export the existing repository token as SUBSTANCENET_RELEASE_TOKEN, GITHUB_TOKEN, GH_TOKEN or GITHUB_API_TOKEN. No credential values need to be printed or pasted. Git push failed: fatal: could not read Username for 'https://github.com': terminal prompts disabled\n at substancenet_execution_census.py:975 (execute)",
-      "next_action": "Resume after correcting the recorded failure.",
-      "updated_utc": "2026-12-12T18:11:15.824346+00:00"
-    }
-  ],
+  "active_issues": [],
   "resolved_issue_count": 0,
   "source_limitation_count": 0,
   "publication": {
     "state": "pending",
     "last_confirmed": {}
+  },
+  "authentication": {
+    "mode": "environment_credential_askpass",
+    "credential_environment": "SUBSTANCENET_RELEASE_TOKEN",
+    "environment_credential_available": true,
+    "authentication_verified": true,
+    "note": "Using the exported SUBSTANCENET_RELEASE_TOKEN through a temporary repository-scoped Git helper; publication access is verified by the following preflight.",
+    "verified_utc": "2026-12-12T18:41:45.989389+00:00"
   },
   "model": {
     "project_usd": 603.771916,
@@ -104,15 +631,30 @@
   "census_model_calls": 0,
   "routine_model_calls": 0,
   "repair": {
-    "state": "preparing",
-    "message": "Repair supervision initializes after repository and collection checks.",
+    "state": "available",
     "packets_started": 0,
     "max_packets": 3,
+    "held_failures": 0,
+    "unchanged_failures": 0,
+    "message": "Census reader failures can receive a bounded agent repair after source workers finish.",
+    "max_model_calls": 40,
+    "packet_call_limit": 12,
+    "packet_seconds": 900,
+    "budget_usd": 10.0,
+    "project_budget_usd": 650.0,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "active_packet": null,
+    "activated_targets": 0,
+    "activation_holds": [],
+    "project_usd": 603.771916,
+    "pending_requests": 0,
+    "run_usd": 0.0,
     "model_calls": 0,
-    "max_model_calls": 40
+    "remaining_usd": 10.0
   },
   "configuration": {
-    "version": "2026-12-census-3",
+    "version": "2026-12-census-4",
     "snapshot": "first-2025-12",
     "sample_rows": 1000,
     "sample_bytes": 2097152,
@@ -131,5 +673,5 @@
     "repair_minutes": 15,
     "reasoning_effort": "low"
   },
-  "log_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/20261212T181114Z-census-5fec7782.jsonl"
+  "log_path": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/20261212T184143Z-census-1f19819f.jsonl"
 }
