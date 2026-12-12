@@ -1,33 +1,31 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T23:34:31.160837+00:00
-State: **running**. Stage: **B — native tables, fields and coverage**.
+Updated (UTC): 2026-12-12T23:34:38.425276+00:00
+State: **paused**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T233300Z-census-bda6d7ac.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 32/54.
 Artifacts inventoried: 66605/66605.
 Tables described: 7956; schemas: 2281; field definitions: 47954; finished stages: 1/6.
 Native evidence: 14196/66605 applicable artifacts; products 1157/21443; unfinished artifacts 52409; unfinished products 20286.
-Failed: 10; blocked: 0; pending: 42; limited: 0.
+Failed: 10; blocked: 0; pending: 45; limited: 0.
 
-Current activity: native tables, fields and coverage: 3 sources active; 4 queued; 10 unresolved failures. Agent review waits for a new actionable issue.
+Current activity: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
 Stop reason: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json
 Repair supervisor: **unchanged**; packets 9/40; model calls 9/40. No new repair cause: 0 access/transport/recovery holds; 10 unchanged failures already attempted.
 Last useful progress (UTC): 2026-12-12T23:34:22.502317+00:00
-Workers: 3/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7490215936 bytes; unreserved working RAM 861502976 bytes; production free 119186673664 bytes.
+Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7490215936 bytes; unreserved working RAM 861502976 bytes; production free 119186673664 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 4, 'repair_targets': [], 'repair_running': False, 'failed_sources': [5, 22, 27, 28, 33, 34, 37, 42, 51, 53], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7571058688, 'unreserved_bytes': 3946969600, 'reserved_bytes': 2395960832, 'active_reservations': 3, 'workers_resident_bytes': 114049024, 'workers_cpu_seconds': 244.356487, 'memory_yields': 0, 'operations': {'B:row-36:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 794710016, 'resident_bytes': 38367232, 'peak_resident_bytes': 38367232, 'cpu_seconds': 33.36, 'pid': 958979, 'virtual_bytes': 48164864, 'processes': 1, 'memory_allowance_bytes': 794710016, 'elapsed_seconds': 59.389}, 'B:row-47:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 798662656, 'resident_bytes': 38068224, 'peak_resident_bytes': 38068224, 'cpu_seconds': 22.91, 'pid': 959231, 'virtual_bytes': 47476736, 'processes': 1, 'memory_allowance_bytes': 798662656, 'elapsed_seconds': 43.159}, 'B:row-56:6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5': {'allowance_bytes': 802588160, 'resident_bytes': 37613568, 'peak_resident_bytes': 37613568, 'cpu_seconds': 7.55, 'pid': 959544, 'virtual_bytes': 47194112, 'processes': 1, 'memory_allow
-Measured process resources: {'process_cpu_seconds': 268.006, 'parent_cpu_seconds': 23.65, 'process_cpu_equivalents': 2.883, 'process_resident_bytes': 219951104, 'parent_resident_bytes': 105902080, 'workers_resident_bytes': 114049024, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 4, 'repair_targets': [], 'repair_running': False, 'failed_sources': [5, 22, 27, 28, 33, 34, 37, 42, 51, 53], 'restarting_sources': [], 'stall_diagnosis_seconds': 300, 'memory_waiting_sources': [57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7634968576, 'unreserved_bytes': 6292791296, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 259.199956, 'memory_yields': 0, 'operations': {}}}
+Measured process resources: {'process_cpu_seconds': 283.93, 'parent_cpu_seconds': 24.73, 'process_cpu_equivalents': 1.864, 'process_resident_bytes': 107900928, 'parent_resident_bytes': 107900928, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7571058688, 'unreserved_bytes': 3946969600, 'reserved_bytes': 2395960832, 'active_reservations': 3, 'workers_resident_bytes': 114049024, 'workers_cpu_seconds': 244.356487, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7638478848, 'unreserved_bytes': 6296301568, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 259.199956, 'memory_yields': 0}
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| B-06 | 36 BEA county personal income | CAINC35.zip | native profile | 0/220 assets | 14s ago | 38367232 / 794710016 bytes |
-| B-05 | 47 ACS 5-year county tables |  | native tables, fields and coverage | ?/?  | 43s ago | 38068224 / 798662656 bytes |
-| B-03 | 56 LEHD origin-destination files |  | native tables, fields and coverage | ?/?  | 8s ago | 37613568 / 802588160 bytes |
+| — | — | — | Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved. | — | — | — |
 
 ## Issues and next actions
 
@@ -76,7 +74,7 @@ Memory management: source and analysis processes exit after durable writes; cata
 | 33 | Census Small Area Health Insurance Estimates | Complete with limitations | failed | done | pending | 85 | 37 | RuntimeError: sahie-2014-csv.zip#sahie_2014.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-csv.zip; sahie-2014-txt.zip#sahie_2014.txt: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established \| affected evidence: snapshots/first-2025-12/row_33/sahie-2014-txt.zip; sahie-2015-csv.zip#sahie_2015.csv: ValueError: Native delimited row 5 has 2 fields; header has 1 \| |
 | 34 | BLS Local Area Unemployment Statistics | Complete with limitations | failed | done | pending | 79 | 53 | RuntimeError: Native structure for acquired remote object la.area.txt is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_34/manifest.json, snapshots/first-2025-12/row_34/la.area.txt.sidecar.json; Native structure for acquired remote object la.area_type.txt is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_34/manifest.json, snapshots/first-2025-12/row_34/la.area_type. |
 | 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | pending | done | pending | 1147 | 0 | Stopped; completed artifact receipts are preserved. |
-| 36 | BEA county personal income | Complete with limitations | running | done | pending | 220 | 0 | Row 36: native evidence complete for 0/220 assets; examined 0 |
+| 36 | BEA county personal income | Complete with limitations | pending | done | pending | 220 | 0 | Stopped; completed artifact receipts are preserved. |
 | 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | failed | done | pending | 63 | 131 | RuntimeError: ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:181 (text_profile) \| affected evidence: snapshots/first-2025-12/row_37/est15all.txt; ReaderUnavailable: Text requires its retained fixed-width/native layout; no delimited header was established at substancenet_census_readers.py:181 (text_profile) \| affected evidence: snapshots/first-2025-12/row_37/est16all.txt; ReaderUnavailable: Text requ |
 | 38 | Census County Business Patterns | Complete | profiled | done | done | 148 | 117 | Native evidence complete; shared analysis pending. |
 | 39 | Census SNAP recipient estimates | Complete with limitations | profiled | done | done | 10 | 83 | Native evidence complete; shared analysis pending. |
@@ -87,7 +85,7 @@ Memory management: source and analysis processes exit after durable writes; cata
 | 44 | HUD Point-in-Time counts | Complete with limitations | profiled | done | done | 7007 | 549 | Native evidence complete; shared analysis pending. |
 | 45 | Eviction Lab | Complete with limitations | profiled | done | done | 40 | 87 | Native evidence complete; shared analysis pending. |
 | 46 | FBI Crime Data Explorer | Complete with limitations | pending | done | pending | 1955 | 0 | Stopped; completed artifact receipts are preserved. |
-| 47 | ACS 5-year county tables | Complete with limitations | running | done | pending | 21675 | 0 | Inventory complete. |
+| 47 | ACS 5-year county tables | Complete with limitations | pending | done | pending | 21675 | 0 | Stopped; completed artifact receipts are preserved. |
 | 48 | CDC Social Vulnerability Index | Complete with limitations | profiled | done | done | 437 | 636 | Native evidence complete; shared analysis pending. |
 | 49 | USDA rural-urban continuum codes | Complete | profiled | done | done | 11 | 49 | Native evidence complete; shared analysis pending. |
 | 50 | FCC broadband data | Complete with limitations | profiled | done | done | 36 | 1722 | Native evidence complete; shared analysis pending. |
@@ -96,7 +94,7 @@ Memory management: source and analysis processes exit after durable writes; cata
 | 53 | Opportunity Insights Social Capital Atlas | Complete | failed | done | pending | 10 | 62 | RuntimeError: ValueError: Native delimited row 2 has 1 fields; header has 2 at substancenet_census_readers.py:204 (text_profile) \| affected evidence: snapshots/first-2025-12/row_53/citations.txt at substancenet_execution_census.py:1050 (source_worker) |
 | 54 | Census county adjacency file | Complete | profiled | done | done | 15 | 23 | Native evidence complete; shared analysis pending. |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native evidence complete; shared analysis pending. |
-| 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Inventory complete. |
+| 56 | LEHD origin-destination files | Complete with limitations | pending | done | pending | 18440 | 0 | Stopped; completed artifact receipts are preserved. |
 | 57 | IRS county-to-county migration | Complete with limitations | inventoried | done | pending | 35 | 0 | Inventory complete. |
 | 58 | ACS county-to-county migration flows | Complete with limitations | inventoried | done | pending | 845 | 0 | Inventory complete. |
 | 59 | FHWA National Highway System | Complete | inventoried | done | pending | 6958 | 0 | Inventory complete. |
@@ -105,7 +103,7 @@ Memory management: source and analysis processes exit after durable writes; cata
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 8cc07a33b61b7b247ec14d775b3b91f4a9b3b642 at 2026-12-12T23:34:26.048229+00:00.
+Last confirmed remote checkpoint before this report: 7f71c0318a60ff2aa4664dd8510153013a84f9d4 at 2026-12-12T23:34:33.389001+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
