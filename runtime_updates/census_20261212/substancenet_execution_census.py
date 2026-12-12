@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import nullcontext
 import copy
 from datetime import datetime, timezone
 import fcntl
@@ -24,13 +25,19 @@ import traceback
 import uuid
 
 from substancenet_execution_publication import GitPublication
+from substancenet_census_auth import census_git_authentication
+from substancenet_census_sync import synchronize_census_repository
 from substancenet_execution_state import (
     EventLog, atomic_json, canonical_repository_identity, read_spending, redact,
     state_path, utc_now,
 )
 from substancenet_worker_capacity import probe_capacity
 
-VERSION = "2026-12-census-1"
+VERSION = "2026-12-census-3"
+# This repair preserves the source-record format and successful profiling
+# semantics. Failed work has no completed receipt; compatible successes reuse
+# their original signature instead of restarting after a runtime version bump.
+SOURCE_CHECKPOINT_VERSION = "2026-12-census-1"
 STAGES = {
     "A": "acquisition inventory",
     "B": "native tables, fields and coverage",
@@ -123,6 +130,13 @@ def parser():
     result.add_argument("--status", action="store_true")
     result.add_argument("--stop", action="store_true")
     result.add_argument("--no-publish", action="store_true", help="Local report generation only; no fetch, commit or push.")
+    result.add_argument("--budget-usd", type=float, default=10, help="Shared bounded repair allowance; 0 disables model repairs.")
+    result.add_argument("--project-budget-usd", type=float, default=650, help="Existing cumulative spending ceiling; the ledger is retained.")
+    result.add_argument("--max-model-calls", type=int, default=40)
+    result.add_argument("--max-repair-packets", type=int, default=3)
+    result.add_argument("--repair-minutes", type=float, default=15, help="Maximum minutes per bounded repair attempt.")
+    result.add_argument("--reasoning-effort", choices=("low", "medium", "high"), default="low")
+    result.add_argument("--no-development", action="store_true", help="Disable model repairs; deterministic census work continues.")
     return result
 
 
@@ -187,6 +201,7 @@ def print_census_status(value, json_console=False):
     confirmed = publication.get("last_confirmed", {})
     spending = report.get("model", {})
     capacity = report.get("capacity", {})
+    repair = report.get("repair", {})
     lines = [
         f"{report.get('updated_utc', 'unknown')} CENSUS {report.get('state', 'unknown')} | stage={stage} {STAGES.get(stage, '')}",
         f"Run: {report.get('run_id', 'unknown')} | snapshot: {report.get('snapshot', 'unknown')}",
@@ -208,6 +223,16 @@ def print_census_status(value, json_console=False):
         )
     if report.get("activity"):
         lines.append("Activity: " + str(report["activity"]))
+    if report.get("stop_reason"):
+        lines.append("Stop reason: " + str(report["stop_reason"].get("message", report["stop_reason"])))
+    retained = report.get("previous_checkpoint", {})
+    if not total and retained:
+        counts_before = retained.get("counters") or {}
+        lines.append(
+            "Retained prior checkpoint (awaiting input validation): "
+            f"{counts_before.get('sources_inventoried', 0)}/{counts_before.get('sources_total', '?')} inventoried; "
+            f"{counts_before.get('sources_profiled', 0)}/{counts_before.get('data_sources_total', '?')} profiled."
+        )
     if capacity.get("reason"):
         lines.append("Capacity: " + capacity["reason"])
     active_issues = report.get("active_issues", [])
@@ -217,13 +242,20 @@ def print_census_status(value, json_console=False):
         lines.append(f"{len(active_issues) - 8} additional issues in census/PROGRESS.md and the issue catalog.")
     if publication.get("reason"):
         lines.append("Publication issue: " + str(publication["reason"]))
+    if repair:
+        lines.append(
+            f"Repair supervisor: {repair.get('state', 'preparing')}; packets: {repair.get('packets_started', 0)}/"
+            f"{repair.get('max_packets', 3)}; model calls: {repair.get('model_calls', 0)}/"
+            f"{repair.get('max_model_calls', 40)} | {repair.get('message', '')}"
+        )
     lines.extend([
         f"Last useful progress: {report.get('last_progress_utc', 'none')} | GitHub: {publication.get('state', 'pending')}; "
         f"last confirmed: {confirmed.get('time', 'none')}/{confirmed.get('commit', 'none')}; "
         f"lag: {age_seconds(confirmed.get('time')) if confirmed.get('time') else 'not yet published'} seconds",
         f"Profile read allowance: {report.get('profile_budget', {}).get('reserved_bytes', 0)}/"
         f"{report.get('profile_budget', {}).get('limit_bytes', 0)} bytes reserved; "
-        f"model calls: 0; run USD {spending.get('run_usd', 0):.4f}; project USD {spending.get('project_usd', 0):.4f}",
+        f"routine model calls: 0; repair model calls: {repair.get('model_calls', 0)}; "
+        f"run USD {spending.get('run_usd', 0):.4f}; project USD {spending.get('project_usd', 0):.4f}",
     ])
     print(redact("\n".join(lines)), flush=True)
 
@@ -244,7 +276,7 @@ def read_census_status(state_directory):
     active = load_json(state_directory / "execution/active.json", {}) if held else {}
     census_active = held and active.get("run_id") == report.get("run_id")
     report["supervisor_lock_held"] = census_active
-    if not census_active and report.get("state") in {"running", "preparing", "finalizing", "publishing"}:
+    if not census_active and report.get("state") in {"running", "preparing", "repairing", "finalizing", "publishing"}:
         report["state"] = "interrupted"
         report["activity"] = "The prior census process ended; rerun the launch command to resume saved work."
         report["workers"] = []
@@ -268,6 +300,8 @@ class CensusRun:
         self.output.mkdir(parents=True, exist_ok=True)
         self.logger = EventLog(self.control / f"{self.run_id}.jsonl", args.console_format == "json")
         self.stop_event = threading.Event()
+        self.stop_reason = None
+        self.stop_reason_logged = False
         self.monitor_done = threading.Event()
         self.publish_requested = threading.Event()
         self.publication_done = threading.Event()
@@ -275,7 +309,13 @@ class CensusRun:
         self.local_lock = threading.RLock()
         self.publication_lock = threading.RLock()
         self.publisher = GitPublication(self.repository, state_directory, self.logger, enabled=not args.no_publish, publish_every=1)
+        self.repository_synchronized = bool(args.no_publish)
+        self.repair_supervisor = None
         previous = load_json(self.control / "latest.json", {})
+        self.previous_checkpoint = ({key: previous.get(key) for key in ("run_id", "updated_utc", "state", "counters")}
+                                    if previous.get("snapshot") == args.snapshot else {})
+        if not (self.previous_checkpoint.get("counters") or {}).get("sources_total"):
+            self.previous_checkpoint = previous.get("previous_checkpoint", self.previous_checkpoint)
         prior_publication = previous.get("publication", {}) if previous.get("snapshot") == args.snapshot else {}
         prior_confirmed = prior_publication.get("last_confirmed", {})
         if not prior_confirmed and prior_publication.get("state") == "published":
@@ -311,14 +351,34 @@ class CensusRun:
             "profile_read_limit_bytes": self.profile_budget.limit,
             "probe_read_limit_bytes": int(args.probe_read_mib * 1024 ** 2),
             "probe_seconds": args.probe_minutes * 60, "maximum_probes": args.max_probes,
-            "maximum_workers": args.max_workers, "batches": args.batches,
+            "maximum_workers": args.max_workers, "batches": args.batches, "minutes": args.minutes,
+            "repair_budget_usd": args.budget_usd, "project_budget_usd": args.project_budget_usd,
+            "max_model_calls": args.max_model_calls, "max_repair_packets": args.max_repair_packets,
+            "repair_minutes": args.repair_minutes, "reasoning_effort": args.reasoning_effort,
         }
 
+    def request_stop(self, kind, message, **details):
+        # Signal handlers call this method; defer filesystem and log writes to
+        # ordinary worker/heartbeat execution in cancelled().
+        if self.stop_reason is None:
+            self.stop_reason = {"kind": kind, "message": message, "requested_utc": utc_now(), **details}
+        self.stop_event.set()
+
     def cancelled(self):
-        if (self.control / "stop.json").exists() or (self.execution / "stop.json").exists():
-            self.stop_event.set()
+        for path in (self.control / "stop.json", self.execution / "stop.json"):
+            if path.exists():
+                self.request_stop("stop_file", "A saved stop request was received: " + str(path), path=str(path))
+                break
         if self.deadline and time.monotonic() >= self.deadline:
-            self.stop_event.set()
+            self.request_stop("deadline", f"Configured run limit reached: {self.args.minutes:g} minutes.",
+                              minutes=self.args.minutes, elapsed_seconds=round(time.time() - self.started_epoch, 3))
+        if self.stop_event.is_set():
+            self.request_stop("unspecified", "The run received a stop request.")
+            with self.record_lock:
+                should_log = not self.stop_reason_logged
+                self.stop_reason_logged = True
+            if should_log:
+                self.logger("census_stop_requested", **self.stop_reason)
         return self.stop_event.is_set()
 
     def mark_progress(self, message, **details):
@@ -372,6 +432,12 @@ class CensusRun:
 
     def snapshot(self):
         with self.record_lock:
+            repair = (self.repair_supervisor.summary() if self.repair_supervisor is not None else {
+                "state": "disabled" if self.args.no_development or self.args.budget_usd == 0 else "preparing",
+                "message": "Repair supervision initializes after repository and collection checks.",
+                "packets_started": 0, "max_packets": self.args.max_repair_packets,
+                "model_calls": 0, "max_model_calls": self.args.max_model_calls,
+            })
             return {
                 "version": VERSION, "run_id": self.run_id, "snapshot": self.args.snapshot,
                 "state": self.state, "stage": self.stage, "stage_name": STAGES.get(self.stage, self.stage),
@@ -380,16 +446,20 @@ class CensusRun:
                 "collection_closed": self.collection.get("collection_closed"),
                 "collection_counts": self.collection.get("counts", {}),
                 "stages_finished": list(self.stages_finished), "counters": self.counters(),
-                "sources": copy.deepcopy(list(self.sources.values())),
+                "sources": copy.deepcopy([{key: value for key, value in source.items() if key != "last_failure"}
+                                           for source in self.sources.values()]),
                 "workers": copy.deepcopy(list(self.workers.values())), "activity": self.activity,
+                "stop_reason": copy.deepcopy(self.stop_reason), "previous_checkpoint": self.previous_checkpoint,
                 "capacity": copy.deepcopy(self.capacity), "profile_budget": self.profile_budget.snapshot(),
                 "probe_allowance": {"limit_bytes": self.configuration["probe_read_limit_bytes"],
                                     "seconds": self.configuration["probe_seconds"], "max_samples": self.args.max_probes},
-                "active_issues": copy.deepcopy(self.issues),
+                "active_issues": copy.deepcopy([issue for issue in self.issues if not issue.get("resolved_utc")]),
+                "resolved_issue_count": sum(bool(issue.get("resolved_utc")) for issue in self.issues),
                 "source_limitation_count": sum(record.get("issue_count", 0) for record in self.sources.values()),
                 "publication": copy.deepcopy(self.publication),
                 "model": read_spending(self.state_directory, self.run_id),
-                "census_model_calls": 0, "configuration": self.configuration,
+                "census_model_calls": repair.get("model_calls", 0), "routine_model_calls": 0,
+                "repair": repair, "configuration": self.configuration,
                 "log_path": str(self.logger.path),
             }
 
@@ -427,6 +497,7 @@ class CensusRun:
 
     def public_documents(self, report):
         counts = report["counters"]
+        repair = report.get("repair", {})
         confirmed = report["publication"].get("last_confirmed", {})
         lines = [
             "# SubstanceNet census progress", "",
@@ -442,6 +513,14 @@ class CensusRun:
             f"field definitions: {counts['fields_described']}; finished stages: {len(self.stages_finished)}/6.",
             f"Failed: {counts['failed']}; blocked: {counts['blocked']}; pending: {counts['pending']}; limited: {counts['limited']}.", "",
             "Current activity: " + markdown_value(report["activity"], 1000),
+            "Stop reason: " + markdown_value((report.get("stop_reason") or {}).get("message", "none"), 1000),
+            f"Repair supervisor: **{markdown_value(repair.get('state', 'preparing'))}**; "
+            f"packets {repair.get('packets_started', 0)}/{repair.get('max_packets', 3)}; "
+            f"model calls {repair.get('model_calls', 0)}/{repair.get('max_model_calls', 40)}. "
+            + markdown_value(repair.get("message", ""), 1500),
+            *(["Retained previous checkpoint (awaiting input validation): " + markdown_value(
+                report.get("previous_checkpoint", {}).get("counters", {}), 1000)]
+              if not counts["sources_total"] and report.get("previous_checkpoint") else []),
             "Last useful progress (UTC): " + str(report["last_progress_utc"]),
             f"Workers: {len(report['workers'])}/{report['capacity'].get('admitted_workers', 0)}. "
             + str(report["capacity"].get("reason", "")), "",
@@ -480,7 +559,8 @@ class CensusRun:
                   f"Publication issue: {markdown_value(report['publication'].get('reason', 'none'), 1200)}.",
                   f"Profile allowance reserved: {report['profile_budget']['reserved_bytes']}/{report['profile_budget']['limit_bytes']} bytes. "
                   f"Reported profile reads: {report['profile_budget']['read_bytes']} bytes.",
-                  f"Deterministic census model calls: 0. Run estimate: USD {report['model'].get('run_usd', 0):.4f}. "
+                  f"Routine census model calls: 0; repair model calls: {repair.get('model_calls', 0)}. "
+                  f"Run estimate: USD {report['model'].get('run_usd', 0):.4f}. "
                   f"Cumulative project estimate: USD {report['model'].get('project_usd', 0):.4f}.", ""]
         write_text(self.output / "PROGRESS.md", "\n".join(lines))
         atomic_json(self.output / "progress.json", report)
@@ -497,6 +577,10 @@ class CensusRun:
             "Current work: " + markdown_value(report["activity"], 1000),
             f"Active workers: {len(report['workers'])}/{report['capacity'].get('admitted_workers', 0)}. "
             f"Last useful progress: {report['last_progress_utc']}.",
+            f"Repair supervisor: {markdown_value(repair.get('state', 'preparing'))}; "
+            f"packets {repair.get('packets_started', 0)}/{repair.get('max_packets', 3)}; "
+            f"model calls {repair.get('model_calls', 0)}/{repair.get('max_model_calls', 40)}. "
+            + markdown_value(repair.get("message", ""), 700),
             f"GitHub: {report['publication'].get('state', 'pending')}; "
             f"last confirmed checkpoint before this report: {confirmed.get('commit', 'none')} at {confirmed.get('time', 'none')}.",
             f"[Current work, every source and issues]({relative}/PROGRESS.md) · "
@@ -525,9 +609,11 @@ class CensusRun:
             self.public_paths.update({"STATUS.md", f"{relative}/PROGRESS.md", f"{relative}/progress.json"})
             if progress_path.exists():
                 self.public_paths.add("collection_records/PROGRESS.md")
-        if not (self.output / "REPORT.md").exists():
+        report_path = self.output / "REPORT.md"
+        placeholder = "The census is running. This file will be replaced by the completed findings."
+        if not report_path.exists() or placeholder in report_path.read_text(encoding="utf-8")[:300]:
             write_text(self.output / "REPORT.md", "# SubstanceNet census\n\n"
-                       "The census is running. This file will be replaced by the completed findings.\n\n"
+                       "Census findings are not complete. Current execution and publication state are recorded in the progress report.\n\n"
                        "[Current work, progress and issues](PROGRESS.md).\n")
             with self.record_lock:
                 self.public_paths.add(f"{relative}/REPORT.md")
@@ -535,6 +621,10 @@ class CensusRun:
     def publish(self, final=False):
         with self.publication_lock:
             report = self.write_local()
+            if not self.repository_synchronized:
+                self.publication.update(state="pending", reason="Repository synchronization is incomplete; public files are preserved until it succeeds.")
+                self.write_local()
+                return False
             self.public_documents(report)
             if self.args.no_publish:
                 self.publication["state"] = "local_only"
@@ -615,7 +705,7 @@ class CensusRun:
             self.source_tree_ids[row] = tree.stdout.strip() if tree.returncode == 0 else None
         profile_keys = ("sample_rows", "sample_bytes", "metadata_max_bytes", "profile_read_limit_bytes")
         relevant_configuration = {key: self.configuration[key] for key in profile_keys} if stage == "B" else {}
-        identity = {"version": VERSION, "snapshot": self.args.snapshot, "source": source, "stage": stage,
+        identity = {"version": SOURCE_CHECKPOINT_VERSION, "snapshot": self.args.snapshot, "source": source, "stage": stage,
                     "manifest_metadata_sha256": digest, "registered_source_tree": self.source_tree_ids[row],
                     "configuration": relevant_configuration}
         return hashlib.sha256(json.dumps(identity, sort_keys=True, default=str).encode()).hexdigest()
@@ -657,17 +747,19 @@ class CensusRun:
                 record = saved["record"]
                 emit("Reusing completed " + ("inventory" if stage == "A" else "native profile") + " receipt")
             else:
+                reader = (self.repair_supervisor.reader_for(source, stage) if self.repair_supervisor is not None
+                          else inventory_source if stage == "A" else profile_source)
                 if stage == "A":
-                    record = inventory_source(self.repository, self.args.snapshot, source,
-                                              self.args.production_root, workspace, emit, self.cancelled)
+                    record = reader(self.repository, self.args.snapshot, source,
+                                    self.args.production_root, workspace, emit, self.cancelled)
                 else:
                     options = {
                         "sample_rows": self.args.sample_rows, "sample_bytes": self.args.sample_bytes,
                         "metadata_max_bytes": int(self.args.metadata_max_mib * 1024 ** 2),
                         "probe_budget": self.profile_budget, "parquet_python": self.parquet_python(),
                     }
-                    record = profile_source(self.repository, self.args.snapshot, self.records[row],
-                                            workspace, options, emit, self.cancelled)
+                    record = reader(self.repository, self.args.snapshot, self.records[row],
+                                    workspace, options, emit, self.cancelled)
                 execution_issues = [item for item in record.get("issues", [])
                                     if item.get("kind") == "execution" and item.get("severity", "error") in {"error", "fatal"}]
                 if execution_issues:
@@ -687,6 +779,10 @@ class CensusRun:
                     issue_count=len(record.get("issues", [])),
                     message="Inventory complete." if stage == "A" else "Native profile complete; shared analysis pending.",
                 )
+                target.pop("last_failure", None)
+                for issue in self.issues:
+                    if issue.get("row") == row and issue.get("kind") == "execution" and not issue.get("resolved_utc"):
+                        issue.update(resolved_utc=utc_now(), resolution="The source operation completed successfully on retry.")
                 if stage == "B":
                     target.update(
                         profile_complete=True, assets_profiled=metrics.get("assets_profiled", 0),
@@ -703,8 +799,13 @@ class CensusRun:
             location = traceback.extract_tb(error.__traceback__)[-1]
             message = f"{type(error).__name__}: {error} at {Path(location.filename).name}:{location.lineno} ({location.name})"
             with self.record_lock:
-                self.sources[row].update(state="failed", message=redact(message))
-            self.record_issue("execution", message, row)
+                self.sources[row].update(state="failed", message=redact(message), last_failure={
+                    "stage": stage, "message": redact(message), "traceback": redact(traceback.format_exc())[-12000:],
+                })
+            self.record_issue("execution", message, row, next_action=(
+                "The repair supervisor will assess this failure after the current source pass; independent work continues."
+                if not self.args.no_development and self.args.budget_usd > 0 and not self.args.no_publish
+                else "Correct the recorded failure and resume; completed work is retained."))
             self.logger("census_source_failed", task_id=f"row-{row:02d}", message=message, traceback=redact(traceback.format_exc()))
         finally:
             with self.record_lock:
@@ -745,6 +846,31 @@ class CensusRun:
         self.write_local()
         self.publish_requested.set()
 
+    def repair_source_stage(self, sources, stage):
+        """Repair and retry failed source operations after their worker pool drains."""
+        self.run_stage(sources, stage)
+        if self.repair_supervisor is None:
+            return
+        while not self.cancelled():
+            retry_sources = self.repair_supervisor.repair_sources(sources, stage)
+            if not retry_sources:
+                break
+            self.state = "running"
+            self.mark_progress(f"Retrying {len(retry_sources)} sources with the tested census repair.", stage=stage)
+            self.run_stage(retry_sources, stage)
+            self.repair_supervisor.after_retry(retry_sources, stage)
+        if not self.cancelled():
+            self.state = "running"
+        unresolved = {source["row"] for source in sources if self.sources[source["row"]].get("state") == "failed"}
+        if unresolved:
+            message = self.repair_supervisor.summary().get("message", "The recorded repair limit or unresolved cause needs attention.")
+            with self.record_lock:
+                for issue in self.issues:
+                    if issue.get("row") in unresolved and not issue.get("resolved_utc"):
+                        issue["next_action"] = message
+        self.write_local()
+        self.publish_requested.set()
+
     def parquet_python(self):
         candidate = Path.home() / "substancenet-parquet/bin/python"
         return str(candidate) if candidate.is_file() else sys.executable
@@ -758,6 +884,7 @@ class CensusRun:
                                 for row, source in self.sources.items() if source["state"] in {"failed", "blocked"}],
             "collection_closeout": self.collection,
             "profile_budget": self.profile_budget.snapshot(), "physical_footprint": self.capacity,
+            "repair": self.repair_supervisor.summary() if self.repair_supervisor is not None else {},
             "probe_configuration": {
                 "max_bytes": int(self.args.probe_read_mib * 1024 ** 2),
                 "per_file_bytes": 16 * 1024 ** 2, "max_records": 10000,
@@ -803,6 +930,8 @@ class CensusRun:
             f"- Sources assessed: {report['counters']['sources_assessed']}/{report['counters']['sources_total']}",
             f"- Stages completed: {', '.join(self.stages_finished) or 'none'}",
             "- Routine model calls: 0",
+            f"- Repair model calls: {report.get('repair', {}).get('model_calls', 0)}",
+            f"- Repair supervisor: {report.get('repair', {}).get('state', 'not initialized')}",
             f"- Run model estimate: USD {report['model'].get('run_usd', 0):.4f}",
             f"- Project model estimate: USD {report['model'].get('project_usd', 0):.4f}", "",
             f"[Census findings](../{relative}/REPORT.md) · [Source progress and issues](../{relative}/PROGRESS.md)", "",
@@ -814,7 +943,9 @@ class CensusRun:
             "## Issues", "",
         ]
         lines += [f"- {markdown_value(issue['message'], 2000)} Next: {markdown_value(issue['next_action'], 1000)}"
-                  for issue in self.issues] or ["No active execution issues."]
+                  for issue in self.issues if not issue.get("resolved_utc")] or ["No active execution issues."]
+        if report.get("resolved_issue_count"):
+            lines += [f"Resolved during this run: {report['resolved_issue_count']} execution issues; detailed events remain in the run log."]
         lines += ["", "## Resume", "",
                   "Rerun the documented census launch command with the same snapshot and production root. "
                   "Completed source and artifact receipts are retained. Final publication must succeed before a normal completion exit.", ""]
@@ -836,7 +967,17 @@ class CensusRun:
         publication_thread = None
         try:
             if not self.args.no_publish:
-                self.publisher.synchronize()
+                synchronize_census_repository(self.publisher, self.args.snapshot)
+                self.repository_synchronized = True
+                try:
+                    self.publisher.git("push", "--dry-run", "origin", "HEAD:main", timeout=120)
+                except Exception as error:
+                    raise RuntimeError(
+                        "Git publication check failed before census work. Use the existing authenticated Git setup "
+                        "or export the existing repository token as SUBSTANCENET_RELEASE_TOKEN, GITHUB_TOKEN, GH_TOKEN or GITHUB_API_TOKEN. "
+                        "No credential values need to be printed or pasted. " + str(error)
+                    ) from error
+                self.checks_performed.append("Git publication authentication and dry-run push passed before census work.")
             self.input_revision = current_revision(self.repository)
             self.collection = load_json(self.repository / "collection_records/execution/collection-closeout.json", {})
             if not self.collection.get("collection_closed") or self.collection.get("remaining_rows"):
@@ -859,13 +1000,15 @@ class CensusRun:
                     "inventory_complete": False, "profile_complete": False,
                 }
             self.select_workers()
+            from substancenet_census_repair import CensusRepairSupervisor
+            self.repair_supervisor = CensusRepairSupervisor(self)
             publication_thread = threading.Thread(target=self.publication_loop, name="census-publication", daemon=True)
             publication_thread.start()
             self.publish_requested.set()
-            self.run_stage(sources, "A")
+            self.repair_source_stage(sources, "A")
             if not self.cancelled():
                 available = [source for source in sources if self.sources[source["row"]].get("inventory_complete")]
-                self.run_stage(available, "B")
+                self.repair_source_stage(available, "B")
             if not self.cancelled():
                 usable = [record for row, record in sorted(self.records.items()) if self.sources[row].get("profile_complete")]
                 profiles_cover_all_sources = bool(self.sources) and len(usable) == len(self.sources)
@@ -933,8 +1076,8 @@ class CensusRun:
                 self.activity = ("Census findings and catalogs are complete; final publication status is shown below."
                                  if self.state in TERMINAL else
                                  "Partial census findings are retained; unresolved source failures remain listed below.")
-        except InterruptedError:
-            self.stop_event.set()
+        except InterruptedError as error:
+            self.request_stop("interrupted_error", f"Census interrupted: {type(error).__name__}: {error}")
         except Exception as error:
             self.state = "failed"
             self.activity = "Census execution failed; saved findings and checkpoints are retained."
@@ -947,17 +1090,26 @@ class CensusRun:
         finally:
             if self.cancelled():
                 self.state = "paused"
-                self.activity = "Stopped; resume with the same census command. Completed work is preserved."
+                self.activity = "Stopped: " + self.stop_reason["message"] + " Resume with the same census command; completed work is preserved."
             self.publication_done.set()
             self.publish_requested.set()
             if publication_thread:
                 while publication_thread.is_alive():
                     publication_thread.join(timeout=1)
-            self.write_run_report()
-            published = self.publish(final=True)
+            if self.repository_synchronized:
+                self.write_run_report()
+                published = self.publish(final=True)
+            else:
+                published = False
+                self.publication.update(state="pending", reason="Repository synchronization failed; public files and local edits are preserved.")
             if not published and not self.args.no_publish:
-                self.state = "publication_failed"
-                self.activity = "Results are retained locally. Resume the same command to retry final publication."
+                if self.state in TERMINAL:
+                    self.state = "publication_failed"
+                    self.activity = "Census analysis is complete locally; resume the same command to retry final publication."
+                else:
+                    # Preserve the execution outcome. A failed push does not
+                    # mean unfinished census work only needs publication.
+                    self.activity += " GitHub publication is also pending; resume the same command after correcting its recorded issue."
             elif self.state in TERMINAL and not self.args.no_publish:
                 self.activity = "Census complete; the final report and catalog checkpoint are confirmed on GitHub."
             self.write_local()
@@ -975,7 +1127,7 @@ class CensusRun:
 
 def main(argv=None):
     args = parser().parse_args(argv)
-    for key in ("minutes", "reserve_gb", "profile_read_gib", "metadata_max_mib", "probe_read_mib", "probe_minutes", "shell_seconds", "github_seconds"):
+    for key in ("minutes", "reserve_gb", "profile_read_gib", "metadata_max_mib", "probe_read_mib", "probe_minutes", "shell_seconds", "github_seconds", "budget_usd", "project_budget_usd", "repair_minutes"):
         value = getattr(args, key)
         if not math.isfinite(value) or value < 0:
             parser().error(f"--{key.replace('_', '-')} must be finite and nonnegative.")
@@ -985,6 +1137,8 @@ def main(argv=None):
         parser().error("Sample limits must be positive and --max-probes nonnegative.")
     if not 0 < args.shell_seconds <= 30 or not 0 < args.github_seconds <= 300:
         parser().error("Heartbeat must be >0 and <=30 seconds; GitHub interval >0 and <=300 seconds.")
+    if args.project_budget_usd <= 0 or args.repair_minutes <= 0 or not 0 <= args.max_model_calls <= 200 or not 0 <= args.max_repair_packets <= 3:
+        parser().error("Project budget and repair minutes must be positive; model calls 0–200 and repair packets 0–3.")
     args.repo = args.repo.expanduser().resolve()
     args.production_root = args.production_root.expanduser().resolve()
     identity = repository_identity(args.repo)
@@ -1011,14 +1165,21 @@ def main(argv=None):
         args.production_root.mkdir(parents=True, exist_ok=True)
         (directory / "census/stop.json").unlink(missing_ok=True)
         (directory / "execution/stop.json").unlink(missing_ok=True)
-        run = CensusRun(args, directory, identity)
-        for signum in (signal.SIGINT, signal.SIGTERM):
-            handlers[signum] = signal.signal(signum, lambda *_: run.stop_event.set())
-        return run.execute()
+        authentication_context = (nullcontext({"mode": "local_only"}) if args.no_publish
+                                  else census_git_authentication(args.repo, directory))
+        with authentication_context as authentication:
+            run = CensusRun(args, directory, identity)
+            run.logger("census_git_authentication", message="Git authentication configured.", **authentication)
+            for signum in (signal.SIGINT, signal.SIGTERM):
+                handlers[signum] = signal.signal(signum, lambda received, _frame: run.request_stop(
+                    "signal", "Received " + signal.Signals(received).name + ".", signal=signal.Signals(received).name))
+            return run.execute()
     except Exception as error:
         print(redact(f"Census launch failed: {type(error).__name__}: {error}"), file=sys.stderr, flush=True)
         return 1
     finally:
+        if run is not None and run.repair_supervisor is not None:
+            run.repair_supervisor.close()
         for signum, handler in handlers.items():
             signal.signal(signum, handler)
         fcntl.flock(lock, fcntl.LOCK_UN)
