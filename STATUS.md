@@ -5,8 +5,8 @@
 
 Collection sources: selected: 55; Complete with limitations: 36; Complete: 15; In progress: 4.
 
-Updated (UTC): 2026-12-12T16:23:27.144137+00:00
-State: **running**. Deterministic tasks: 2 succeeded; 1 running; 3 pending; 0 failed; 0 blocked; 0 interrupted.
+Updated (UTC): 2026-12-12T16:23:32.114670+00:00
+State: **running**. Deterministic tasks: 2 succeeded; 1 running; 2 pending; 0 failed; 1 blocked; 0 interrupted.
 
 Collection commands, waiting and reporting use **0** model calls.
 Total model estimate this run: **$0.0000**. Cumulative project estimate: **$603.7719**.
@@ -18,8 +18,8 @@ Collection: **incomplete**. Remaining rows: 26, 29, 43, 56.
 
 ### Remaining executable work
 
+- **row-43** (blocked): Verified accessible CHAS editions still require the listed transfer or schema repair.
 - **row-29** (running): CMS Q1 2025: request pacing; 2 seconds remaining
-- **row-43** (pending): Collect the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 native CHAS county ZIPs. Preserve existing editions, pooled periods, margins and native identifiers.
 - **row-56** (pending): Queued for this finite completion pass
 - **row-26** (pending): The previous blanket exclusion is superseded. Execute the finite CMS/NBER historical monthly-original pass; register obtainable study-period originals and preserve actual access or suitability evidence for every excluded month.
 <!-- substancenet-execution:end -->

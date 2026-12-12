@@ -1,13 +1,14 @@
 {
   "version": "2026-12-collection-finish-1",
   "run_id": "20261212T162304Z-finish-788b22ca",
-  "updated_utc": "2026-12-12T16:23:27.135679+00:00",
+  "updated_utc": "2026-12-12T16:23:32.105496+00:00",
   "summary": {
     "state": "running",
     "counts": {
       "succeeded": 2,
       "running": 1,
-      "pending": 3
+      "blocked": 1,
+      "pending": 2
     },
     "tasks": [
       {
@@ -22,7 +23,7 @@
         "description": "Collect CMS QIES Q1 2025 from its identified API edition",
         "state": "running",
         "message": "CMS Q1 2025: request pacing; 2 seconds remaining",
-        "updated_utc": "2026-12-12T16:23:23.718225+00:00"
+        "updated_utc": "2026-12-12T16:23:29.193387+00:00"
       },
       {
         "id": "row-37",
@@ -34,8 +35,9 @@
       {
         "id": "row-43",
         "description": "Collect four missing HUD CHAS county editions",
-        "state": "pending",
-        "message": "Collect the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 native CHAS county ZIPs. Preserve existing editions, pooled periods, margins and native identifiers."
+        "state": "blocked",
+        "message": "Verified accessible CHAS editions still require the listed transfer or schema repair.",
+        "updated_utc": "2026-12-12T16:23:29.458994+00:00"
       },
       {
         "id": "row-56",
@@ -50,7 +52,7 @@
         "message": "The previous blanket exclusion is superseded. Execute the finite CMS/NBER historical monthly-original pass; register obtainable study-period originals and preserve actual access or suitability evidence for every excluded month."
       }
     ],
-    "updated_utc": "2026-12-12T16:23:27.133747+00:00"
+    "updated_utc": "2026-12-12T16:23:32.103130+00:00"
   },
   "collection_model_calls": 0,
   "model": {
@@ -60,8 +62,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "002f043504901c726b167b3d30925c962a46fffd",
-    "time": "2026-12-12T16:23:24.660675+00:00"
+    "commit": "8d6109c757f5fe69d928cbc2b74bfbbd0dbbe850",
+    "time": "2026-12-12T16:23:29.165865+00:00"
   },
   "error": null,
   "collection_closed": false,
@@ -77,5 +79,5 @@
     "Complete": 15,
     "In progress": 4
   },
-  "free_bytes": 138487078912
+  "free_bytes": 138486497280
 }
