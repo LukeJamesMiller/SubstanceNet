@@ -1,0 +1,354 @@
+{
+  "pypdf_version": "5.9.0",
+  "publisher_notice": {
+    "source_row": 27,
+    "source_name": "HRSA shortage area designations",
+    "source_address": "https://www.govinfo.gov/content/pkg/FR-2024-01-02/html/2023-28844.htm",
+    "request": "GET; no query",
+    "retrieved_utc": "2026-12-04T15:07:46.623524+00:00",
+    "sha256": "0e4f94bd6b4cdbc16bd9119727fcbbcbc1983b8bcd3f2fd6f0d1190cf20dd957",
+    "file_name": "2023-28844.htm",
+    "file_bytes": 10141,
+    "release": "Federal Register 2024-01-02, 2023-28844",
+    "status_in_source": "published notice",
+    "terms_file": [
+      {
+        "path": "access_test/row_08/evidence/govinfo-robots.txt",
+        "sha256": "44c5698f1245cef059b8722b6108a87a128c61dbf4c25fbe11402952b805309c",
+        "accepted": false
+      },
+      {
+        "path": "access_test/row_08/evidence/govinfo-policy.html",
+        "sha256": "d9e3a2f1cb4486ab4ecc4eff640f94f9a9bb8655ca71ff00694b236e7011ad1c",
+        "accepted": false
+      }
+    ],
+    "native_geography": "national designation listing notice",
+    "native_time_step": "dated notice",
+    "coverage_start": "2024-01-02",
+    "coverage_end": "2024-01-02",
+    "collector": {
+      "path": "collectors/hrsa_designation_notices.py",
+      "commit": "d9af56b583fef535ee3199a23e56d61f6d217137"
+    },
+    "snapshot": "first-2025-12",
+    "manual_steps": "none",
+    "notes": "Source: HRSA. Dates identify notice publication, not the as-of date of the underlying designation list. The notice is not a historical workbook."
+  },
+  "saved_archive_terms": {
+    "requested_url": "https://archive.org/metadata/ia-page-terms",
+    "requested_utc": "2026-12-10T00:18:36.246245+00:00",
+    "status": 200,
+    "final_url": "https://archive.org/metadata/ia-page-terms",
+    "redirects": [],
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bytes": 21345,
+    "sha256": "b4bceb2d384b79ca841dbf8a0911ca8afbb8fd90838cc1bd721ba8549d97f1ed"
+  },
+  "audits": {
+    "primary-care": {
+      "path": "march-2024/primary-care/D_BCD_HPSA_H1_FederalRegister.pdf",
+      "issuer_company": "HRSA",
+      "bytes": 1327521,
+      "sha256": "9a9f1782337a86f09cea19b3aa2b865da62a828c2539097f91e633b356d6da0c",
+      "publisher_address": "https://data.hrsa.gov/DataDownload/FRN/D_BCD_HPSA_H1_FederalRegister.pdf",
+      "wayback_replay": "https://web.archive.org/web/20240303095511id_/https://data.hrsa.gov/DataDownload/FRN/D_BCD_HPSA_H1_FederalRegister.pdf",
+      "capture_utc": "Sun, 03 Mar 2024 09:55:11 GMT",
+      "retrieved_utc": "2026-12-10T04:22:39.105513+00:00",
+      "indexed_payload_digest": "4JB7YRUTVVHBUC32RVZARMWX32KRWVKP",
+      "title": "Primary Care",
+      "creation_date_raw": "D:20231212123250-06'00'",
+      "modification_date_raw": "D:20231221110537-06'00'",
+      "xmp_document_workflow_dates": {
+        "CreateDate": "2023-12-12T12:32:50-06:00",
+        "ModifyDate": "2023-12-21T11:05:37-06:00",
+        "MetadataDate": "2023-12-21T11:05:37-06:00",
+        "SourceModified": "D:20231212183059"
+      },
+      "pdf_pages": 473,
+      "image_pages": [],
+      "annotation_pages": [],
+      "jurisdiction_headings": [
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "District of Columbia",
+        "Florida",
+        "Georgia",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming",
+        "American Samoa",
+        "Federated States of Micronesia",
+        "Guam",
+        "Marshall Islands",
+        "Northern Mariana Islands",
+        "Republic of Palau",
+        "Puerto Rico",
+        "U.S. Minor Islands",
+        "U.S. Virgin Islands"
+      ],
+      "county_and_county_equivalent_title_occurrences": 60,
+      "designation_label_occurrences_in_layout": {
+        "Geographic Area": 1194,
+        "Facility": 4285,
+        "Population Group": 2026
+      },
+      "no_listing_notice": "No Health Professional Service Areas (HPSAs) available for the County and County Equivalent Listing.",
+      "no_listing_pages": [
+        473
+      ],
+      "no_listing_context": [
+        {
+          "page": 473,
+          "jurisdiction": "U.S. Minor Islands"
+        }
+      ],
+      "date_candidate_lines": {
+        "plain": [
+          {
+            "page": 46,
+            "matches": [
+              {
+                "line": 17,
+                "text": "Population Group: LI - MSSA 70.1/70.2 Lakeport/Lucerne"
+              }
+            ]
+          }
+        ],
+        "layout": [
+          {
+            "page": 46,
+            "matches": [
+              {
+                "line": 27,
+                "text": "Population Group: LI - MSSA 70.1/70.2 Lak eport/Lucerne"
+              }
+            ]
+          }
+        ]
+      },
+      "suppression_identifier_and_status_candidate_lines": {
+        "plain": [],
+        "layout": []
+      }
+    },
+    "mental-health": {
+      "path": "march-2024/mental-health/F_BCD_HPSA_H7_FederalRegister.pdf",
+      "issuer_company": "HRSA",
+      "bytes": 1234552,
+      "sha256": "6997d37e555c08ca24ae1057dd337f67cb9e183cb7b50fc923e1114b47f851d1",
+      "publisher_address": "https://data.hrsa.gov/DataDownload/FRN/F_BCD_HPSA_H7_FederalRegister.pdf",
+      "wayback_replay": "https://web.archive.org/web/20240303095514id_/https://data.hrsa.gov/DataDownload/FRN/F_BCD_HPSA_H7_FederalRegister.pdf",
+      "capture_utc": "Sun, 03 Mar 2024 09:55:14 GMT",
+      "retrieved_utc": "2026-12-10T04:22:46.371639+00:00",
+      "indexed_payload_digest": "GZVDO3SI2F2G2CUKOSFINZTDHZNWNKJH",
+      "title": "Mental Health",
+      "creation_date_raw": "D:20231212123820-06'00'",
+      "modification_date_raw": "D:20231221114037-06'00'",
+      "xmp_document_workflow_dates": {
+        "CreateDate": "2023-12-12T12:38:20-06:00",
+        "ModifyDate": "2023-12-21T11:40:37-06:00",
+        "MetadataDate": "2023-12-21T11:40:37-06:00",
+        "SourceModified": "D:20231212183214"
+      },
+      "pdf_pages": 489,
+      "image_pages": [],
+      "annotation_pages": [],
+      "jurisdiction_headings": [
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "District of Columbia",
+        "Florida",
+        "Georgia",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming",
+        "American Samoa",
+        "Federated States of Micronesia",
+        "Guam",
+        "Marshall Islands",
+        "Northern Mariana Islands",
+        "Republic of Palau",
+        "Puerto Rico",
+        "U.S. Minor Islands",
+        "U.S. Virgin Islands"
+      ],
+      "county_and_county_equivalent_title_occurrences": 60,
+      "designation_label_occurrences_in_layout": {
+        "Geographic Area": 2069,
+        "Population Group": 1164,
+        "Facility": 4380
+      },
+      "no_listing_notice": "No Health Professional Service Areas (HPSAs) available for the County and County Equivalent Listing.",
+      "no_listing_pages": [
+        489
+      ],
+      "no_listing_context": [
+        {
+          "page": 489,
+          "jurisdiction": "U.S. Minor Islands"
+        }
+      ],
+      "date_candidate_lines": {
+        "plain": [
+          {
+            "page": 43,
+            "matches": [
+              {
+                "line": 19,
+                "text": "Geographic Area: MSSA 25/26/27/28 - Western Fresno"
+              }
+            ]
+          },
+          {
+            "page": 45,
+            "matches": [
+              {
+                "line": 15,
+                "text": "Geographic Area: MSSA 57.1/57.2/59-Frazier Park/Taft/Buttonwillow"
+              },
+              {
+                "line": 16,
+                "text": "Geographic Area: MSSA 58.1/58.2/60 - Shafter/Lost Hills/Wasco"
+              }
+            ]
+          },
+          {
+            "page": 58,
+            "matches": [
+              {
+                "line": 28,
+                "text": "Geographic Area: MSSAs 178.1/178.2/179/180.2 - Solvang/Lompoc/Guadalupe"
+              }
+            ]
+          }
+        ],
+        "layout": [
+          {
+            "page": 43,
+            "matches": [
+              {
+                "line": 30,
+                "text": "Geographic Area: MSSA 25/26/27/28   - Western Fresno"
+              }
+            ]
+          },
+          {
+            "page": 45,
+            "matches": [
+              {
+                "line": 24,
+                "text": "Geographic Area: MSSA 57.1/57.2/59-                                                  Frazier Park/Taft/Buttonwillow"
+              },
+              {
+                "line": 25,
+                "text": "Geographic Area: MSSA 58.1/58.2/60   - Shafter/Lost Hills/Wasco"
+              }
+            ]
+          },
+          {
+            "page": 58,
+            "matches": [
+              {
+                "line": 44,
+                "text": "Geographic Area: MSSAs 178.1/178.2/179 /180.2 - Solvang/Lompoc/Guadalupe"
+              }
+            ]
+          }
+        ]
+      },
+      "suppression_identifier_and_status_candidate_lines": {
+        "plain": [],
+        "layout": []
+      }
+    }
+  }
+}
