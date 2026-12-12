@@ -1,29 +1,29 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-12T20:04:04.524186+00:00
+Updated (UTC): 2026-12-12T20:09:06.891719+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261212T194934Z-census-c4591f29.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 5/54.
 Artifacts inventoried: 66605/66605.
 Tables described: 11037; schemas: 185; field definitions: 4290; finished stages: 1/6.
-Native evidence: 20385/66605 applicable artifacts; products 1526/21444; unfinished artifacts 46220; unfinished products 19918.
+Native evidence: 23148/66605 applicable artifacts; products 1526/21444; unfinished artifacts 43457; unfinished products 19918.
 Failed: 7; blocked: 0; pending: 44; limited: 0.
 
 Current activity: Starting native tables, fields and coverage for 55 sources.
 Stop reason: none
 Repair supervisor: **available**; packets 0/40; model calls 0/40. Technical census failures can receive agent repair; independent work continues.
-Last useful progress (UTC): 2026-12-12T20:04:02.374529+00:00
+Last useful progress (UTC): 2026-12-12T20:09:06.428775+00:00
 Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 6398808064 bytes; production free 136678694912 bytes.
 
 ## Active workers
 
 | Worker | Source | Artifact | Operation | Progress |
 |---|---|---|---|---|
-| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx#xl/worksheets/sheet1.xml | stream native structure | 1409024/None decoded bytes |
-| B-04 | 57 IRS county-to-county migration | 2021ca.xlsx#xl/worksheets/sheet3.xml | stream native structure | 1327104/None decoded bytes |
-| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet1.xml | stream native structure | 1490944/None decoded bytes |
-| B-06 | 59 FHWA National Highway System |  | native tables, fields and coverage | ?/?  |
+| B-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | all-geocodes-v2015.xlsx#xl/worksheets/sheet1.xml | stream native structure | 4833280/None decoded bytes |
+| B-04 | 57 IRS county-to-county migration | 2021ia.xlsx#xl/worksheets/sheet3.xml | stream native structure | 524288/None decoded bytes |
+| B-05 | 58 ACS county-to-county migration flows | county-to-county-2010-2014-ins-outs-nets-gross.xlsx#xl/worksheets/sheet3.xml | stream native structure | 507904/None decoded bytes |
+| B-06 | 59 FHWA National Highway System | 2025.08.08-0356000.zip.sidecar.json | native profile | 2763/6958 assets |
 
 ## Issues and next actions
 
@@ -39,7 +39,7 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 1,409,024 decoded bytes |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | done | pending | 66 | 0 | Reading native evidence: 4,833,280 decoded bytes |
 | 2 | Census county population estimates | Complete with limitations | failed | done | pending | 1352 | 1896 | RuntimeError: Native structure for acquired remote object CC-EST2020-ALLDATA.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first-2025-12/row_02/CC-EST2020-ALLDATA.csv.sidecar.json; Native structure for acquired remote object CC-EST2020-ALLDATA6.csv is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_02/manifest.json, snapshots/first |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
@@ -90,18 +90,18 @@ Workers: 4/4. Requested 8; CPU limit 4; RAM admission 13; available RAM 63988080
 | 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Native evidence complete; shared analysis pending. |
 | 56 | LEHD origin-destination files | Complete with limitations | failed | done | pending | 18440 | 75 | RuntimeError: Native structure for acquired remote object al_od_aux_JT00_2021.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snapshots/first-2025-12/row_56/al_od_aux_JT00_2021.csv.gz.sidecar.json; Native structure for acquired remote object al_od_aux_JT00_2022.csv.gz is not linked to a retained reader/schema or confirmed local copy \| affected evidence: snapshots/first-2025-12/row_56/manifest.json, snap |
-| 57 | IRS county-to-county migration | Complete with limitations | running | done | pending | 35 | 0 | Reading native evidence: 1,327,104 decoded bytes |
-| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 1,490,944 decoded bytes |
-| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Resuming native evidence; retaining valid artifact profiles and reopening incomplete evidence. |
+| 57 | IRS county-to-county migration | Complete with limitations | running | done | pending | 35 | 0 | Reading native evidence: 524,288 decoded bytes |
+| 58 | ACS county-to-county migration flows | Complete with limitations | running | done | pending | 845 | 0 | Reading native evidence: 507,904 decoded bytes |
+| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Row 59: native evidence complete for 2,763/6,958 assets; examined 5,525 |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | inventoried | done | pending | 27 | 0 | Inventory complete. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 24f230fcf023782704c048236d7ada56d1d8c611 at 2026-12-12T20:03:59.438229+00:00.
+Last confirmed remote checkpoint before this report: a99846fd76b4189bf93f6ef16eaaaa792ab62515 at 2026-12-12T20:04:06.735491+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 1424516714 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 2454260676 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 0. Run estimate: USD 0.0000. Cumulative project estimate: USD 603.8631.
