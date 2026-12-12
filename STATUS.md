@@ -1,33 +1,30 @@
 # SubstanceNet status
 
 <!-- substancenet-execution:start -->
-## Current execution
+## Collection completion
 
-Collection sources: selected: 55; Complete with limitations: 38; Complete: 15; Excluded from first version: 1; In progress: 1.
+Updated (UTC): 2026-12-12T16:13:51Z
 
-Updated (UTC): 2026-12-12T01:24:29.756120+00:00
-State: **complete**. Deterministic tasks: 42 succeeded; 0 failed; 0 blocked; 0 interrupted.
+Collection: **incomplete**. Five source gaps remain: **26, 27, 29, 37 and 43**. Selected sources: **55**; complete: **15**; complete with limitations: **35**; in progress: **5**; excluded: **0**.
 
-Collection commands, waiting and reporting use **0** model calls.
-Total model estimate this run: **$0.0142**. Cumulative project estimate: **$603.7719**.
-Git publication: **published**, observed before this report checkpoint.
+The execution-12 completion update is published. **The production completion run has not started.** [Install and launch instructions](https://github.com/LukeJamesMiller/SubstanceNet/blob/execution-update-20261210/runtime_updates/execution_20261210/README.md).
 
-Task completion describes executable work, not whole-source coverage. See [collection progress](collection_records/PROGRESS.md) for source coverage.
+The previous execution run completed all **42 tasks** successfully. That task count did not establish full source coverage. Its reported model estimate was **$0.0142**, and the cumulative project estimate was **$603.7719**. The new finite completion pass uses **0 model calls**.
 
-Workers: 0/0 running (auto; ceiling 16).
+### Remaining work
 
-Worker coordination: idle; reviews 12/12; calls 12; known cost $0.0142; No ready task needs a worker decision..
+- **26 — NPPES:** attempt actual historical CMS/NBER raw-original routes. Exclusions require registered access or suitability evidence.
+- **27 — HRSA:** register all 11 recovered originals as undated evidence; preserve the verified October 15, 2024 observations.
+- **29 — CMS QIES:** collect Q1 2025 through the identified official API edition, resolving the catalog filename conflict.
+- **37 — SAIPE:** collect the 2025 national file released December 10, 2026.
+- **43 — CHAS:** collect four verified accessible county ZIP editions.
+- **56 — LEHD:** reconcile the stale description with the already registered 4,764 originals and 48 county tables for 2017–2024.
 
+After launch, shell activity updates every 30 seconds. GitHub updates every five minutes and after completed batches. Acquisition, local execution and publication failures remain explicit; they cannot silently become exclusions.
 
-### Coverage or implementation follow-up
+[Source progress](collection_records/PROGRESS.md) · [Completion queue and evidence](collection_records/execution/completion-20261212/README.md) · [Machine-readable closeout](collection_records/execution/collection-closeout.json)
 
-- {"id": "acs-coverage-47c856120577", "row": 47, "kind": "limitation", "task": "ACS: preserve the already collected 2015 inputs; no pre-2017 reconstruction is required. The saved inventory does not contain a 2025 edition.", "reason": "ACS: preserve the already collected 2015 inputs; no pre-2017 reconstruction is required. The saved inventory does not contain a 2025 edition."}
-- {"id": "recorded-source-gap-85b503237518", "row": 29, "task": "CMS qies 2025-01-01: CMS catalog label conflicts with the CLIA filename; retain the existing hold.", "reason": "Recorded coverage or access limitation; no repeated broad investigation", "kind": "limitation"}
-- {"id": "recorded-source-gap-fe2a9035cc5f", "row": 50, "task": "FCC: saved approved historical catalog ends June 2021. Later historical Form 477 periods are not represented by this inventory; no Broadband Data Collection substitute is selected.", "reason": "Recorded coverage or access limitation; no repeated broad investigation", "kind": "limitation"}
-
-### Implementation work
-
-- blocked: This unchanged development task was already attempted; no new API call was made. Previous result: The bounded development call limit was reached. Incomplete source edits were saved privately and the pre-attempt source files were restored.
+The census starts after the remaining collection decisions are resolved and published.
 <!-- substancenet-execution:end -->
 
 ## Earlier reports

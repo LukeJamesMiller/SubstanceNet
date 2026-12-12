@@ -1,16 +1,19 @@
 {
-  "updated_utc": "2026-12-12T01:24:29.750180+00:00",
+  "updated_utc": "2026-12-12T16:13:51Z",
   "snapshot": "first-2025-12",
   "collection_closed": false,
   "remaining_rows": [
-    27
+    26,
+    27,
+    29,
+    37,
+    43
   ],
   "counts": {
     "selected": 55,
-    "Complete with limitations": 38,
+    "Complete with limitations": 35,
     "Complete": 15,
-    "Excluded from first version": 1,
-    "In progress": 1
+    "In progress": 5
   },
   "sources": {
     "9": {
@@ -20,6 +23,50 @@
       "originals_remaining": 0,
       "missing_originals": [],
       "detail": "Approved annual and monthly county exports. Source zeros and suppression retained; 2025 provisional. Existing TSV originals are directly usable."
+    },
+    "26": {
+      "row": 26,
+      "state": "In progress",
+      "reason": "The previous blanket exclusion is superseded. Execute the finite CMS/NBER historical monthly-original pass; register obtainable study-period originals and preserve actual access or suitability evidence for every excluded month.",
+      "executed": false,
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
+    "27": {
+      "row": 27,
+      "state": "In progress",
+      "reason": "All 11 recovered originals (nine PDFs and two workbooks) remain to be registered as undated evidence. Retain the verified October 15, 2024 observations; archive capture dates do not establish new observation dates.",
+      "executed": false,
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
+    "29": {
+      "row": 29,
+      "state": "In progress",
+      "reason": "Recover QIES Q1 2025 through official CMS API edition 315bbdac-3888-43d9-9012-a9a2e29ca179 (116,047 records in current metadata). This route resolves the conflicting CLIA catalog filename. Existing POS originals remain registered.",
+      "executed": false,
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
+    "37": {
+      "row": 37,
+      "state": "In progress",
+      "reason": "Add the 2025 national SAIPE income and poverty text file and its layout. Census released this study-period edition on December 10, 2026; the existing snapshot covers 2015–2024.",
+      "executed": false,
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
+    "38": {
+      "row": 38,
+      "state": "Complete",
+      "reason": "All 20 inventoried county and island archives are registered. Latest verified data year is 2023. The current Census page gives no planned 2024 release date.",
+      "executed": true,
+      "execution_kind": "publisher_metadata_review_of_existing_registered_collection",
+      "evidence": "collection_records/execution/completion-20261212/COLLECTION_GAP_FINDINGS.json",
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
+    "43": {
+      "row": 43,
+      "state": "In progress",
+      "reason": "Collect the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 native CHAS county ZIPs. Preserve existing editions, pooled periods, margins and native identifiers.",
+      "executed": false,
+      "updated_utc": "2026-12-12T16:13:51Z"
     },
     "46": {
       "state": "Complete with limitations",
@@ -31,6 +78,33 @@
       "incident_archives_remaining": 0,
       "detail": "All selected national arrest and incident archives. Drug observations retain agency geography and native quantity units; agencies are not assumed to be counties."
     },
+    "47": {
+      "row": 47,
+      "state": "Complete with limitations",
+      "reason": "21/21 native originals for the 2017–2023 editions are registered; 7/7 native county-reader descriptors are registered. Previously validated 2016 sequence pairs: 6344/6344; 2024 county tables: 1199/1199. Five-year pooled periods and estimates/margins remain separate. The 2021–2025 five-year edition is scheduled for January 2027 and is excluded from this first collection as unreleased. Unpublished 2015 staging is not unfinished study-period work.",
+      "executed": true,
+      "execution_kind": "publisher_metadata_review_of_existing_registered_collection",
+      "evidence": "collection_records/execution/completion-20261212/COLLECTION_GAP_FINDINGS.json",
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
+    "48": {
+      "row": 48,
+      "state": "Complete with limitations",
+      "reason": "Four county editions span 2016–2022; current publisher pages still identify 2022 as latest. National and jurisdiction rankings remain distinct. Two 2022 margin entries retain an unresolved source marker.",
+      "executed": true,
+      "execution_kind": "publisher_metadata_review_of_existing_registered_collection",
+      "evidence": "collection_records/execution/completion-20261212/COLLECTION_GAP_FINDINGS.json",
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
+    "50": {
+      "row": 50,
+      "state": "Complete with limitations",
+      "reason": "All approved historical FCC editions in the saved inventory are registered. The reviewed public Socrata catalog ends in June 2021; no accessible later Form 477 original was established in this finite review. Later observations did exist. BDC uses different coverage units and is not a silent replacement.",
+      "executed": true,
+      "execution_kind": "publisher_metadata_review_of_existing_registered_collection",
+      "evidence": "collection_records/execution/completion-20261212/COLLECTION_GAP_FINDINGS.json",
+      "updated_utc": "2026-12-12T16:13:51Z"
+    },
     "56": {
       "state": "Complete with limitations",
       "originals_registered": 4764,
@@ -39,35 +113,8 @@
       "county_tables_registered": 48,
       "county_tables_expected": 48,
       "county_tables_remaining": 0,
-      "detail": "All inventoried job types and main/aux originals retained. County prefixes preserve source block geography; overlapping job types are separate. Coverage ends at the latest inventoried year."
-    },
-    "29": {
-      "state": "Complete with limitations",
-      "remaining": 0,
-      "limitations": [
-        "CMS qies 2025-01-01: CMS catalog label conflicts with the CLIA filename; retain the existing hold."
-      ]
-    },
-    "50": {
-      "state": "Complete with limitations",
-      "remaining": 0,
-      "limitations": [
-        "FCC: saved approved historical catalog ends June 2021. Later historical Form 477 periods are not represented by this inventory; no Broadband Data Collection substitute is selected."
-      ]
-    },
-    "47": {
-      "state": "Complete with limitations",
-      "detail": "21/21 native originals for the 2017–2023 editions are registered; 7/7 native county-reader descriptors are registered. Previously validated 2016 sequence pairs: 6344/6344; 2024 county tables: 1199/1199. Five-year pooled periods and estimates/margins remain separate. The saved inventory has no 2025 edition. Unpublished 2015 staging is not unfinished study-period work.",
-      "registered": 21,
-      "expected": 21,
-      "remaining": 0,
-      "reader_editions_registered": 7,
-      "reader_editions_remaining": [],
-      "existing_editions_ready": true,
-      "baseline_2016_sequence_pairs": 6344,
-      "baseline_2024_county_tables": 1199,
-      "inventory_issues": []
+      "detail": "The snapshot already registers 4,764 original archives and 48 annual job-type county-flow tables covering 2017–2024. The former 2017–2020 label was stale. Alaska is absent throughout 2017–2024 and Michigan in 2022–2024; retain these source limitations."
     }
   },
-  "construction": "May proceed with available data under the final collection instruction. Scientific construction choices remain explicit parameters."
+  "construction": "Finish the remaining source resolutions before starting the census."
 }

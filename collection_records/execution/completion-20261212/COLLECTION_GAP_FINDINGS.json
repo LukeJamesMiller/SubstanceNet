@@ -1,0 +1,172 @@
+{
+  "reviewed_utc": "2026-12-12T16:13:51Z",
+  "scope": "Finite review of known collection gaps; no bulk collection was run in this review.",
+  "findings": [
+    {
+      "row": 26,
+      "product": "Historical CMS NPPES monthly originals",
+      "disposition": "execute_finite_original_archive_recovery_before_exclusion",
+      "reason": "The previous exclusion was not supported by an executed acquisition task. The current CMS index contains 2026 originals, outside the study period. NBER advertises historical raw monthly originals, but the tested root and 2025 directory returned HTTP 503 from the review host. The completion pass must attempt actual publisher/archive links from the production host and preserve request evidence before deciding which months to exclude. A local parser, storage, format-discovery or publication failure remains an unresolved execution issue.",
+      "source_urls": [
+        "https://download.cms.gov/nppes/NPI_Files.html",
+        "https://www.nber.org/research/data/national-plan-and-provider-enumeration-system-nppesnpi",
+        "https://data.nber.org/npi/zip/",
+        "https://data.nber.org/npi/zip/2025/"
+      ],
+      "review_host_observations": {
+        "cms_index_http_status": 200,
+        "nber_root_http_status": 503,
+        "nber_2025_http_status": 503
+      },
+      "implementation": "adapters/nppes_collection_finish.py"
+    },
+    {
+      "row": 27,
+      "product": "HRSA recovered shortage-area evidence",
+      "disposition": "register_existing_recovered_originals_and_preserve_date_limit",
+      "reason": "All 11 recovered originals (nine PDFs and two workbooks) are present in the repository recovery area but not yet registered in the snapshot. Integrate these as undated evidence. The usable dated observations remain October 15, 2024; archive capture dates do not establish additional observation dates.",
+      "repository_evidence": "collection_records/hrsa-shortage-areas/archive-recovery/",
+      "implementation": "adapters/hrsa_collection_finish.py"
+    },
+    {
+      "row": 29,
+      "product": "CMS QIES Q1 2025",
+      "disposition": "collect_from_verified_alternate_official_route",
+      "reason": "The catalog CSV filename conflict does not affect the versioned QIES API. The exact Q1 2025 UUID returns hospital/non-hospital records and a valid count.",
+      "dataset_uuid": "315bbdac-3888-43d9-9012-a9a2e29ca179",
+      "source_urls": [
+        "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system/api-docs",
+        "https://data.cms.gov/data-api/v1/dataset/315bbdac-3888-43d9-9012-a9a2e29ca179/data?size=1",
+        "https://data.cms.gov/data-api/v1/dataset/315bbdac-3888-43d9-9012-a9a2e29ca179/data-viewer/stats"
+      ],
+      "observed_http_status": 200,
+      "observed_total_rows": 116047,
+      "implementation": "adapters/cms_qies_collection_finish.py"
+    },
+    {
+      "row": 37,
+      "product": "SAIPE 2025 national income and poverty estimates",
+      "disposition": "collect_newly_released_study_period_original",
+      "reason": "Census released 2025 SAIPE on December 10, 2026. Its live page links the national archive directory and 2025 layout; the older row 37 inventory ends in 2024.",
+      "source_urls": [
+        "https://www.census.gov/newsroom/press-releases/2026/2025-saipe-states-counties-school-districts.html",
+        "https://www.census.gov/data/datasets/2025/demo/saipe/2025-state-and-county.html",
+        "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/",
+        "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt"
+      ],
+      "observed_page_http_status": 200,
+      "implementation": "adapters/native_collection_finish.py"
+    },
+    {
+      "row": 38,
+      "product": "Census County Business Patterns",
+      "disposition": "retain_existing_coverage",
+      "reason": "The current official data page says no planned release date for 2024. The current verified series ends in 2023; no missing accessible 2024 product was established.",
+      "source_urls": [
+        "https://www.census.gov/programs-surveys/cbp/data.html"
+      ]
+    },
+    {
+      "row": 43,
+      "product": "HUD CHAS missing county editions",
+      "disposition": "collect_verified_official_originals",
+      "reason": "The current publisher selector explicitly lists the editions and all four direct native county ZIP HEAD requests return HTTP 200. Earlier access failures are no longer sufficient grounds for exclusion.",
+      "source_page": "https://www.huduser.gov/portal/datasets/cp.html",
+      "originals": [
+        {
+          "url": "https://www.huduser.gov/portal/datasets/cp/2015thru2019-050-csv.zip",
+          "head_http_status": 200,
+          "content_length": 16022868
+        },
+        {
+          "url": "https://www.huduser.gov/portal/datasets/cp/2017thru2021-050-csv.zip",
+          "head_http_status": 200,
+          "content_length": 18557768
+        },
+        {
+          "url": "https://www.huduser.gov/portal/datasets/cp/2018thru2022-050-csv.zip",
+          "head_http_status": 200,
+          "content_length": 17640663
+        },
+        {
+          "url": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+          "head_http_status": 200,
+          "content_length": 18054059
+        }
+      ],
+      "qualification": "HEAD and selector discovery do not themselves count as downloaded or validated payloads.",
+      "native_format_check": {
+        "edition": "2019thru2023",
+        "http_status": 206,
+        "bytes_requested": 139264,
+        "tables": 24,
+        "directory": "050/",
+        "first_fields": [
+          "source",
+          "sumlevel",
+          "geoid",
+          "name",
+          "st",
+          "cnty"
+        ],
+        "first_source_value": "2019thru2023",
+        "first_sumlevel": "050",
+        "dictionary": "CHAS data dictionary 19-23.xlsx",
+        "qualification": "Small byte ranges establish native schema; full payload acquisition and ordinary checks remain required."
+      }
+    },
+    {
+      "row": 47,
+      "product": "2021–2025 ACS five-year estimates",
+      "disposition": "exclude_unreleased_edition_from_first_collection",
+      "reason": "Census reports that release of 2021–2025 five-year estimates is planned for January 2027. A 2025 edition is not currently an accessible collection target.",
+      "source_urls": [
+        "https://www.census.gov/newsroom/press-releases/2026/statement-on-2021-2025-acs-5-year.html"
+      ]
+    },
+    {
+      "row": 48,
+      "product": "CDC/ATSDR SVI",
+      "disposition": "retain_existing_coverage",
+      "reason": "The current official download and county map pages still list 2022 as the latest edition. No missing later county edition was established.",
+      "source_urls": [
+        "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html",
+        "https://svi.cdc.gov/prepared-county-maps.html"
+      ]
+    },
+    {
+      "row": 50,
+      "product": "Later historical Form 477 fixed broadband deployment",
+      "disposition": "complete_with_documented_coverage_limit",
+      "reason": "A fresh FCC-domain Socrata catalog search returned 17 related resources; the latest nationwide deployment edition is June 2021 (jdr4-3q4p). The FCC legacy download page returned HTTP 403 from the review host. FCC reports demonstrate that December 2021 Form 477 observations existed, but this bounded pass did not establish an accessible original data file. Do not claim the data never existed. Current BDC products use different coverage units and cannot silently fill a Form 477 gap.",
+      "source_urls": [
+        "https://api.us.socrata.com/api/catalog/v1?domains=opendata.fcc.gov&search_context=opendata.fcc.gov&q=Fixed%20Broadband%20Deployment&limit=100",
+        "https://www.fcc.gov/general/broadband-deployment-data-fcc-form-477",
+        "https://docs.fcc.gov/public/attachments/FCC-22-103A1_Rcd.pdf",
+        "https://help.bdc.fcc.gov/hc/en-us/articles/7682769466395-Broadband-Data-Collection-BDC-FAQs"
+      ],
+      "catalog_http_status": 200,
+      "catalog_results": 17,
+      "latest_nationwide_deployment_dataset": "jdr4-3q4p",
+      "latest_verified_observation_date": "2021-06-30",
+      "legacy_download_page_http_status": 403,
+      "limitation": "This is a first-version availability disposition based on the tested public routes, not proof of universal inaccessibility."
+    },
+    {
+      "row": 56,
+      "product": "LEHD LODES study-period years",
+      "disposition": "reuse_complete_registered_coverage_and_correct_status",
+      "reason": "The snapshot already registers 4,764 original archives and all 48 annual job-type county-flow tables for 2017–2024. Reuse these data. The progress description ending in 2020 is stale. Alaska is absent throughout 2017–2024; Michigan is absent in 2022–2024. These remain source limitations.",
+      "source_urls": [
+        "https://www.census.gov/programs-surveys/ces/news-and-updates/updates/11052026.html",
+        "https://lehd.ces.census.gov/data/lodes/LODES8/",
+        "https://lehd.ces.census.gov/data/lodes/LODES8/al/od/"
+      ],
+      "observed_metadata_http_status": 200,
+      "latest_official_year": 2024,
+      "implementation_owner": "adapters/lehd_collection_finish.py",
+      "registered_originals": 4764,
+      "registered_county_tables": 48
+    }
+  ]
+}
