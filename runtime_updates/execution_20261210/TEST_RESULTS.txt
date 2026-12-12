@@ -1,5 +1,7 @@
-Execution-12 focused verification
+Execution-13 focused verification
 Python source syntax passed.
-CMS offline pagination/resume smoke: passed (three records, two pages).
-Collection registration/closure fixture: 1 test, passed.
-No full suite or production collection was run.
+CMS real shared-publisher/snapshot integration with saved pages and existing draft asset: passed; zero CMS requests or uploads.
+CHAS pinned delivery/resume using actual 2015-2019 bytes and mocked missing-part transfer: passed; zero HUD requests; cached first part and complete ZIP reused.
+Four actual CHAS publisher originals collected and profiled: 70,275,358 bytes, 96 native tables.
+All eight published Git blobs match the exact delivery-part bytes.
+No full test suite, model calls, throughput benchmark or completed-source redownload audit.

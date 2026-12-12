@@ -1,6 +1,7 @@
-Execution-12 publication
-Archive SHA-256: 69d4c050199e2163729d7964e01de9a412e5e2be0141b9a1fa846f01f17f2f2c
+Execution-13 publication
+Archive SHA-256: a09b92ee6768956859377466bea32428264e30ec5609289ef6e4a57c8fd6b960
 Embedded installers and standalone archive contain identical bytes.
-All managed file checksums and embedded installer paths verified.
-Verification: Python syntax, one offline CMS pagination/resume check, one offline registration/closure fixture, package verification.
-No full test suite, model calls, production collection or live bulk requests.
+All managed checksums, source syntax and embedded paths verified.
+Focused CMS publication/resume and CHAS pinned delivery/resume checks passed.
+Four actual CHAS originals collected and profiled; all eight published byte parts verified.
+No full test suite, model calls or completed-source redownload audit.

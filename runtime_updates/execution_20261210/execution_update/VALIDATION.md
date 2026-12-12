@@ -1,12 +1,11 @@
-# Execution-12 verification
+# Execution-13 verification
 
-Verification was restricted to the concrete collection and reporting changes.
+Verification was limited to the two observed production failures and their resume paths.
 
-- Python source syntax compilation.
-- One offline CMS QIES pagination/resume check using three records and two pages.
-- One offline registration/closure fixture in `tests/test_collection_completion.py`. It uses actual `source_pipeline.integrate` and mocked Git. It checks that missing exclusion evidence is rejected, registered request evidence can support exclusion, independent local failures remain failed, and closure requires supported source decisions.
-- Installer manifest checksums and embedded archive verification.
+- Python source syntax and installer manifest/archive integrity.
+- One offline CMS integration check through the real shared Release publisher validation and snapshot integration. Reused saved pages, an existing ZIP and an already uploaded draft asset; no CMS request or new upload.
+- One offline CHAS verified-delivery/resume check, including saved empty-202 receipts, pinned byte parts, exact hashes, source/delivery provenance and successful-file reuse.
+- Ordinary collection checks on the four actual HUD ZIPs: 24 native tables per edition, county identifiers, unique rows, source periods and native tokens. The 2015–2019 prefix variation and the 2018–2022 missing dictionary are retained as publisher facts.
+- All eight uploaded delivery-part Git blob IDs match the local byte contents.
 
-Source research used primary publisher metadata and small format checks: the CMS quarter UUID and count, HEAD responses for four CHAS ZIPs, 139 KB of byte ranges from the latest CHAS archive, and the SAIPE 2025 layout. These checks do not claim production acquisition.
-
-No full test suite, production collection, original redownload for an audit, model API call, or throughput benchmark was run. The earlier execution-11 FCC checks were not repeated.
+The CHAS acquisitions collected 70,275,358 original bytes. Existing source originals were not downloaded again for an audit. No full suite, model API call or throughput benchmark ran. Earlier execution-12 checks were not repeated.

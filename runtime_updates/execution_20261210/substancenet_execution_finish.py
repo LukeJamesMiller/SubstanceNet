@@ -21,6 +21,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from types import SimpleNamespace
 import uuid
 
@@ -245,12 +246,18 @@ class CollectionCompletion:
         except Exception as error:
             interrupted = isinstance(error, InterruptedError) or self.cancelled()
             detail = redact(f"{type(error).__name__}: {error}")
+            frames = traceback.extract_tb(error.__traceback__)
+            if frames:
+                location = frames[-1]
+                detail += f" at {Path(location.filename).name}:{location.lineno} ({location.name})"
             with self.record_lock:
                 self.records[key] = {"row": row, "state": "In progress" if interrupted else "Blocked", "reason": detail,
                     "executed": True, "updated_utc": utc_now(), "failure_kind": "interrupted" if interrupted else "execution_or_publication",
                     "private_receipts": str(arguments.workspace)}
-                self.tasks[row].update(state="interrupted" if interrupted else "failed", message=detail)
-            self.logger("collection_failed", task_id=f"row-{row:02d}", message=detail + "; independent sources continue")
+                self.tasks[row].update(state="interrupted" if interrupted else "failed", message=detail,
+                                       log_file=str(self.logger.path))
+            self.logger("collection_failed", task_id=f"row-{row:02d}", message=detail + "; independent sources continue",
+                        traceback=redact(traceback.format_exc()))
         try:
             self.public_report()
         except Exception as error:

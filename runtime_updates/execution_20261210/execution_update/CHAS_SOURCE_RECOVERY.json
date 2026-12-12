@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "commit": "38da26d8295543ace745308c549858cc6be1a5f7",
+  "source_row": 43,
+  "originals": {
+    "2015thru2019-050-csv.zip": {
+      "file_bytes": 16022868,
+      "sha256": "948c53995d36007b5df734beb169ae4e4c3f13b82bba6de132b4b11bede0feec",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2015thru2019-050-csv.zip",
+      "source_receipt": {
+        "acquisition_evidence_basis": "Contemporaneous parent-agent observation: normal official HUD GET returned HTTP200; complete body matched Content-Length before saving the unchanged ZIP. The script then failed during native-profile interpretation, before writing its retrieval receipt. Exact original headers and timestamps were not retained.",
+        "approximate_completed_utc": "2026-12-12T16:36:36.942303+00:00",
+        "complete": true,
+        "completed_utc": null,
+        "completion_timestamp_basis": "Original ZIP file modification time, used only as approximate retrieval completion; exact request start and completion timestamps were not retained",
+        "content_length_matched": true,
+        "coverage_end": "2019-12-31",
+        "coverage_start": "2015-01-01",
+        "credit": "U.S. Department of Housing and Urban Development; U.S. Census Bureau ACS custom tabulations",
+        "dictionary_members": [
+          "050/CHAS data dictionary 15-19.xlsx"
+        ],
+        "dictionary_status": "bundled",
+        "edition": "2015thru2019",
+        "file_bytes": 16022868,
+        "file_name": "2015thru2019-050-csv.zip",
+        "final_url": null,
+        "http_status": 200,
+        "method": "GET",
+        "native_geoid_prefixes_by_table": {
+          "050/Table1.csv": {
+            "05000US": 3220
+          },
+          "050/Table10.csv": {
+            "05000US": 3220
+          },
+          "050/Table11.csv": {
+            "05000US": 3220
+          },
+          "050/Table12.csv": {
+            "05000US": 3220
+          },
+          "050/Table13.csv": {
+            "05000US": 3220
+          },
+          "050/Table14A.csv": {
+            "05000US": 3220
+          },
+          "050/Table14B.csv": {
+            "05000US": 3220
+          },
+          "050/Table15A.csv": {
+            "05000US": 3220
+          },
+          "050/Table15B.csv": {
+            "05000US": 3220
+          },
+          "050/Table15C.csv": {
+            "05000US": 3220
+          },
+          "050/Table16.csv": {
+            "05000US": 3220
+          },
+          "050/Table17A.csv": {
+            "05000US": 3220
+          },
+          "050/Table17B.csv": {
+            "05000US": 3220
+          },
+          "050/Table18A.csv": {
+            "05000US": 3220
+          },
+          "050/Table18B.csv": {
+            "05000US": 3220
+          },
+          "050/Table18C.csv": {
+            "05000US": 3220
+          },
+          "050/Table2.csv": {
+            "05000US": 3220
+          },
+          "050/Table3.csv": {
+            "05000US": 3220
+          },
+          "050/Table4.csv": {
+            "05000US": 3220
+          },
+          "050/Table5.csv": {
+            "05000US": 3220
+          },
+          "050/Table6.csv": {
+            "05000US": 3220
+          },
+          "050/Table7.csv": {
+            "05000US": 3220
+          },
+          "050/Table8.csv": {
+            "05000US": 3220
+          },
+          "050/Table9.csv": {
+            "05000US": 3220
+          }
+        },
+        "native_tables": 24,
+        "records_by_table": {
+          "050/Table1.csv": 3220,
+          "050/Table10.csv": 3220,
+          "050/Table11.csv": 3220,
+          "050/Table12.csv": 3220,
+          "050/Table13.csv": 3220,
+          "050/Table14A.csv": 3220,
+          "050/Table14B.csv": 3220,
+          "050/Table15A.csv": 3220,
+          "050/Table15B.csv": 3220,
+          "050/Table15C.csv": 3220,
+          "050/Table16.csv": 3220,
+          "050/Table17A.csv": 3220,
+          "050/Table17B.csv": 3220,
+          "050/Table18A.csv": 3220,
+          "050/Table18B.csv": 3220,
+          "050/Table18C.csv": 3220,
+          "050/Table2.csv": 3220,
+          "050/Table3.csv": 3220,
+          "050/Table4.csv": 3220,
+          "050/Table5.csv": 3220,
+          "050/Table6.csv": 3220,
+          "050/Table7.csv": 3220,
+          "050/Table8.csv": 3220,
+          "050/Table9.csv": 3220
+        },
+        "response_headers": null,
+        "retrieval_route": "Direct normal public publisher GET from the collection repair workspace; saved original reused without redownload",
+        "retrieved_utc": null,
+        "reuse_basis": "Same official HUD public CHAS county product already approved in row43",
+        "sha256": "948c53995d36007b5df734beb169ae4e4c3f13b82bba6de132b4b11bede0feec",
+        "source_address": "https://www.huduser.gov/portal/datasets/cp/2015thru2019-050-csv.zip",
+        "source_bytes_unchanged": true,
+        "source_name": "HUD CHAS county custom tabulations",
+        "source_packaging_limitations": [],
+        "source_row": 43,
+        "status": "complete",
+        "validation": "CSV schemas, rectangularity, source period, county identifiers, uniqueness and record counts; source ZIP CRC during one read",
+        "version": 1
+      },
+      "parts": [
+        {
+          "name": "2015thru2019-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "e998c1f00ae5caad78b661cbad4f6403199b0ccf8ce75e5f56276e1b431eb141",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2015thru2019-050-csv.zip.part-001"
+        },
+        {
+          "name": "2015thru2019-050-csv.zip.part-002",
+          "file_bytes": 6022869,
+          "sha256": "fd130ae31ab0f3525495aa703a0d7ae0676e5f00d09c66326de6f16f4853d91c",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2015thru2019-050-csv.zip.part-002"
+        }
+      ]
+    },
+    "2017thru2021-050-csv.zip": {
+      "file_bytes": 18557768,
+      "sha256": "8d76235300f64920f2c5f2438bce2ff2a55af72be1970907461ce3f57169a0a3",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2017thru2021-050-csv.zip",
+      "source_receipt": {
+        "version": 1,
+        "source_row": 43,
+        "source_name": "HUD CHAS county custom tabulations",
+        "edition": "2017thru2021",
+        "file_name": "2017thru2021-050-csv.zip",
+        "source_address": "https://www.huduser.gov/portal/datasets/cp/2017thru2021-050-csv.zip",
+        "final_url": "https://www.huduser.gov/portal/datasets/cp/2017thru2021-050-csv.zip",
+        "http_status": 200,
+        "retrieved_utc": "2026-12-12T16:36:29.825109+00:00",
+        "completed_utc": "2026-12-12T16:36:39.552975+00:00",
+        "file_bytes": 18557768,
+        "sha256": "8d76235300f64920f2c5f2438bce2ff2a55af72be1970907461ce3f57169a0a3",
+        "response_headers": {
+          "Content-Type": "application/x-zip-compressed",
+          "Content-Length": "18557768",
+          "Content-Encoding": null,
+          "ETag": "\"fe565082425db1:0\"",
+          "Last-Modified": "Thu, 12 Sep 2024 18:35:14 GMT"
+        },
+        "retrieval_route": "Direct normal public publisher GET from the collection repair workspace",
+        "validation": "CSV schemas, rectangularity, source period, county identifiers, uniqueness and record counts; source ZIP CRC during one read",
+        "native_tables": 24,
+        "records_by_table": {
+          "050/Table1.csv": 3221,
+          "050/Table10.csv": 3221,
+          "050/Table11.csv": 3221,
+          "050/Table12.csv": 3221,
+          "050/Table13.csv": 3221,
+          "050/Table14A.csv": 3221,
+          "050/Table14B.csv": 3221,
+          "050/Table15A.csv": 3221,
+          "050/Table15B.csv": 3221,
+          "050/Table15C.csv": 3221,
+          "050/Table16.csv": 3221,
+          "050/Table17A.csv": 3221,
+          "050/Table17B.csv": 3221,
+          "050/Table18A.csv": 3221,
+          "050/Table18B.csv": 3221,
+          "050/Table18C.csv": 3221,
+          "050/Table2.csv": 3221,
+          "050/Table3.csv": 3221,
+          "050/Table4.csv": 3221,
+          "050/Table5.csv": 3221,
+          "050/Table6.csv": 3221,
+          "050/Table7.csv": 3221,
+          "050/Table8.csv": 3221,
+          "050/Table9.csv": 3221
+        },
+        "dictionary_members": [
+          "CHAS data dictionary 17-21.xlsx"
+        ],
+        "coverage_start": "2017-01-01",
+        "coverage_end": "2021-12-31",
+        "reuse_basis": "Same official HUD public CHAS county product already approved in row43",
+        "credit": "U.S. Department of Housing and Urban Development; U.S. Census Bureau ACS custom tabulations"
+      },
+      "parts": [
+        {
+          "name": "2017thru2021-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "5925e80ae6d0184dc1112808895baf7bc6aa4d94432f2fb10bd32bcd53980456",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2017thru2021-050-csv.zip.part-001"
+        },
+        {
+          "name": "2017thru2021-050-csv.zip.part-002",
+          "file_bytes": 8557769,
+          "sha256": "a143d8230e7b79c54ce6b74c6c1452367fcff5339c173f8a591fd9ddd82bdfbe",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2017thru2021-050-csv.zip.part-002"
+        }
+      ]
+    },
+    "2018thru2022-050-csv.zip": {
+      "file_bytes": 17640663,
+      "sha256": "9e8fd7f7613083bf0350f7e637715367f98fd62d5068c465e730abf296dca439",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2018thru2022-050-csv.zip",
+      "source_receipt": {
+        "acquisition_evidence_basis": "Contemporaneous parent-agent observation: normal official HUD GET returned HTTP200; complete body matched Content-Length before saving the unchanged ZIP. The script then failed during native-profile interpretation, before writing its retrieval receipt. Exact original headers and timestamps were not retained.",
+        "approximate_completed_utc": "2026-12-12T16:36:42.502440+00:00",
+        "complete": true,
+        "completed_utc": null,
+        "completion_timestamp_basis": "Original ZIP file modification time, used only as approximate retrieval completion; exact request start and completion timestamps were not retained",
+        "content_length_matched": true,
+        "coverage_end": "2022-12-31",
+        "coverage_start": "2018-01-01",
+        "credit": "U.S. Department of Housing and Urban Development; U.S. Census Bureau ACS custom tabulations",
+        "dictionary_members": [],
+        "dictionary_status": "not bundled in the publisher's 2018–2022 county ZIP",
+        "edition": "2018thru2022",
+        "file_bytes": 17640663,
+        "file_name": "2018thru2022-050-csv.zip",
+        "final_url": null,
+        "http_status": 200,
+        "method": "GET",
+        "native_geoid_prefixes_by_table": {
+          "050/Table1.csv": {
+            "0500000US": 3222
+          },
+          "050/Table10.csv": {
+            "0500000US": 3222
+          },
+          "050/Table11.csv": {
+            "0500000US": 3222
+          },
+          "050/Table12.csv": {
+            "0500000US": 3222
+          },
+          "050/Table13.csv": {
+            "0500000US": 3222
+          },
+          "050/Table14A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table14B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table15A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table15B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table15C.csv": {
+            "0500000US": 3222
+          },
+          "050/Table16.csv": {
+            "0500000US": 3222
+          },
+          "050/Table17A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table17B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table18A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table18B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table18C.csv": {
+            "0500000US": 3222
+          },
+          "050/Table2.csv": {
+            "0500000US": 3222
+          },
+          "050/Table3.csv": {
+            "0500000US": 3222
+          },
+          "050/Table4.csv": {
+            "0500000US": 3222
+          },
+          "050/Table5.csv": {
+            "0500000US": 3222
+          },
+          "050/Table6.csv": {
+            "0500000US": 3222
+          },
+          "050/Table7.csv": {
+            "0500000US": 3222
+          },
+          "050/Table8.csv": {
+            "0500000US": 3222
+          },
+          "050/Table9.csv": {
+            "0500000US": 3222
+          }
+        },
+        "native_tables": 24,
+        "records_by_table": {
+          "050/Table1.csv": 3222,
+          "050/Table10.csv": 3222,
+          "050/Table11.csv": 3222,
+          "050/Table12.csv": 3222,
+          "050/Table13.csv": 3222,
+          "050/Table14A.csv": 3222,
+          "050/Table14B.csv": 3222,
+          "050/Table15A.csv": 3222,
+          "050/Table15B.csv": 3222,
+          "050/Table15C.csv": 3222,
+          "050/Table16.csv": 3222,
+          "050/Table17A.csv": 3222,
+          "050/Table17B.csv": 3222,
+          "050/Table18A.csv": 3222,
+          "050/Table18B.csv": 3222,
+          "050/Table18C.csv": 3222,
+          "050/Table2.csv": 3222,
+          "050/Table3.csv": 3222,
+          "050/Table4.csv": 3222,
+          "050/Table5.csv": 3222,
+          "050/Table6.csv": 3222,
+          "050/Table7.csv": 3222,
+          "050/Table8.csv": 3222,
+          "050/Table9.csv": 3222
+        },
+        "response_headers": null,
+        "retrieval_route": "Direct normal public publisher GET from the collection repair workspace; saved original reused without redownload",
+        "retrieved_utc": null,
+        "reuse_basis": "Same official HUD public CHAS county product already approved in row43",
+        "sha256": "9e8fd7f7613083bf0350f7e637715367f98fd62d5068c465e730abf296dca439",
+        "source_address": "https://www.huduser.gov/portal/datasets/cp/2018thru2022-050-csv.zip",
+        "source_bytes_unchanged": true,
+        "source_name": "HUD CHAS county custom tabulations",
+        "source_packaging_limitations": [
+          "The 2018–2022 original county ZIP has no bundled dictionary; native column names and values are retained without inferred measure labels."
+        ],
+        "source_row": 43,
+        "status": "complete",
+        "validation": "CSV schemas, rectangularity, source period, county identifiers, uniqueness and record counts; source ZIP CRC during one read",
+        "version": 1
+      },
+      "parts": [
+        {
+          "name": "2018thru2022-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "8995be113e937ae61dc9ea6490885ce5694ad9565d06b8ee52925adb3b6d001f",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2018thru2022-050-csv.zip.part-001"
+        },
+        {
+          "name": "2018thru2022-050-csv.zip.part-002",
+          "file_bytes": 7640664,
+          "sha256": "7e1907d5788e2363fd31b2e29efbb7f526dec4f7d8f0cbcac18ecb8d78760fb1",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2018thru2022-050-csv.zip.part-002"
+        }
+      ]
+    },
+    "2019thru2023-050-csv.zip": {
+      "file_bytes": 18054059,
+      "sha256": "7abafbf8b5b8fbb867a142ef458195b8ccfccbdbe3ee76e012acd0ebe947d786",
+      "source_address": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+      "source_receipt": {
+        "complete": true,
+        "completed_utc": "2026-12-12T16:40:09.216777+00:00",
+        "content_length_matched": true,
+        "coverage_end": "2023-12-31",
+        "coverage_start": "2019-01-01",
+        "credit": "U.S. Department of Housing and Urban Development; U.S. Census Bureau ACS custom tabulations",
+        "dictionary_members": [
+          "CHAS data dictionary 19-23.xlsx"
+        ],
+        "dictionary_status": "bundled",
+        "edition": "2019thru2023",
+        "file_bytes": 18054059,
+        "file_name": "2019thru2023-050-csv.zip",
+        "final_url": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+        "http_status": 200,
+        "method": "GET",
+        "native_geoid_prefixes_by_table": {
+          "050/Table1.csv": {
+            "0500000US": 3222
+          },
+          "050/Table10.csv": {
+            "0500000US": 3222
+          },
+          "050/Table11.csv": {
+            "0500000US": 3222
+          },
+          "050/Table12.csv": {
+            "0500000US": 3222
+          },
+          "050/Table13.csv": {
+            "0500000US": 3222
+          },
+          "050/Table14A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table14B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table15A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table15B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table15C.csv": {
+            "0500000US": 3222
+          },
+          "050/Table16.csv": {
+            "0500000US": 3222
+          },
+          "050/Table17A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table17B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table18A.csv": {
+            "0500000US": 3222
+          },
+          "050/Table18B.csv": {
+            "0500000US": 3222
+          },
+          "050/Table18C.csv": {
+            "0500000US": 3222
+          },
+          "050/Table2.csv": {
+            "0500000US": 3222
+          },
+          "050/Table3.csv": {
+            "0500000US": 3222
+          },
+          "050/Table4.csv": {
+            "0500000US": 3222
+          },
+          "050/Table5.csv": {
+            "0500000US": 3222
+          },
+          "050/Table6.csv": {
+            "0500000US": 3222
+          },
+          "050/Table7.csv": {
+            "0500000US": 3222
+          },
+          "050/Table8.csv": {
+            "0500000US": 3222
+          },
+          "050/Table9.csv": {
+            "0500000US": 3222
+          }
+        },
+        "native_tables": 24,
+        "records_by_table": {
+          "050/Table1.csv": 3222,
+          "050/Table10.csv": 3222,
+          "050/Table11.csv": 3222,
+          "050/Table12.csv": 3222,
+          "050/Table13.csv": 3222,
+          "050/Table14A.csv": 3222,
+          "050/Table14B.csv": 3222,
+          "050/Table15A.csv": 3222,
+          "050/Table15B.csv": 3222,
+          "050/Table15C.csv": 3222,
+          "050/Table16.csv": 3222,
+          "050/Table17A.csv": 3222,
+          "050/Table17B.csv": 3222,
+          "050/Table18A.csv": 3222,
+          "050/Table18B.csv": 3222,
+          "050/Table18C.csv": 3222,
+          "050/Table2.csv": 3222,
+          "050/Table3.csv": 3222,
+          "050/Table4.csv": 3222,
+          "050/Table5.csv": 3222,
+          "050/Table6.csv": 3222,
+          "050/Table7.csv": 3222,
+          "050/Table8.csv": 3222,
+          "050/Table9.csv": 3222
+        },
+        "response_headers": {
+          "Content-Encoding": null,
+          "Content-Length": "18054059",
+          "Content-Type": "application/x-zip-compressed",
+          "ETag": "\"492839bf955dd1:0\"",
+          "Last-Modified": "Mon, 05 Oct 2026 20:40:24 GMT"
+        },
+        "retrieval_route": "Direct normal public publisher GET from the collection repair workspace",
+        "retrieved_utc": "2026-12-12T16:40:03.410507+00:00",
+        "reuse_basis": "Same official HUD public CHAS county product already approved in row43",
+        "sha256": "7abafbf8b5b8fbb867a142ef458195b8ccfccbdbe3ee76e012acd0ebe947d786",
+        "source_address": "https://www.huduser.gov/portal/datasets/cp/2019thru2023-050-csv.zip",
+        "source_bytes_unchanged": true,
+        "source_name": "HUD CHAS county custom tabulations",
+        "source_packaging_limitations": [],
+        "source_row": 43,
+        "status": "complete",
+        "validation": "CSV schemas, rectangularity, source period, county identifiers, uniqueness and record counts; source ZIP CRC during one read",
+        "version": 1
+      },
+      "parts": [
+        {
+          "name": "2019thru2023-050-csv.zip.part-001",
+          "file_bytes": 9999999,
+          "sha256": "3fe607b91bf0b5ae729ac303c6ba715718f21858e620562aa5ae41d27c1bfe93",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-001"
+        },
+        {
+          "name": "2019thru2023-050-csv.zip.part-002",
+          "file_bytes": 8054060,
+          "sha256": "b6f821285e4e18831d2713b9e60b1ff189f711fb749955d89ae8dbfbb49d169f",
+          "url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/38da26d8295543ace745308c549858cc6be1a5f7/collection_records/hud-chas/recovery-20261212/2019thru2023-050-csv.zip.part-002"
+        }
+      ]
+    }
+  }
+}
+

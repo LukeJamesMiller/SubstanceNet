@@ -14,7 +14,7 @@
     },
     "adapters/cms_qies_collection_finish.py": {
       "mode": 384,
-      "sha256": "bf01591fc27151d40abf635083b4e5f5a5b025e171eac355080ddcb8dbaaea0a"
+      "sha256": "f12cd567cce9ceffcce5e736d3e57eff49760644e2d7d4d631876fc55a02a00a"
     },
     "adapters/fcc_batch_download.py": {
       "mode": 384,
@@ -42,7 +42,7 @@
     },
     "adapters/native_collection_finish.py": {
       "mode": 384,
-      "sha256": "2a76eaa92747575f457da937c8fdddd6d83b001d58dd14f6d3d891c2c68e3d24"
+      "sha256": "7d0d104440d1a2961e610b9535fe700422528f69562996d6d893a53d471b7bfc"
     },
     "adapters/nppes_collection_finish.py": {
       "mode": 384,
@@ -64,6 +64,10 @@
       "mode": 384,
       "sha256": "dee9029e7052fb6bef1d37d867e74826f0cdf13235019f302abd848e2cd80422"
     },
+    "execution_update/CHAS_SOURCE_RECOVERY.json": {
+      "mode": 384,
+      "sha256": "31ee53521eeef187a305bb8e21cabeb129207b8520b99fdf7ea3fa6e568911f4"
+    },
     "execution_update/COLLECTION_GAP_FINDINGS.json": {
       "mode": 384,
       "sha256": "9b08d35715929cab6983907fadba5a6495a975a8fa80239aebe664c34afdc464"
@@ -78,11 +82,11 @@
     },
     "execution_update/README.md": {
       "mode": 384,
-      "sha256": "da8d8ce0ab07c880deb8ea91aac2724a646b93b94a1ca8dba43d5cd844f8c2c9"
+      "sha256": "0d33ca056fdbe636fa030247bd0ebf6c35cca4aee03e827f6947bd76f9b40ab0"
     },
     "execution_update/VALIDATION.md": {
       "mode": 384,
-      "sha256": "4c0ea929065687009c1a65b153c45582ecb721b62365288326bcca9dc4811aff"
+      "sha256": "2abbf51715e3012b4d2c5d0d25bb17abde62d50e1dd8e7c64f742b14078c6a86"
     },
     "scripts/launch_execution.sh": {
       "mode": 448,
@@ -94,7 +98,7 @@
     },
     "substancenet_execution_finish.py": {
       "mode": 384,
-      "sha256": "263145be05ea47dc07d7917a666b344d84d0176f76844d15d9bc9ea8e94d3eb6"
+      "sha256": "2d59e4fb16c6e59a55bbc7451024ef7d5d79c1e9dcd443377958e3a52a9e50b7"
     },
     "substancenet_execution_progress.py": {
       "mode": 384,
@@ -110,7 +114,7 @@
     },
     "substancenet_execution_state.py": {
       "mode": 384,
-      "sha256": "447fc03a5a910643c2cc80b5b6d8c72a5f59c6ca1d95e3bb0ba970c04464f666"
+      "sha256": "1534a88f612ef1902c1e7b17d4b2b1a3d7dad262f8845af8ad8c7e4275baa9e0"
     },
     "substancenet_recipes.py": {
       "mode": 384,
@@ -133,5 +137,5 @@
       "sha256": "2e857e49308ce1d81bfeb07fe85086c6e0c27254c6703349fd044770a740ab3f"
     }
   },
-  "version": "2026-12-execution-12"
+  "version": "2026-12-execution-13"
 }

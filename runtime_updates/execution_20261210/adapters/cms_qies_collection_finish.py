@@ -281,7 +281,8 @@ def run(args, checkpoint=None, progress=None):
             for label in ("before", "after"):
                 bundle.write(args.workspace / f"statistics-{label}.json", f"statistics-{label}.json")
         temporary.replace(archive)
-    record = dict(file_bytes=archive.stat().st_size, sha256=common.digest(archive), source_address=BASE + "/data")
+    record = dict(file_name=name, file_bytes=archive.stat().st_size, sha256=common.digest(archive),
+                  source_address=BASE + "/data")
     _report(progress, f"CMS Q1 2025: publishing {state['records']:,} records in {len(state['pages'])} saved response pages")
     published = common.publish_originals(args, {name: record}, {name: archive},
         f"{args.snapshot}-cms-qies-2025-01-01-api-pages",

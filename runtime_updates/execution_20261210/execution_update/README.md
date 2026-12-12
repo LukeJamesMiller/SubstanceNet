@@ -1,10 +1,21 @@
 # SubstanceNet collection completion
 
-Version: `2026-12-execution-12`.
+Version: `2026-12-execution-13`.
 
 This update supplies a finite completion pass for the remaining source gaps. It retains the successful FCC collection and all existing source registrations. The census starts after collection has an explicit disposition for every selected source.
 
-## Queue
+## Execution-13 repair
+
+The production execution-12 run finished with four resolved sources and two remaining rows. HRSA recovery evidence, SAIPE 2025 and LEHD reconciliation succeeded. NPPES completed its finite access pass and registered an evidence-backed exclusion for this first version. Those decisions are reused on restart.
+
+- **QIES (row 29):** the Release publication record omitted `file_name`. The repaired adapter reuses the complete saved API pages, ZIP and any already-uploaded asset. It does not reset collection.
+- **CHAS (row 43):** the Droplet received HTTP 202, zero bytes and HTML instead of ZIPs. All four official originals were subsequently collected through normal public HUD GETs from the repair workspace and published in [the pinned recovery commit](https://github.com/LukeJamesMiller/SubstanceNet/commit/38da26d8295543ace745308c549858cc6be1a5f7). A saved or new empty-202 response selects this verified GitHub delivery immediately. Ordered byte parts reconstruct the exact 70,275,358 original bytes; every part and assembled ZIP must match its recorded size and SHA-256.
+- **Native CHAS format:** the 2015–2019 file uses `05000US` county identifiers; later files use `0500000US`. Both source forms are retained. The 2018–2022 ZIP contains all 24 tables but omits the dictionary; that source packaging limitation remains explicit.
+- **Failure reporting:** unexpected exceptions include the failing file, line and function in status. The private execution log retains the traceback. CHAS failure records retain the exact HTTP response and error message.
+
+Install after the current run exits, then use the same collection command. Completed source resolutions are skipped. QIES resumes its publication stage and CHAS registers the recovered originals. No deletion, manual receipt reset or new model call is needed.
+
+## Original completion queue
 
 | Row | Action |
 |---:|---|
@@ -12,7 +23,7 @@ This update supplies a finite completion pass for the remaining source gaps. It 
 | 27 | Register all 11 recovered HRSA originals as undated evidence. Preserve the verified October 15, 2024 observations. Capture dates are not observation dates. |
 | 29 | Recover Q1 2025 QIES through CMS API edition `315bbdac-3888-43d9-9012-a9a2e29ca179`. Its metadata reports 116,047 records. The conflicting CLIA filename is not used. |
 | 37 | Add the 2025 SAIPE national income and poverty file, released December 10, 2026, with its current layout and native reader description. |
-| 43 | Add the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 CHAS county ZIPs. Retain native estimates, margins, identifiers and bundled dictionaries. |
+| 43 | Add the accessible 2015–2019, 2017–2021, 2018–2022 and 2019–2023 CHAS county ZIPs. Retain native estimates, margins, identifiers and available bundled dictionaries. The 2018–2022 dictionary omission is recorded. |
 | 56 | Correct the stale progress description. The snapshot already registers 4,764 originals and all 48 annual county-flow tables for 2017–2024. Reuse them. |
 
 Later FCC Form 477 observations remain a documented coverage limitation: the tested public catalog ends June 2021, and this review did not establish an accessible later original. This does not assert that later observations never existed. The 2025 ACS five-year edition is scheduled for January 2027. Existing accepted source limitations remain explicit.
@@ -21,7 +32,7 @@ Evidence and exact publisher URLs are in [COLLECTION_GAP_FINDINGS.json](COLLECTI
 
 ## Download and install
 
-Run as the existing `substancenet` user after the prior execution has stopped. The reported prior run is complete.
+Run as the existing `substancenet` user after the active collection run has stopped. Installation preserves successful source dispositions and the existing recovery workspace.
 
 ```bash
 curl --fail --location --retry 3 \
@@ -33,7 +44,7 @@ python3 ~/substancenet_collection_finish_update.py \
   --repo ~/SubstanceNet
 ```
 
-The installer reports `2026-12-execution-12`, uses the existing run lock, and backs up replaced runtime files. It retains credentials, spending history, successful task receipts and collection workspaces. Installation makes no publisher requests and does not start collection. The old `substancenet_middle_ground.py` download is also updated to the same package for compatibility.
+The installer reports `2026-12-execution-13`, uses the existing run lock, and backs up replaced runtime files. It retains credentials, spending history, successful task receipts and collection workspaces. Installation makes no publisher requests and does not start collection. The old `substancenet_middle_ground.py` download is also updated to the same package for compatibility.
 
 ## Complete the collection
 
@@ -80,6 +91,6 @@ Exit 0 means the selected collection rows have supported terminal dispositions a
 
 ## Focused verification
 
-Python syntax, one offline CMS pagination/resume check, and one offline registration/closure fixture were checked. The closure fixture uses actual local integration and mocked Git; missing exclusion evidence and independent failures cannot close collection. Publisher metadata and small format ranges verified the newly identified routes. No bulk production collection, large test suite or throughput benchmark ran while building the patch.
+Execution-13 uses Python syntax and package checks, one offline CMS publication/resume integration check, and one offline CHAS delivery/resume check. Actual CHAS collection applied ordinary native schema, county identifier, uniqueness and record-count checks to the four publisher ZIPs; every edition contains 24 tables. These acquisitions are completed collection work, not a throughput benchmark.
 
-The previous FCC batching and timeout-recovery behavior remains available through `substancenet_run.py`.
+No full test suite, model call, completed-source reconstruction or redownload audit ran. The earlier execution-12 offline checks were not repeated. The previous FCC batching and timeout-recovery behavior remains available through `substancenet_run.py`.
