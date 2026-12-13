@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:07:22.092012+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:07:29.335790+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -8,24 +8,24 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | complete | 12 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | failed; repair pending | 461 / 539 tasks; 78 failed |
+| E — Storage estimates | failed; repair pending | 474 / 539 tasks; 65 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-0964ed17622eda1ad4c9402e, measurement:layout-measurement-group-11c975428d2f84e03c0fca37, measurement:layout-measurement-group-1c1ab3146da4606056286f36, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1b3d0868c108f6670f8a23f2, measurement:layout-measurement-group-21d381aef59c2bbfefbc2aa2, measurement:layout-measurement-group-2c49d7fd3a4709dd65d3e429, measurement:layout-meas…
 
-**Current task:** representation measurement: Representation group failed; independent groups may continue
+**Current task:** representation measurement: Representation group completed and committed
 
-**Tasks:** 477/555 complete; 0 active; 78 failed; 0 queued or blocked.
+**Tasks:** 490/555 complete; 0 active; 65 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 459/537 groups complete; 89 sample attempts; 6 successful samples; 78 failed groups; 78 groups pending.
+**Measurements:** 472/537 groups complete; 107 sample attempts; 24 successful samples; 65 failed groups; 65 groups pending.
 
-**Attention:** 84 active issues; 1 unanswered questions. Q-051
+**Attention:** 71 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.83 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.85 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $1.2781; model calls 118. GitHub published; last confirmed 2026-12-13T18:07:21.210597+00:00.
+Run cost $1.2813; model calls 119. GitHub published; last confirmed 2026-12-13T18:07:28.318251+00:00.
 
 ## Workers
 
@@ -35,46 +35,33 @@ Run cost $1.2781; model calls 118. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-0964ed17622eda1ad4c9402e, measurement:layout-measurement-group-11c975428d2f84e03c0fca37, measurement:layout-measurement-group-1c1ab3146da4606056286f36, measurement:layout-meas….
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1b3d0868c108f6670f8a23f2, measurement:layout-measurement-group-21d381aef59c2bbfefbc2aa2, measurement:layout-measurement-group-2c49d7fd3a4709dd65d3e429, measurement:layout-meas….
 
 | Issue | Affected work | Next action |
 |---|---|---|
-| census-0002 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
-| census-0003 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0005 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 119, in <module> _csv.Error: ',' expected after '"' | The agent is diagnosing this job while independent work continues. |
 | census-0006 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
-| census-0007 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0008 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0009 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 122, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 9: invalid continu… | The agent is diagnosing this job while independent work continues. |
-| census-0010 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0011 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0012 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 122, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 33: invalid contin… | The agent is diagnosing this job while independent work continues. |
-| census-0013 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0014 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0015 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0016 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0017 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0018 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
-| census-0019 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0020 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
-| census-0021 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
-| census-0022 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0023 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0024 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 122, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 33: invalid contin… | The agent is diagnosing this job while independent work continues. |
-| census-0025 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0026 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 122, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 33: invalid contin… | The agent is diagnosing this job while independent work continues. |
 | census-0027 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0028 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0029 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0030 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 122, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 33: invalid contin… | The agent is diagnosing this job while independent work continues. |
 | census-0031 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
-| census-0032 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0033 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0034 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 122, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 33: invalid contin… | The agent is diagnosing this job while independent work continues. |
-| census-0035 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
-| census-0036 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0037 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
-| census-0038 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0039 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0040 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0041 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 130, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |

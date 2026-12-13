@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T174700Z-census-936e0976",
+  "created_utc": "2026-12-13T18:07:27.437005+00:00",
+  "packet_id": "repair-e8018b3d6e62a905dd87-attempt-9a8ddcf915",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "evidence_contract": "census-metadata-1",
+  "parent_module_sha256": "05c4c4498c25810ebf7afb40446224ae6fb84f1b8fbf12c12ff043f5c4cbc16e",
+  "module_sha256": "bb6d74390e730fbc4844089cc97ef3289f7763d83da154f5de9aa5f45f690d2d",
+  "seed_module_sha256": "05c4c4498c25810ebf7afb40446224ae6fb84f1b8fbf12c12ff043f5c4cbc16e",
+  "files": {
+    "substancenet_census_analysis.py": "cfbcb9fbcc4300c57638695c95435a01df7ebf7322573014f9d62792f3907e97",
+    "substancenet_census_inventory.py": "9b6bbd4e1884695a393347be0dd5331e6019dab1e8e0d2a46fe583b6a8b8101b",
+    "substancenet_census_measurements.py": "b1536fde1f4352ba89ca56614e8fea0f494fcd48bab13496102d9aae3daf559c",
+    "substancenet_census_policy.py": "9da49ff23f73a60b92a7734264c358e56d1ffd80393c467d0a0de8fe68b482ec",
+    "substancenet_census_publication.py": "b7fa4e1851042758e20a3f077d7bcd244512984809d49603a9dc260e0b79848a",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "3c87309cc82536231bb041fda6a36fa99c259e99b7eb40e2c372f589fb1e7df6",
+    "substancenet_census_sync.py": "d9e07dff85aaca03489595bc7cc595278203e58c27cc26cec17343d9c7542bf5",
+    "substancenet_census_worker_acs_archives.py": "7b5537c38270941fe337cfbbe0a8c6fa15714e5d3ddea46acce6a2809afb1f27",
+    "substancenet_census_worker_catalog.py": "db5cf4107ce830543d2a49eadf612be058228a94f4be0eb4b5e332a92db63a0f",
+    "substancenet_census_worker_collection.py": "64bd94dcaed2af4b2ebd48c2c8994b9ec1fc0bc0167c5e01bf1b99fe451a38c9",
+    "substancenet_census_worker_measurement.py": "57ae11b9561cf139b10a59e68611562ad14a98f71b8a8486d1d3bc5855c39c96",
+    "substancenet_census_worker_metadata.py": "1bb0405fe5454ece225238996edb27eee12e732f8a8e1bc0ac3c01279ff585e4"
+  },
+  "check_sha256": "b3a35d72d5da1cb801b7e3fb6f5fd5cd7909d8ac890e16116e394207b781c025",
+  "targets": [
+    {
+      "row": 0,
+      "stage": "E"
+    }
+  ],
+  "repaired_source_rows": [
+    0
+  ],
+  "unfinished_source_rows": [],
+  "work_targets": [
+    {
+      "work_id": "measurement:layout-measurement-group-1b3d0868c108f6670f8a23f2",
+      "input_signature": "metadata-measurement-plan-v3-5f8dc50dfecf4c44665ff9cd",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-21d381aef59c2bbfefbc2aa2",
+      "input_signature": "metadata-measurement-plan-v3-6987fe035b9d59a37f58c77f",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-2c49d7fd3a4709dd65d3e429",
+      "input_signature": "metadata-measurement-plan-v3-c2172b5fa7b4914a68ec10c9",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-2d53edd89e650908fcc414b0",
+      "input_signature": "metadata-measurement-plan-v3-bbcad579083435b50eeed883",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-303ecd9e40ae525e358df0f0",
+      "input_signature": "metadata-measurement-plan-v3-8d98097e95b989196415ae40",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-5e314055b90832810ea4a57a",
+      "input_signature": "metadata-measurement-plan-v3-b23ade6bf1485700d651a869",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-606dfd9b04c2d736ac2d445b",
+      "input_signature": "metadata-measurement-plan-v3-c0496952deff420b64a65af6",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-60aed655d72459f965503f33",
+      "input_signature": "metadata-measurement-plan-v3-832947ed6370ca8c1aaa7771",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-6f316210c531db4d26d60d72",
+      "input_signature": "metadata-measurement-plan-v3-427b89721b529e0a80a7c384",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-77a2617b3bcd0853827059cd",
+      "input_signature": "metadata-measurement-plan-v3-16e354f165d476ea47e6f418",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-83d8e6291e5815d6795ead87",
+      "input_signature": "metadata-measurement-plan-v3-ba28196f3d7c94793c043049",
+      "stage": "E"
+    }
+  ],
+  "policy_changed": false,
+  "result_state": "partial",
+  "cause_keys": [
+    "f4667c6fe0c4e710fd677fad215fabb13f4ca60235427954cf1cb34c9c345b36"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 1.146,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 536870912,
+      "resident_budget_bytes": 805306368,
+      "maximum_address_space_bytes": 6834294784,
+      "reservation_key": "repair:acd7fdb3ac464cbeace47dca0af1cae0",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/acd7fdb3ac464cbeace47dca0af1cae0.pid",
+      "policy": "learned initial repair working set; guarded growth uses only unreserved host RAM",
+      "completed": true
+    },
+    "output": "/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-o2gvn524'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-jyr011v8'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-rmcsqz4z'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-sgjrh23o'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-_cmoh7qk'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-b0mi9ych'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-vjfbf9r_'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-r_5gopin'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-1agkm8ew'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-wpwsn3b6'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-_rpn_7np'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-dxa_6qvu'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-nwf_6l5k'>\n  _warnings.warn(warn_message, ResourceWarning)\n.\n----------------------------------------------------------------------\nRan 1 test in 0.887s\n\nOK\n"
+  },
+  "summary": "Repaired Stage E measurement planning and parsing for the identified layout mismatches. Bounded probes now handle the affected delimiters and preambles while still requiring an exact ordered header match. Fixed-width records and dictionary-backed tables without a verified physical header retain their native evidence and report the encoding estimate as Unknown. One focused offline unittest passed across nine fixtures using the private PyArrow bundle, verifying field and value preservation, mismatch rejection, and stable cache fingerprints. Ready for a production retry; census completion and publication were not verified.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
