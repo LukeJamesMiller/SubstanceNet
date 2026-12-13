@@ -1,11 +1,11 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:48:21.834808+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:48:32.040994+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
 | A — Inventory | complete | 55 / 55 sources |
-| B — Native metadata | running | 22 / 54 data sources |
+| B — Native metadata | running | 44 / 54 data sources |
 | C — Relationships and catalog | waiting |  |
 | D — Source contributions | waiting |  |
 | E — Storage estimates | waiting |  |
@@ -13,32 +13,31 @@
 
 **Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** source metadata, sizes, types and temporal coverage: 7 sources active; 25 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+**Current task:** source metadata, sizes, types and temporal coverage: 8 sources active; 3 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 
 **Tasks:** 1/1 complete; 0 active; 0 failed; 0 queued or blocked.
 
-**Metadata:** 22 / 54 data sources; 4,863 / 66,605 applicable artifacts.
+**Metadata:** 44 / 54 data sources; 18,533 / 66,605 applicable artifacts.
 
 **Measurements:** Measurement groups are not planned yet.
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 8 active / 8 admitted; RAM 0.43 GiB; unreserved 0.66 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 7 active / 8 admitted; RAM 0.47 GiB; unreserved 0.72 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:09.663020+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:26.637981+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| B-15 | inventory | CDC AtlasPlus | work count not yet reported; update 1s ago |
-| B-18 | inventory | HRSA health center sites | work count not yet reported; update 0s ago |
-| B-24 | source metadata, sizes, types and temporal coverage | BLS Local Area Unemployment Statistics | work count not yet reported; update 2s ago |
-| B-26 | checkpoint reuse | BEA county personal income | 97,626 / 97,626 files; update 0s ago |
-| B-27 | source metadata, sizes, types and temporal coverage | Census Small Area Income and Poverty Estimates | work count not yet reported; update 1s ago |
-| B-29 | source metadata, sizes, types and temporal coverage | Census SNAP recipient estimates | work count not yet reported; update 0s ago |
-| B-30 | source metadata, sizes, types and temporal coverage | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 0s ago |
-| overview | write provisional source summary | Current census report | work count not yet reported; update 10s ago |
+| B-39 | source metadata, sizes, types and temporal coverage | ACS 5-year county tables | work count not yet reported; update 6s ago |
+| B-43 | source metadata, sizes, types and temporal coverage | FCC broadband data | work count not yet reported; update 4s ago |
+| B-47 | source metadata, sizes, types and temporal coverage | Census county adjacency file | work count not yet reported; update 2s ago |
+| B-49 | source metadata, sizes, types and temporal coverage | LEHD origin-destination files | work count not yet reported; update 1s ago |
+| B-50 | checkpoint reuse | ACS county-to-county migration flows | 97,626 / 97,626 files; update 0s ago |
+| B-51 | source metadata, sizes, types and temporal coverage | FHWA National Highway System | work count not yet reported; update 0s ago |
+| B-52 | source metadata, sizes, types and temporal coverage | Census Gazetteer county file | work count not yet reported; update 0s ago |
 
 ## Failures and repairs
 
@@ -55,12 +54,12 @@ Agent action: watching; Verified stage C correction committed for rows 0; 0 sele
 | 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | complete | complete | profiled |
 | 2 | Census county population estimates | complete | complete | profiled |
 | 3 | OMB metropolitan and micropolitan delineation files | complete | complete | profiled |
-| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | complete | pending | running |
-| 5 | HUD Continuum of Care boundary files | complete | pending | inventoried |
-| 6 | Census Gazetteer county file | complete | pending | inventoried |
+| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | complete | complete | profiled |
+| 5 | HUD Continuum of Care boundary files | complete | complete | profiled |
+| 6 | Census Gazetteer county file | complete | pending | running |
 | 7 | NCHS Urban-Rural Classification Scheme for Counties | complete | pending | inventoried |
 | 8 | HIDTA county designations | complete | pending | inventoried |
-| 9 | CDC WONDER multiple cause of death | complete | pending | inventoried |
+| 9 | CDC WONDER multiple cause of death | complete | complete | profiled |
 | 10 | CDC provisional county overdose counts | complete | complete | profiled |
 | 11 | NCHS model-based county overdose rates | complete | complete | profiled |
 | 12 | CDC provisional overdose counts by drug class | complete | complete | profiled |
@@ -73,39 +72,39 @@ Agent action: watching; Verified stage C correction committed for rows 0; 0 sele
 | 21 | DEA NFLIS-Drug public data | complete | complete | profiled |
 | 22 | DEA ARCOS retail drug summary reports | complete | complete | profiled |
 | 23 | CBP nationwide drug seizures | complete | complete | profiled |
-| 24 | CDC AtlasPlus | complete | pending | running |
+| 24 | CDC AtlasPlus | complete | complete | profiled |
 | 26 | CMS NPPES provider registry | complete | complete | profiled |
 | 27 | HRSA shortage area designations | complete | complete | profiled |
-| 28 | HRSA health center sites | complete | pending | running |
+| 28 | HRSA health center sites | complete | complete | profiled |
 | 29 | CMS Provider of Services file | complete | complete | profiled |
 | 32 | CDC PLACES | complete | complete | profiled |
 | 33 | Census Small Area Health Insurance Estimates | complete | complete | profiled |
-| 34 | BLS Local Area Unemployment Statistics | complete | pending | running |
+| 34 | BLS Local Area Unemployment Statistics | complete | complete | profiled |
 | 35 | BLS Quarterly Census of Employment and Wages | complete | complete | profiled |
-| 36 | BEA county personal income | complete | pending | running |
-| 37 | Census Small Area Income and Poverty Estimates | complete | pending | running |
+| 36 | BEA county personal income | complete | complete | profiled |
+| 37 | Census Small Area Income and Poverty Estimates | complete | complete | profiled |
 | 38 | Census County Business Patterns | complete | complete | profiled |
-| 39 | Census SNAP recipient estimates | complete | pending | running |
-| 40 | HUD Fair Market Rents | complete | pending | inventoried |
-| 41 | FHFA House Price Index | complete | pending | inventoried |
-| 42 | Census Building Permits Survey | complete | pending | inventoried |
-| 43 | HUD Comprehensive Housing Affordability Strategy | complete | pending | inventoried |
-| 44 | HUD Point-in-Time counts | complete | pending | inventoried |
-| 45 | Eviction Lab | complete | pending | inventoried |
-| 46 | FBI Crime Data Explorer | complete | pending | inventoried |
-| 47 | ACS 5-year county tables | complete | pending | inventoried |
-| 48 | CDC Social Vulnerability Index | complete | pending | inventoried |
-| 49 | USDA rural-urban continuum codes | complete | pending | inventoried |
-| 50 | FCC broadband data | complete | pending | inventoried |
-| 51 | MIT Election Lab county presidential returns | complete | pending | inventoried |
-| 52 | Joint Economic Committee social capital index | complete | pending | inventoried |
-| 53 | Opportunity Insights Social Capital Atlas | complete | pending | inventoried |
-| 54 | Census county adjacency file | complete | pending | inventoried |
-| 55 | ACS county-to-county commuting flows | complete | pending | inventoried |
-| 56 | LEHD origin-destination files | complete | pending | inventoried |
+| 39 | Census SNAP recipient estimates | complete | complete | profiled |
+| 40 | HUD Fair Market Rents | complete | complete | profiled |
+| 41 | FHFA House Price Index | complete | complete | profiled |
+| 42 | Census Building Permits Survey | complete | complete | profiled |
+| 43 | HUD Comprehensive Housing Affordability Strategy | complete | complete | profiled |
+| 44 | HUD Point-in-Time counts | complete | complete | profiled |
+| 45 | Eviction Lab | complete | complete | profiled |
+| 46 | FBI Crime Data Explorer | complete | complete | profiled |
+| 47 | ACS 5-year county tables | complete | pending | running |
+| 48 | CDC Social Vulnerability Index | complete | complete | profiled |
+| 49 | USDA rural-urban continuum codes | complete | complete | profiled |
+| 50 | FCC broadband data | complete | pending | running |
+| 51 | MIT Election Lab county presidential returns | complete | complete | profiled |
+| 52 | Joint Economic Committee social capital index | complete | complete | profiled |
+| 53 | Opportunity Insights Social Capital Atlas | complete | complete | profiled |
+| 54 | Census county adjacency file | complete | pending | running |
+| 55 | ACS county-to-county commuting flows | complete | complete | profiled |
+| 56 | LEHD origin-destination files | complete | pending | running |
 | 57 | IRS county-to-county migration | complete | complete | profiled |
-| 58 | ACS county-to-county migration flows | complete | pending | inventoried |
-| 59 | FHWA National Highway System | complete | pending | inventoried |
+| 58 | ACS county-to-county migration flows | complete | pending | running |
+| 59 | FHWA National Highway System | complete | pending | running |
 | 61 | NOAA county climate series (nClimDiv) | complete | pending | inventoried |
 
 ## Questions and live controls
