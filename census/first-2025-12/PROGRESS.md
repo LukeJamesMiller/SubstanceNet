@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:48:42.418701+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:53:38.700959+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,9 +11,9 @@
 | E — Storage estimates | waiting |  |
 | F — Snapshots and dispositions | waiting |  |
 
-**Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
+**Agent:** reviewing; Agent reviewing phase:prepare_analysis; target repair-c745c48bbc67f23ad328-attempt-a0ca8c4122
 
-**Current task:** prepare analysis: Starting prepare analysis
+**Current task:** source contribution: Assessing source contribution and recorded coverage
 
 **Tasks:** 1/2 complete; 1 active; 0 failed; 0 queued or blocked.
 
@@ -23,19 +23,19 @@
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 1 active / 8 admitted; RAM 0.18 GiB; unreserved 5.21 GiB; idle: All currently ready independent jobs are running.
+**Capacity:** 1 active / 8 admitted; RAM 0.68 GiB; unreserved 4.76 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:37.230661+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:46.413081+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| phase:prepare_analysis | prepare analysis | Whole collection | work count not yet reported; update 4s ago |
+| phase:prepare_analysis | source contribution | Whole collection | 0 / 55 sources; update 146s ago |
 
 ## Failures and repairs
 
-Agent action: watching; Verified stage C correction committed for rows 0; 0 selected sources still need work..
+Agent action: reviewing; Agent reviewing phase:prepare_analysis; target repair-c745c48bbc67f23ad328-attempt-a0ca8c4122.
 
 | Issue | Affected work | Next action |
 |---|---|---|
