@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T19:05:34.353613+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T19:05:46.549542+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | awaiting validation | 541 / 541 tasks |
 | F — Snapshots and dispositions | running | 4 / 5 tasks |
 
-**Agent:** reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-21c18263d2
+**Agent:** reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-3aaf2db5c9
 
 **Current task:** final report assembly: Assembling the final report from completed catalog receipts
 
@@ -21,21 +21,21 @@
 
 **Measurements:** 537/537 groups complete; 232 sample attempts; 69 successful samples; 0 failed groups; 0 groups pending.
 
-**Attention:** 531 active issues; 2 unanswered questions. Q-051; Q-052
+**Attention:** 535 active issues; 2 unanswered questions. Q-051; Q-052
 
 **Capacity:** 1 active / 8 admitted; RAM 0.23 GiB; unreserved 5.30 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $6.3153; model calls 958. GitHub published; last confirmed 2026-12-13T19:05:27.860840+00:00.
+Run cost $6.3277; model calls 962. GitHub published; last confirmed 2026-12-13T19:05:40.361065+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| phase:finalize_analysis | final report assembly | Whole collection | 19 / 19 catalogs; update 58s ago |
+| phase:finalize_analysis | final report assembly | Whole collection | 19 / 19 catalogs; update 71s ago |
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-21c18263d2.
+Agent action: reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-3aaf2db5c9.
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -570,6 +570,10 @@ Agent action: reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4a
 | census-0656 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
 | census-0657 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
 | census-0658 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
+| census-0659 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
+| census-0660 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
+| census-0661 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
+| census-0662 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
 
 ## Source progress
 
