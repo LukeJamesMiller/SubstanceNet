@@ -1,6 +1,6 @@
 # Control the running census
 
-The running census reads owner instructions, runtime settings, and question answers. An update is acknowledged in terminal status and the GitHub progress report with its requested and applied revisions. Ordinary polling and acknowledgements do not use model calls.
+The running census reads owner instructions, runtime settings, and question answers. Numeric settings have requested/applied revisions. Free-form direction has a separate review state: requested, under review, reviewed, checked change ready, or in effect. Reading an instruction is not reported as implementing it. Ordinary polling and numeric acknowledgements do not use model calls.
 
 ## Edit GitHub
 
@@ -9,7 +9,6 @@ Use `OVERRIDES.md` for settings and current instructions. Keep the existing ackn
 ```markdown
 | Setting | Value |
 |---|---|
-| Acknowledged credential incidents | da57bab |
 | action | run |
 | max_model_calls | none |
 | max_repair_packets | none |
@@ -20,7 +19,9 @@ Use `OVERRIDES.md` for settings and current instructions. Keep the existing ackn
 | max_workers | 8 |
 ```
 
-Put task direction under `## Instructions`. New prose reaches the repair agent at its next request boundary. Running source work keeps its current code and valid checkpoints; subsequent invocations use accepted corrections.
+Put task direction under `## Instructions`. Changed prose queues an agent review even when no technical failure exists. It reaches an active model request at its next request boundary. The agent can change worker methods, add helpers, regroup measurement/catalog work, and revise the scheduling policy. Healthy independent work continues. An affected unfinished job can checkpoint and retry under a checked correction; valid completed work is reused.
+
+For example, an instruction can prioritize unresolved measurement groups while catalog exports continue. Ordinary changes to `max_workers`, pause/resume, spending or sampling controls apply directly. A request that needs new code is recorded as reviewed or ready before the revised method is actually selected. A no-change review records its explanation without claiming that a patch was applied.
 
 Use `QUESTIONS.md` to answer the agent. Current questions have stable identifiers beginning with Q-045 and an **Answer:** field. Write the answer there and commit the edit. Prior ruled questions remain preserved. Do not place credentials in either file.
 
@@ -105,7 +106,7 @@ Defaults come from the current launch arguments. GitHub settings override those 
 |---|---|
 | `action` | `run`, `pause`, or `stop`; `resume` also means `run`. |
 | `workers` | `auto` or an explicit positive worker count. |
-| `max_workers` | Positive requested concurrency ceiling, subject to actual memory admission. |
+| `max_workers` | Positive concurrency ceiling across independently ready jobs, subject to measured memory and temporary-space admission. No CPU-core cap is added. |
 | `budget_usd` | Dollar allowance for this launch. Zero disables new model spending. |
 | `project_budget_usd` | Cumulative project dollar ceiling, including retained reservations. |
 | `max_model_calls` | `none` for no total call cutoff; a positive integer sets one; zero disables model calls. |
@@ -116,13 +117,13 @@ Defaults come from the current launch arguments. GitHub settings override those 
 | `repair_shell_seconds` | Positive timeout for one repair shell operation or focused check; default 120 seconds. |
 | `repair_max_input_bytes` | Positive input-context working bound; default 120,000 bytes. |
 | `repair_max_output_tokens` | Positive maximum output for one API response; default 5,000 tokens. |
-| `worker_stall_seconds` | No-progress interval before requesting diagnosis; zero disables that trigger. |
+| `worker_stall_seconds` | No-progress or sustained-cost interval before requesting diagnosis across preparation, source, measurement, catalog and publication work; zero disables that trigger. It is not a work timeout. |
 | `controls_seconds` | Positive owner-control polling interval; default 15 seconds. |
 | `reserve_gb` | Free-disk reserve for admission. |
 | `profile_read_gib` | Total optional read allowance; zero means no total cutoff. |
 | `metadata_max_mib` | Optional per-document metadata allowance; zero means no cutoff. |
 | `sample_rows`, `sample_bytes` | Targeted inspections when retained metadata is insufficient. Recorded declarations remain distinct from inferred fields/types; a sample does not certify every record or every possible JSON key. |
-| `probe_read_mib`, `probe_minutes`, `max_probes` | Representation-measurement controls; zero uses the complete workload-derived measurement plan. |
+| `probe_read_mib`, `probe_minutes`, `max_probes` | Representation-measurement controls; zero uses the workload-derived plan with visible extensions for finite repair/resume work. Positive limits remain enforced and preserve prior charges when changed live. |
 | `shell_seconds`, `github_seconds` | Terminal heartbeat and normal GitHub report intervals. |
 
 Per-operation time and context bounds control an individual request or command. They are distinct from total work cutoffs. When such a bound is the actual obstruction, the status/question must identify it so the owner or delegated agent can change the approach rather than silently abandoning the source.

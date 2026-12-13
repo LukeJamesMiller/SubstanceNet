@@ -1,6 +1,6 @@
 # Run and direct the SubstanceNet census
 
-Current runtime: **2026-12-census-11**.
+Current runtime: **2026-12-census-12**.
 
 ## Required result
 
@@ -12,13 +12,13 @@ The census does not construct the master, select scientific filters or imputatio
 
 ## Install and resume
 
-Upload **substancenet_census_update_v11.py** to the Droplet home directory, then run:
+Upload **substancenet_census_update_v12.py** to the Droplet home directory, then run:
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
   ~/substancenet-runtime/substancenet_execution_census.py \
   --repo ~/SubstanceNet --stop &&
-python3 ~/substancenet_census_update_v11.py \
+python3 ~/substancenet_census_update_v12.py \
   --runtime ~/substancenet-runtime --repo ~/SubstanceNet --wait-for-idle &&
 ~/substancenet-runtime/.venv/bin/python -u \
   ~/substancenet-runtime/substancenet_execution_census.py \
@@ -29,11 +29,19 @@ python3 ~/substancenet_census_update_v11.py \
 
 The example preserves the latest run's $20 launch allowance and $650 cumulative project ceiling. Both remain command-line parameters. Explicit local or GitHub controls can override command-line defaults; status shows effective values. Existing private credentials are reused.
 
-The installer waits for the shared supervisor lock, verifies its embedded package and backs up replaced runtime files. It preserves original data, credentials, owner controls, source receipts and spending history. Completed compatible catalogs are reused after input and completion checks. Older checked reader bundles remain preserved as evidence. The update incorporates the five inspected ACS corrections through 2026-12-13 14:56 UTC; later activations must match the installed code binding.
+The installer waits for the shared supervisor lock, verifies its embedded package and backs up replaced runtime files. It preserves original data, credentials, owner controls, source receipts and spending history. Completed compatible metadata and representation measurements are reused after input and completion checks. New independent catalog tasks also retain reusable completion receipts. Older checked reader bundles remain preserved as evidence. The update includes the previously inspected ACS corrections; checked activations must match the installed code binding.
+
+## Continuous supervision
+
+The supervisor receives technical failures and throughput observations during preparation, source processing, measurements, catalog export and publication. Independent jobs keep running during diagnosis. A checked correction applies to the affected unfinished work; a completed job is reused when its input and output receipts still validate.
+
+Measurements and catalog exports are separate jobs under the same parent concurrency and memory authority. They do not open a nested worker pool or reserve all available RAM for a single analysis process. The agent can change worker implementations, add helpers, revise grouping and edit the scheduling policy. Parent checks retain the owner spending limits, resource accounting and evidence contracts.
+
+The normal sequence is inventory and metadata, followed by independently ready catalog and representation jobs. A final assembly step validates their receipts and produces one consistent report and manifest. Dependent work waits for its actual prerequisite. It does not hold unrelated measurements or exports.
 
 ## Results and progress
 
-`STATUS.md` and the terminal distinguish metadata still required from completed profiles awaiting final analysis. Both show the same execution facts: current work and workers, completed/total sources and artifacts, issues and next actions, spending, effective controls and publication state.
+`STATUS.md`, `PROGRESS.md` and the terminal show a six-stage workflow, current agent action, individual worker operations, job counts, measurement outcomes, unresolved issues, questions, idle-capacity reasons, spending, effective controls and publication state. Stages may run concurrently. Stage counts are not presented as an elapsed-time percentage. Completed metadata is separate from final analysis.
 
 The report is `census/first-2025-12/REPORT.md`. During work it is explicitly provisional. `SOURCE_SUMMARY.csv` and `OVERVIEW.json` expose comparable source sizes, types, grain and temporal coverage as evidence becomes available. Detailed catalogs and the final report supplement this overview; a slow source does not conceal established census facts.
 
@@ -74,13 +82,13 @@ Private credential entry remains available through `substancenet_census_control.
 | Retained metadata size | `--metadata-max-mib 0`: no document-size cutoff. |
 | Model calls / repair packets / repair duration | No default total count or assignment-duration cutoff. Explicit zero call/packet allowance disables new model work. |
 | Spending | Default $10 per launch and $650 project; the example explicitly requests $20. Existing charges and unresolved request reservations remain counted. |
-| Source workers | Auto, maximum 8 by default; no CPU-core cap. Available work and measured memory determine admission. |
+| Workers | Auto, maximum 8 by default; no CPU-core cap. Available work and measured memory determine admission. |
 | Targeted type/value inspection | 1,000 rows and 2 MiB by default when recorded metadata is insufficient. These are disclosed sample parameters, not proof of complete record-level validation. Required headers are not silently truncated. |
 | Representation probes | Automatic for material unresolved estimates. Reuse matching measurements and group by encoding-relevant source/layout/type structure. Primary: 2 MiB / 1,000 rows / 120 seconds. One refinement: 8 MiB / 4,000 rows / 480 seconds, only on measured instability or incomplete records. These bound an estimate, not the source inventory. Native/reference totals remain available independently. |
-| Aggregate probe allowance | Derived per planned layout group: up to 10 MiB, 600 seconds and two attempts, with a 64 MiB temporary-space estimate above the disk reserve. Explicit limits and failed measurements remain visible. Sequentially compressed TAR members need an existing extracted copy, seek index or prior measurement; the estimator does not decompress an entire archive to reach a sample. |
+| Aggregate probe allowance | Initially derived per planned layout group: up to 10 MiB, 600 seconds and two attempts, with a 64 MiB temporary-space estimate above the disk reserve. Automatic allowances extend visibly for finite repaired or interrupted work. Explicit positive owner limits retain previous charges and remain enforced. Sequentially compressed TAR members need an existing extracted copy, seek index or prior measurement; the estimator does not decompress an entire archive to reach a sample. |
 | Probe overrides | Zero `--probe-read-mib`, `--probe-minutes` and `--max-probes` derive allowances from the actual finite plan. Positive owner limits leave unfinished measurements labeled unfinished. |
-| Memory | Adaptive isolated-worker admission; 768 MiB operating reserve and 512 MiB repair reserve. Initial source reservation at least 512 MiB, divided by actual runnable concurrency rather than configured idle slots; repair/analysis admission at least 128 MiB. Growth review at 75% of the assigned working set or address-space allowance. Free capacity can be granted before the 92% pressure threshold; host headroom and competing reservations remain protected. Worker exit releases its memory. |
-| Memory recovery | Two automatic larger-memory retries, then agent diagnosis. Learned source memory requirements survive reader changes. A failed reservation requests the greater of 1.7 times its prior allowance or 1.5 times its observed peak; successful observations retain learned requirements and at least 1.3 times the peak. This does not end census work. |
+| Memory | Adaptive isolated-worker admission; 768 MiB operating reserve and 512 MiB repair reserve. Source admission starts at least at 512 MiB and considers actual runnable concurrency. Generic catalog, measurement and preparation jobs normally start with a 512 MiB estimate or their measured need; the checked policy can suggest a different grant. Growth review occurs at 75% of the assigned working set or address-space allowance. Free capacity can be granted before the 92% pressure threshold; host headroom and competing reservations remain protected. Repair shell commands also start at a learned 512 MiB reservation and grow under the same host/peer accounting. Worker exit releases its memory. |
+| Memory recovery | Generic jobs retry with a larger learned grant while a larger safe grant is possible, then request a smaller working-set method from the agent. Source workers retain the previous two automatic retries before diagnosis. A failed reservation requests the greater of 1.7 times its prior allowance or 1.5 times its observed peak; successful observations retain at least 1.3 times the peak. This is a recovery policy, not a lifetime attempt limit. |
 | Child processes | 15 seconds of checkpoint grace after a stop/restart request. Numerical libraries use one thread per worker to avoid multiplying the worker pool. |
 | Disk reserve | 5 decimal GB by default; capacity holds are visible and rechecked. |
 | Stalled-work review | 300 seconds without measurable progress requests diagnosis by default. Sustained inefficient progress is also reviewable. Diagnosis is not automatic cancellation or a total runtime limit. |

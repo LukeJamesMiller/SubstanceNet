@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**No open questions.** Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-051**.
+**1 open question.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-052**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -245,15 +245,7 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 **Status:** resolved
 
-Git push failed: To https://github.com/LukeJamesMiller/SubstanceNet.git
- ! [rejected]            HEAD -> main (fetch first)
-error: failed to push some refs to 'https://github.com/LukeJamesMiller/SubstanceNet.git'
-hint: Updates were rejected because the remote contains work that you do not
-hint: have locally. This is usually caused by another repository pushing to
-hint: the same ref. If you want to integrate the remote changes, use
-hint: 'git pull' before pushing again.
-hint: See the 'Note about fast-forwards' in 'git push --help' for details.
-
+RuntimeError: A new Git file reaches the 100 MiB limit. Use the approved Release storage route.
 Census work and local checkpoints continue. Publication is retried automatically.
 
 **Answer:** 
@@ -271,5 +263,19 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 **Answer:** 
 
 **Resolution:** This was a technical repair outcome. The agent owns its diagnosis and retry; no owner decision is required.
+
+### Q-051 — Census analysis needs attention
+
+**Status:** awaiting owner
+
+Representation probe failed: Traceback (most recent call last):
+  File "<string>", line 121, in <module>
+ValueError: Payload header differs from the recorded complete native schema; Representation probe failed: Traceback (most recent call last):
+  File "<string>", line 121, in <module>
+ValueError: Payload header differs from the recorded complete native schema; Representation probe failed: Traceback (most recent call last):
+  File "<string>", line 121, in <module>
+ValueError: Payload header differs from the recorded complete native schema
+
+**Answer:** 
 
 <!-- substancenet-census-questions:end -->

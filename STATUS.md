@@ -1,21 +1,35 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-## Current census
+**Census: preparing** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:04.873285+00:00
 
-Updated (UTC): 2026-12-13T17:03:10.092700+00:00
-State: **running**. Stage: **F — future snapshots and cleanup proposal**.
-Data-bearing source metadata complete: **54/54**; inventoried: 55/55; final analysis assessed: 0/55.
-Metadata unfinished: 0; completed metadata awaiting final analysis: 55.
-Failed: 0; blocked: 0; finished stages: 3/6.
-Artifact evidence: 66605/66605 applicable artifacts; products 21363/21363; unfinished artifacts 0.
-Current work: Writing source contributions, storage scenarios and proposed dispositions
-Active workers: 1/8. Last useful progress: 2026-12-13T16:32:50.268171+00:00.
-Repair supervisor: watching; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
-Owner controls: applied 01c5b5e9e7d0; open questions: none.
-GitHub: published; last confirmed checkpoint before this report: 60394c578d96af9488a3879b51cf9257b75aabd4 at 2026-12-13T16:58:09.871516+00:00.
-[Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
-Collection remains closed; its recorded dispositions below are unchanged.
+| Stage | State | Completed / total |
+|---|---|---|
+| A — Inventory | running | 0 / 0 sources |
+| B — Native metadata | waiting | 0 / 0 data sources |
+| C — Relationships and catalog | waiting |  |
+| D — Source contributions | waiting |  |
+| E — Storage estimates | waiting |  |
+| F — Snapshots and dispositions | waiting |  |
+
+**Agent:** reviewing; Agent reviewing workflow-policy; target repair-a3309cc8326b7b077d92-attempt-3eca6ee428
+
+**Current task:** Synchronizing the repository and checking the closed collection.
+
+**Tasks:** 0/1 complete; 1 active; 0 failed; 0 queued or blocked.
+
+**Metadata:** 0 / 0 data sources; 0 / 0 applicable artifacts.
+
+**Measurements:** Measurement groups are not planned yet.
+
+**Attention:** 0 active issues; 1 unanswered questions. Q-051
+
+**Capacity:** 0 active / 1 admitted; RAM 0.08 GiB; unreserved 5.37 GiB; idle reason: Synchronizing the repository and checking the closed collection.
+
+Run cost $0.0176; model calls 2. GitHub pending; last confirmed 2026-12-13T17:03:12.910954+00:00.
+
+[Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
+
 <!-- substancenet-census:end -->
 
 <!-- substancenet-execution:start -->
