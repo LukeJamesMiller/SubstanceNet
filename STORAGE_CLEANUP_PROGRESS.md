@@ -1,17 +1,17 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-13T23:18:59.034152+00:00
+Updated UTC: 2026-12-13T23:22:25.254489+00:00
 
-State: **running**. Step **1/5**.
+State: **running**. Step **2/5**.
 
-Current operation: Verify existing remote Git preservation for bulk snapshots and journal restoration proofs
+Current operation: Verified 6,998 bulk snapshot files (43,982,863,141 logical bytes) against current GitHub main; preparing publication of restoration receipts.
 
-Remaining: Match catalog and manifest evidence, verify offsite copies, preserve unique material, publish receipts and retire only verified files. All 179,237 inventoried files remain; zero verified, saved or deleted.
+Remaining: 179,237 files inventoried; zero newly saved or deleted. Publish receipts and retire verified batch; classify and preserve other files.
 
-Issue: Excluded symlinks and protected paths are recorded separately; preservation classification has not yet established blocked counts.
+Issue: Blocked counts not yet established.
 
 Inventoried: 179237 files; 241634688640 bytes  
-Remote verified: 5651 files; 38622977581 bytes  
+Remote verified: 6998 files; 43982863141 bytes  
 Newly saved: 0 files; 0 bytes  
 Deleted: 0 files; 0 bytes  
 Remaining: 179237 files; 241634688640 bytes  
