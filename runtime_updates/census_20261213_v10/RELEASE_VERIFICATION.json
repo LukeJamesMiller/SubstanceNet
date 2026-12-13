@@ -1,0 +1,23 @@
+{
+  "version": "2026-12-census-10",
+  "verified_utc": "2026-12-13",
+  "tests": {
+    "passed": 30,
+    "skipped": 0,
+    "seconds": 4.458,
+    "scope": "metadata, reports, actual encoding, supervisor, six-stage launch and resume"
+  },
+  "installer": {
+    "version": "2026-12-census-10",
+    "package_sha256": "79d5cc7dedd56caca92822d706ee2e3a0470d2c3e171b6598956a59eec435832",
+    "installer_sha256": "6616da356e5e4c868f7c03e505935a7bb99a1b5f19e1b05d3b1809f661bf8782",
+    "embedded_files": 24,
+    "changed_files": 16,
+    "held_lock_rejected": true,
+    "backup_matches_prior_bytes": true,
+    "second_install": "unchanged",
+    "preserved_control_credential_checkpoint_ledger_files": 5,
+    "extraction_matches_package": true
+  },
+  "limits": "Local execution fixture uses recovered execution-10-compatible shared modules; exact Droplet execution-13 environment was not reproduced. No production ETA is asserted."
+}
