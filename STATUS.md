@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:13:16.911864+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:13:23.372430+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -26,7 +26,7 @@
 
 **Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $2.0149; model calls 217. GitHub published; last confirmed 2026-12-13T18:13:11.001795+00:00.
+Run cost $2.0231; model calls 219. GitHub published; last confirmed 2026-12-13T18:13:22.292887+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
