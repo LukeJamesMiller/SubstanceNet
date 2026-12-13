@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T174700Z-census-936e0976",
+  "created_utc": "2026-12-13T18:07:11.872361+00:00",
+  "packet_id": "repair-88b90871a5656305f388-attempt-227c15265a",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "evidence_contract": "census-metadata-1",
+  "parent_module_sha256": "05c4c4498c25810ebf7afb40446224ae6fb84f1b8fbf12c12ff043f5c4cbc16e",
+  "module_sha256": "d5dbb5d006d47aad7ba77d368d78543dc60d7fc4f37c1281b1cd37bdcf4ba6e2",
+  "seed_module_sha256": "05c4c4498c25810ebf7afb40446224ae6fb84f1b8fbf12c12ff043f5c4cbc16e",
+  "files": {
+    "substancenet_census_analysis.py": "cfbcb9fbcc4300c57638695c95435a01df7ebf7322573014f9d62792f3907e97",
+    "substancenet_census_inventory.py": "9b6bbd4e1884695a393347be0dd5331e6019dab1e8e0d2a46fe583b6a8b8101b",
+    "substancenet_census_measurements.py": "a531d81adbde2dc29a2d6f3bcd876e1a61b5d4426b0388ce5959ff016a5c8fc3",
+    "substancenet_census_policy.py": "9da49ff23f73a60b92a7734264c358e56d1ffd80393c467d0a0de8fe68b482ec",
+    "substancenet_census_publication.py": "b7fa4e1851042758e20a3f077d7bcd244512984809d49603a9dc260e0b79848a",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "3c87309cc82536231bb041fda6a36fa99c259e99b7eb40e2c372f589fb1e7df6",
+    "substancenet_census_sync.py": "d9e07dff85aaca03489595bc7cc595278203e58c27cc26cec17343d9c7542bf5",
+    "substancenet_census_worker_acs_archives.py": "7b5537c38270941fe337cfbbe0a8c6fa15714e5d3ddea46acce6a2809afb1f27",
+    "substancenet_census_worker_catalog.py": "db5cf4107ce830543d2a49eadf612be058228a94f4be0eb4b5e332a92db63a0f",
+    "substancenet_census_worker_collection.py": "64bd94dcaed2af4b2ebd48c2c8994b9ec1fc0bc0167c5e01bf1b99fe451a38c9",
+    "substancenet_census_worker_measurement.py": "57ae11b9561cf139b10a59e68611562ad14a98f71b8a8486d1d3bc5855c39c96",
+    "substancenet_census_worker_metadata.py": "1bb0405fe5454ece225238996edb27eee12e732f8a8e1bc0ac3c01279ff585e4"
+  },
+  "check_sha256": "07a57934c87d7f2c5de611e07c4641e822450f007419b7f0cf9bd99b1c23bc41",
+  "targets": [
+    {
+      "row": 0,
+      "stage": "E"
+    }
+  ],
+  "repaired_source_rows": [
+    0
+  ],
+  "unfinished_source_rows": [],
+  "work_targets": [
+    {
+      "work_id": "measurement:layout-measurement-group-0964ed17622eda1ad4c9402e",
+      "input_signature": "metadata-measurement-plan-v3-fd100f12c60cf45ef1619982",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-11c975428d2f84e03c0fca37",
+      "input_signature": "metadata-measurement-plan-v3-6f36421ce6fd13f707f1a7cd",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-1c1ab3146da4606056286f36",
+      "input_signature": "metadata-measurement-plan-v3-8f783248382b760e50019c3f",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-1f3ea6fc8873e798c9b00a41",
+      "input_signature": "metadata-measurement-plan-v3-87f9a9048e49803f1cf0841d",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-2196ac1eb5055fe0b110ec46",
+      "input_signature": "metadata-measurement-plan-v3-739defba598580cf6df98348",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-31159178b0db73fb437eb38d",
+      "input_signature": "metadata-measurement-plan-v3-98af057c209389bd19ef02f8",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-3559e25197206a694807c595",
+      "input_signature": "metadata-measurement-plan-v3-c259286240b732d866b772ee",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-38f73260ec625579dd79a954",
+      "input_signature": "metadata-measurement-plan-v3-add0ec7f13caca566b27bc9c",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-45895df7935e7ba9f68a7a37",
+      "input_signature": "metadata-measurement-plan-v3-c03c2285bd5b6d897d5a7101",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-6ee46aef600152ff10676a66",
+      "input_signature": "metadata-measurement-plan-v3-80a126830cd9c31a88cd45d0",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-758c201c6a6be42130756d93",
+      "input_signature": "metadata-measurement-plan-v3-f5b61c294d74e1a27ffbfbbc",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-763a9fcd13f2baef17e5494f",
+      "input_signature": "metadata-measurement-plan-v3-d44818f5b57a56756d77b994",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-860ff6f7c8eb8d01a64b6501",
+      "input_signature": "metadata-measurement-plan-v3-e8cfae2eefd01d3f8888f0bf",
+      "stage": "E"
+    }
+  ],
+  "policy_changed": false,
+  "result_state": "complete",
+  "cause_keys": [
+    "34bbe4627028060a2131a948aa44519152ea5c448abe2216a14fb7bc2f333e73"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.837,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 536870912,
+      "resident_budget_bytes": 536870912,
+      "maximum_address_space_bytes": 6835187712,
+      "reservation_key": "repair:32f392c5c8834fcd87e00a16a9448754",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/32f392c5c8834fcd87e00a16a9448754.pid",
+      "policy": "learned initial repair working set; guarded growth uses only unreserved host RAM",
+      "completed": true
+    },
+    "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.554s\n\nOK\n"
+  },
+  "summary": "Fixed the Stage E probe to open the workbook inside the retained archive and select the recorded worksheet without parsing unrelated sheets. Existing successful measurement receipts remain reusable. The focused offline unittest passed (1 test), verifying that native fields, explicit zero, suppression text, blanks, and formulas survive sampling, and that truncated samples and missing worksheets are not reported as complete. Ready for the production retry; census completion is not yet verified.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
