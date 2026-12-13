@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**1 open question.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-052**.
+**2 open questions.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-053**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -275,6 +275,14 @@ ValueError: Payload header differs from the recorded complete native schema; Rep
 ValueError: Payload header differs from the recorded complete native schema; Representation probe failed: Traceback (most recent call last):
   File "<string>", line 121, in <module>
 ValueError: Payload header differs from the recorded complete native schema
+
+**Answer:** 
+
+### Q-052 — Original four-source baseline needs identification
+
+**Status:** awaiting owner
+
+The original four-source baseline is not identified in the available explicit owner instructions or retained specifications. Name the existing four source rows in an answer or baseline_rows setting; existing explicit choices are reused and no new baseline is selected
 
 **Answer:** 
 
