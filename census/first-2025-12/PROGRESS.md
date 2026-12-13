@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:27.771610+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:37.102769+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | waiting |  |
 | F — Snapshots and dispositions | waiting |  |
 
-**Agent:** reviewing; Agent reviewing workflow-policy; target repair-a3309cc8326b7b077d92-attempt-3eca6ee428
+**Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
 **Current task:** acquisition inventory: 8 sources active; 47 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 
@@ -23,26 +23,26 @@
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 8 active / 8 admitted; RAM 0.40 GiB; unreserved 0.02 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 8 active / 8 admitted; RAM 0.42 GiB; unreserved 0.07 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:27.653220+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:31.913016+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| A-01 | inventory | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | work count not yet reported; update 17s ago |
-| A-02 | inventory | Census county population estimates | work count not yet reported; update 16s ago |
-| A-03 | inventory | OMB metropolitan and micropolitan delineation files | 64,507 / not fixed files; update 2s ago |
-| A-04 | inventory | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 17s ago |
-| A-05 | inventory | HUD Continuum of Care boundary files | work count not yet reported; update 16s ago |
-| A-06 | inventory | Census Gazetteer county file | work count not yet reported; update 17s ago |
-| A-07 | inventory | NCHS Urban-Rural Classification Scheme for Counties | work count not yet reported; update 17s ago |
-| A-08 | inventory | HIDTA county designations | work count not yet reported; update 12s ago |
+| A-01 | inventory | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | work count not yet reported; update 26s ago |
+| A-02 | inventory | Census county population estimates | work count not yet reported; update 26s ago |
+| A-03 | inventory | OMB metropolitan and micropolitan delineation files | 81,647 / not fixed files; update 6s ago |
+| A-04 | inventory | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 26s ago |
+| A-05 | inventory | HUD Continuum of Care boundary files | work count not yet reported; update 26s ago |
+| A-06 | inventory | Census Gazetteer county file | work count not yet reported; update 26s ago |
+| A-07 | inventory | NCHS Urban-Rural Classification Scheme for Counties | work count not yet reported; update 26s ago |
+| A-08 | inventory | HIDTA county designations | work count not yet reported; update 22s ago |
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing workflow-policy; target repair-a3309cc8326b7b077d92-attempt-3eca6ee428.
+Agent action: watching; Verified stage C correction committed for rows 0; 0 selected sources still need work..
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -112,7 +112,7 @@ Agent action: reviewing; Agent reviewing workflow-policy; target repair-a3309cc8
 
 - Q-051
 
-Instructions: pending_review.
+Instructions: in_effect.
 
 Control revision: `01c5b5e9e7d01d9b9c1ca80a3738f07164283b1708b6c0c5f19c9cc82687678b`; applied: `01c5b5e9e7d01d9b9c1ca80a3738f07164283b1708b6c0c5f19c9cc82687678b`; pending application: False.
 
