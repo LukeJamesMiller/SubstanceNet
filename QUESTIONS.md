@@ -211,7 +211,7 @@ OPENAI_API_KEY must contain an OpenAI API key; update the private credential fil
 Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
-**Answer:** 
+**Answer: close this if you have the key** 
 
 ### Q-047 — Census credentials needs attention
 
@@ -221,7 +221,7 @@ OPENAI_API_KEY must contain an OpenAI API key; update the private credential fil
 Affected rows: 2, 5, 28, 29, 33, 34, 35, 36, 37, 56, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
-**Answer:** 
+**Answer: close this if you have the key** 
 
 ### Q-048 — Census repair needs owner input
 
@@ -231,6 +231,6 @@ Rows 34 and 35 remain pending. Row 34 needs read-only access to the retained LAU
 Affected rows: 2, 34, 35, 36, 37, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
-**Answer:** 
+**Answer: What is it you need? What is the problem, you have free access to the folder.** 
 
 <!-- substancenet-census-questions:end -->
