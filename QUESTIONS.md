@@ -198,7 +198,7 @@ Edit **Answer:** below and commit to GitHub, or use the local `answer` command. 
 **Status:** awaiting owner
 
 OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
-Affected rows: 28, 33, 34, 37
+Affected rows: 5, 28, 33, 34, 37
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** 
