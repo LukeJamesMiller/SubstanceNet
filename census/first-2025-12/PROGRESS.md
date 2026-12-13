@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:47:30.146024+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:47:42.264356+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -8,14 +8,14 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | complete | 12 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | failed; repair pending | 532 / 539 tasks; 7 failed |
-| F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
+| E — Storage estimates | queued | 532 / 539 tasks |
+| F — Snapshots and dispositions | running | 1 / 2 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas…
+**Agent:** watching; Verified stage E correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** representation measurement: Representation group completed and committed
+**Current task:** prepare catalog jobs: Starting prepare catalog jobs
 
-**Tasks:** 548/555 complete; 0 active; 7 failed; 0 queued or blocked.
+**Tasks:** 548/556 complete; 1 active; 0 failed; 7 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
@@ -23,19 +23,19 @@
 
 **Attention:** 415 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 1 active / 8 admitted; RAM 0.21 GiB; unreserved 5.35 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $5.2443; model calls 771. GitHub published; last confirmed 2026-12-13T18:47:28.982149+00:00.
+Run cost $5.2443; model calls 771. GitHub published; last confirmed 2026-12-13T18:47:35.966965+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| — | No worker active | See capacity/agent action above | — |
+| phase:prepare_catalog_jobs | prepare catalog jobs | Whole collection | work count not yet reported; update 10s ago |
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas….
+Agent action: watching; Verified stage E correction committed for rows 0; 0 selected sources still need work..
 
 | Issue | Affected work | Next action |
 |---|---|---|
