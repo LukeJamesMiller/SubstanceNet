@@ -1,10 +1,10 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:46.051873+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:55.549428+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
-| A — Inventory | running | 15 / 55 sources |
+| A — Inventory | running | 38 / 55 sources |
 | B — Native metadata | waiting | 0 / 54 data sources |
 | C — Relationships and catalog | waiting |  |
 | D — Source contributions | waiting |  |
@@ -13,30 +13,31 @@
 
 **Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** acquisition inventory: 7 sources active; 34 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+**Current task:** acquisition inventory: 7 sources active; 11 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 
 **Tasks:** 1/1 complete; 0 active; 0 failed; 0 queued or blocked.
 
-**Metadata:** 0 / 54 data sources; 0 / 2,375 applicable artifacts.
+**Metadata:** 0 / 54 data sources; 0 / 7,233 applicable artifacts.
 
 **Measurements:** Measurement groups are not planned yet.
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 6 active / 8 admitted; RAM 0.39 GiB; unreserved 1.36 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 7 active / 8 admitted; RAM 0.36 GiB; unreserved 0.63 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:40.905828+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:50.395844+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| A-04 | inventory | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 35s ago |
-| A-10 | acquisition inventory | NCHS model-based county overdose rates | work count not yet reported; update 4s ago |
-| A-13 | acquisition inventory | CDC opioid dispensing rates | work count not yet reported; update 3s ago |
-| A-18 | acquisition inventory | CMS Medicare Part D prescribers | work count not yet reported; update 1s ago |
-| A-19 | acquisition inventory | DEA NFLIS-Drug public data | work count not yet reported; update 1s ago |
-| A-21 | acquisition inventory | CBP nationwide drug seizures | work count not yet reported; update 0s ago |
+| A-33 | inventory | Census SNAP recipient estimates | work count not yet reported; update 0s ago |
+| A-38 | acquisition inventory | HUD Point-in-Time counts | work count not yet reported; update 3s ago |
+| A-39 | acquisition inventory | Eviction Lab | work count not yet reported; update 2s ago |
+| A-40 | acquisition inventory | FBI Crime Data Explorer | work count not yet reported; update 2s ago |
+| A-41 | acquisition inventory | ACS 5-year county tables | work count not yet reported; update 1s ago |
+| A-44 | acquisition inventory | FCC broadband data | work count not yet reported; update 0s ago |
+| A-45 | acquisition inventory | MIT Election Lab county presidential returns | work count not yet reported; update 0s ago |
 
 ## Failures and repairs
 
@@ -53,49 +54,49 @@ Agent action: watching; Verified stage C correction committed for rows 0; 0 sele
 | 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | complete | pending | inventoried |
 | 2 | Census county population estimates | complete | pending | inventoried |
 | 3 | OMB metropolitan and micropolitan delineation files | complete | pending | inventoried |
-| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | pending | pending | running |
+| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | complete | pending | inventoried |
 | 5 | HUD Continuum of Care boundary files | complete | pending | inventoried |
 | 6 | Census Gazetteer county file | complete | pending | inventoried |
 | 7 | NCHS Urban-Rural Classification Scheme for Counties | complete | pending | inventoried |
 | 8 | HIDTA county designations | complete | pending | inventoried |
 | 9 | CDC WONDER multiple cause of death | pending | pending | pending |
 | 10 | CDC provisional county overdose counts | complete | pending | inventoried |
-| 11 | NCHS model-based county overdose rates | pending | pending | running |
+| 11 | NCHS model-based county overdose rates | complete | pending | inventoried |
 | 12 | CDC provisional overdose counts by drug class | complete | pending | inventoried |
 | 13 | NCHS provisional COVID-19 deaths by county | complete | pending | inventoried |
-| 14 | CDC opioid dispensing rates | pending | pending | running |
+| 14 | CDC opioid dispensing rates | complete | pending | inventoried |
 | 15 | CDC buprenorphine and naloxone dispensing rates | complete | pending | inventoried |
 | 16 | CMS Medicare Part D opioid prescribing rates by geography | complete | pending | inventoried |
 | 17 | CMS Medicaid opioid prescribing rates by geography | complete | pending | inventoried |
-| 18 | CMS Medicare Part D prescribers | pending | pending | running |
-| 21 | DEA NFLIS-Drug public data | pending | pending | running |
+| 18 | CMS Medicare Part D prescribers | complete | pending | inventoried |
+| 21 | DEA NFLIS-Drug public data | complete | pending | inventoried |
 | 22 | DEA ARCOS retail drug summary reports | complete | pending | inventoried |
-| 23 | CBP nationwide drug seizures | pending | pending | running |
-| 24 | CDC AtlasPlus | pending | pending | pending |
-| 26 | CMS NPPES provider registry | pending | pending | pending |
+| 23 | CBP nationwide drug seizures | complete | pending | inventoried |
+| 24 | CDC AtlasPlus | complete | pending | inventoried |
+| 26 | CMS NPPES provider registry | complete | pending | inventoried |
 | 27 | HRSA shortage area designations | complete | pending | inventoried |
-| 28 | HRSA health center sites | pending | pending | pending |
-| 29 | CMS Provider of Services file | pending | pending | pending |
-| 32 | CDC PLACES | pending | pending | pending |
-| 33 | Census Small Area Health Insurance Estimates | pending | pending | pending |
-| 34 | BLS Local Area Unemployment Statistics | pending | pending | pending |
-| 35 | BLS Quarterly Census of Employment and Wages | pending | pending | pending |
-| 36 | BEA county personal income | pending | pending | pending |
-| 37 | Census Small Area Income and Poverty Estimates | pending | pending | pending |
-| 38 | Census County Business Patterns | pending | pending | pending |
-| 39 | Census SNAP recipient estimates | pending | pending | pending |
-| 40 | HUD Fair Market Rents | pending | pending | pending |
-| 41 | FHFA House Price Index | pending | pending | pending |
-| 42 | Census Building Permits Survey | pending | pending | pending |
-| 43 | HUD Comprehensive Housing Affordability Strategy | pending | pending | pending |
-| 44 | HUD Point-in-Time counts | pending | pending | pending |
-| 45 | Eviction Lab | pending | pending | pending |
-| 46 | FBI Crime Data Explorer | pending | pending | pending |
-| 47 | ACS 5-year county tables | pending | pending | pending |
-| 48 | CDC Social Vulnerability Index | pending | pending | pending |
-| 49 | USDA rural-urban continuum codes | pending | pending | pending |
-| 50 | FCC broadband data | pending | pending | pending |
-| 51 | MIT Election Lab county presidential returns | pending | pending | pending |
+| 28 | HRSA health center sites | complete | pending | inventoried |
+| 29 | CMS Provider of Services file | complete | pending | inventoried |
+| 32 | CDC PLACES | complete | pending | inventoried |
+| 33 | Census Small Area Health Insurance Estimates | complete | pending | inventoried |
+| 34 | BLS Local Area Unemployment Statistics | complete | pending | inventoried |
+| 35 | BLS Quarterly Census of Employment and Wages | complete | pending | inventoried |
+| 36 | BEA county personal income | complete | pending | inventoried |
+| 37 | Census Small Area Income and Poverty Estimates | complete | pending | inventoried |
+| 38 | Census County Business Patterns | complete | pending | inventoried |
+| 39 | Census SNAP recipient estimates | pending | pending | running |
+| 40 | HUD Fair Market Rents | complete | pending | inventoried |
+| 41 | FHFA House Price Index | complete | pending | inventoried |
+| 42 | Census Building Permits Survey | complete | pending | inventoried |
+| 43 | HUD Comprehensive Housing Affordability Strategy | complete | pending | inventoried |
+| 44 | HUD Point-in-Time counts | pending | pending | running |
+| 45 | Eviction Lab | pending | pending | running |
+| 46 | FBI Crime Data Explorer | pending | pending | running |
+| 47 | ACS 5-year county tables | pending | pending | running |
+| 48 | CDC Social Vulnerability Index | complete | pending | inventoried |
+| 49 | USDA rural-urban continuum codes | complete | pending | inventoried |
+| 50 | FCC broadband data | pending | pending | running |
+| 51 | MIT Election Lab county presidential returns | pending | pending | running |
 | 52 | Joint Economic Committee social capital index | pending | pending | pending |
 | 53 | Opportunity Insights Social Capital Atlas | pending | pending | pending |
 | 54 | Census county adjacency file | pending | pending | pending |
