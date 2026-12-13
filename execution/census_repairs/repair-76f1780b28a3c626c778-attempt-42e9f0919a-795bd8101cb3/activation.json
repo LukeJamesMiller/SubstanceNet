@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T020306Z-census-4a16f176",
+  "created_utc": "2026-12-13T02:23:16.473373+00:00",
+  "packet_id": "repair-76f1780b28a3c626c778-attempt-42e9f0919a",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "parent_module_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "module_sha256": "795bd8101cb3c1f595152ce4da85645ea342420206c38319488293ef57085a1e",
+  "seed_module_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "836d5bd8389b5d2437a3fc032021793776d27d9b8dae6535fcabf650599dd481",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "ccba467663fb4ccf44a7f059826b569c86426b592b65a1f45a25006a5f7883d7",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_county_climate.py": "f1a228e48a9bad8c076489feb2e26eedada6bea92a8ef54814df006b5e434019"
+  },
+  "check_sha256": "25549bf73fd3f8b4962ce8778b751cd37cafcdcfd1fe71f8cf54b084f4e11fe1",
+  "targets": [
+    {
+      "row": 36,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    36
+  ],
+  "unfinished_source_rows": [
+    2,
+    29,
+    33,
+    34,
+    35,
+    47,
+    56
+  ],
+  "result_state": "partial",
+  "cause_keys": [
+    "ef1ffd6d240b031642557ea1b76794ea415ca13a47846f89fa62c3b3860400b4"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.174,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 4563603456,
+      "resident_budget_bytes": 4563603456,
+      "reservation_key": "repair:de2faca35ced4d6d89eae13078d93633",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/de2faca35ced4d6d89eae13078d93633.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.006s\n\nOK\n"
+  },
+  "summary": "Repaired row 36’s CAINC35 reader to retain the BEA footer as non-tabular notes and count only data records, including when the footer falls at the sample boundary. The reader still rejects malformed rows, incomplete footers, and unexpected records after the footer. Both focused offline tests passed; no production rerun was performed. Remaining: row 2 needs schema evidence for two remote CSVs and a fixed-width layout for PEPAGESEX; rows 29, 34, 35, and 56 lack linked native structure or confirmed local copies for the cited remote assets; row 33 needs readers for the SAHIE CSV preambles and native TXT layout; row 47’s metadata profiling stall remains undiagnosed.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
