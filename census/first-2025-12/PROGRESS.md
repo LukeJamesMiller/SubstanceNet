@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:13:29.984540+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:13:43.243846+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,21 +11,21 @@
 | E — Storage estimates | failed; repair pending | 483 / 539 tasks; 56 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-937bef1656a85078b2d47693, measurement:layout-measurement-group-9d2d683e5d57bb4acd896080, measurement:layout-measurement-group-a1d4d8d8c32333f593ff02f2, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-9c176c4a9cd0cbc1060ae30c, measurement:layout-measurement-group-b4a0dd3654c9285c74b7a06a, measurement:layout-measurement-group-b996392289aa1823ea954ec4, measurement:layout-meas…
 
-**Current task:** representation measurement: Representation group completed and committed
+**Current task:** representation measurement: Representation group failed; independent groups may continue
 
 **Tasks:** 499/555 complete; 0 active; 56 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 481/537 groups complete; 131 sample attempts; 33 successful samples; 56 failed groups; 56 groups pending.
+**Measurements:** 481/537 groups complete; 177 sample attempts; 33 successful samples; 56 failed groups; 56 groups pending.
 
-**Attention:** 101 active issues; 1 unanswered questions. Q-051
+**Attention:** 125 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.72 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $2.0231; model calls 219. GitHub published; last confirmed 2026-12-13T18:13:28.897939+00:00.
+Run cost $2.0398; model calls 223. GitHub published; last confirmed 2026-12-13T18:13:37.280543+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $2.0231; model calls 219. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-937bef1656a85078b2d47693, measurement:layout-measurement-group-9d2d683e5d57bb4acd896080, measurement:layout-measurement-group-a1d4d8d8c32333f593ff02f2, measurement:layout-meas….
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-9c176c4a9cd0cbc1060ae30c, measurement:layout-measurement-group-b4a0dd3654c9285c74b7a06a, measurement:layout-measurement-group-b996392289aa1823ea954ec4, measurement:layout-meas….
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -140,6 +140,30 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-93
 | census-0123 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 144, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0124 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 144, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0125 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0126 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0127 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0128 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0129 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0130 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0131 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0132 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0133 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0134 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0135 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0136 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0137 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0138 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0139 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0140 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0141 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0142 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0143 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0144 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0145 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0146 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0147 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0148 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0149 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
 
 ## Source progress
 
