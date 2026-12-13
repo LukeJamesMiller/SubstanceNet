@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:58:11.866928+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:58:22.490183+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | failed; repair pending | 537 / 541 tasks; 4 failed |
 | F — Snapshots and dispositions | awaiting validation | 5 / 5 tasks |
 
-**Agent:** reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-56f0cf973d
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-measurement-group-6995cac35e29904f244ec5bc, measurement:layout-measurement-group-344dd08c66980c7fac623000; target repair-18dffefb6…
 
 **Current task:** metadata checkpoint complete: Metadata checkpoint complete; independent remaining tasks continue
 
@@ -21,11 +21,11 @@
 
 **Measurements:** 533/537 groups complete; 228 sample attempts; 68 successful samples; 4 failed groups; 4 groups pending.
 
-**Attention:** 456 active issues; 2 unanswered questions. Q-051; Q-052
+**Attention:** 459 active issues; 2 unanswered questions. Q-051; Q-052
 
-**Capacity:** 0 active / 8 admitted; RAM 0.17 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.17 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $5.7557; model calls 843. GitHub published; last confirmed 2026-12-13T18:58:05.609460+00:00.
+Run cost $5.7684; model calls 846. GitHub published; last confirmed 2026-12-13T18:58:17.601256+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $5.7557; model calls 843. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-56f0cf973d.
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-measurement-group-6995cac35e29904f244ec5bc, measurement:layout-measurement-group-344dd08c66980c7fac623000; target repair-18dffefb6….
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -495,6 +495,9 @@ Agent action: reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4a
 | census-0574 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0575 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
 | census-0576 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0577 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
+| census-0578 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0579 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attem… |
 
 ## Source progress
 
