@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:25:32.822081+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:25:45.040831+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -8,24 +8,24 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | complete | 12 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | failed; repair pending | 520 / 539 tasks; 19 failed |
+| E — Storage estimates | failed; repair pending | 525 / 539 tasks; 14 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-9c176c4a9cd0cbc1060ae30c, measurement:layout-measurement-group-b996392289aa1823ea954ec4, measurement:layout-measurement-group-f5c6555ca81d4ca363867d92, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-c0b93d59dc394928f3e0e0e6, measurement:layout-measurement-group-ffd9a2584517af883d49a3e2; target repair-89b15eeb499f9345540f-attempt-d2cad85d67
 
 **Current task:** representation measurement: Representation group completed and committed
 
-**Tasks:** 536/555 complete; 0 active; 19 failed; 0 queued or blocked.
+**Tasks:** 541/555 complete; 0 active; 14 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 518/537 groups complete; 220 sample attempts; 64 successful samples; 19 failed groups; 19 groups pending.
+**Measurements:** 523/537 groups complete; 220 sample attempts; 64 successful samples; 14 failed groups; 14 groups pending.
 
-**Attention:** 142 active issues; 1 unanswered questions. Q-051
+**Attention:** 138 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.79 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $3.5464; model calls 423. GitHub published; last confirmed 2026-12-13T18:25:31.802502+00:00.
+Run cost $3.5675; model calls 427. GitHub published; last confirmed 2026-12-13T18:25:38.864755+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $3.5464; model calls 423. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-9c176c4a9cd0cbc1060ae30c, measurement:layout-measurement-group-b996392289aa1823ea954ec4, measurement:layout-measurement-group-f5c6555ca81d4ca363867d92, measurement:layout-meas….
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-c0b93d59dc394928f3e0e0e6, measurement:layout-measurement-group-ffd9a2584517af883d49a3e2; target repair-89b15eeb499f9345540f-attempt-d2cad85d67.
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -48,14 +48,9 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-9c
 | census-0031 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0040 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0041 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 130, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
-| census-0044 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
-| census-0053 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
-| census-0055 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0057 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 130, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0058 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 140, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
-| census-0066 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0072 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 130, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
-| census-0073 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0076 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 130, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0079 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1824, in… |
 | census-0081 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 140, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
@@ -181,6 +176,7 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-9c
 | census-0235 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0236 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0237 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0238 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
