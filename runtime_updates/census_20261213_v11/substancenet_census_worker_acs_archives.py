@@ -1,5 +1,6 @@
 """Bind retained ACS collection metadata to the exact remote originals."""
 import re
+from collections import defaultdict
 
 TEMPLATE = '2016_5yr_Summary_FileTemplates.zip'
 GEOGRAPHY = '2016_ACS_Geography_Files.zip'
@@ -7,10 +8,73 @@ DATA = '5YRData.zip'
 CATALOG = '2020-2024/shared/table-catalog.json'
 DICTIONARY = '2012-2016/template-dictionary.json.gz'
 DESCRIPTORS = {TEMPLATE + '.sidecar.json', GEOGRAPHY + '.sidecar.json', DATA + '.reassembly.json', CATALOG}
+SEQUENCE = 'All_Geographies_Not_Tracts_Block_Groups.tar.gz'
+TEXT = ('ACS20245YR_Table_Shells.txt', 'Geos20245YR.txt')
+DESCRIPTORS.update({SEQUENCE + '.reassembly.json', *(name + '.sidecar.json' for name in TEXT)})
+NATIVE_SEQUENCE = re.compile(r'.*/([em])20165([a-z]{2})(\d{4})000\.txt')
 RECEIPT = re.compile(r'2020-2024/([BC]\d{5,6}[A-Z]*)/receipt\.json')
 
 
-def bind(assets, documents, dictionary, receipts, schema, table):
+def bind_sequences(asset, doc, profile, ref, links, table):
+    members = profile.get('member_bytes', {})
+    auxiliary = profile.get('auxiliary_member_bytes', {})
+    comparison = profile.get('auxiliary_comparison', {})
+    canonical = comparison.get('canonical_member')
+    if (not members or len(auxiliary) != 1 or set(members) & set(auxiliary)
+            or profile.get('members_screened') != len(members) + len(auxiliary)
+            or comparison.get('identical') is not True or canonical not in members
+            or not comparison.get('canonical_sha256')):
+        return
+    alias, size = next(iter(auxiliary.items()))
+    if (size != members[canonical] or size != comparison.get('canonical_bytes')
+            or profile.get('auxiliary_member_sha256', {}).get(alias) != comparison['canonical_sha256']):
+        return
+    groups = defaultdict(list)
+    schemas = defaultdict(dict)
+    national = []
+    for name, size in members.items():
+        match = NATIVE_SEQUENCE.fullmatch(name)
+        if not match:
+            return
+        kind, jurisdiction, sequence = match.groups()
+        if jurisdiction == 'us':
+            national.append((name, size, kind, sequence))
+            continue
+        link = links.get(name)
+        if not link:
+            return
+        digest, source_bytes, count, layout, evidence = link
+        if digest != asset['sha256'] or source_bytes != size or type(count) is not int or count < 0:
+            return
+        key = kind, sequence, layout['schema_id']
+        schemas[kind, sequence][layout['schema_id']] = layout
+        groups[key].append(dict(member=name, size_bytes=size, row_count=count, evidence=evidence,
+                                schema_evidence='Recorded'))
+    for name, size, kind, sequence in national:
+        candidates = schemas[kind, sequence]
+        if len(candidates) != 1:
+            return
+        groups[kind, sequence, next(iter(candidates))].append(dict(
+            member=name, size_bytes=size, row_count=None, schema_evidence='Inferred',
+            limitation='National member uses the release sequence template; native width and record count not independently measured.'))
+    for (kind, sequence, sid), partitions in groups.items():
+        if any(partition['member'] == canonical for partition in partitions):
+            partitions.append(dict(member=alias, size_bytes=auxiliary[alias], duplicate_of=canonical))
+        inferred = any(partition.get('schema_evidence') == 'Inferred' for partition in partitions)
+        subtotal = sum(partition['row_count'] for partition in partitions if type(partition.get('row_count')) is int)
+        total_known = all(type(partition.get('row_count')) is int and not partition.get('duplicate_of') for partition in partitions)
+        count = subtotal if total_known else None
+        table(asset, schemas[kind, sequence][sid], doc, ref, label=f'{kind}{sequence}-{sid}',
+              count=count, row_count=count, row_count_evidence='Recorded' if total_known else 'Unknown',
+              row_count_scope='Sum of the listed distinct native members; unknown when any count or duplicate-count scope is unresolved',
+              method='Inferred' if inferred else 'Recorded', complete=not inferred,
+              native_partitions=partitions, recorded_partition_rows=subtotal,
+              recorded_partition_rows_scope='Subtotal of members with recorded counts; excludes unmeasured national members and duplicate aliases; not an asserted group total',
+              schema_binding='Exact release/sequence/estimate-margin worksheet and retained native member receipts; national template applicability is inferred where marked',
+              representation_scope='Original nontract/non-block-group members, not the county subset; group total unknown when national count or duplicate-count scope is unresolved')
+
+
+def bind(assets, documents, dictionary, receipts, schema, table, sequence_links=None):
     def recorded_count(value):
         return value if type(value) is int and value >= 0 else None
 
@@ -20,6 +84,23 @@ def bind(assets, documents, dictionary, receipts, schema, table):
         if asset and asset.get('sha256') and asset['sha256'] == doc.get('sha256') and doc.get('file_name') == name:
             return asset, doc, doc.get('profile', {}), ref
         return None, {}, {}, None
+
+    for name in TEXT:
+        asset, doc, profile, ref = archive(name, '.sidecar.json')
+        header, count = profile.get('header'), profile.get('following_lines')
+        if not asset or not isinstance(header, str) or type(count) is not int or count < 0:
+            continue
+        fields = header.split('|')
+        if len(fields) < 2 or not all(fields) or len(set(fields)) != len(fields):
+            continue
+        table(asset, schema(fields, ref, default_type='text'), doc, ref, count=count,
+              count_scope='Recorded physical lines following the native header',
+              representation_scope='Release table-shell documentation' if name == TEXT[0] else 'Release geography lookup',
+              schema_binding='Native pipe-delimited header recorded in SHA-256-matched collection sidecar')
+
+    asset, doc, profile, ref = archive(SEQUENCE, '.reassembly.json')
+    if asset and sequence_links:
+        bind_sequences(asset, doc, profile, ref, sequence_links, table)
 
     templates, _, profile, ref = archive(TEMPLATE, '.sidecar.json')
     if templates and profile.get('members') and profile.get('workbook_count'):
