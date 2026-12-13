@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:23.333556+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:27.771610+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -23,22 +23,22 @@
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 8 active / 8 admitted; RAM 0.39 GiB; unreserved 0.10 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 8 active / 8 admitted; RAM 0.40 GiB; unreserved 0.02 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:18.406906+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:27.653220+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| A-01 | inventory | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | work count not yet reported; update 12s ago |
-| A-02 | inventory | Census county population estimates | work count not yet reported; update 12s ago |
-| A-03 | inventory | OMB metropolitan and micropolitan delineation files | 42,291 / not fixed files; update 2s ago |
-| A-04 | inventory | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 12s ago |
-| A-05 | inventory | HUD Continuum of Care boundary files | work count not yet reported; update 12s ago |
-| A-06 | inventory | Census Gazetteer county file | work count not yet reported; update 12s ago |
-| A-07 | inventory | NCHS Urban-Rural Classification Scheme for Counties | work count not yet reported; update 12s ago |
-| A-08 | inventory | HIDTA county designations | work count not yet reported; update 8s ago |
+| A-01 | inventory | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | work count not yet reported; update 17s ago |
+| A-02 | inventory | Census county population estimates | work count not yet reported; update 16s ago |
+| A-03 | inventory | OMB metropolitan and micropolitan delineation files | 64,507 / not fixed files; update 2s ago |
+| A-04 | inventory | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 17s ago |
+| A-05 | inventory | HUD Continuum of Care boundary files | work count not yet reported; update 16s ago |
+| A-06 | inventory | Census Gazetteer county file | work count not yet reported; update 17s ago |
+| A-07 | inventory | NCHS Urban-Rural Classification Scheme for Counties | work count not yet reported; update 17s ago |
+| A-08 | inventory | HIDTA county designations | work count not yet reported; update 12s ago |
 
 ## Failures and repairs
 
