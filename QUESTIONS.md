@@ -201,6 +201,6 @@ OPENAI_API_KEY must contain an OpenAI API key; update the private credential fil
 Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
-**Answer:** 
+**Answer:  OPENAI_API_KEY has been populated.** 
 
 <!-- substancenet-census-questions:end -->
