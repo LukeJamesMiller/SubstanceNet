@@ -1,6 +1,6 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T15:04:20.302956+00:00
+Updated (UTC): 2026-12-13T15:04:23.265713+00:00
 State: **running**. Stage: **B — source metadata, sizes, types and temporal coverage**.
 Snapshot: first-2025-12. Run: 20261213T134952Z-census-bc69361c.
 
@@ -16,10 +16,10 @@ Repair supervisor: **checking**; packets 6/unlimited; model calls 169/unlimited.
 Last useful progress (UTC): 2026-12-13T15:02:53.822369+00:00
 Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7627485184 bytes; unreserved working RAM 6285307904 bytes; production free 20494909440 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [47], 'repair_running': True, 'failed_sources': [47], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7629680640, 'unreserved_bytes': 0, 'reserved_bytes': 6824374272, 'active_reservations': 1, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 4237.246169000002, 'memory_yields': 10, 'operations': {'repair:59012c2d3fa64143b6495ef37436445a': {'allowance_bytes': 6824374272, 'resident_bytes': 0, 'peak_resident_bytes': 0, 'cpu_seconds': 0}}}}
-Measured process resources: {'process_cpu_seconds': 4506.756, 'parent_cpu_seconds': 269.51, 'process_cpu_equivalents': 0.102, 'process_resident_bytes': 130117632, 'parent_resident_bytes': 130117632, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [47], 'repair_running': True, 'failed_sources': [47], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7601557504, 'unreserved_bytes': 6259380224, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 4237.246169000002, 'memory_yields': 10, 'operations': {}}}
+Measured process resources: {'process_cpu_seconds': 4507.306, 'parent_cpu_seconds': 270.06, 'process_cpu_equivalents': 0.136, 'process_resident_bytes': 130117632, 'parent_resident_bytes': 130117632, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7615000576, 'unreserved_bytes': 6272823296, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 4237.246169000002, 'memory_yields': 10}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7601557504, 'unreserved_bytes': 6259380224, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 4237.246169000002, 'memory_yields': 10}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -141,7 +141,7 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: f3fe151d458a686c74b901139c4c670bd4a49a08 at 2026-12-13T15:04:15.195819+00:00.
+Last confirmed remote checkpoint before this report: f1067f7f050911734284d87ba950f71dec64a2ea at 2026-12-13T15:04:23.069779+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
