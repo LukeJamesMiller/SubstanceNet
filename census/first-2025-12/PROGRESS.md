@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:05:13.632088+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:05:25.778341+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | failed; repair pending | 461 / 539 tasks; 78 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-192b2e40e45799bba3b4279c; target repair-265aa71e1036971eddd4-attempt-b118dfd022
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-192b2e40e45799bba3b4279c; target repair-265aa71e1036971eddd4-attempt-eb5904bb52
 
 **Current task:** metadata checkpoint complete: Metadata checkpoint complete; independent remaining tasks continue
 
@@ -21,11 +21,11 @@
 
 **Measurements:** 459/537 groups complete; 88 sample attempts; 6 successful samples; 78 failed groups; 78 groups pending.
 
-**Attention:** 79 active issues; 1 unanswered questions. Q-051
+**Attention:** 81 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.83 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $0.8130; model calls 87. GitHub published; last confirmed 2026-12-13T18:05:07.575461+00:00.
+Run cost $0.8297; model calls 92. GitHub published; last confirmed 2026-12-13T18:05:19.741251+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $0.8130; model calls 87. GitHub published; last confirmed 2026-12-13T18
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-192b2e40e45799bba3b4279c; target repair-265aa71e1036971eddd4-attempt-b118dfd022.
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-192b2e40e45799bba3b4279c; target repair-265aa71e1036971eddd4-attempt-eb5904bb52.
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -118,6 +118,8 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-19
 | census-0079 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1824, in… |
 | census-0080 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0081 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 140, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
+| census-0082 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0083 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1824, in… |
 
 ## Source progress
 
