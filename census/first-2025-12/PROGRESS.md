@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T13:53:14.269288+00:00
+Updated (UTC): 2026-12-13T13:53:23.004813+00:00
 State: **running**. Stage: **B — source metadata, sizes, types and temporal coverage**.
 Snapshot: first-2025-12. Run: 20261213T134952Z-census-bc69361c.
 
-Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 41/54.
+Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 51/54.
 Artifacts inventoried: 66605/66605.
-Tables described: 49432; schemas: 1044; field definitions: 28048; finished stages: 1/6.
-Artifact evidence: 9480/66605 applicable artifacts; products 2106/21364; unfinished artifacts 57125; unfinished products 19258.
-Failed: 0; blocked: 0; pending: 47; limited: 0.
+Tables described: 91068; schemas: 3081; field definitions: 54418; finished stages: 1/6.
+Artifact evidence: 19532/66605 applicable artifacts; products 2669/21363; unfinished artifacts 47073; unfinished products 18694.
+Failed: 0; blocked: 0; pending: 52; limited: 0.
 
-Current activity: source metadata, sizes, types and temporal coverage: 8 sources active; 5 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+Current activity: source metadata, sizes, types and temporal coverage: 3 sources active; 0 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **watching**; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
-Last useful progress (UTC): 2026-12-13T13:53:13.743664+00:00
-Workers: 8/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7316758528 bytes; unreserved working RAM 828143616 bytes; production free 22440464384 bytes.
+Last useful progress (UTC): 2026-12-13T13:53:21.323920+00:00
+Workers: 3/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7334035456 bytes; unreserved working RAM 2456903680 bytes; production free 22576676864 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 5, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [48, 49, 50, 51, 52], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7348371456, 'unreserved_bytes': 54182912, 'reserved_bytes': 6281432064, 'active_reservations': 8, 'workers_resident_bytes': 329420800, 'workers_cpu_seconds': 280.1967479999999, 'memory_yields': 0, 'operations': {'B:row-47:8ff5f8fbb99b6ea85d5ca1521536ebb26f588ec52c2312abc945a9275c2095ab': {'allowance_bytes': 778234368, 'resident_bytes': 35905536, 'peak_resident_bytes': 35905536, 'cpu_seconds': 3.38, 'pid': 1269677, 'virtual_bytes': 44851200, 'processes': 1, 'memory_allowance_bytes': 778234368, 'elapsed_seconds': 17.273}, 'B:row-56:8ff5f8fbb99b6ea85d5ca1521536ebb26f588ec52c2312abc945a9275c2095ab': {'allowance_bytes': 763700736, 'resident_bytes': 35848192, 'peak_resident_bytes': 35848192, 'cpu_seconds': 9.66, 'pid': 1269707, 'virtual_bytes': 44982272, 'processes': 1, 'memory_allowance_bytes': 763700736, 'elapsed_seconds': 15.846}, 'B:row-59:8ff5f8fbb99b6ea85d5ca1521536ebb26f588ec52c2312abc945a9275c2095ab': {'allowance_bytes': 791283712, 'resident_bytes': 35794944, 'peak_resident_bytes': 35794944, 'cpu_seconds': 2.92, 'pid': 1269798, 'virtual_bytes': 44847104, 'processes': 1, 'memory_allowance_bytes': 791283712, '
-Measured process resources: {'process_cpu_seconds': 313.017, 'parent_cpu_seconds': 32.76, 'process_cpu_equivalents': 3.03, 'process_resident_bytes': 435757056, 'parent_resident_bytes': 78278656, 'workers_resident_bytes': 357478400, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7281557504, 'unreserved_bytes': 3838941184, 'reserved_bytes': 2333218816, 'active_reservations': 3, 'workers_resident_bytes': 232779776, 'workers_cpu_seconds': 305.84177999999997, 'memory_yields': 0, 'operations': {'B:row-47:8ff5f8fbb99b6ea85d5ca1521536ebb26f588ec52c2312abc945a9275c2095ab': {'allowance_bytes': 778234368, 'resident_bytes': 35913728, 'peak_resident_bytes': 35913728, 'cpu_seconds': 9.48, 'pid': 1269677, 'virtual_bytes': 44851200, 'processes': 1, 'memory_allowance_bytes': 778234368, 'elapsed_seconds': 25.703}, 'B:row-56:8ff5f8fbb99b6ea85d5ca1521536ebb26f588ec52c2312abc945a9275c2095ab': {'allowance_bytes': 763700736, 'resident_bytes': 35848192, 'peak_resident_bytes': 35848192, 'cpu_seconds': 16.51, 'pid': 1269707, 'virtual_bytes': 44982272, 'processes': 1, 'memory_allowance_bytes': 763700736, 'elapsed_seconds': 24.341}, 'B:row-59:8ff5f8fbb99b6ea85d5ca1521536ebb26f588ec52c2312abc945a9275c2095ab': {'allowance_bytes': 791283712, 'resident_bytes': 161017856, 'peak_resident_bytes': 201408512, 'cpu_seconds': 5.59, 'pid': 1269798, 'virtual_bytes': 172834816, 'processes': 1, 'memory_allowance_bytes': 791283712, 'elapsed_sec
+Measured process resources: {'process_cpu_seconds': 342.262, 'parent_cpu_seconds': 35.51, 'process_cpu_equivalents': 3.096, 'process_resident_bytes': 311078912, 'parent_resident_bytes': 78299136, 'workers_resident_bytes': 232779776, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7296880640, 'unreserved_bytes': 30749696, 'reserved_bytes': 6281432064, 'active_reservations': 8, 'workers_resident_bytes': 357478400, 'workers_cpu_seconds': 280.2567479999999, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7284002816, 'unreserved_bytes': 3841386496, 'reserved_bytes': 2333218816, 'active_reservations': 3, 'workers_resident_bytes': 232779776, 'workers_cpu_seconds': 306.75178, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,14 +27,9 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| B-14 | 47 ACS 5-year county tables |  | source metadata, sizes, types and temporal coverage | ?/?  | 17s ago | 35905536 / 778234368 bytes |
-| B-17 | 56 LEHD origin-destination files |  | source metadata, sizes, types and temporal coverage | ?/?  | 16s ago | 35848192 / 763700736 bytes |
-| B-20 | 59 FHWA National Highway System |  | source metadata, sizes, types and temporal coverage | ?/?  | 15s ago | 35794944 / 791283712 bytes |
-| B-46 | 42 Census Building Permits Survey |  | source metadata, sizes, types and temporal coverage | ?/?  | 2s ago | 114274304 / 784772608 bytes |
-| B-47 | 43 HUD Comprehensive Housing Affordability Strategy |  | source metadata, sizes, types and temporal coverage | ?/?  | 1s ago | 35901440 / 783075840 bytes |
-| B-48 | 44 HUD Point-in-Time counts |  | source metadata, sizes, types and temporal coverage | ?/?  | 1s ago | 35794944 / 789574656 bytes |
-| B-49 | 45 Eviction Lab |  | source metadata, sizes, types and temporal coverage | ?/?  | 0s ago | 35901440 / 798838272 bytes |
-| B-50 | 46 FBI Crime Data Explorer |  | source metadata, sizes, types and temporal coverage | ?/?  | 0s ago | 28057600 / 791951872 bytes |
+| B-14 | 47 ACS 5-year county tables |  | source metadata, sizes, types and temporal coverage | ?/?  | 26s ago | 35913728 / 778234368 bytes |
+| B-17 | 56 LEHD origin-destination files |  | source metadata, sizes, types and temporal coverage | ?/?  | 24s ago | 35848192 / 763700736 bytes |
+| B-20 | 59 FHWA National Highway System |  | inventory | 97626/97626 files | 1s ago | 161017856 / 791283712 bytes |
 
 ## Issues and next actions
 
@@ -118,30 +113,30 @@ Control errors: none
 | 39 | Census SNAP recipient estimates | Complete with limitations | profiled | done | done | 10 | 83 | Source census metadata complete; shared analysis pending. |
 | 40 | HUD Fair Market Rents | Complete with limitations | profiled | done | done | 361 | 183 | Source census metadata complete; shared analysis pending. |
 | 41 | FHFA House Price Index | Complete with limitations | profiled | done | done | 6 | 34 | Source census metadata complete; shared analysis pending. |
-| 42 | Census Building Permits Survey | Complete with limitations | running | done | pending | 40 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | running | done | pending | 511 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 44 | HUD Point-in-Time counts | Complete with limitations | running | done | pending | 7007 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 45 | Eviction Lab | Complete with limitations | running | done | pending | 40 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 46 | FBI Crime Data Explorer | Complete with limitations | running | done | pending | 1955 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
+| 42 | Census Building Permits Survey | Complete with limitations | profiled | done | done | 40 | 111 | Source census metadata complete; shared analysis pending. |
+| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | profiled | done | done | 511 | 21714 | Source census metadata complete; shared analysis pending. |
+| 44 | HUD Point-in-Time counts | Complete with limitations | profiled | done | done | 7007 | 549 | Source census metadata complete; shared analysis pending. |
+| 45 | Eviction Lab | Complete with limitations | profiled | done | done | 40 | 87 | Source census metadata complete; shared analysis pending. |
+| 46 | FBI Crime Data Explorer | Complete with limitations | profiled | done | done | 1955 | 957 | Source census metadata complete; shared analysis pending. |
 | 47 | ACS 5-year county tables | Complete with limitations | running | done | pending | 21675 | 0 | Waiting for 786119680 working bytes; completed evidence stays on disk. |
-| 48 | CDC Social Vulnerability Index | Complete with limitations | inventoried | done | pending | 437 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 49 | USDA rural-urban continuum codes | Complete | inventoried | done | pending | 11 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 50 | FCC broadband data | Complete with limitations | inventoried | done | pending | 36 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 51 | MIT Election Lab county presidential returns | Complete | inventoried | done | pending | 9 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
-| 52 | Joint Economic Committee social capital index | Complete | inventoried | done | pending | 6 | 0 | Waiting for 767009792 working bytes; completed evidence stays on disk. |
+| 48 | CDC Social Vulnerability Index | Complete with limitations | profiled | done | done | 437 | 636 | Source census metadata complete; shared analysis pending. |
+| 49 | USDA rural-urban continuum codes | Complete | profiled | done | done | 11 | 49 | Source census metadata complete; shared analysis pending. |
+| 50 | FCC broadband data | Complete with limitations | profiled | done | done | 36 | 1722 | Source census metadata complete; shared analysis pending. |
+| 51 | MIT Election Lab county presidential returns | Complete | profiled | done | done | 9 | 30 | Source census metadata complete; shared analysis pending. |
+| 52 | Joint Economic Committee social capital index | Complete | profiled | done | done | 6 | 515 | Source census metadata complete; shared analysis pending. |
 | 53 | Opportunity Insights Social Capital Atlas | Complete | profiled | done | done | 10 | 62 | Source census metadata complete; shared analysis pending. |
 | 54 | Census county adjacency file | Complete | profiled | done | done | 15 | 23 | Source census metadata complete; shared analysis pending. |
 | 55 | ACS county-to-county commuting flows | Complete | profiled | done | done | 29 | 41 | Source census metadata complete; shared analysis pending. |
 | 56 | LEHD origin-destination files | Complete with limitations | running | done | pending | 18440 | 0 | Waiting for 772347392 working bytes; completed evidence stays on disk. |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 797 | Source census metadata complete; shared analysis pending. |
 | 58 | ACS county-to-county migration flows | Complete with limitations | profiled | done | done | 845 | 308 | Source census metadata complete; shared analysis pending. |
-| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Waiting for 763700736 working bytes; completed evidence stays on disk. |
+| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Reusing this launch's production-file inventory |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | profiled | done | done | 27 | 48 | Source census metadata complete; shared analysis pending. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 70c51bbd3c8b917ae5519239dfd7bf3e39dd9fab at 2026-12-13T13:53:09.020566+00:00.
+Last confirmed remote checkpoint before this report: 3a44d8524a32d019f98bd977c981e70ac710e25f at 2026-12-13T13:53:17.629668+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
