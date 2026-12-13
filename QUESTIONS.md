@@ -195,7 +195,7 @@ Edit **Answer:** below and commit to GitHub, or use the local `answer` command. 
 
 ### Q-045 — Census credentials needs attention
 
-**Status:** answered; acknowledged
+**Status:** resolved
 
 OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
 Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
@@ -203,9 +203,11 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 **Answer:** OPENAI_API_KEY has been populated.**
 
+**Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
+
 ### Q-046 — Census credentials needs attention
 
-**Status:** answered; acknowledged
+**Status:** resolved
 
 OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
 Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
@@ -213,15 +215,19 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 **Answer:** close this if you have the key**
 
+**Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
+
 ### Q-047 — Census credentials needs attention
 
-**Status:** answered; acknowledged
+**Status:** resolved
 
 OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
 Affected rows: 2, 5, 28, 29, 33, 34, 35, 36, 37, 56, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** close this if you have the key**
+
+**Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
 
 ### Q-048 — Census repair needs owner input
 
