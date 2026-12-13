@@ -41,3 +41,12 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 
 [Census findings](census/first-2025-12/REPORT.md) · [Evidence manifest](census/first-2025-12/MANIFEST.json) · [Progress](census/first-2025-12/PROGRESS.md)
 <!-- substancenet-census:end -->
+
+
+<!-- substancenet-storage:start -->
+## Storage cleanup
+
+State: **running**. Completed helper filesystem walk: 179,237 regular files, 241,634,688,640 logical bytes and 238,888,226,816 hard-link-aware allocated bytes across the inventoried roots.
+
+[Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
+<!-- substancenet-storage:end -->

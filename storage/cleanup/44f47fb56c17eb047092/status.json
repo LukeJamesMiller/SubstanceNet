@@ -1,0 +1,735 @@
+{
+  "version": 1,
+  "updated_utc": "2026-12-13T23:02:44.943467+00:00",
+  "state": "blocked",
+  "complete": false,
+  "inventory_complete": false,
+  "counts": {
+    "files_total": 179237,
+    "bytes_total": 241634688640,
+    "remote_verified_files": 0,
+    "remote_verified_bytes": 0,
+    "newly_saved_files": 0,
+    "newly_saved_bytes": 0,
+    "deleted_files": 0,
+    "deleted_bytes": 0,
+    "remaining_files": 179237,
+    "remaining_bytes": 241634688640,
+    "blocked_files": 0,
+    "blocked_bytes": 0,
+    "retained_required_files": 0,
+    "retained_required_bytes": 0
+  },
+  "inventoried_allocated_bytes": 238888226816,
+  "reclaimed_allocated_bytes": 0,
+  "filesystems_before": [
+    {
+      "device": 2048,
+      "free_bytes": 13269684224,
+      "path": "/mnt/substancenet_data",
+      "total_bytes": 212858806272
+    },
+    {
+      "device": 64769,
+      "free_bytes": 63378980864,
+      "path": "/home/substancenet/SubstanceNet",
+      "total_bytes": 165295407104
+    }
+  ],
+  "filesystems_current": [
+    {
+      "path": "/mnt/substancenet_data",
+      "device": 2048,
+      "free_bytes": 13269684224,
+      "total_bytes": 212858806272
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet",
+      "device": 64769,
+      "free_bytes": 63274831872,
+      "total_bytes": 165295407104
+    }
+  ],
+  "observed_free_space_change": [
+    {
+      "device": 2048,
+      "path": "/mnt/substancenet_data",
+      "free_bytes_change": 0
+    },
+    {
+      "device": 64769,
+      "path": "/home/substancenet/SubstanceNet",
+      "free_bytes_change": -104148992
+    }
+  ],
+  "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
+  "blockers": [
+    {
+      "path": "/home/substancenet/substancenet-release-staging",
+      "reason": "Configured root is a symbolic link"
+    }
+  ],
+  "excluded_paths": [
+    {
+      "path": "/home/substancenet/SubstanceNet/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/QUESTIONS.md",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/STATUS.md",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T184143Z-census-1f19819f/repair-d556835cb57f9cbdd61a/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T211151Z-census-bb2b3fa8/repair-0211531aea888fa9b9cf/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T211151Z-census-bb2b3fa8/repair-56f1f0301ce6088c1854/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T211151Z-census-bb2b3fa8/repair-611961df7017cce67fc2/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-35f4c6aece99dedd1c57/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-553d1d79df3c6cdddf03/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-7bdb8dbd4fae79ba21e3/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-7e4d7309446d25264b26/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-a28d20210628453ffec2/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-a892f3683d502d5e88eb/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-b2d208d1417470043453/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-ee5db572103f5fe17e40/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T233300Z-census-bda6d7ac/repair-fb18a684366bd279bab7/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T001354Z-census-0194c155/repair-3cbcf265c946bd490260/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T001354Z-census-0194c155/repair-8b0a44cbecb3f3c36050/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T001354Z-census-0194c155/repair-8d486cd3fd2e0424bf42/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T001354Z-census-0194c155/repair-cefe5292176b7f5c028b/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T002205Z-census-b64e2f12/repair-0d82e543d68ccd561824-continue-ed1bb459/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T002205Z-census-b64e2f12/repair-3941292d1df465e8ba91-continue-14dbe4a9/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T002205Z-census-b64e2f12/repair-4ddeca6b6e2c150d1dfa/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T002205Z-census-b64e2f12/repair-9fe63f03f4ffb5f02625-continue-feb2c970/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T002205Z-census-b64e2f12/repair-fb18a684366bd279bab7/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T010237Z-census-bb5bc47d/repair-0c22c60264bb5a3c718a/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T010237Z-census-bb5bc47d/repair-14abc091683ff6a3d3a0/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T010237Z-census-bb5bc47d/repair-4ea20387ed01aa7f6e93/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T010237Z-census-bb5bc47d/repair-6b475c985b55194caeed/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T010237Z-census-bb5bc47d/repair-89356457c67a4eedfd6e/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T015332Z-census-a29a007b/repair-987cd5ea6b53cd39d741-attempt-9b40eee54d/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-00fd2f21bba75da19938-attempt-78011b157a/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-304388fd63d95fb8e791-attempt-85e9aa8b7d/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-44002c512fe93e9428f9-attempt-67bc007d1b/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-584311f1bb5abecbc793-attempt-800995431e/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-5bd81841ec3a535bbd02-attempt-81d110b909/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-66ca26dca7a528bf5ff8-attempt-2076a4d38d/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-86ffc3e1fdbd0d83d51d-attempt-f90b6439d6/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-8c69c3893db278c4283f-attempt-2796731841/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-8e757be22d916ecf1684-attempt-4b25ca8d7a/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-a84add97ed9262b67858-attempt-b8879eb887/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-b6788602b157a3106a49-attempt-bf245849c9/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-d0f5f6e53bd24b1d6a88-attempt-e1ba5f04bc/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-d9364fb69a2c163faabd-attempt-d88cc08354/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-e0d3954b6adbe75f5469-attempt-f97fc3bc3a/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-e37bf1f523a18a32d519-attempt-115e0adb72/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-e6f8230d03f5021cb6b4-attempt-1ba678191d/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-e730767513dfdb212b31-attempt-8fe327f6c1/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T020306Z-census-4a16f176/repair-fbf07eeb7080558478b7-attempt-4b63b0cfc3/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T134952Z-census-bc69361c/repair-204eb9fceaa264b61f76-attempt-cff73bc777/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T134952Z-census-bc69361c/repair-3e39d1c1580c04f17117-attempt-2146e3005c/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T134952Z-census-bc69361c/repair-582d80e4a7060b626674-attempt-c3bdaf9761/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T134952Z-census-bc69361c/repair-7f5b96f038e8ebe2b324-attempt-5ab5fefa9a/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T134952Z-census-bc69361c/repair-ad7c7a6144a1e2fc5407-attempt-e7f363d397/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T134952Z-census-bc69361c/repair-bd727f577d833d0389c3-attempt-351d0bdcb5/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T154522Z-census-93f7966d/repair-6e1dea2942200f389943-attempt-49515fb5c0/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-04f26db7779da623ec7c-attempt-9b918c7ef5/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-0b26f34593ef94a588b1-attempt-dc4cdbf54c/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-14562ff5d7f99346bc7e-attempt-d0dd5798cd/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-18dffefb6c5749f33996-attempt-8d09a98eff/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-265aa71e1036971eddd4-attempt-b118dfd022/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-2f6961a5a9869b14f8c6-attempt-f54b2febd6/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-32d88940db692a7b1523-attempt-3e8858ac63/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-58f90799d9c5a2e5f5f4-attempt-989245eaef/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-6e3fe9e5b8e3e907892e-attempt-a774e822af/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-715c180649bfdc69afa7-attempt-4b8bb278d4/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-72f70b0c995b48373d6c-attempt-a99c7b40ec/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-88b90871a5656305f388-attempt-d4d8b29936/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-89b15eeb499f9345540f-attempt-d2cad85d67/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-8e25b263eef2bd0d4bad-attempt-d1cf817a38/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-8f4a88dabd94068c0f55-attempt-ed1d082271/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-8f794ae3311f6fc076c1-attempt-0fadb834d9/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-910d4de4f44e505e4659-attempt-28ea8150b9/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-a03e2cf6bc95759978e6-attempt-1e2196a7ae/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-a3309cc8326b7b077d92-attempt-3eca6ee428/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-a68279da5306fc3984c7-attempt-f2aa5c327f/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-abf3b5c1dcbf3cc67ff2-attempt-bc7b0b2fab/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-b8164751cff4a6c78abe-attempt-af71def81c/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-c745c48bbc67f23ad328-attempt-a0ca8c4122/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-dae3a94142f69f7fa8f8-attempt-e367ce53d7/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-dc2e4a1c33d7c9c42563-attempt-8bbbdda6f0/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-de5d38387c68ca806e0c-attempt-0ea10704ec/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attempt-b828eb6f6a/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e8018b3d6e62a905dd87-attempt-0924e20127/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-f9557e4641b544cb6a34-attempt-ac427b8c55/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-faaf94cd33c9a6a0eb42-attempt-4acd226a5b/code/.git",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/mnt/substancenet_data/lost+found",
+      "reason": "Filesystem recovery directory; not project data"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-04a30efd582f/staging/first-2025-12/acs-summary-file/2016/All_Geographies_Not_Tracts_Block_Groups.tar.gz",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2021/2021-transfer.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2021/2021.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2021/mup_dpr_ry23_p04_v20_dy21_npi.csv.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2022/2022-transfer.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2022/2022.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2022/mup_dpr_ry24_p04_v20_dy22_npi.csv.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2023/2023-transfer.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2023/2023.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2023/mup_dpr_ry25_p04_v20_dy23_npi.csv.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2024/2024-transfer.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2024/2024.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-ce7c460966c6/receipts-2024/mup_dpr_ry26_p04_v20_dy24_npi.csv.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/RI-2024.zip",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/RI-2024.zip.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/RI-2024/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/RI-2024/suspected-drugs.csv",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/RI-2024/variable-dictionary.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/VT-2024.zip",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/VT-2024.zip.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/VT-2024/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/VT-2024/suspected-drugs.csv",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/VT-2024/variable-dictionary.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr-2023.txt/00000001-00253324/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr-2023.txt/00000001-00253324/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr-m12-2023.txt/00000001-00233999/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr-m12-2023.txt/00000001-00233999/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr-m6-2023.txt/00000001-00250493/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr-m6-2023.txt/00000001-00250493/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr_monthly-2023.txt/00000001-01413942/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/asr_monthly-2023.txt/00000001-01413942/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/coverage.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/variable-dictionary.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2023/wide-dictionary.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/ISSUES.md",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-2024.txt/00000001-00000117/arrest-native.csv.gz",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-2024.txt/00000001-00000117/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-2024.txt/00000118-00045041/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-2024.txt/00000118-00045041/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-2024.txt/00045042-00248703/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-2024.txt/00045042-00248703/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m12-2024.txt/00000001-00000117/arrest-native.csv.gz",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m12-2024.txt/00000001-00000117/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m12-2024.txt/00000118-00046967/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m12-2024.txt/00000118-00046967/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m12-2024.txt/00046968-00235322/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m12-2024.txt/00046968-00235322/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m6-2024.txt/00000001-00000117/arrest-native.csv.gz",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m6-2024.txt/00000001-00000117/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m6-2024.txt/00000118-00045652/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m6-2024.txt/00000118-00045652/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m6-2024.txt/00045653-00246314/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr-m6-2024.txt/00045653-00246314/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00000001-00000819/arrest-native.csv.gz",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00000001-00000819/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00000820-00000901/arrest-native.csv.gz",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00000820-00000901/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00000902-00273662/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00000902-00273662/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00273663-01388611/arrest-native-wide.parquet",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/asr_monthly-2024.txt/00273663-01388611/checks.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/coverage.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/variable-dictionary.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/arrest-2024/wide-dictionary.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/asr-2023.zip",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/asr-2023.zip.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/asr-2024.zip",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/asr-2024.zip.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/asr-help.zip",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T030948Z-cddc94dc/20261210T030948Z-cddc94dc-1399d7b0dd46/integration-check/snapshots/first-2025-12/row_46/asr-help.zip.sidecar.json",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-64b00f828370/prepared",
+      "reason": "Symbolic-link directory; target not traversed"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-6ab91f3f35c1/prepared",
+      "reason": "Symbolic-link directory; target not traversed"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-a3f3fd28ff34/prepared",
+      "reason": "Symbolic-link directory; target not traversed"
+    },
+    {
+      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261210T035626Z-e35f6cf5/20261210T035626Z-e35f6cf5-acba8c22790e/prepared",
+      "reason": "Symbolic-link directory; target not traversed"
+    },
+    {
+      "path": "/mnt/substancenet_data/storage-cleanup/44f47fb56c17eb047092",
+      "reason": "Operational or Git-internal protected directory"
+    }
+  ],
+  "operational_protected_paths": [
+    "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d",
+    "/home/substancenet/substancenet-runtime",
+    "/mnt/substancenet_data/storage-cleanup/44f47fb56c17eb047092",
+    "/home/substancenet/SubstanceNet/.git",
+    "/home/substancenet/SubstanceNet/storage/cleanup/44f47fb56c17eb047092",
+    "/home/substancenet/SubstanceNet/STORAGE_CLEANUP_PROGRESS.md",
+    "/home/substancenet/SubstanceNet/STATUS.md",
+    "/home/substancenet/SubstanceNet/QUESTIONS.md",
+    "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/storage-cleanup/44f47fb56c17eb047092/storage",
+    "/home/substancenet/SubstanceNet/.git"
+  ],
+  "database": "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/storage-cleanup/44f47fb56c17eb047092/storage/storage.sqlite"
+}
