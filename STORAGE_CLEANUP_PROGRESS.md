@@ -1,6 +1,6 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-13T23:13:27.138252+00:00
+Updated UTC: 2026-12-13T23:18:59.034152+00:00
 
 State: **running**. Step **1/5**.
 
@@ -11,7 +11,7 @@ Remaining: Match catalog and manifest evidence, verify offsite copies, preserve 
 Issue: Excluded symlinks and protected paths are recorded separately; preservation classification has not yet established blocked counts.
 
 Inventoried: 179237 files; 241634688640 bytes  
-Remote verified: 3137 files; 31129377286 bytes  
+Remote verified: 5651 files; 38622977581 bytes  
 Newly saved: 0 files; 0 bytes  
 Deleted: 0 files; 0 bytes  
 Remaining: 179237 files; 241634688640 bytes  
