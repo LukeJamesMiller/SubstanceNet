@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T020306Z-census-4a16f176",
+  "created_utc": "2026-12-13T02:27:54.500526+00:00",
+  "packet_id": "repair-aac0c5ac555ff7ef86b7-attempt-74dc0ece25",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "parent_module_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "module_sha256": "097ae09216be9de1ce2ba1643b74636dd0e2a51f12987ae5b75afde988500d5e",
+  "seed_module_sha256": "dd67b0f242e837496c4abf29b237eed8b464fd6f59f4f1a7f65923f803577b28",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "6cd53ca70def758c36a78b723e960273adec24b81f075566061d1cf3fa8ec022",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "3b9b5ae8107a8b139cb2d610ec7a5263bd98304dbedc6adf1a51dd8f8b6c8c9b",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_county_climate.py": "f1a228e48a9bad8c076489feb2e26eedada6bea92a8ef54814df006b5e434019",
+    "substancenet_census_worker_fbi_sql.py": "06514d2d4fd3c62f8449c7dbcce973afebb07d25693a4da0f20e933845ec3297"
+  },
+  "check_sha256": "43dc9f39c29e6d0dbaeddaa8a2083d7dec1cc3a8386c0d53e3d2678b67b041fe",
+  "targets": [
+    {
+      "row": 46,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    46
+  ],
+  "unfinished_source_rows": [
+    2,
+    34,
+    35,
+    56
+  ],
+  "result_state": "partial",
+  "cause_keys": [
+    "cbe0d5f02d0394f584af4b0f78ec46b34f293df4499a7a8cd33d786706d104cd"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.676,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 3788653568,
+      "resident_budget_bytes": 3788653568,
+      "reservation_key": "repair:a29a7fad0bcc4751b7e2994fb5668ed1",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/a29a7fad0bcc4751b7e2994fb5668ed1.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.316s\n\nOK\n"
+  },
+  "summary": "Repaired row 46’s FBI PostgreSQL archive-member reader. It extracts native column declarations, defaults, comments, and key definitions without executing SQL or inferring observation counts. Unsupported or truncated SQL remains pending. All 3 focused tests passed, and a narrow read of the three reported AK-2021 companions recovered 42 table declarations from postgres_setup.sql. Row 2 still needs the retained PEP fixed-width layout and schema evidence or confirmed local copies for two remote CSVs. Rows 34, 35, and 56 still need object-linked native schema evidence or confirmed local copies for the reported LAUS text files, QCEW ZIP archives, and LEHD gzip files, respectively. No production retry was run.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
