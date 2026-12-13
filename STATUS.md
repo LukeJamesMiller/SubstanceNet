@@ -3,15 +3,15 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T00:25:04.691805+00:00
+Updated (UTC): 2026-12-13T00:25:09.969956+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 36/54.
-Failed: 12; blocked: 0; finished stages: 1/6.
-Native evidence: 16835/66605 applicable artifacts; products 2258/21442; unfinished artifacts 49770.
-Current work: native tables, fields and coverage: 6 sources active; 0 queued; 12 unresolved failures. Agent reviewing rows 2, 5, 22, 28, 33, 34, 35, 36, 51, 53, 61.
-Active workers: 6/8. Last useful progress: 2026-12-13T00:25:00.489488+00:00.
-Repair supervisor: checking; packets 4/40; model calls 38/40. Checking the worker correction against its focused reproduction.
-GitHub: published; last confirmed checkpoint before this report: 73add9df9607568ed18c107756f7c6d5d20bb6fb at 2026-12-13T00:25:04.385326+00:00.
+Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 38/54.
+Failed: 10; blocked: 0; finished stages: 1/6.
+Native evidence: 16882/66605 applicable artifacts; products 2259/21441; unfinished artifacts 49723.
+Current work: native tables, fields and coverage: 7 sources active; 0 queued; 10 unresolved failures. Agent reviewing rows 2, 5, 22, 28, 33, 34, 35, 36, 37, 61.
+Active workers: 6/8. Last useful progress: 2026-12-13T00:25:09.358339+00:00.
+Repair supervisor: completed_without_retry; packets 5/40; model calls 39/40. Stage B source evidence completed while diagnosis was running; retained the checked correction and skipped redundant retries.
+GitHub: published; last confirmed checkpoint before this report: 23e4e7539564e8b58132677236b58cd2b4977c52 at 2026-12-13T00:25:08.009580+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
