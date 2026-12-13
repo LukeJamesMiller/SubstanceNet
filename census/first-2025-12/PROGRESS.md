@@ -1,7 +1,7 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T13:49:47.309112+00:00
-State: **running**. Stage: **B — native tables, fields and coverage**.
+Updated (UTC): 2026-12-13T13:49:49.866238+00:00
+State: **paused**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261213T020306Z-census-4a16f176.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 51/54.
@@ -10,16 +10,16 @@ Tables described: 115018; schemas: 3169; field definitions: 57769; finished stag
 Artifact evidence: 52742/66605 applicable artifacts; products 3875/21363; unfinished artifacts 13863; unfinished products 17488.
 Failed: 1; blocked: 0; pending: 54; limited: 0.
 
-Current activity: native tables, fields and coverage: 1 sources active; 0 queued; 1 unresolved failures. Agent review waits for a new actionable issue.
+Current activity: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
 Stop reason: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json
 Repair supervisor: **resolved**; packets 31/unlimited; model calls 468/unlimited. Stage B correction targets: 1/1 sources complete; 1 actually retried, 0 completed before retry.
 Last useful progress (UTC): 2026-12-13T13:49:30.780747+00:00
 Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7305637888 bytes; unreserved working RAM 4787152384 bytes; production free 23211663360 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [59], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7438168064, 'unreserved_bytes': 5501162496, 'reserved_bytes': 784407552, 'active_reservations': 1, 'workers_resident_bytes': 189579264, 'workers_cpu_seconds': 114251.00744100001, 'memory_yields': 0, 'operations': {'B:row-47:08efd2b95780b983787e4f9eee285b28cf64f59541f6ad2c92db9d21ae9f61c8': {'allowance_bytes': 784407552, 'resident_bytes': 189579264, 'peak_resident_bytes': 189579264, 'cpu_seconds': 39549.11, 'pid': 994269, 'virtual_bytes': 200790016, 'processes': 1, 'memory_allowance_bytes': 784407552, 'elapsed_seconds': 41083.793}}}}
-Measured process resources: {'process_cpu_seconds': 116435.447, 'parent_cpu_seconds': 2184.35, 'process_cpu_equivalents': 0.365, 'process_resident_bytes': 137060352, 'parent_resident_bytes': 137060352, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [59], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7573848064, 'unreserved_bytes': 6231670784, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 114251.097441, 'memory_yields': 0, 'operations': {}}}
+Measured process resources: {'process_cpu_seconds': 116435.987, 'parent_cpu_seconds': 2184.89, 'process_cpu_equivalents': 0.214, 'process_resident_bytes': 139243520, 'parent_resident_bytes': 139243520, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7573848064, 'unreserved_bytes': 6231670784, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 114251.097441, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7545974784, 'unreserved_bytes': 6203797504, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 114251.097441, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,11 +27,11 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| — | — | — | native tables, fields and coverage: 1 sources active; 0 queued; 1 unresolved failures. Agent review waits for a new actionable issue. | — | — | — |
+| — | — | — | Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved. | — | — | — |
 
 ## Issues and next actions
 
-- **census-0057**: RuntimeError: 2024.05.01-0000000.zip#fhwa-item.response: ReaderUnavailable: Archive member fhwa-item.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#may-item-xml.response: ReaderUnavailable: Archive member may-item-xml.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000500.zip#fhwa-item.response: ReaderUnavailable: Archive member fhwa-item.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000500.zip at substancenet_execution_census.py:1286 (source_worker) Next: Queued for agent diagnosis during execution; independent work continues.
+- **census-0057**: RuntimeError: 2024.05.01-0000000.zip#fhwa-item.response: ReaderUnavailable: Archive member fhwa-item.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000000.zip#may-item-xml.response: ReaderUnavailable: Archive member may-item-xml.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000000.zip; 2024.05.01-0000500.zip#fhwa-item.response: ReaderUnavailable: Archive member fhwa-item.response requires its retained native schema or a response reader \| affected evidence: snapshots/first-2025-12/row_59/2024.05.01-0000500.zip at substancenet_execution_census.py:1286 (source_worker) Next: Checked worker correction is ready for the next invocation.
 
 ## Live owner controls
 
@@ -134,7 +134,7 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 9148a61a65cc9c2df74f8b81007635cc815baa15 at 2026-12-13T13:49:41.063722+00:00.
+Last confirmed remote checkpoint before this report: 00f570f8a1acca8549278d9752e94ef54acdf285 at 2026-12-13T13:49:49.738728+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
