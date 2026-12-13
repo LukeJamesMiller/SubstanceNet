@@ -257,7 +257,7 @@ Census work and local checkpoints continue. Publication is retried automatically
 **Status:** awaiting owner
 
 Stage B source evidence completed while diagnosis was running; retained the checked correction and skipped redundant retries.
-Affected rows: 2, 34, 35, 37
+Affected rows: 34, 35, 37
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** 
