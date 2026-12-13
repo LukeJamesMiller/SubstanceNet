@@ -227,8 +227,8 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 **Status:** awaiting owner
 
-Stage B source evidence completed while diagnosis was running; retained the checked correction and skipped redundant retries.
-Affected rows: 2, 29, 33, 34, 35, 36, 37, 56, 61
+Stage B correction targets: 0/1 sources complete; 1 actually retried, 0 completed before retry.
+Affected rows: 2, 29, 34, 35, 36, 37, 46, 56, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** 
