@@ -3,15 +3,15 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T00:14:51.093343+00:00
+Updated (UTC): 2026-12-13T00:14:59.657468+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 26/54.
-Failed: 8; blocked: 0; finished stages: 1/6.
-Native evidence: 13372/66605 applicable artifacts; products 1076/21443; unfinished artifacts 53233.
-Current work: native tables, fields and coverage: 8 sources active; 13 queued; 7 unresolved failures. Agent review waits for a new actionable issue.
-Active workers: 8/8. Last useful progress: 2026-12-13T00:14:51.033112+00:00.
-Repair supervisor: unchanged; packets 0/40; model calls 0/40. No new repair cause: 0 access/transport/recovery holds; 7 unchanged failures already attempted.
-GitHub: published; last confirmed checkpoint before this report: 13e001cf9c40d5d77ae4a1c37f47d82f61fceb24 at 2026-12-13T00:14:32.010045+00:00.
+Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 32/54.
+Failed: 10; blocked: 0; finished stages: 1/6.
+Native evidence: 14171/66605 applicable artifacts; products 1157/21443; unfinished artifacts 52434.
+Current work: native tables, fields and coverage: 8 sources active; 4 queued; 10 unresolved failures. Agent review waits for a new actionable issue.
+Active workers: 8/8. Last useful progress: 2026-12-13T00:14:59.158983+00:00.
+Repair supervisor: unchanged; packets 0/40; model calls 0/40. No new repair cause: 0 access/transport/recovery holds; 10 unchanged failures already attempted.
+GitHub: published; last confirmed checkpoint before this report: 627e5fe916406a4e9cfb018917b1446346d67b47 at 2026-12-13T00:14:54.253272+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
