@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:02:26.754861+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:02:31.756654+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -12,7 +12,7 @@
 | E — Storage estimates | waiting |  |
 | F — Snapshots and dispositions | waiting |  |
 
-**Agent:** reviewing; Agent reviewing phase:prepare_analysis; target repair-04f26db7779da623ec7c-attempt-9b918c7ef5
+**Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
 **Current task:** source contribution: Assessing source contribution and recorded coverage
 
@@ -24,9 +24,9 @@
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 1 active / 8 admitted; RAM 0.69 GiB; unreserved 4.77 GiB; idle: All currently ready independent jobs are running.
+**Capacity:** 1 active / 8 admitted; RAM 0.69 GiB; unreserved 4.76 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.5741; model calls 51. GitHub published; last confirmed 2026-12-13T18:02:26.561917+00:00.
+Run cost $0.5741; model calls 51. GitHub published; last confirmed 2026-12-13T18:02:30.769112+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
