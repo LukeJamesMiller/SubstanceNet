@@ -3,16 +3,16 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T15:41:44.599870+00:00
-State: **running**. Stage: **C — relationships and metadata checkpoint**.
+Updated (UTC): 2026-12-13T15:45:19.170368+00:00
+State: **paused**. Stage: **C — relationships and metadata checkpoint**.
 Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 54/54.
 Failed: 0; blocked: 0; finished stages: 2/6.
 Artifact evidence: 66605/66605 applicable artifacts; products 21363/21363; unfinished artifacts 0.
-Current work: Resolved the finite representation measurement plan
-Active workers: 1/8. Last useful progress: 2026-12-13T15:17:06.696426+00:00.
+Current work: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
+Active workers: 0/8. Last useful progress: 2026-12-13T15:17:06.696426+00:00.
 Repair supervisor: resolved; packets 6/unlimited; model calls 169/unlimited. Stage B correction targets: 1/1 sources complete; 1 actually retried, 0 completed before retry.
 Owner controls: applied 01c5b5e9e7d0; open questions: none.
-GitHub: published; last confirmed checkpoint before this report: 3b9f62338b18a42250fc637746a0278a9d882f2b at 2026-12-13T15:36:44.306010+00:00.
+GitHub: published; last confirmed checkpoint before this report: c16e173b5291591af9a35d29e9b2cc2906844622 at 2026-12-13T15:41:46.891688+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
