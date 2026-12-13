@@ -1,6 +1,6 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T14:06:47.106339+00:00
+Updated (UTC): 2026-12-13T14:06:54.538262+00:00
 State: **running**. Stage: **B — source metadata, sizes, types and temporal coverage**.
 Snapshot: first-2025-12. Run: 20261213T134952Z-census-bc69361c.
 
@@ -12,14 +12,14 @@ Failed: 1; blocked: 0; pending: 54; limited: 0.
 
 Current activity: source metadata, sizes, types and temporal coverage: 0 sources active; 0 queued; 1 unresolved failures. Agent reviewing rows 47.
 Stop reason: none
-Repair supervisor: **repairing**; packets 1/unlimited; model calls 13/unlimited. Census repair: api start
+Repair supervisor: **repairing**; packets 1/unlimited; model calls 14/unlimited. Census repair: api start
 Last useful progress (UTC): 2026-12-13T14:06:39.592805+00:00
-Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7590006784 bytes; unreserved working RAM 6247829504 bytes; production free 22532780032 bytes.
+Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7623561216 bytes; unreserved working RAM 6281383936 bytes; production free 22532771840 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [47], 'repair_running': True, 'failed_sources': [47], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7594110976, 'unreserved_bytes': 6251933696, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 1208.6221420000002, 'memory_yields': 3, 'operations': {}}}
-Measured process resources: {'process_cpu_seconds': 1288.652, 'parent_cpu_seconds': 80.03, 'process_cpu_equivalents': 0.185, 'process_resident_bytes': 124133376, 'parent_resident_bytes': 124133376, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [47], 'repair_running': True, 'failed_sources': [47], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7623561216, 'unreserved_bytes': 6281383936, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 1208.6221420000002, 'memory_yields': 3, 'operations': {}}}
+Measured process resources: {'process_cpu_seconds': 1289.122, 'parent_cpu_seconds': 80.5, 'process_cpu_equivalents': 0.049, 'process_resident_bytes': 124420096, 'parent_resident_bytes': 124420096, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7596199936, 'unreserved_bytes': 6254022656, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 1208.6221420000002, 'memory_yields': 3}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7614898176, 'unreserved_bytes': 6272720896, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 1208.6221420000002, 'memory_yields': 3}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -135,10 +135,10 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 915158e4999711e654a16152b76766949d9420a7 at 2026-12-13T14:06:41.888707+00:00.
+Last confirmed remote checkpoint before this report: 38a4b3061bb47cbcf15ae78e25df765d527ce249 at 2026-12-13T14:06:49.382300+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
 Profile allowance: no total cutoff. Reported profile reads: 254436247 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
-Routine census model calls: 0; repair model calls: 13. Run estimate: USD 0.0770. Cumulative project estimate: USD 610.0115.
+Routine census model calls: 0; repair model calls: 14. Run estimate: USD 0.0862. Cumulative project estimate: USD 610.0206.
