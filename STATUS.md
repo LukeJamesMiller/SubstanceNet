@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:01:46.168441+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:01:55.441897+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -24,9 +24,9 @@
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 1 active / 8 admitted; RAM 0.69 GiB; unreserved 4.75 GiB; idle: All currently ready independent jobs are running.
+**Capacity:** 1 active / 8 admitted; RAM 0.69 GiB; unreserved 4.77 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.2609; model calls 38. GitHub published; last confirmed 2026-12-13T18:01:40.941647+00:00.
+Run cost $0.3666; model calls 42. GitHub published; last confirmed 2026-12-13T18:01:50.218223+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
