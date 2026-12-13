@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T01:54:09.436194+00:00
+Updated (UTC): 2026-12-13T01:54:16.920698+00:00
 State: **running**. Stage: **A — acquisition inventory**.
 Snapshot: first-2025-12. Run: 20261213T015332Z-census-a29a007b.
 
-Sources fully assessed: **0/55**. Inventoried: 1/55. Data-bearing sources profiled: 0/54.
-Artifacts inventoried: 24; total not yet fixed.
+Sources fully assessed: **0/55**. Inventoried: 18/55. Data-bearing sources profiled: 0/54.
+Artifacts inventoried: 4636; total not yet fixed.
 Tables described: 0; schemas: 0; field definitions: 0; finished stages: 0/6.
-Artifact evidence: 0/24 applicable artifacts; products 0/3; unfinished artifacts 24; unfinished products 3.
-Failed: 0; blocked: 0; pending: 48; limited: 0.
+Artifact evidence: 0/4636 applicable artifacts; products 0/934; unfinished artifacts 4636; unfinished products 934.
+Failed: 0; blocked: 0; pending: 47; limited: 0.
 
-Current activity: acquisition inventory: 8 sources active; 47 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+Current activity: acquisition inventory: 8 sources active; 29 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **watching**; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
-Last useful progress (UTC): 2026-12-13T01:54:09.242625+00:00
-Workers: 7/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7444406272 bytes; unreserved working RAM 140177408 bytes; production free 91338571776 bytes.
+Last useful progress (UTC): 2026-12-13T01:54:16.887216+00:00
+Workers: 8/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7156043776 bytes; unreserved working RAM 655745536 bytes; production free 91301355520 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 47, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7443972096, 'unreserved_bytes': 140566528, 'reserved_bytes': 6311288832, 'active_reservations': 8, 'workers_resident_bytes': 350060544, 'workers_cpu_seconds': 21.59, 'memory_yields': 0, 'operations': {'A:row-1:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 788911104, 'resident_bytes': 35147776, 'peak_resident_bytes': 35147776, 'cpu_seconds': 0.18, 'pid': 971151, 'virtual_bytes': 44175360, 'processes': 1, 'memory_allowance_bytes': 788911104, 'elapsed_seconds': 34.46}, 'A:row-2:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 788911104, 'resident_bytes': 34795520, 'peak_resident_bytes': 34795520, 'cpu_seconds': 0.56, 'pid': 971154, 'virtual_bytes': 44290048, 'processes': 1, 'memory_allowance_bytes': 788911104, 'elapsed_seconds': 34.537}, 'A:row-3:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 788911104, 'resident_bytes': 35225600, 
-Measured process resources: {'process_cpu_seconds': 25.062, 'parent_cpu_seconds': 3.15, 'process_cpu_equivalents': 1.055, 'process_resident_bytes': 309313536, 'parent_resident_bytes': 45731840, 'workers_resident_bytes': 263581696, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 29, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [58, 59, 61, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7454162944, 'unreserved_bytes': 204817920, 'reserved_bytes': 6215993856, 'active_reservations': 8, 'workers_resident_bytes': 308826112, 'workers_cpu_seconds': 33.58762299999999, 'memory_yields': 0, 'operations': {'A:row-11:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 785867776, 'resident_bytes': 99397632, 'peak_resident_bytes': 99397632, 'cpu_seconds': 0.25, 'pid': 971817, 'virtual_bytes': 109314048, 'processes': 1, 'memory_allowance_bytes': 785867776, 'elapsed_seconds': 5.27}, 'A:row-13:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 766857216, 'resident_bytes': 34746368, 'peak_resident_bytes': 34746368, 'cpu_seconds': 0.11, 'pid': 971826, 'virtual_bytes': 44167168, 'processes': 1, 'memory_allowance_bytes': 766857216, 'elapsed_seconds': 4.698}, 'A:row-15:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 765336064, 'resident_bytes': 34918400, 'peak_resident_bytes': 34918400, 'cpu_seconds': 0.1, 'pid
+Measured process resources: {'process_cpu_seconds': 40.078, 'parent_cpu_seconds': 5.81, 'process_cpu_equivalents': 1.607, 'process_resident_bytes': 509071360, 'parent_resident_bytes': 53809152, 'workers_resident_bytes': 455262208, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7449440256, 'unreserved_bytes': 848466944, 'reserved_bytes': 5522377728, 'active_reservations': 7, 'workers_resident_bytes': 263581696, 'workers_cpu_seconds': 21.911842, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7376592896, 'unreserved_bytes': 273683968, 'reserved_bytes': 6215993856, 'active_reservations': 8, 'workers_resident_bytes': 455262208, 'workers_cpu_seconds': 34.267622999999986, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,13 +27,14 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| A-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | inventory | ?/?  | 29s ago | 35147776 / 788911104 bytes |
-| A-02 | 2 Census county population estimates |  | inventory | ?/?  | 29s ago | 34795520 / 788911104 bytes |
-| A-03 | 3 OMB metropolitan and micropolitan delineation files |  | inventory | ?/?  | 29s ago | 53932032 / 788911104 bytes |
-| A-04 | 4 HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files |  | inventory | ?/?  | 29s ago | 34848768 / 788911104 bytes |
-| A-05 | 5 HUD Continuum of Care boundary files |  | inventory | ?/?  | 29s ago | 34840576 / 788911104 bytes |
-| A-07 | 7 NCHS Urban-Rural Classification Scheme for Counties |  | inventory | ?/?  | 29s ago | 35065856 / 788911104 bytes |
-| A-08 | 8 HIDTA county designations |  | inventory | ?/?  | 29s ago | 34951168 / 788911104 bytes |
+| A-11 | 11 NCHS model-based county overdose rates |  | checkpoint reuse | 97626/97626 files | 0s ago | 209715200 / 785867776 bytes |
+| A-13 | 13 NCHS provisional COVID-19 deaths by county |  | acquisition inventory | ?/?  | 5s ago | 34746368 / 766857216 bytes |
+| A-15 | 15 CDC buprenorphine and naloxone dispensing rates |  | acquisition inventory | ?/?  | 4s ago | 34918400 / 765336064 bytes |
+| A-19 | 21 DEA NFLIS-Drug public data |  | acquisition inventory | ?/?  | 2s ago | 35102720 / 755659264 bytes |
+| A-20 | 22 DEA ARCOS retail drug summary reports | report_yr_2016.pdf | inventory | 1/? assets | 2s ago | 34779136 / 759088128 bytes |
+| A-24 | 55 ACS county-to-county commuting flows |  | acquisition inventory | ?/?  | 0s ago | 35110912 / 790291968 bytes |
+| A-25 | 56 LEHD origin-destination files |  | acquisition inventory | ?/?  | 0s ago | 36212736 / 790291968 bytes |
+| A-26 | 57 IRS county-to-county migration |  | acquisition inventory | ?/?  | 0s ago | 34676736 / 802601472 bytes |
 
 ## Issues and next actions
 
@@ -81,66 +82,66 @@ Control errors: none
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
-| 2 | Census county population estimates | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
-| 3 | OMB metropolitan and micropolitan delineation files | Complete | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
-| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
-| 5 | HUD Continuum of Care boundary files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | inventoried | done | pending | 66 | 0 | Inventory complete. |
+| 2 | Census county population estimates | Complete with limitations | inventoried | done | pending | 1352 | 0 | Inventory complete. |
+| 3 | OMB metropolitan and micropolitan delineation files | Complete | inventoried | done | pending | 34 | 0 | Inventory complete. |
+| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | inventoried | done | pending | 118 | 0 | Inventory complete. |
+| 5 | HUD Continuum of Care boundary files | Complete with limitations | inventoried | done | pending | 424 | 0 | Inventory complete. |
 | 6 | Census Gazetteer county file | Complete | inventoried | done | pending | 24 | 0 | Inventory complete. |
-| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
-| 8 | HIDTA county designations | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
-| 9 | CDC WONDER multiple cause of death | Complete with limitations | pending | pending | pending | 0 | 0 | Approved annual and monthly county exports. Source zeros and suppression retained; 2025 provisional. Existing TSV originals are directly usable. |
-| 10 | CDC provisional county overdose counts | Complete with limitations | pending | pending | pending | 0 | 0 | Retain the collected county series. January 2017–December 2019 ending months remain unavailable on the tested recovery routes. Closed for this version under the owner's final collection instruction; no new search or coverage claim. |
-| 11 | NCHS model-based county overdose rates | Complete with limitations | pending | pending | pending | 0 | 0 | NCHS ends in 2021. The [CDC supplement](cdc-miov/README.md) adds 9,423 county-years for overdose in 2022–2024. Intent coverage and rate methods differ. Its June 2025–May 2026 period is not calendar 2025. |
-| 12 | CDC provisional overdose counts by drug class | Complete | pending | pending | pending | 0 | 0 | Both state and regional API resources reconstructed. The regional series starts later. |
-| 13 | NCHS provisional COVID-19 deaths by county | Complete | pending | pending | pending | 0 | 0 | All six pages reconstructed, including the suppression footnote. The published series ends in 2023. |
-| 14 | CDC opioid dispensing rates | Complete with limitations | pending | pending | pending | 0 | 0 | [County table reconstruction](cdc-opioid-dispensing/closure/disposition.md) covers 2017–2024. Geography changes from pharmacy to prescriber location in 2019. No verified 2025 observations. |
-| 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | pending | pending | pending | 0 | 0 | Both 2019–2024 state products reconstruct. The [county search](cdc-treatment-dispensing/coverage.md) found a 2018 map image and urban-rural comparisons, not a numerical county release. No state observations for 2017, 2018 or 2025. |
-| 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | pending | pending | pending | 0 | 0 | [Medicare county observations](../snapshots/first-2025-12/row_16/geographic-coverage.json) span 2013–2024. Geography follows the prescriber. CMS does not distinguish suppression from other blank measures. |
-| 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | pending | pending | pending | 0 | 0 | [Medicaid county observations](../snapshots/first-2025-12/row_17/geographic-coverage.json) span 2016–2024. Geography follows the beneficiary. Earlier records are not county rates; blank measures cannot be assigned a specific suppression reason. |
-| 18 | CMS Medicare Part D prescribers | Complete with limitations | pending | pending | pending | 0 | 0 | All eight cataloged 2017–2024 originals are public (5,611,680,182 bytes). Their address tables reconstruct 10,280,914 provider-year records. Each annual manifest checks 84 field names against the CMS dictionary. Prescriber ZIPs and the source disclosure flags remain native. No 2025 edition was verified; no county allocation or missing year was inferred. |
-| 21 | DEA NFLIS-Drug public data | Complete with limitations | pending | pending | pending | 0 | 0 | All 16 approved annual ZIPs cover 2007–2022. The [catalog check](dea-nflis/ROW_21_RECOVERY.md) found no 2023–2025 annual state data ZIP. Other reports are not substitutes. |
-| 22 | DEA ARCOS retail drug summary reports | Complete with limitations | pending | pending | pending | 0 | 0 | [All 66 reports reconstructed](dea-arcos/closure.md). DEA omitted buprenorphine from 2024 and 2025. |
-| 23 | CBP nationwide drug seizures | Complete | pending | pending | pending | 0 | 0 | Six CSVs and the dictionary integrated. Observations begin in October 2018, not January 2017. |
-| 24 | CDC AtlasPlus | Complete with limitations | pending | pending | pending | 0 | 0 | [County HIV diagnoses](cdc-atlasplus/county-map/README.md): 29,097 county-years for 2017–2025. The preliminary 2025 records have no numerical rates or denominators. No uniform county vintage is verified. Separate state acute hepatitis C tables cover 2017–2023. |
-| 26 | CMS NPPES provider registry | Excluded from first version | pending | pending | pending | 0 | 0 | No study-period raw monthly original was obtainable through the bounded CMS/NBER source discovery and access pass. Row 26 is excluded from this first version on recorded technical access/availability evidence, not on a restriction inferred from NBER boilerplate. |
-| 27 | HRSA shortage area designations | Complete with limitations | pending | pending | pending | 0 | 0 | All 11 recovered archive targets are integrated as undated evidence. The usable primary-care and mental-health observations remain dated 2024-10-15; no additional historical or 2025 observation date was established. Archive dates are not observation dates. |
-| 28 | HRSA health center sites | Complete with limitations | pending | pending | pending | 0 | 0 | Use the verified point-in-time inventories for 2021–2025. Do not infer intervening dates or 2017–2020 observations. Earlier unverified leads are deferred from this version; collected files are retained. |
-| 29 | CMS Provider of Services file | Complete with limitations | pending | pending | pending | 0 | 0 | Recovered Q1 2025 QIES from its CMS versioned API; catalog CLIA filename not used. |
-| 32 | CDC PLACES | Complete | pending | pending | pending | 0 | 0 | All six inventoried releases reconstructed. The earliest edition has no county ID; no substitute was assigned. |
-| 33 | Census Small Area Health Insurance Estimates | Complete with limitations | pending | pending | pending | 0 | 0 | The 12 CSV products reconstruct 4,064,208 records through estimate year 2024. The 2014 file predates 2017 by creation date; the date of publication remains unverified. |
-| 34 | BLS Local Area Unemployment Statistics | Complete with limitations | pending | pending | pending | 0 | 0 | Nine Drive originals; all 6,154,704 county observations reconstructed. The county boundary vintage and pre-2017 release are unverified. Keep 2025 unavailable cells and shortened averages as published. |
-| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | pending | pending | pending | 0 | 0 | All 39,901 area CSVs for 2017–2025 reconstruct in 516 partitions (130,221,072 records). [Annual coverage and unmatched county-format codes](drive/qcew-coverage.json). The county vintage and dash disclosure code are unverified. N is a group disclosure marker, not a replacement for any published numeric cell. |
-| 36 | BEA county personal income | Complete with limitations | pending | pending | pending | 0 | 0 | [Six iTable series](bea-county/coverage.md) cover 2017–2025. Detailed CAINC35 transfers end in 2022. Three CAINC30 broad categories remain separate, not replacements for missing detail. Connecticut changes geography in 2024. |
-| 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | pending | pending | pending | 0 | 0 | The December 10, 2026 release adds 2025 income and poverty observations. Native national text, 27-measure layout and reader are registered; earlier 2015–2024 outputs remain usable. Blanks and dots retain source meaning, and geography vintage is not inferred. |
-| 38 | Census County Business Patterns | Complete | pending | pending | pending | 0 | 0 | All 20 inventoried county and island archives are registered. Latest verified data year is 2023. The current Census page gives no planned 2024 release date. |
-| 39 | Census SNAP recipient estimates | Complete with limitations | pending | pending | pending | 0 | 0 | The [Census layout and catalog check](census-snap/closure.md) confirms July 2017–2023 observations. July 2024 and July 2025 remain absent. |
-| 40 | HUD Fair Market Rents | Complete with limitations | pending | pending | pending | 0 | 0 | All ten national base schedules for FY 2017–2026 are registered and parsed. The [FY 2025 workbook](hud-fair-market-rents/archive-recovery/fy2025/README.md) closes the last gap. Standard fiscal dates do not establish local implementation dates. Native listings are not county assignments. |
-| 41 | FHFA House Price Index | Complete with limitations | pending | pending | pending | 0 | 0 | The March 2026 workbook reconstructs all eight columns, including 25,103 county-year records for 2017–2025. The 2016 working papers link the current download page, not a dated predecessor. |
-| 42 | Census Building Permits Survey | Complete with limitations | pending | pending | pending | 0 | 0 | [Annual county permits](../snapshots/first-2025-12/row_42/issues.json) cover 2015–2025. Balances of states are not individual counties. The 2025 coverage notes do not establish earlier reporting boundaries; the Puerto Rico metro valuation scale is unverified. |
-| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | pending | pending | pending | 0 | 0 | Four verified county ZIP editions added to the earlier 2013–2017, 2014–2018 and 2016–2020 windows. Available pooled windows now extend through 2019–2023. Native estimates, margins and geography remain distinct. No later pooled window is claimed. The 2018–2022 original county ZIP has no bundled dictionary; native column names and values are retained without inferred measure labels. |
-| 44 | HUD Point-in-Time counts | Complete with limitations | pending | pending | pending | 0 | 0 | [All 3,486 available local reports parsed](hud-point-in-time/closure.md). Fourteen roster-derived addresses returned HTTP 404. The 2016 local predecessor data are unavailable on the tested routes. |
-| 45 | Eviction Lab | Complete with limitations | pending | pending | pending | 0 | 0 | Use the collected national annual series and verified local observations with their geography caveats. Post-2018 local series are not nationwide county estimates. Open-ended searches for newer products are closed for this version. |
-| 46 | FBI Crime Data Explorer | Complete with limitations | pending | pending | pending | 0 | 0 | All selected national arrest and incident archives. Drug observations retain agency geography and native quantity units; agencies are not assumed to be counties. |
-| 47 | ACS 5-year county tables | Complete with limitations | pending | pending | pending | 0 | 0 | 21/21 native originals for the 2017–2023 editions are registered; 7/7 native county-reader descriptors are registered. Previously validated 2016 sequence pairs: 6344/6344; 2024 county tables: 1199/1199. Five-year pooled periods and estimates/margins remain separate. The 2021–2025 five-year edition is scheduled for January 2027 and is excluded from this first collection as unreleased. Unpublished 2015 staging is not unfinished study-period work. |
-| 48 | CDC Social Vulnerability Index | Complete with limitations | pending | pending | pending | 0 | 0 | Four county editions span 2016–2022; current publisher pages still identify 2022 as latest. National and jurisdiction rankings remain distinct. Two 2022 margin entries retain an unresolved source marker. |
-| 49 | USDA rural-urban continuum codes | Complete | pending | pending | pending | 0 | 0 | Both workbooks reconstructed. Original 2013 release day remains unverified. |
-| 50 | FCC broadband data | Complete with limitations | pending | pending | pending | 0 | 0 | All approved historical FCC editions in the saved inventory are registered. The reviewed public Socrata catalog ends in June 2021; no accessible later Form 477 original was established in this finite review. Later observations did exist. BDC uses different coverage units and is not a silent replacement. |
-| 51 | MIT Election Lab county presidential returns | Complete | pending | pending | pending | 0 | 0 | The three approved version 17 originals are the entire scope. No earlier revisions due. |
-| 52 | Joint Economic Committee social capital index | Complete | pending | pending | pending | 0 | 0 | The static workbook is reconstructed. No annual values inferred. |
-| 53 | Opportunity Insights Social Capital Atlas | Complete | pending | pending | pending | 0 | 0 | County file reconstructed; retain the license and both citations with any distribution. |
-| 54 | Census county adjacency file | Complete | pending | pending | pending | 0 | 0 | Four inventoried editions reconstructed. No interpolated adjacency for unlisted years. |
-| 55 | ACS county-to-county commuting flows | Complete | pending | pending | pending | 0 | 0 | Eight county-pair workbooks reconstructed. Survey windows are pooled periods. |
-| 56 | LEHD origin-destination files | Complete with limitations | pending | pending | pending | 0 | 0 | 4,764 original archives and all 48 annual job-type county-flow tables are already registered for 2017–2024. Existing post-2020 collection is reused. Alaska and Michigan gaps and the unverified 2025 period remain explicit limitations; the stale progress description is reconciled with usable registered outputs. |
-| 57 | IRS county-to-county migration | Complete with limitations | pending | pending | pending | 0 | 0 | Both county directions in all eight listed filing-year bundles reconstruct. The last pair is 2023–2024. The latest release published before January 2017 is unverified. |
-| 58 | ACS county-to-county migration flows | Complete with limitations | pending | pending | pending | 0 | 0 | [21 reconstructed workbooks](acs-migration/closure.md). The final county-pair window is 2016–2020. No previous-state substitution under Q-025. |
-| 59 | FHWA National Highway System | Complete | pending | pending | pending | 0 | 0 | Both authorized editions reconstructed with complete original metadata. No county overlay at collection. |
-| 61 | NOAA county climate series (nClimDiv) | Complete with limitations | pending | pending | pending | 0 | 0 | All four [monthly tables](../snapshots/first-2025-12/row_61/monthly-table-issues.json) reconstruct. Each has 339,336 study-period county-months. No pre-2017 vintage verified; native NOAA codes are not Census codes. |
+| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
+| 8 | HIDTA county designations | Complete with limitations | inventoried | done | pending | 43 | 0 | Inventory complete. |
+| 9 | CDC WONDER multiple cause of death | Complete with limitations | inventoried | done | pending | 2275 | 0 | Inventory complete. |
+| 10 | CDC provisional county overdose counts | Complete with limitations | inventoried | done | pending | 9 | 0 | Inventory complete. |
+| 11 | NCHS model-based county overdose rates | Complete with limitations | running | pending | pending | 0 | 0 | Reusing completed inventory/native evidence receipt |
+| 12 | CDC provisional overdose counts by drug class | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
+| 13 | NCHS provisional COVID-19 deaths by county | Complete | running | pending | pending | 0 | 0 | Waiting for 785867776 working bytes; completed evidence stays on disk. |
+| 14 | CDC opioid dispensing rates | Complete with limitations | inventoried | done | pending | 21 | 0 | Inventory complete. |
+| 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for 766017024 working bytes; completed evidence stays on disk. |
+| 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | inventoried | done | pending | 21 | 0 | Inventory complete. |
+| 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | inventoried | done | pending | 21 | 0 | Inventory complete. |
+| 18 | CMS Medicare Part D prescribers | Complete with limitations | inventoried | done | pending | 150 | 0 | Inventory complete. |
+| 21 | DEA NFLIS-Drug public data | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for 766905856 working bytes; completed evidence stays on disk. |
+| 22 | DEA ARCOS retail drug summary reports | Complete with limitations | running | pending | pending | 0 | 0 | Row 22: inventory 1 registered objects |
+| 23 | CBP nationwide drug seizures | Complete | inventoried | done | pending | 19 | 0 | Inventory complete. |
+| 24 | CDC AtlasPlus | Complete with limitations | inventoried | done | pending | 25 | 0 | Inventory complete. |
+| 26 | CMS NPPES provider registry | Excluded from first version | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 27 | HRSA shortage area designations | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 28 | HRSA health center sites | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 29 | CMS Provider of Services file | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 32 | CDC PLACES | Complete | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 33 | Census Small Area Health Insurance Estimates | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 34 | BLS Local Area Unemployment Statistics | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 35 | BLS Quarterly Census of Employment and Wages | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 36 | BEA county personal income | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 37 | Census Small Area Income and Poverty Estimates | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 38 | Census County Business Patterns | Complete | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 39 | Census SNAP recipient estimates | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 40 | HUD Fair Market Rents | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 41 | FHFA House Price Index | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 42 | Census Building Permits Survey | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 43 | HUD Comprehensive Housing Affordability Strategy | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 44 | HUD Point-in-Time counts | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 45 | Eviction Lab | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 46 | FBI Crime Data Explorer | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 47 | ACS 5-year county tables | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 48 | CDC Social Vulnerability Index | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 49 | USDA rural-urban continuum codes | Complete | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 50 | FCC broadband data | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 51 | MIT Election Lab county presidential returns | Complete | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 52 | Joint Economic Committee social capital index | Complete | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 53 | Opportunity Insights Social Capital Atlas | Complete | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
+| 55 | ACS county-to-county commuting flows | Complete | running | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 56 | LEHD origin-destination files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 57 | IRS county-to-county migration | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 58 | ACS county-to-county migration flows | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 59 | FHWA National Highway System | Complete | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 61 | NOAA county climate series (nClimDiv) | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 4bf5a667af91aa6b2a1859c7fb01b858bfb76182 at 2026-12-13T01:53:44.156874+00:00.
+Last confirmed remote checkpoint before this report: c5f608240ee22f4d813177eed3b9b14830962ca0 at 2026-12-13T01:54:11.748413+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
