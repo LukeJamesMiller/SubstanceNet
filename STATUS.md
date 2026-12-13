@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:15:19.790836+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:15:31.638315+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -12,7 +12,7 @@
 | E — Storage estimates | failed; repair pending | 483 / 539 tasks; 56 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-9c176c4a9cd0cbc1060ae30c, measurement:layout-measurement-group-b4a0dd3654c9285c74b7a06a, measurement:layout-measurement-group-b996392289aa1823ea954ec4, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-bbddc428daca51e23ad2b27d, measurement:layout-measurement-group-ebf21f06ef5229c270579757; target repair-dae3a94142f69f7fa8f8-attempt-e367ce53d7
 
 **Current task:** representation measurement: Representation group failed; independent groups may continue
 
@@ -20,13 +20,13 @@
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 481/537 groups complete; 177 sample attempts; 33 successful samples; 56 failed groups; 56 groups pending.
+**Measurements:** 481/537 groups complete; 182 sample attempts; 33 successful samples; 56 failed groups; 56 groups pending.
 
-**Attention:** 145 active issues; 1 unanswered questions. Q-051
+**Attention:** 146 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $2.1940; model calls 253. GitHub published; last confirmed 2026-12-13T18:15:18.790705+00:00.
+Run cost $2.2169; model calls 257. GitHub published; last confirmed 2026-12-13T18:15:25.706675+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
