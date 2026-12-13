@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T134952Z-census-bc69361c",
+  "created_utc": "2026-12-13T14:56:06.990310+00:00",
+  "packet_id": "repair-ad7c7a6144a1e2fc5407-attempt-e7f363d397",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "8ff5f8fbb99b6ea85d5ca1521536ebb26f588ec52c2312abc945a9275c2095ab",
+  "evidence_contract": "census-metadata-1",
+  "parent_module_sha256": "19c894c41061716af250affdaf74a8084acbcbcccfe769d60f5732ecc3dcc6b0",
+  "module_sha256": "5b303ecfcad0422ca0c383074a3523f3229b88a3177a9368a62712f451f9f92e",
+  "seed_module_sha256": "19c894c41061716af250affdaf74a8084acbcbcccfe769d60f5732ecc3dcc6b0",
+  "files": {
+    "substancenet_census_analysis.py": "25e37ebe14a38ea37e70b915c7171332a911a3540800ee6a0f03d17118aaefaf",
+    "substancenet_census_inventory.py": "f4e32255789af683e4aeac319e1b04cb60c931f8b3e28d229170d88ed2e3363f",
+    "substancenet_census_measurements.py": "cf9ef9cad37f19fe439aa45ffcf3cf8bc90c4ec984ac3efa48d985ed0d2239a5",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "7663b26ce0b4c0a1ece140c4a81af8f2ed5027481dc9a8adf46b06df44687922",
+    "substancenet_census_worker_acs_archives.py": "b807f44770bf878fa2f71867a6240c2f43c41c890e01efda6f3b21d71026031c",
+    "substancenet_census_worker_metadata.py": "54a493f221435c17f64fcf6766bdfbc1307c48d5c3564af2b9a349bfeaf3ec9c"
+  },
+  "check_sha256": "030110f529193a9cc182587619128eeb9c0e26512c60a0edcf6e49f10ef2cc7e",
+  "targets": [
+    {
+      "row": 47,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    47
+  ],
+  "unfinished_source_rows": [],
+  "result_state": "partial",
+  "cause_keys": [
+    "cdea37e6816d965566ca0fd758ef55ffa5ab2ba2b64b083801149a1753d7b766"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.168,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 6815842304,
+      "resident_budget_bytes": 6815842304,
+      "reservation_key": "repair:7fdbb521eb374bb489988f757c7dc9a3",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/7fdbb521eb374bb489988f757c7dc9a3.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.016s\n\nOK\n"
+  },
+  "summary": "Added and ran a focused offline regression test for the staged row 47 ACS reader correction. One test passed: both remote text descriptors retained their recorded headers, the sequence archive reused a receipt-backed schema without opening the payload, unknown partition counts stayed unknown, and mismatched evidence was rejected. The full row 47 worker retry and production census completion remain unverified.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
