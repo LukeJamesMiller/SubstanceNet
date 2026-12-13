@@ -1,0 +1,188 @@
+{
+  "evidence_contract": "census-metadata-1",
+  "execution": {
+    "catalogs": "independent resumable catalogs, one-pass streaming, write-time hashes and validated reuse",
+    "ledger_admission": "verified historical orphan requests remain pending and fully reserved; unknown provenance remains held",
+    "memory_policy": "available-RAM borrowing with finite process guards and stable source memory history; no total profiling byte cutoff",
+    "owner_controls": "numeric changes apply immediately; prose and answers trigger agent review without a prior failure; explicit spending ceilings retained",
+    "repair_continuation": "revision-bound production retries; superseded cancellations and automatic memory retries preserve pending targets; no default call, packet or repair-duration cutoff",
+    "reporting": "six-stage table, active jobs and agent action, actual measurement states, idle reasons and separate instruction acknowledgments",
+    "scope": "complete acquired-product accounting; recorded metadata first; targeted inspection for specific gaps",
+    "source_workers": "isolated subprocesses",
+    "supervision": "immediate failure and throughput events across preparation, metadata, measurement, catalog and publication work; editable scheduling policy",
+    "worker_exit_handling": "one exit snapshot per loop with bounded process-group drain"
+  },
+  "files": {
+    "census_update/CENSUS.md": {
+      "bytes": 12330,
+      "mode": 420,
+      "sha256": "b274396863dfaaa139925746113d93d2fa0eec3af2be11144679c060f9cfe340"
+    },
+    "census_update/LIVE_CONTROLS.md": {
+      "bytes": 9209,
+      "mode": 420,
+      "sha256": "fa97614aad27c465a151551b15f0c44e99b6c86cf8c306a56a5b528824359732"
+    },
+    "census_update/README.md": {
+      "bytes": 2609,
+      "mode": 420,
+      "sha256": "9e3b3c120cc18b30df8cd5df1e01c06b418323573a26663bec919aa6ff4ccfea"
+    },
+    "census_update/RUNTIME_TRAP_AUDIT.md": {
+      "bytes": 3043,
+      "mode": 420,
+      "sha256": "06f019fc1e683da317a87ad9b13533770f9f5bc79043dd031af46679cf7250e5"
+    },
+    "census_update/VERIFICATION.md": {
+      "bytes": 4061,
+      "mode": 420,
+      "sha256": "150bf56c5a0c525ae9270c3a6e98a732e7001ec5f0acf18dcaf33cc91fd5e50b"
+    },
+    "substancenet_census_analysis.py": {
+      "bytes": 131912,
+      "mode": 420,
+      "sha256": "e0cbca10cff5a6c44c858102cf1086c2b3fd93ce333c820cd048bb2ac965677f"
+    },
+    "substancenet_census_auth.py": {
+      "bytes": 8573,
+      "mode": 420,
+      "sha256": "9f424e201708aec04d680a818e291fe2b9d64405deca9a23b433e71debc64446"
+    },
+    "substancenet_census_cleanup.py": {
+      "bytes": 11323,
+      "mode": 420,
+      "sha256": "38a87e06091ba578f51c31a3bbf061a0a487b8f37d246063aa578a7d4e62447a"
+    },
+    "substancenet_census_control.py": {
+      "bytes": 5777,
+      "mode": 493,
+      "sha256": "ed8cc0d222af3f5419d44d89324d736c97d8b3418c8a260c6d1dff937b0517af"
+    },
+    "substancenet_census_controls.py": {
+      "bytes": 44017,
+      "mode": 420,
+      "sha256": "12c801c626561a03978b850ec9b2ce7f2e70da94dea9b3c9437f638fa21d6051"
+    },
+    "substancenet_census_inventory.py": {
+      "bytes": 112450,
+      "mode": 420,
+      "sha256": "9b6bbd4e1884695a393347be0dd5331e6019dab1e8e0d2a46fe583b6a8b8101b"
+    },
+    "substancenet_census_measurements.py": {
+      "bytes": 69881,
+      "mode": 420,
+      "sha256": "51dbdfabe7bbfb13c3d246ac8e5e8cdfbff03067af7b0f22b704d7259b3b9616"
+    },
+    "substancenet_census_memory.py": {
+      "bytes": 17834,
+      "mode": 420,
+      "sha256": "02cfc140bebaefc1c7e15765ebe0adb7ce8f5b6179f1e1b538aef84777be5f71"
+    },
+    "substancenet_census_policy.py": {
+      "bytes": 1260,
+      "mode": 420,
+      "sha256": "9e6874daf5983d0db17488e6a6a715978d2fa75364526400eaaca038978fdd93"
+    },
+    "substancenet_census_process.py": {
+      "bytes": 32392,
+      "mode": 420,
+      "sha256": "84ad754c335ad66c2523335a8353a2038f358c439c934ce639ec8c12ee8b7bfe"
+    },
+    "substancenet_census_publication.py": {
+      "bytes": 7109,
+      "mode": 420,
+      "sha256": "b7fa4e1851042758e20a3f077d7bcd244512984809d49603a9dc260e0b79848a"
+    },
+    "substancenet_census_readers.py": {
+      "bytes": 50544,
+      "mode": 420,
+      "sha256": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021"
+    },
+    "substancenet_census_recovery.py": {
+      "bytes": 18718,
+      "mode": 420,
+      "sha256": "e2a64f232026000d202fe7e7f587837e7dd2846cb4334dba7794342d04c90baf"
+    },
+    "substancenet_census_repair.py": {
+      "bytes": 117388,
+      "mode": 420,
+      "sha256": "f32ce82a897a5bb89e1ea0867851a1e3ca69b90db05364c56637b69b83a5bda1"
+    },
+    "substancenet_census_status.py": {
+      "bytes": 13515,
+      "mode": 420,
+      "sha256": "eb9bdad577574bab99fe34ca729ef4b86c4860278e07d4e2bc37096d384e61d4"
+    },
+    "substancenet_census_storage.py": {
+      "bytes": 42867,
+      "mode": 420,
+      "sha256": "3c87309cc82536231bb041fda6a36fa99c259e99b7eb40e2c372f589fb1e7df6"
+    },
+    "substancenet_census_supervision.py": {
+      "bytes": 16205,
+      "mode": 420,
+      "sha256": "b6d75e52fe7b52e4865cb6535d7d0147d6e77dcee8cc7a45528e2d66dc2d942f"
+    },
+    "substancenet_census_sync.py": {
+      "bytes": 13039,
+      "mode": 420,
+      "sha256": "d9e07dff85aaca03489595bc7cc595278203e58c27cc26cec17343d9c7542bf5"
+    },
+    "substancenet_census_worker.py": {
+      "bytes": 34187,
+      "mode": 420,
+      "sha256": "6b8b9f2ef5f804c66535f1d67ee496a24369830bc35a63af66a782261d8783f8"
+    },
+    "substancenet_census_worker_acs_archives.py": {
+      "bytes": 10196,
+      "mode": 420,
+      "sha256": "7b5537c38270941fe337cfbbe0a8c6fa15714e5d3ddea46acce6a2809afb1f27"
+    },
+    "substancenet_census_worker_catalog.py": {
+      "bytes": 35744,
+      "mode": 420,
+      "sha256": "43e5b6be2009d0a1f19b6e6e5f37992804bde2dd57d3f6a7519bb3b98efa03b7"
+    },
+    "substancenet_census_worker_collection.py": {
+      "bytes": 2021,
+      "mode": 420,
+      "sha256": "64bd94dcaed2af4b2ebd48c2c8994b9ec1fc0bc0167c5e01bf1b99fe451a38c9"
+    },
+    "substancenet_census_worker_measurement.py": {
+      "bytes": 15215,
+      "mode": 420,
+      "sha256": "57ae11b9561cf139b10a59e68611562ad14a98f71b8a8486d1d3bc5855c39c96"
+    },
+    "substancenet_census_worker_metadata.py": {
+      "bytes": 74617,
+      "mode": 420,
+      "sha256": "1bb0405fe5454ece225238996edb27eee12e732f8a8e1bc0ac3c01279ff585e4"
+    },
+    "substancenet_census_workflow.py": {
+      "bytes": 36195,
+      "mode": 420,
+      "sha256": "f078a268daef9abc5dcf45a310fff86dbf56aafeceab025885573254f9515c71"
+    },
+    "substancenet_execution_census.py": {
+      "bytes": 146324,
+      "mode": 493,
+      "sha256": "780d9bbeecdece903fab236f43689a4b9428d737103fd5e4bd2ffcb050f16cf9"
+    }
+  },
+  "reader_setup": {
+    "flag": "--install-readers",
+    "pyarrow": "verify existing runtime or substancenet-parquet interpreter",
+    "xlrd_if_missing": "2.0.2"
+  },
+  "requires_runtime": "2026-12-execution-13",
+  "upgrade_from": [
+    "2026-12-census-5",
+    "2026-12-census-6",
+    "2026-12-census-7",
+    "2026-12-census-8",
+    "2026-12-census-9",
+    "2026-12-census-10",
+    "2026-12-census-11"
+  ],
+  "version": "2026-12-census-12"
+}

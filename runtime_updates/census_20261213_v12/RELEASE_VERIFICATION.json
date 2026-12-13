@@ -1,0 +1,29 @@
+{
+  "backup_matches_prior_bytes": true,
+  "benchmark": {
+    "export_seconds": 46.193,
+    "fields": 245000,
+    "peak_rss_kib": 51568,
+    "reuse_seconds": 0.002982,
+    "schemas": 5000,
+    "synthetic": true,
+    "tables": 120000
+  },
+  "changed_files": 24,
+  "embedded_files": 32,
+  "extraction_matches_package": true,
+  "held_lock_rejected": true,
+  "installer_sha256": "c69ed5e86ce645d4c3dc5d5bea31b41a0c5daa372414003370ecfad4ea4fd6d4",
+  "package_sha256": "f01818bcaf19ae9c04e15f2c029c8e6f0acc637c2a64fae4344a13faf2bab497",
+  "preserved_control_credential_checkpoint_ledger_files": 5,
+  "production_environment_tested": false,
+  "second_install": "unchanged",
+  "test_suite": {
+    "real_process_full_workflow": true,
+    "relaunch_reuse": true,
+    "result": "passed",
+    "seconds": 14.488,
+    "tests": 119
+  },
+  "version": "2026-12-census-12"
+}
