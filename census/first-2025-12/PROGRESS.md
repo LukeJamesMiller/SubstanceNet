@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:19:04.901655+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:19:16.666757+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | failed; repair pending | 485 / 539 tasks; 54 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-c60174339e128142f0bc345b; target repair-14562ff5d7f99346bc7e-attempt-d1a5cfdb72
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas…
 
 **Current task:** representation measurement: Representation group failed; independent groups may continue
 
@@ -21,11 +21,11 @@
 
 **Measurements:** 483/537 groups complete; 186 sample attempts; 35 successful samples; 54 failed groups; 54 groups pending.
 
-**Attention:** 178 active issues; 1 unanswered questions. Q-051
+**Attention:** 183 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $2.5303; model calls 319. GitHub published; last confirmed 2026-12-13T18:18:58.973897+00:00.
+Run cost $2.5467; model calls 323. GitHub published; last confirmed 2026-12-13T18:19:10.498635+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $2.5303; model calls 319. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-c60174339e128142f0bc345b; target repair-14562ff5d7f99346bc7e-attempt-d1a5cfdb72.
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas….
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -217,6 +217,11 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-c6
 | census-0202 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0203 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0204 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0205 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0206 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0207 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0208 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0209 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
