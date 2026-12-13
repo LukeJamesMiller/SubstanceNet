@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T020306Z-census-4a16f176",
+  "created_utc": "2026-12-13T02:41:27.474106+00:00",
+  "packet_id": "repair-e37bf1f523a18a32d519-attempt-115e0adb72",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "parent_module_sha256": "758f665db81c9b662afd5699657e3d0336fe82544a8774e45fff4f2033f34ba4",
+  "module_sha256": "024aedd425278313f1e7dc00ebdb3cb09c6bf8ef05b725cca0e4666c6b09f66a",
+  "seed_module_sha256": "758f665db81c9b662afd5699657e3d0336fe82544a8774e45fff4f2033f34ba4",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "dc6746f0e199958ff930f6818ca4e64f5c016b116b56997eb273db925128a150",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "e49681d3dfb8ce5558c6fd7fa73e552110e5b5f7b9c39eb3b696368fb1796e57",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_county_climate.py": "f1a228e48a9bad8c076489feb2e26eedada6bea92a8ef54814df006b5e434019",
+    "substancenet_census_worker_fbi_sql.py": "06514d2d4fd3c62f8449c7dbcce973afebb07d25693a4da0f20e933845ec3297",
+    "substancenet_census_worker_split_text.py": "845cc14f78a5e2d5417bfc13b8cd263a69d669591857e0c64af101e7ddb82afe"
+  },
+  "check_sha256": "affb169f92d5e0ce1abedb9292816a8825349f63da5e38b49da5887e0c716378",
+  "targets": [
+    {
+      "row": 2,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    2
+  ],
+  "unfinished_source_rows": [],
+  "result_state": "complete",
+  "cause_keys": [
+    "dd482625d9027951c2aa0f7cf76534fe35421c2911b28b89c3d7d6c3ae8e0aed"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.332,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 2207589888,
+      "resident_budget_bytes": 2207589888,
+      "reservation_key": "repair:d070425e8b1447da906d707a5a33afa4",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/d070425e8b1447da906d707a5a33afa4.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.017s\n\nOK\n"
+  },
+  "summary": "Extended the existing AFF population reader to the verified 2017 archive layouts. It retains notes and README references as documentation and preserves all transposed metadata tokens, including the repeated geography token. Three focused offline tests passed, covering native field retention and confirming that unexpected layouts remain pending. Production census retry was not run.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
