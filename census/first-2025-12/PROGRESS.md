@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T02:02:38.042342+00:00
-State: **running**. Stage: **B — native tables, fields and coverage**.
+Updated (UTC): 2026-12-13T02:02:45.019187+00:00
+State: **paused**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261213T015332Z-census-a29a007b.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 39/54.
 Artifacts inventoried: 66605/66605.
 Tables described: 13181; schemas: 2856; field definitions: 51395; finished stages: 1/6.
 Artifact evidence: 18236/66605 applicable artifacts; products 2220/21376; unfinished artifacts 48369; unfinished products 19156.
-Failed: 9; blocked: 0; pending: 44; limited: 0.
+Failed: 9; blocked: 0; pending: 46; limited: 0.
 
-Current activity: native tables, fields and coverage: 2 sources active; 0 queued; 9 unresolved failures. Agent review waits for a new actionable issue.
+Current activity: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
 Stop reason: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json
 Repair supervisor: **waiting_credentials**; packets 2/unlimited; model calls 0/unlimited. OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
 Last useful progress (UTC): 2026-12-13T02:02:27.859339+00:00
-Workers: 2/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 6767800320 bytes; unreserved working RAM 1695683072 bytes; production free 88387551232 bytes.
+Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 6767800320 bytes; unreserved working RAM 1695683072 bytes; production free 88387551232 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [2, 5, 28, 33, 34, 35, 36, 37, 61], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7350538240, 'unreserved_bytes': 4748169216, 'reserved_bytes': 1593032704, 'active_reservations': 2, 'workers_resident_bytes': 332840960, 'workers_cpu_seconds': 1620.07694, 'memory_yields': 0, 'operations': {'B:row-59:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 800821760, 'resident_bytes': 168673280, 'peak_resident_bytes': 186937344, 'cpu_seconds': 185.29, 'pid': 974274, 'virtual_bytes': 178933760, 'processes': 1, 'memory_allowance_bytes': 800821760, 'elapsed_seconds': 331.816}, 'B:row-47:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 792210944, 'resident_bytes': 164167680, 'peak_resident_bytes': 195276800, 'cpu_seconds': 176.59, 'pid': 974691, 'virtual_bytes': 175194112, 'processes': 1, 'memory_allowance_bytes': 792210944, 'elapsed_seconds': 311.855}}}}
-Measured process resources: {'process_cpu_seconds': 1671.067, 'parent_cpu_seconds': 50.67, 'process_cpu_equivalents': 1.122, 'process_resident_bytes': 410275840, 'parent_resident_bytes': 77434880, 'workers_resident_bytes': 332840960, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [2, 5, 28, 33, 34, 35, 36, 37, 61], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7692369920, 'unreserved_bytes': 6350192640, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 1626.7669399999997, 'memory_yields': 0, 'operations': {}}}
+Measured process resources: {'process_cpu_seconds': 1678.547, 'parent_cpu_seconds': 51.78, 'process_cpu_equivalents': 0.985, 'process_resident_bytes': 78774272, 'parent_resident_bytes': 78774272, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7378128896, 'unreserved_bytes': 4775759872, 'reserved_bytes': 1593032704, 'active_reservations': 2, 'workers_resident_bytes': 332840960, 'workers_cpu_seconds': 1620.3969399999999, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7691382784, 'unreserved_bytes': 6349205504, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 1626.7669399999997, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,8 +27,7 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| B-42 | 59 FHWA National Highway System | 2024.05.01-0393500.zip.sidecar.json | native profile | 787/6958 assets | 12s ago | 168673280 / 800821760 bytes |
-| B-44 | 47 ACS 5-year county tables |  | inventory | 97626/97626 files | 111s ago | 164167680 / 792210944 bytes |
+| — | — | — | Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved. | — | — | — |
 
 ## Issues and next actions
 
@@ -125,7 +124,7 @@ Control errors: none
 | 44 | HUD Point-in-Time counts | Complete with limitations | profiled | done | done | 7007 | 549 | Native evidence complete; shared analysis pending. |
 | 45 | Eviction Lab | Complete with limitations | profiled | done | done | 40 | 87 | Native evidence complete; shared analysis pending. |
 | 46 | FBI Crime Data Explorer | Complete with limitations | pending | done | pending | 1955 | 0 | Stopped; completed artifact receipts are preserved. |
-| 47 | ACS 5-year county tables | Complete with limitations | running | done | pending | 21675 | 0 | Reusing this launch's production-file inventory |
+| 47 | ACS 5-year county tables | Complete with limitations | pending | done | pending | 21675 | 0 | Stopped; completed artifact receipts are preserved. |
 | 48 | CDC Social Vulnerability Index | Complete with limitations | profiled | done | done | 437 | 636 | Native evidence complete; shared analysis pending. |
 | 49 | USDA rural-urban continuum codes | Complete | profiled | done | done | 11 | 49 | Native evidence complete; shared analysis pending. |
 | 50 | FCC broadband data | Complete with limitations | profiled | done | done | 36 | 1722 | Native evidence complete; shared analysis pending. |
@@ -137,13 +136,13 @@ Control errors: none
 | 56 | LEHD origin-destination files | Complete with limitations | pending | done | pending | 18440 | 0 | Stopped; completed artifact receipts are preserved. |
 | 57 | IRS county-to-county migration | Complete with limitations | profiled | done | done | 35 | 797 | Native evidence complete; shared analysis pending. |
 | 58 | ACS county-to-county migration flows | Complete with limitations | profiled | done | done | 845 | 308 | Native evidence complete; shared analysis pending. |
-| 59 | FHWA National Highway System | Complete | running | done | pending | 6958 | 0 | Row 59: native evidence complete for 787/6,958 assets; examined 1,575 |
+| 59 | FHWA National Highway System | Complete | pending | done | pending | 6958 | 0 | Stopped; completed artifact receipts are preserved. |
 | 61 | NOAA county climate series (nClimDiv) | Complete with limitations | failed | done | pending | 27 | 17 | RuntimeError: ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-pcpncy-v1.0.0-20261105 at substancenet_census_inventory.py:1560 (profile_source) \| affected evidence: snapshots/first-2025-12/row_61/climdiv-pcpncy-v1.0.0-20261105; ReaderUnavailable: A native 0-20261105 reader or exact retained schema is still required for climdiv-tmaxcy-v1.0.0-20261105 at substancenet_census_inventory.py:1560 (profile_source) \| affected evidence: snapshots/first |
 
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: eff325329d18663e907b9ab7f0eb5fa5f85583db at 2026-12-13T02:02:32.885625+00:00.
+Last confirmed remote checkpoint before this report: 7a31906695f9736ae327bf239c72d6107c6214e1 at 2026-12-13T02:02:40.391563+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
