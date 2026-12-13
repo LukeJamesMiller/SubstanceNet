@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T02:39:13.279102+00:00
+Updated (UTC): 2026-12-13T02:39:21.854485+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261213T020306Z-census-4a16f176.
 
 Sources fully assessed: **0/55**. Inventoried: 55/55. Data-bearing sources profiled: 45/54.
 Artifacts inventoried: 66605/66605.
 Tables described: 41054; schemas: 3022; field definitions: 53782; finished stages: 1/6.
-Artifact evidence: 34781/66605 applicable artifacts; products 3204/21373; unfinished artifacts 31824; unfinished products 18169.
+Artifact evidence: 34881/66605 applicable artifacts; products 3204/21373; unfinished artifacts 31724; unfinished products 18169.
 Failed: 2; blocked: 0; pending: 46; limited: 0.
 
 Current activity: native tables, fields and coverage: 7 sources active; 0 queued; 2 unresolved failures. Agent reviewing rows 37, 47.
 Stop reason: none
-Repair supervisor: **repairing**; packets 22/unlimited; model calls 340/unlimited. Census repair: api start
-Last useful progress (UTC): 2026-12-13T02:39:12.677698+00:00
-Workers: 7/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 6399987712 bytes; unreserved working RAM 88789504 bytes; production free 72309665792 bytes.
+Repair supervisor: **repairing**; packets 22/unlimited; model calls 342/unlimited. Census repair: api start
+Last useful progress (UTC): 2026-12-13T02:39:20.106668+00:00
+Workers: 7/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 6536372224 bytes; unreserved working RAM 0 bytes; production free 72202387456 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [37, 47], 'repair_running': True, 'failed_sources': [34, 37], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 6563700736, 'unreserved_bytes': 894000640, 'reserved_bytes': 5516399104, 'active_reservations': 7, 'workers_resident_bytes': 1188876288, 'workers_cpu_seconds': 7637.277714000002, 'memory_yields': 0, 'operations': {'B:row-18:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 763665920, 'resident_bytes': 161394688, 'peak_resident_bytes': 161394688, 'cpu_seconds': 1616.26, 'pid': 980091, 'virtual_bytes': 173408256, 'processes': 1, 'memory_allowance_bytes': 763665920, 'elapsed_seconds': 2014.248}, 'B:row-59:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 784730112, 'resident_bytes': 178913280, 'peak_resident_bytes': 196374528, 'cpu_seconds': 1320.43, 'pid': 981550, 'virtual_bytes': 191094784, 'processes': 1, 'memory_allowance_bytes': 784730112, 'elapsed_seconds': 1916.304}, 'B:row-47:08efd2b95780b983787e4f9eee285b28cf64f59541f6ad2c92db9d21ae9f61c8': {'allowance_bytes': 784407552, 'resident_bytes': 170307584, 'peak_resident_bytes': 170307584, 'cpu_seconds': 502.48, 'pid': 994269, 'virtual_bytes': 182001664, 'processes': 1, 'memory_allowance_bytes':
-Measured process resources: {'process_cpu_seconds': 7822.948, 'parent_cpu_seconds': 184.48, 'process_cpu_equivalents': 4.307, 'process_resident_bytes': 1326809088, 'parent_resident_bytes': 137932800, 'workers_resident_bytes': 1188876288, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [37, 47], 'repair_running': True, 'failed_sources': [34, 37], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 6553829376, 'unreserved_bytes': 884334080, 'reserved_bytes': 5516399104, 'active_reservations': 7, 'workers_resident_bytes': 1189081088, 'workers_cpu_seconds': 7669.917714000001, 'memory_yields': 0, 'operations': {'B:row-18:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 763665920, 'resident_bytes': 161394688, 'peak_resident_bytes': 161394688, 'cpu_seconds': 1621.07, 'pid': 980091, 'virtual_bytes': 173408256, 'processes': 1, 'memory_allowance_bytes': 763665920, 'elapsed_seconds': 2022.868}, 'B:row-59:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 784730112, 'resident_bytes': 178946048, 'peak_resident_bytes': 196374528, 'cpu_seconds': 1324.66, 'pid': 981550, 'virtual_bytes': 191127552, 'processes': 1, 'memory_allowance_bytes': 784730112, 'elapsed_seconds': 1925.155}, 'B:row-47:08efd2b95780b983787e4f9eee285b28cf64f59541f6ad2c92db9d21ae9f61c8': {'allowance_bytes': 784407552, 'resident_bytes': 170307584, 'peak_resident_bytes': 170307584, 'cpu_seconds': 507.08, 'pid': 994269, 'virtual_bytes': 182001664, 'processes': 1, 'memory_allowance_bytes':
+Measured process resources: {'process_cpu_seconds': 7856.258, 'parent_cpu_seconds': 185.28, 'process_cpu_equivalents': 4.34, 'process_resident_bytes': 1328017408, 'parent_resident_bytes': 138936320, 'workers_resident_bytes': 1189081088, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 6567755776, 'unreserved_bytes': 898055680, 'reserved_bytes': 5516399104, 'active_reservations': 7, 'workers_resident_bytes': 1188876288, 'workers_cpu_seconds': 7638.467714, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 6557274112, 'unreserved_bytes': 887778816, 'reserved_bytes': 5516399104, 'active_reservations': 7, 'workers_resident_bytes': 1189081088, 'workers_cpu_seconds': 7670.977714000001, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,13 +27,13 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| B-18 | 18 CMS Medicare Part D prescribers | address-2019/part-008.jsonl.gz | stream native structure | 45113344/? decoded bytes | 0s ago | 161394688 / 763665920 bytes |
-| B-54 | 59 FHWA National Highway System | 2025.08.08-0268600.zip | native profile | 2326/6958 assets | 21s ago | 178913280 / 784730112 bytes |
-| B-04 | 47 ACS 5-year county tables | 2012-2016/wy/0109/receipt.json | metadata profile | 19100/21675 assets | 491s ago | 170307584 / 784407552 bytes |
-| B-14 | 46 FBI Crime Data Explorer | MT-2017.zip | native profile | 875/1955 assets | 6s ago | 169332736 / 793615872 bytes |
-| B-12 | 56 LEHD origin-destination files | wide/wy_od_aux_JT05_2017/checks.json | metadata profile | 18000/18440 assets | 238s ago | 171446272 / 797907968 bytes |
-| B-15 | 35 BLS Quarterly Census of Employment and Wages | 2017-part-03700-checks.json | native profile | 150/1147 assets | 100s ago | 171110400 / 793169408 bytes |
-| B-24 | 2 Census county population estimates | cc-est2019-agesex-08.long.csv.gz | native profile | 417/1352 assets | 0s ago | 166371328 / 798902272 bytes |
+| B-18 | 18 CMS Medicare Part D prescribers | address-2019/part-008.jsonl.gz | stream native structure | 45342720/? decoded bytes | 4s ago | 161394688 / 763665920 bytes |
+| B-54 | 59 FHWA National Highway System | 2025.08.08-0268600.zip | native profile | 2326/6958 assets | 30s ago | 178946048 / 784730112 bytes |
+| B-04 | 47 ACS 5-year county tables | 2012-2016/wy/0109/receipt.json | metadata profile | 19100/21675 assets | 500s ago | 170307584 / 784407552 bytes |
+| B-14 | 46 FBI Crime Data Explorer | MT-2017.zip | native profile | 875/1955 assets | 15s ago | 169340928 / 793615872 bytes |
+| B-12 | 56 LEHD origin-destination files | wide/wy_od_aux_JT05_2017/checks.json | metadata profile | 18000/18440 assets | 246s ago | 171544576 / 797907968 bytes |
+| B-15 | 35 BLS Quarterly Census of Employment and Wages | 2017-part-03700-checks.json | native profile | 150/1147 assets | 109s ago | 171143168 / 793169408 bytes |
+| B-24 | 2 Census county population estimates | cc-est2019-agesex-44.csv | native profile | 517/1352 assets | 1s ago | 166404096 / 798902272 bytes |
 
 ## Issues and next actions
 
@@ -95,7 +95,7 @@ Control errors: none
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
 | 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | profiled | done | done | 66 | 116 | Native evidence complete; shared analysis pending. |
-| 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 1999 | Row 2: native evidence complete for 417/1,352 assets; examined 425 |
+| 2 | Census county population estimates | Complete with limitations | running | done | pending | 1352 | 1999 | Row 2: native evidence complete for 517/1,352 assets; examined 525 |
 | 3 | OMB metropolitan and micropolitan delineation files | Complete | profiled | done | done | 34 | 65 | Native evidence complete; shared analysis pending. |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | profiled | done | done | 118 | 104 | Native evidence complete; shared analysis pending. |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | profiled | done | done | 424 | 180 | Native evidence complete; shared analysis pending. |
@@ -111,7 +111,7 @@ Control errors: none
 | 15 | CDC buprenorphine and naloxone dispensing rates | Complete with limitations | profiled | done | done | 9 | 60 | Native evidence complete; shared analysis pending. |
 | 16 | CMS Medicare Part D opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 40 | Native evidence complete; shared analysis pending. |
 | 17 | CMS Medicaid opioid prescribing rates by geography | Complete with limitations | profiled | done | done | 21 | 34 | Native evidence complete; shared analysis pending. |
-| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Reading native evidence: 45,113,344 decoded bytes |
+| 18 | CMS Medicare Part D prescribers | Complete with limitations | running | done | pending | 150 | 0 | Reading native evidence: 45,342,720 decoded bytes |
 | 21 | DEA NFLIS-Drug public data | Complete with limitations | profiled | done | done | 50 | 17799 | Native evidence complete; shared analysis pending. |
 | 22 | DEA ARCOS retail drug summary reports | Complete with limitations | profiled | done | done | 237 | 2369 | Native evidence complete; shared analysis pending. |
 | 23 | CBP nationwide drug seizures | Complete | profiled | done | done | 19 | 23 | Native evidence complete; shared analysis pending. |
@@ -153,10 +153,10 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: d1568832fd099ae0875abc58195dde4860441b5b at 2026-12-13T02:39:07.879611+00:00.
+Last confirmed remote checkpoint before this report: 3e51eb9c68e8e622ae55f589a3dd50b5b1d3441a at 2026-12-13T02:39:16.590578+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 459361245 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 473427645 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
-Routine census model calls: 0; repair model calls: 340. Run estimate: USD 4.3393. Cumulative project estimate: USD 609.0180.
+Routine census model calls: 0; repair model calls: 342. Run estimate: USD 4.3558. Cumulative project estimate: USD 609.0345.
