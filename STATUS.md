@@ -3,16 +3,16 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T02:07:13.485999+00:00
+Updated (UTC): 2026-12-13T02:07:22.606545+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 37/54.
-Failed: 6; blocked: 0; finished stages: 1/6.
-Artifact evidence: 15494/66605 applicable artifacts; products 1128/21376; unfinished artifacts 51111.
-Current work: native tables, fields and coverage: 8 sources active; 4 queued; 5 unresolved failures. Agent review waits for a new actionable issue.
-Active workers: 8/8. Last useful progress: 2026-12-13T02:07:13.419459+00:00.
+Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 39/54.
+Failed: 8; blocked: 0; finished stages: 1/6.
+Artifact evidence: 16413/66605 applicable artifacts; products 1719/21376; unfinished artifacts 50192.
+Current work: native tables, fields and coverage: 7 sources active; 0 queued; 8 unresolved failures. Agent review waits for a new actionable issue.
+Active workers: 7/8. Last useful progress: 2026-12-13T02:07:22.109817+00:00.
 Repair supervisor: waiting_credentials; packets 1/unlimited; model calls 0/unlimited. OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
 Owner controls: applied e0f13735d7de; open questions: Q-046, Q-047.
-GitHub: published; last confirmed checkpoint before this report: 1124a01d78790cfbf1baa5037a0928b760ace792 at 2026-12-13T02:06:27.373033+00:00.
+GitHub: published; last confirmed checkpoint before this report: 8ec87495c0936f7cfcd1b8e507961c4c304ca03d at 2026-12-13T02:07:17.253447+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
