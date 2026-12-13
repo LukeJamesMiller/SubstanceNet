@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:23:14.463853+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:23:26.841635+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,21 +11,21 @@
 | E — Storage estimates | failed; repair pending | 497 / 539 tasks; 42 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-90200d97516d8a083bdda82f, measurement:layout-measurement-group-f06c30bcb80df88bf7d750ef, measurement:layout-measurement-group-f97a9d27b7603e4430114bd1, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-a7b676ad1386c2cb403e4a95, measurement:layout-measurement-group-937bef1656a85078b2d47693, measurement:layout-measurement-group-9d2d683e5d57bb4acd896080, measurement:layout-meas…
 
-**Current task:** representation measurement: Representation group completed and committed
+**Current task:** representation measurement: Representation group failed; independent groups may continue
 
 **Tasks:** 513/555 complete; 0 active; 42 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 495/537 groups complete; 193 sample attempts; 41 successful samples; 42 failed groups; 42 groups pending.
+**Measurements:** 495/537 groups complete; 197 sample attempts; 41 successful samples; 42 failed groups; 42 groups pending.
 
-**Attention:** 180 active issues; 1 unanswered questions. Q-051
+**Attention:** 185 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $3.1662; model calls 386. GitHub published; last confirmed 2026-12-13T18:23:13.267691+00:00.
+Run cost $3.2023; model calls 392. GitHub published; last confirmed 2026-12-13T18:23:20.722092+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $3.1662; model calls 386. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-90200d97516d8a083bdda82f, measurement:layout-measurement-group-f06c30bcb80df88bf7d750ef, measurement:layout-measurement-group-f97a9d27b7603e4430114bd1, measurement:layout-meas….
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-a7b676ad1386c2cb403e4a95, measurement:layout-measurement-group-937bef1656a85078b2d47693, measurement:layout-measurement-group-9d2d683e5d57bb4acd896080, measurement:layout-meas….
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -219,6 +219,11 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-90
 | census-0227 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0228 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0229 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0230 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 152, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
+| census-0231 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 152, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
+| census-0232 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 152, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
+| census-0233 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 153, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 19: invalid contin… | The agent is diagnosing this job while independent work continues. |
+| census-0234 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
