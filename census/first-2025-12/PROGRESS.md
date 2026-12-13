@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:55:36.397954+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:55:48.376430+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -21,11 +21,11 @@
 
 **Measurements:** 533/537 groups complete; 228 sample attempts; 68 successful samples; 4 failed groups; 4 groups pending.
 
-**Attention:** 418 active issues; 2 unanswered questions. Q-051; Q-052
+**Attention:** 417 active issues; 2 unanswered questions. Q-051; Q-052
 
-**Capacity:** 0 active / 8 admitted; RAM 0.16 GiB; unreserved 5.83 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.16 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $5.4493; model calls 791. GitHub pending; last confirmed 2026-12-13T18:50:21.620150+00:00.
+Run cost $5.4834; model calls 795. GitHub published; last confirmed 2026-12-13T18:55:42.283438+00:00.
 
 ## Workers
 
@@ -452,7 +452,6 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-24
 | census-0530 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0531 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0532 | Census source assessments remain unfinished for rows: 1, 29, 47, 50, 59 | See the exact pending evidence and measurement operations in REPORT.md and the issue catalog. Resume retains completed work. |
-| census-0533 | RuntimeError: A new Git file reaches the 100 MiB limit. Use the approved Release storage route. | The agent is diagnosing this job while independent work continues. |
 | census-0534 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 124, in <module> ValueError: Native schema omitted a JSON field | The agent is diagnosing this job while independent work continues. |
 | census-0535 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 124, in <module> ValueError: Native schema omitted a JSON field | The agent is diagnosing this job while independent work continues. |
 | census-0536 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 124, in <module> ValueError: Native schema omitted a JSON field | The agent is diagnosing this job while independent work continues. |
