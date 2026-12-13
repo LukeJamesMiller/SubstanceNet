@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T174700Z-census-936e0976",
+  "created_utc": "2026-12-13T18:11:02.727017+00:00",
+  "packet_id": "repair-de5d38387c68ca806e0c-attempt-0ea10704ec",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "evidence_contract": "census-metadata-1",
+  "parent_module_sha256": "05c4c4498c25810ebf7afb40446224ae6fb84f1b8fbf12c12ff043f5c4cbc16e",
+  "module_sha256": "899d3741a5909dedfd64b9b63add787616a8951359b51816b78a2865b1319b8a",
+  "seed_module_sha256": "05c4c4498c25810ebf7afb40446224ae6fb84f1b8fbf12c12ff043f5c4cbc16e",
+  "files": {
+    "substancenet_census_analysis.py": "cfbcb9fbcc4300c57638695c95435a01df7ebf7322573014f9d62792f3907e97",
+    "substancenet_census_inventory.py": "9b6bbd4e1884695a393347be0dd5331e6019dab1e8e0d2a46fe583b6a8b8101b",
+    "substancenet_census_measurements.py": "8d21a4bb21e71c8374c8fb0ebde5b7fe0b6cdf0f1c7c41ca4c4b367508f796ea",
+    "substancenet_census_policy.py": "9da49ff23f73a60b92a7734264c358e56d1ffd80393c467d0a0de8fe68b482ec",
+    "substancenet_census_publication.py": "b7fa4e1851042758e20a3f077d7bcd244512984809d49603a9dc260e0b79848a",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "3c87309cc82536231bb041fda6a36fa99c259e99b7eb40e2c372f589fb1e7df6",
+    "substancenet_census_sync.py": "d9e07dff85aaca03489595bc7cc595278203e58c27cc26cec17343d9c7542bf5",
+    "substancenet_census_worker_acs_archives.py": "7b5537c38270941fe337cfbbe0a8c6fa15714e5d3ddea46acce6a2809afb1f27",
+    "substancenet_census_worker_catalog.py": "db5cf4107ce830543d2a49eadf612be058228a94f4be0eb4b5e332a92db63a0f",
+    "substancenet_census_worker_collection.py": "64bd94dcaed2af4b2ebd48c2c8994b9ec1fc0bc0167c5e01bf1b99fe451a38c9",
+    "substancenet_census_worker_measurement.py": "57ae11b9561cf139b10a59e68611562ad14a98f71b8a8486d1d3bc5855c39c96",
+    "substancenet_census_worker_metadata.py": "1bb0405fe5454ece225238996edb27eee12e732f8a8e1bc0ac3c01279ff585e4"
+  },
+  "check_sha256": "355ee861b74c6f142632620ce134cbc9771d7a09210015d892d7fdb9a8616fc7",
+  "targets": [
+    {
+      "row": 0,
+      "stage": "E"
+    }
+  ],
+  "repaired_source_rows": [
+    0
+  ],
+  "unfinished_source_rows": [],
+  "work_targets": [
+    {
+      "work_id": "measurement:layout-measurement-group-208790d1cbc423df956f0313",
+      "input_signature": "metadata-measurement-plan-v3-0ac40cfb1edcfcc156b79db3",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-451cce8448b6c3cf3bbbdee5",
+      "input_signature": "metadata-measurement-plan-v3-b849bdc79133f98736307649",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-593615673dda80cf8ccbcd13",
+      "input_signature": "metadata-measurement-plan-v3-826c7d75e5757712e1e46cc8",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-628c241e15259fc9d182e44c",
+      "input_signature": "metadata-measurement-plan-v3-8fec15b2964a8771f79e3a8a",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-70a2c9793ed6187e432c69f5",
+      "input_signature": "metadata-measurement-plan-v3-1451c2dc4a714297158bc9cf",
+      "stage": "E"
+    }
+  ],
+  "policy_changed": false,
+  "result_state": "complete",
+  "cause_keys": [
+    "8bf680393b8e045a52bd0784383e4ad42b46cba9b73685f922f1872eb707ffa5"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.558,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 536870912,
+      "resident_budget_bytes": 805306368,
+      "maximum_address_space_bytes": 6832861184,
+      "reservation_key": "repair:c7d79f7ada4b48378809702a4bf00e6e",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/c7d79f7ada4b48378809702a4bf00e6e.pid",
+      "policy": "learned initial repair working set; guarded growth uses only unreserved host RAM",
+      "completed": true
+    },
+    "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.315s\n\nOK\n"
+  },
+  "summary": "Fixed the shared Stage E CSV probe failure with a byte-preserving fallback for invalid UTF-8 lines. Measurements record when the fallback was used without claiming the publisher encoding is known. One focused offline unittest passed: it verified field names, the accented value and explicit zero, truthful bounded-sample completion, and reuse of the saved measurement. Ready to retry the five affected jobs; no production retry was run.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
