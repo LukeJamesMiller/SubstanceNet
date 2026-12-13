@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:16:42.281370+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:16:53.827450+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | failed; repair pending | 485 / 539 tasks; 54 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-c0b93d59dc394928f3e0e0e6, measurement:layout-measurement-group-ffd9a2584517af883d49a3e2; target repair-910d4de4f44e505e4659-attempt-28ea8150b9
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas…
 
 **Current task:** representation measurement: Representation group completed and committed
 
@@ -21,11 +21,11 @@
 
 **Measurements:** 483/537 groups complete; 184 sample attempts; 35 successful samples; 54 failed groups; 54 groups pending.
 
-**Attention:** 147 active issues; 1 unanswered questions. Q-051
+**Attention:** 148 active issues; 1 unanswered questions. Q-051
 
 **Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $2.3394; model calls 274. GitHub published; last confirmed 2026-12-13T18:16:36.144026+00:00.
+Run cost $2.3569; model calls 277. GitHub published; last confirmed 2026-12-13T18:16:47.759714+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $2.3394; model calls 274. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-c0b93d59dc394928f3e0e0e6, measurement:layout-measurement-group-ffd9a2584517af883d49a3e2; target repair-910d4de4f44e505e4659-attempt-28ea8150b9.
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas….
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -186,6 +186,7 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-c0
 | census-0171 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0172 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0173 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0174 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
