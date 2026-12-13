@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:04:14.610529+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:04:26.804042+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -8,30 +8,30 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | queued | 11 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | running | 347 / 539 tasks; 57 failed |
+| E — Storage estimates | running | 416 / 539 tasks; 63 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
 **Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-0964ed17622eda1ad4c9402e, measurement:layout-measurement-group-11c975428d2f84e03c0fca37, measurement:layout-measurement-group-1c1ab3146da4606056286f36, measurement:layout-meas…
 
 **Current task:** representation measurement: Starting representation measurement
 
-**Tasks:** 362/555 complete; 7 active; 57 failed; 129 queued or blocked.
+**Tasks:** 431/555 complete; 4 active; 63 failed; 57 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 458/537 groups complete; 67 sample attempts; 5 successful samples; 59 failed groups; 79 groups pending.
+**Measurements:** 459/537 groups complete; 72 sample attempts; 6 successful samples; 63 failed groups; 78 groups pending.
 
-**Attention:** 59 active issues; 1 unanswered questions. Q-051
+**Attention:** 63 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 1 active / 8 admitted; RAM 0.13 GiB; unreserved 4.69 GiB
+**Capacity:** 1 active / 8 admitted; RAM 0.13 GiB; unreserved 5.70 GiB
 
-Run cost $0.7079; model calls 71. GitHub published; last confirmed 2026-12-13T18:04:08.312692+00:00.
+Run cost $0.7107; model calls 72. GitHub published; last confirmed 2026-12-13T18:04:20.409275+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| measurement:layout-measurement-group-c6cd4219a6323bd4bc93c99d | representation measurement | Whole collection | work count not yet reported; update 0s ago |
+| measurement:layout-measurement-group-e3a615e8fe436dc66329a1a8 | representation measurement | Whole collection | work count not yet reported; update 0s ago |
 
 ## Failures and repairs
 
@@ -98,6 +98,10 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-09
 | census-0059 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0060 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 | census-0061 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 131, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 33: invalid contin… | The agent is diagnosing this job while independent work continues. |
+| census-0062 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 130, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
+| census-0063 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
+| census-0064 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
+| census-0065 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 44, in <module> File "/usr/lib/python3.12/zipfile/__init__.py", line 1580, in read with self.open(name, "r", pwd) as fp: ^^^^^^^^^^^^^^^^^^… | The agent is diagnosing this job while independent work continues. |
 
 ## Source progress
 
