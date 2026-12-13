@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**2 open questions.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-051**.
+**1 open question.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-051**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -235,7 +235,7 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 ### Q-049 — GitHub publication needs attention
 
-**Status:** awaiting owner
+**Status:** resolved
 
 Git push failed: To https://github.com/LukeJamesMiller/SubstanceNet.git
  ! [rejected]            HEAD -> main (fetch first)
@@ -249,6 +249,8 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 Census work and local checkpoints continue. Publication is retried automatically.
 
 **Answer:** 
+
+**Resolution:** GitHub publication is confirmed.
 
 ### Q-050 — Census repair needs owner input
 
