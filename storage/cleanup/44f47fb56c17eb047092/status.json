@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-13T23:22:22.473277+00:00",
-  "state": "blocked",
+  "updated_utc": "2026-12-13T23:55:35.379068+00:00",
+  "state": "running",
   "complete": false,
-  "inventory_complete": false,
+  "inventory_complete": true,
   "counts": {
-    "files_total": 179237,
-    "bytes_total": 241634688640,
-    "remote_verified_files": 6998,
-    "remote_verified_bytes": 43982863141,
+    "files_total": 179248,
+    "bytes_total": 241634957763,
+    "remote_verified_files": 8910,
+    "remote_verified_bytes": 56276008375,
     "newly_saved_files": 0,
     "newly_saved_bytes": 0,
-    "deleted_files": 0,
-    "deleted_bytes": 0,
-    "remaining_files": 179237,
-    "remaining_bytes": 241634688640,
+    "deleted_files": 8910,
+    "deleted_bytes": 56276008375,
+    "remaining_files": 170338,
+    "remaining_bytes": 185358949388,
     "blocked_files": 0,
     "blocked_bytes": 0,
     "retained_required_files": 0,
     "retained_required_bytes": 0
   },
-  "inventoried_allocated_bytes": 238888226816,
-  "reclaimed_allocated_bytes": 0,
+  "inventoried_allocated_bytes": 238888525824,
+  "reclaimed_allocated_bytes": 56275824640,
   "filesystems_before": [
     {
       "device": 2048,
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 13269684224,
+      "free_bytes": 25547759616,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 63196786688,
+      "free_bytes": 107167617024,
       "total_bytes": 165295407104
     }
   ],
@@ -54,21 +54,16 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 0
+      "free_bytes_change": 12278075392
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": -182194176
+      "free_bytes_change": 43788636160
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
-  "blockers": [
-    {
-      "path": "/home/substancenet/substancenet-release-staging",
-      "reason": "Configured root is a symbolic link"
-    }
-  ],
+  "blockers": [],
   "excluded_paths": [
     {
       "path": "/home/substancenet/SubstanceNet/.git",
@@ -81,6 +76,18 @@
     {
       "path": "/home/substancenet/SubstanceNet/STATUS.md",
       "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/STORAGE_CLEANUP_PROGRESS.md",
+      "reason": "Protected file or symbolic link"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/storage/cleanup/44f47fb56c17eb047092",
+      "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/home/substancenet/substancenet-release-staging",
+      "reason": "Canonical target already covered by declared root: /mnt/substancenet_data/substancenet-release-staging"
     },
     {
       "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T184143Z-census-1f19819f/repair-d556835cb57f9cbdd61a/code/.git",
