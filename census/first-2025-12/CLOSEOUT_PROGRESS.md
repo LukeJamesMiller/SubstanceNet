@@ -1,13 +1,11 @@
-# Census closeout
+# Census closeout complete
 
-Updated UTC: 2026-12-13T21:28:28.101113+00:00
+Completed UTC: 2026-12-13T21:29:42.172809+00:00
 
-Original census: `20261213T174700Z-census-936e0976`. Closeout: `20261213T212505Z-census-closeout-b0a710f2`.
+**Step 5/5 complete.** Published the completed first-2025-12 census with limitations, preserving detailed catalog records and marking the historical baseline comparison not applicable. All 537 measurement groups reconciled with completed receipts.
 
-**Step 3/5.** Apply verified catalog references and owner scope correction
+Verified census result: `3b9baf27ffaba4c107df3d7bbdb3b49254e09394`.
 
-**Remaining:** Validate and publish the completed result
+Sources: 55; data-bearing sources: 54; measurement groups: 537/537.
 
-**Issue:** All 537 groups have matching completed receipts; replacing duplicated inline arrays without rerunning census work.
-
-The completed census is being packaged and published; source profiling is not being restarted.
+No active workers or queued repair attempts. Genuine data limitations remain in [REPORT.md](REPORT.md).
