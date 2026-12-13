@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**2 open questions.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-048**.
+**3 open questions.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-049**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -218,6 +218,16 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 **Status:** awaiting owner
 
 OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
+Affected rows: 2, 5, 28, 29, 33, 34, 35, 36, 37, 56, 61
+Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
+
+**Answer:** 
+
+### Q-048 — Census repair needs owner input
+
+**Status:** awaiting owner
+
+Stage B correction targets: 0/1 sources complete; 1 actually retried, 0 completed before retry.
 Affected rows: 2, 5, 28, 29, 33, 34, 35, 36, 37, 56, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
