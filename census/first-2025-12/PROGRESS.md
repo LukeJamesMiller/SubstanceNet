@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:07:35.666308+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:07:47.369245+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,21 +11,21 @@
 | E — Storage estimates | failed; repair pending | 474 / 539 tasks; 65 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1b3d0868c108f6670f8a23f2, measurement:layout-measurement-group-21d381aef59c2bbfefbc2aa2, measurement:layout-measurement-group-2c49d7fd3a4709dd65d3e429, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas…
 
-**Current task:** representation measurement: Representation group completed and committed
+**Current task:** representation measurement: Representation group failed; independent groups may continue
 
 **Tasks:** 490/555 complete; 0 active; 65 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 472/537 groups complete; 107 sample attempts; 24 successful samples; 65 failed groups; 65 groups pending.
+**Measurements:** 472/537 groups complete; 118 sample attempts; 24 successful samples; 65 failed groups; 65 groups pending.
 
-**Attention:** 71 active issues; 1 unanswered questions. Q-051
+**Attention:** 82 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.79 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $1.2813; model calls 119. GitHub published; last confirmed 2026-12-13T18:07:34.637233+00:00.
+Run cost $1.3084; model calls 123. GitHub published; last confirmed 2026-12-13T18:07:41.245440+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $1.2813; model calls 119. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1b3d0868c108f6670f8a23f2, measurement:layout-measurement-group-21d381aef59c2bbfefbc2aa2, measurement:layout-measurement-group-2c49d7fd3a4709dd65d3e429, measurement:layout-meas….
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas….
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -110,6 +110,17 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1b
 | census-0084 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 148, in <module> File "<string>", line 38, in append ValueError: Native row width differs from the verified schema | The agent is diagnosing this job while independent work continues. |
 | census-0085 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1824, in… |
 | census-0086 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0087 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0088 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0089 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0090 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0091 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0092 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0093 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0094 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0095 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0096 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0097 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
 
 ## Source progress
 
