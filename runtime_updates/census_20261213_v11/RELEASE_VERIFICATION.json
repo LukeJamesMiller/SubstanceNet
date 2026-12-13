@@ -1,0 +1,43 @@
+{
+  "version": "2026-12-census-11",
+  "verified_utc": "2026-12-13",
+  "tests": {
+    "passed": 68,
+    "skipped": 0,
+    "seconds": 8.688,
+    "scope": "metadata, actual ACS template binding, input validation, immutable catalogs, reporting, actual process memory growth, checked repair identities, six-stage launch and resume"
+  },
+  "acs_shape": {
+    "actual_partition_paths": 12688,
+    "binding_receipts": 6344,
+    "candidate_entries_per_data_artifact": 20000,
+    "validation_seconds": 1.859,
+    "profile_seconds": 3.566,
+    "write_seconds": 6.951,
+    "readback_seconds": 0.189,
+    "total_seconds": 12.565,
+    "peak_rss_mb": 207.1,
+    "output_catalog_bytes": 98684928,
+    "tables": 12688,
+    "schemas": 122,
+    "fields": 22821,
+    "payload_probes": 0,
+    "candidate_iteration_during_profile_and_save": false,
+    "immutable_input_sha256_unchanged": true,
+    "dependency_preserved": true,
+    "counts": "Only two actual retained Alaska sequence 0001 tables have row_count 29; synthetic binding receipts omit counts."
+  },
+  "installer": {
+    "version": "2026-12-census-11",
+    "package_sha256": "27acd229ac43df1761d3cccca2024296f357be6481dd27556405b7e90c9e115f",
+    "installer_sha256": "a0ccfa7f344b252ac9960560c32282a185ca4fb8d2af5757cf6de84663958c17",
+    "embedded_files": 24,
+    "changed_files": 17,
+    "held_lock_rejected": true,
+    "backup_matches_prior_bytes": true,
+    "second_install": "unchanged",
+    "preserved_control_credential_checkpoint_ledger_files": 5,
+    "extraction_matches_package": true
+  },
+  "limits": "Scaled fixture and recovered execution-10-compatible shared modules. Exact Droplet execution-13 installation not reproduced; no full production ETA."
+}
