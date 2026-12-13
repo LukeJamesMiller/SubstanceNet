@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T020306Z-census-4a16f176",
+  "created_utc": "2026-12-13T02:40:53.867617+00:00",
+  "packet_id": "repair-86ffc3e1fdbd0d83d51d-attempt-f90b6439d6",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "parent_module_sha256": "979b4984ac5d429e8e2b5f2c6e85f7559371a0d5f93ec4243aaf4fc49d34be91",
+  "module_sha256": "57b81b5415d22bb0a55d97550d5bc517d153572aaafec99ef5be9a0bad9c36b3",
+  "seed_module_sha256": "979b4984ac5d429e8e2b5f2c6e85f7559371a0d5f93ec4243aaf4fc49d34be91",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "b8a4eccb22ae28afdd120a2b20016a01a447225914a63a78708af80d90e2d3d7",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "2d0b90cf10e0a1be904edfa6a34cb0105d201f150ff34adc9181d8e86f034b77",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_saipe.py": "a58b58ca76b0dab7a001a7c3bb2b26d6d6330791597571e1563a37d1432f62ce"
+  },
+  "check_sha256": "84a2e7042329271f39d488eb0baf5764385d9f7a4e7b06c072ed5ef49aa7035b",
+  "targets": [
+    {
+      "row": 37,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    37
+  ],
+  "unfinished_source_rows": [],
+  "result_state": "complete",
+  "cause_keys": [
+    "923834490acd31e8a233549a099297b53031de2d26b21f4fbe294fbceb9bf49f"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.226,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 2176095744,
+      "resident_budget_bytes": 2176095744,
+      "reservation_key": "repair:ea51a827a35f4b459a625bc66bd96dac",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/ea51a827a35f4b459a625bc66bd96dac.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.004s\n\nOK\n"
+  },
+  "summary": "Fixed row 37 dispatch so the retained private-production SAIPE text file uses the existing fixed-width reader instead of the delimited-text fallback. Both focused offline tests passed, verifying all 32 native fields, distinct zero, blank, and special tokens, and that truncation, cancellation, and read-budget exhaustion leave work unfinished. The production census was not rerun.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
