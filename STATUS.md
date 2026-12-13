@@ -3,16 +3,17 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T15:45:19.170368+00:00
-State: **paused**. Stage: **C — relationships and metadata checkpoint**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 54/54.
-Failed: 0; blocked: 0; finished stages: 2/6.
-Artifact evidence: 66605/66605 applicable artifacts; products 21363/21363; unfinished artifacts 0.
-Current work: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
-Active workers: 0/8. Last useful progress: 2026-12-13T15:17:06.696426+00:00.
-Repair supervisor: resolved; packets 6/unlimited; model calls 169/unlimited. Stage B correction targets: 1/1 sources complete; 1 actually retried, 0 completed before retry.
+Updated (UTC): 2026-12-13T15:45:23.907123+00:00
+State: **running**. Stage: **A — acquisition inventory**.
+Data-bearing source metadata complete: **0/54**; inventoried: 0/55; final analysis assessed: 0/55.
+Metadata unfinished: 54; completed metadata awaiting final analysis: 0.
+Failed: 0; blocked: 0; finished stages: 0/6.
+Artifact evidence: 0/0 applicable artifacts; products 0/0; unfinished artifacts 0.
+Current work: Synchronizing the repository and checking the closed collection.
+Active workers: 0/8. Last useful progress: 2026-12-13T15:45:22.192322+00:00.
+Repair supervisor: watching; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
 Owner controls: applied 01c5b5e9e7d0; open questions: none.
-GitHub: published; last confirmed checkpoint before this report: c16e173b5291591af9a35d29e9b2cc2906844622 at 2026-12-13T15:41:46.891688+00:00.
+GitHub: pending; last confirmed checkpoint before this report: 3bf7eb18afeccdaa09518cd2baba41d89b816042 at 2026-12-13T15:45:21.525064+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->

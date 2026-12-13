@@ -1,59 +1,56 @@
-# Census v10 verification
+# Census v11 verification
 
-Release: `2026-12-census-10`. Verified on 2026-12-13 in an isolated local workspace.
+Version: `2026-12-census-11`. Verification date: 2026-12-13.
 
-## Scope
+## Production failures reproduced
 
-Focused regression tests exercise metadata reuse, source receipt migration, supervision, reports, representation estimates and the actual launch/resume path. No paid model requests, live collection changes or Droplet operations are part of this verification.
+- A lone source could receive one eighth of usable memory because eight slots were configured.
+- Reader revisions reset the memory history key.
+- A superseded worker cancellation could close the checked retry before the corrected invocation ran.
+- Repeated candidate-location traversal and foreign-catalog copying could dominate work without contributing new census evidence.
+- Disk-backed metadata summaries rendered proxy objects instead of their contents.
 
-The integration fixture uses the real shared SubstanceNet execution modules recovered from the owner's earlier runtime packages, plus the v10 modules. Those shared fixtures are execution-10-compatible; the exact installed Droplet execution-13 environment is not reproduced here. The installer checks its existing shared-module requirements and leaves those modules in place.
+## Focused checks
 
-## Actual retained source metadata
+The regression suite covers actual subprocess memory-limit growth, host pressure, competing reservations, stable history, invocation-bound repairs, throughput supervision, immutable dependency references, cleanup protection, missing dependencies, accurate metadata rendering, and compact public candidate references. Existing metadata, measurement and complete launch/resume checks also run.
 
-These checks used metadata fetched from the repository. Payload inspection was replaced with a failure assertion, so any attempted payload read would fail the check.
+The linked-catalog tests forbid candidate-list iteration during save. Whole read-only roots and nested packed views remain readable. Second-generation receipts declare transitive dependencies; count or dependency mismatches fail visibly. Mutable and temporary inputs retain the normal copy path.
 
-| Fixture | Result | Observed local time |
-|---|---|---|
-| CMS 2022 manifest, partition receipt and verification | 84 fields; all 13 declared objects accounted for, including 11 parts and the original; zero payload probes | About 0.006 seconds |
-| FHWA 2024 dictionary and archived-object sidecar | 41 fields and a recorded 500-feature count; zero payload probes | About 0.004 seconds |
-| ACS 2017 reading receipt and sequence dictionary with three original archives | 267 tables, 134 schemas and 25,129 field definitions; zero payload probes | About 1.174 seconds |
+The ACS scale fixture exercises the actual retained 2016 dictionary, 12,688 actual estimate/margin partition paths and 6,344 binding-receipt fixtures. Counts are supplied only where an actual retained receipt establishes them. The fixture includes large repeated candidate-location evidence and exercises input validation before profiling and durable output saving.
 
-These timings measure the stated fixtures. They are not a promised production runtime or a claim that all source questions have already been answered.
+The five inspected ACS repairs from the running agent through 2026-12-13 14:56 UTC are retained. Archive-specific tests verify original hashes, complete member inventories, member CRCs and linked receipts before registering native layouts. Missing or mismatched provenance leaves the archive pending. Missing member counts remain unknown even if an archive-level count exists. Native names and positions survive normalization. The geography description explicitly covers its CSV layout; TXT/XLSX layouts remain unvalidated. Sequence groups distinguish recorded partition counts from unknown group totals; national template inference remains explicit. Text descriptors retain their recorded native headers and physical-line count scope. These bindings use zero payload reads, and the archive helper is included in the immutable worker code binding.
 
-## Regression coverage
+## Final results
 
-Final combined result: **30 tests passed in 4.458 seconds**, including the actual supervisor/subprocess launch and resume. No tests were skipped in that run.
+**76 tests passed in 8.619 seconds; no tests skipped.** The combined run includes the actual six-stage supervisor/subprocess launch and a second launch reusing completed receipts, with zero paid model calls.
 
-- Repeated partitions share a schema; record counts from retained receipts remain recorded evidence.
-- Missing remote structure remains unresolved rather than inferred from a filename.
-- FHWA dictionaries bind to their matching editions; documentary response files do not become tables.
-- Transport/storage type declarations remain distinct from logical type evidence; targeted inferences retain their provenance.
-- SQLite uses schema metadata without a full row-count query.
-- Complete v9 receipts adapt without changing their immutable catalog; incomplete or failed evidence remains unfinished.
-- Old activated code cannot restore the previous census contract.
-- Retry reconciliation, unresolved-source reporting, obsolete question cleanup and expensive-work diagnosis remain active.
-- Provisional overview generation requires no fresh payload reads or representation measurements.
-- Representation groups share compatible layouts; successful measurements are reused. Actual PyArrow encoding is exercised.
-- Compressed TAR members do not launch an unbounded archive access path; CMS ordered-array JSONL is handled according to its declaration.
-- Original-baseline identities can be read from an explicit retained owner answer. An unspecified baseline is not guessed.
-- The real supervisor completes all six stages on an isolated four-source fixture, makes zero model calls, writes the report and summary, and reuses identical completed profile receipts on a second launch.
+| ACS-shaped fixture phase | Seconds |
+|---|---:|
+| Input validation | 1.859 |
+| Metadata profile | 3.566 |
+| Durable catalog write | 6.951 |
+| Readback and verification | 0.189 |
+| **Total** | **12.565** |
 
-The full two-launch integration check initially completed in about 3.9 seconds. A separate synthetic report/catalog stress check processed 20,003 table/artifact records in about 12.24 seconds with roughly 100 MiB peak resident memory and zero payload probes. Neither substitutes for a production benchmark.
+Peak resident memory was **207.1 MB**. The output catalog was **98,684,928 bytes**. Results contained **12,688 tables, 122 schemas and 22,821 field definitions**, with **zero payload probes**. Each data artifact retained a view of a 20,000-entry candidate catalog; iteration was prohibited during profiling and saving. First and last candidate identities survived readback, the original inventory SHA-256 stayed unchanged, and the inventory dependency remained declared.
+
+Only the two retained Alaska sequence 0001 tables had exact row counts (29 each), citing their real receipt. The remaining 12,686 test tables retained unknown counts. The 6,344 binding receipts used for scaling are synthetic except that retained Alaska receipt; they do not establish production counts.
+
+The real worker memory-protocol check grew beyond a 96 MiB initial grant under a finite 256 MiB hard guard and completed without restart. Other tests verify that occupied peer reservations and actual host pressure cannot be borrowed away.
 
 ## Reproduction
 
-Use the existing shared execution runtime on `PYTHONPATH`, with PyArrow available for the encoding regression:
+Use the existing shared execution modules and PyArrow:
 
 ```bash
-PYTHONPATH=/path/to/v10/source:/path/to/substancenet-runtime \
-python -m unittest discover -s /path/to/v10/source/tests \
-  -p 'test_*_v10.py' -v
+PYTHONPATH=/path/to/v11/source:/path/to/substancenet-runtime \
+python -m unittest discover -s /path/to/v11/source/tests -p 'test_*.py' -v
 ```
 
-`test_runtime_integration_v10.py` explicitly skips when the shared runtime is absent. The encoding test requires PyArrow; the local verification used version 26.0.1. Tests and source are published beside the release, while the installer embeds only runtime modules and user instructions.
+The local integration environment uses recovered execution-10-compatible shared modules with the new census runtime. The exact Droplet execution-13 installation is not reproduced. No paid model requests or production-data changes occur in these checks.
 
-## Packaging
+The installer is separately checked for package/extraction integrity, held-lock rejection, matching backups, preservation of owner controls/credentials/checkpoints/spending and idempotent repeat installation. The published installer is compared to the verified artifact.
 
-The single-file installer contains a manifest and SHA-256 hashes for the embedded runtime. It supports offline extraction for inspection, shared-supervisor-lock admission, backup, rollback after an ordinary write failure, idempotent installation and downgrade rejection. The release preparation checks extraction and an isolated installation before publication.
+## Limits of the evidence
 
-GitHub publication adds the release files without replacing live status, questions, overrides or source data. The new runtime publishes its current guide when launched. Installation does not change the running Droplet until the documented stop/install/resume command is executed.
+These are regression results and a scaled fixture, not a production completion-time guarantee. The update takes effect when installed on the Droplet. Existing compatible completed profiles are reused; genuinely missing evidence remains visible.

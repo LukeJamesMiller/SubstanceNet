@@ -1,37 +1,36 @@
-# Census v10 runtime review
+# Census v11 correction review
 
-Release: `2026-12-census-10`. Evidence contract: `census-metadata-1`.
+Version: `2026-12-census-11`. Evidence contract: `census-metadata-1`.
 
-## Corrected work that did not serve the census
+## Observed production failure
 
-| Problem | v10 behavior |
+The v10 progress record at 2026-12-13 14:28 UTC reported 53 of 54 data-bearing sources profiled, with ACS row 47 still running. It also reported repeated memory recovery, a failed checked retry with no pending repair target, and several GB of available RAM. The overall final-assessment counter remained zero because final synthesis had not completed.
+
+Three actual agent repair bundles were inspected. They improved ACS context lookup and inferred-key reuse, bound the 2012–2016 template dictionary to checksum-matched retained receipts, and avoided eagerly materializing nested candidate-location catalogs. These improvements are incorporated into v11.
+
+## Corrections
+
+| Defect | Correction |
 |---|---|
-| Native profiling streamed complete tables even when retained manifests and dictionaries already described them. | Reuse recorded schemas, counts, partitions, units and coverage. Inspect a payload for a specific unanswered census question. |
-| Schema enrichment and catalog access performed repeated work for individual fields and records. | Normalize and deduplicate schemas before enrichment; aggregate ordinary metadata in memory and write coarse, durable catalogs. |
-| Completed work could be invalidated by the new runtime contract. | Validate input identity and completion, then adapt compatible v9 receipts through a small envelope overlay. Preserve the original catalog without rewriting or copying its contents. |
-| An old activated reader could restore exhaustive v9 behavior after installation. | Keep old bundles as diagnostic evidence. Only a bundle bound to the current runtime and metadata helper can become active. |
-| A final report was withheld while one or two sources ran. | Publish a provisional source overview while profiling continues. Completed evidence remains visible during a later repair or owner-decision hold. |
-| A repaired source could remain lost between retry queues. | Reconcile retry state after every completion and retain every unresolved source in the supervisor summary. A successful focused check alone does not close its production failure. |
-| A continuously busy worker never qualified as stalled. | Diagnose both absent progress and sustained expensive progress using existing observations. No new total source deadline is introduced. |
-| Representation estimates treated partitions or evidence IDs as separate workloads. | Reuse existing measurements and group by source, physical format, ordered type/layout, column count and grain. Refine only an incomplete or measurably unstable primary sample. |
-| Reaching a TAR member could decompress a whole sequential archive before sample accounting. | Keep the recorded native representation and disclose unknown conversion size unless an existing extracted copy, seek index or measurement supports bounded access. |
-| CMS JSONL uses ordered header/record arrays, while the estimator assumed JSON objects. | Honor explicitly recorded ordered-array semantics and validate the sample against the declared field order. |
-| Transport strings could be presented as proven logical types. | Preserve storage, native, physical, logical and semantic type evidence separately. Unresolved logical types stay unresolved. |
-| Documentary response files were treated as scientific tables. | Use specific recorded roles and known documentary names. Unknown formats and real SQL/data files retain their obligations. |
-| Technical retry notices accumulated as owner questions. | Keep technical repair work in progress/issues; preserve genuine owner decisions and resolve obsolete repair/credential questions when evidence supports resolution. |
+| The initial worker share was a hard ceiling even when other slots were idle. | Base initial admission on actual remaining concurrency. Admit growth from unreserved RAM before pressure, preserving other reservations, host headroom and a finite process address-space guard. |
+| Every reader revision reset learned memory requirements. | Keep source/stage memory history independent of code revision. Retain the prior history and its provenance. |
+| An old worker's cancellation could settle the newly checked retry as failed. | Record expected reader revision and dispatched invocation. Settle only the matching actual outcome; keep superseded or intermediate memory retries pending. |
+| Preserving a retry target could conceal a new throughput problem. | Keep performance diagnosis available while the corrected invocation runs. |
+| Every asset's ambiguous candidate list was expanded during input validation. | Use confirmed/private physical locations for row inventory checks. Compare each immutable candidate node once per query while retaining change detection. |
+| Unchanged nested catalogs were expanded in RAM or copied during every profile save. | Preserve read-only evidence views and durable references to eligible immutable catalogs. Record transitive dependencies in receipts so cleanup retains them. |
+| Schemas and value statistics were repeatedly constructed for equivalent partitions. | Cache shared schema structure without artifact-specific provenance in its identity, retain evidence separately, and reuse explicitly scoped type samples across compatible partitions. |
+| Public catalogs repeated large runtime search-result lists per artifact. | Retain the complete list privately and publish its count and exact catalog node/path reference. Actual acquired artifacts, confirmed locations, sizes and schemas remain enumerated. |
+| Reports displayed DiskSequence diagnostics instead of metadata. | Render structured values by content and invalidate old overview caches. Preserve recorded legacy datatypes separately from missing logical annotations. |
+| Pending combined completed profiles with unfinished metadata. | Show metadata remaining, queued work and sources awaiting final analysis separately. |
 
-## Boundaries retained
+## Preserved boundaries
 
-There is no default total census duration, profile-read allowance, metadata-document size limit, model-call count, repair-packet count or repair-assignment lifetime. The existing spending ledger and configurable launch/project dollar allowances remain active. Existing owner settings are preserved and can deliberately impose limits.
+No default total duration, profile-read, metadata-document size, repair-call count, repair-packet count or repair-assignment lifetime cutoff is introduced. Existing launch/project dollar allowances and owner controls remain effective. The default maximum concurrency remains eight, with actual RAM and runnable work determining admission.
 
-Workers are admitted from available work and observed memory, with a configurable default maximum of eight and no CPU-core cap. Workers run in separate processes so their working memory is released at exit. Memory pressure remains an operating constraint; the runtime can hold admission or request a smaller-memory worker implementation.
+Memory growth does not authorize unreserved allocation beyond the host guard. Source data are unchanged. Retained candidate lists remain unconfirmed location suggestions; they never establish acquired-object identity. Native schemas, estimates and margins remain distinct. New linked catalogs use a newer SQLite format so an older reader fails explicitly instead of misinterpreting a reference node.
 
-Targeted inspection, encoding estimates, model requests, tool buffers, reporting pages and individual shell operations have disclosed working bounds. The full parameter table is in `CENSUS.md`; live settings are in `LIVE_CONTROLS.md`. A sample is never converted into an exact full-table measurement. Probe failure or explicit allowance exhaustion remains visible.
+Current and transitively referenced catalogs remain protected from runtime cleanup. Source cleanup remains a proposal. The full numeric operating parameters are in CENSUS.md.
 
-The repair agent can change supported reader, metadata, analysis, measurement and helper code and install private Python dependencies. It cannot hot-replace the running supervisor, publisher or memory controller. Such changes require a runtime update. Unavailable credentials, new acquisitions beyond the closed collection and genuinely missing scientific choices remain explicit dependencies.
+## Verification boundary
 
-Cleanup of source data remains a proposal. Runtime cleanup preserves active and referenced catalogs, including older catalogs reused through the v10 envelope. Source receipts, owner instructions, credentials and spending history are not reset by installation.
-
-## Production status
-
-This review concerns the delivered update. The Droplet runs its installed version until the owner stops it and installs v10. Local fixtures verify behavior; they do not establish a full-collection completion time. `VERIFICATION.md` records the tested cases and the remaining environment limitation.
+The full ACS-shaped fixture uses the actual retained 2016 template dictionary and actual partition paths. Most binding receipts are test fixtures and deliberately omit record counts; only retained actual receipts supply counts. The fixture tests scaling and correctness of validation, profiling and saving. It is not a claim that the production collection has completed or that the Droplet has already installed v11.
