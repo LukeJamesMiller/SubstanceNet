@@ -256,8 +256,8 @@ Census work and local checkpoints continue. Publication is retried automatically
 
 **Status:** awaiting owner
 
-Stage B correction targets: 0/1 sources complete; 1 actually retried, 0 completed before retry.
-Affected rows: 46
+Stage B correction targets: 1/2 sources complete; 2 actually retried, 0 completed before retry.
+Affected rows: 35
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** 
