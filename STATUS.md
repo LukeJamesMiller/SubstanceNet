@@ -3,15 +3,15 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-12T23:34:38.425276+00:00
-State: **paused**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 32/54.
-Failed: 10; blocked: 0; finished stages: 1/6.
-Native evidence: 14196/66605 applicable artifacts; products 1157/21443; unfinished artifacts 52409.
-Current work: Stopped: A saved stop request was received: /home/substancenet/.substancenet-runtime/e9ec1268e482f85d/census/stop.json Resume with the same census command; completed work is preserved.
-Active workers: 0/8. Last useful progress: 2026-12-12T23:34:22.502317+00:00.
-Repair supervisor: unchanged; packets 9/40; model calls 9/40. No new repair cause: 0 access/transport/recovery holds; 10 unchanged failures already attempted.
-GitHub: published; last confirmed checkpoint before this report: 7f71c0318a60ff2aa4664dd8510153013a84f9d4 at 2026-12-12T23:34:33.389001+00:00.
+Updated (UTC): 2026-12-13T00:13:54.934606+00:00
+State: **running**. Stage: **A — acquisition inventory**.
+Sources assessed: **0/55**; inventoried: 0/55; data-bearing sources profiled: 0/54.
+Failed: 0; blocked: 0; finished stages: 0/6.
+Native evidence: 0/0 applicable artifacts; products 0/0; unfinished artifacts 0.
+Current work: Synchronizing the repository and checking the closed collection.
+Active workers: 0/8. Last useful progress: 2026-12-13T00:13:54.107672+00:00.
+Repair supervisor: watching; packets 0/40; model calls 0/40. Watching source failures and progress diagnostics; ordinary progress uses no model calls.
+GitHub: pending; last confirmed checkpoint before this report: 6616675bd0b2ac654aa8f87d8b230cc5abbff185 at 2026-12-12T23:34:40.472657+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
