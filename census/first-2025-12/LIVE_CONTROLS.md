@@ -121,7 +121,7 @@ Defaults come from the current launch arguments. GitHub settings override those 
 | `reserve_gb` | Free-disk reserve for admission. |
 | `profile_read_gib` | Total optional read allowance; zero means no total cutoff. |
 | `metadata_max_mib` | Optional per-document metadata allowance; zero means no cutoff. |
-| `sample_rows`, `sample_bytes` | Working samples for value statistics; native fields/schema remain fully enumerated. |
+| `sample_rows`, `sample_bytes` | Targeted inspections when retained metadata is insufficient. Recorded declarations remain distinct from inferred fields/types; a sample does not certify every record or every possible JSON key. |
 | `probe_read_mib`, `probe_minutes`, `max_probes` | Representation-measurement controls; zero uses the complete workload-derived measurement plan. |
 | `shell_seconds`, `github_seconds` | Terminal heartbeat and normal GitHub report intervals. |
 
