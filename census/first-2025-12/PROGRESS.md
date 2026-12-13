@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:08:32.973501+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:08:44.048647+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | failed; repair pending | 474 / 539 tasks; 65 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-1d98e2056cf69063812959c9; target repair-58f90799d9c5a2e5f5f4-attempt-989245eaef
 
 **Current task:** representation measurement: Representation group failed; independent groups may continue
 
@@ -21,11 +21,11 @@
 
 **Measurements:** 472/537 groups complete; 118 sample attempts; 24 successful samples; 65 failed groups; 65 groups pending.
 
-**Attention:** 82 active issues; 1 unanswered questions. Q-051
+**Attention:** 83 active issues; 1 unanswered questions. Q-051
 
 **Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $1.4689; model calls 135. GitHub published; last confirmed 2026-12-13T18:08:26.945169+00:00.
+Run cost $1.4881; model calls 138. GitHub published; last confirmed 2026-12-13T18:08:38.094858+00:00.
 
 ## Workers
 
@@ -35,7 +35,7 @@ Run cost $1.4689; model calls 135. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1bea9340c8bcf50bab42a045, measurement:layout-measurement-group-20808d9e89a10909bca91e43, measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-meas….
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1d98e2056cf69063812959c9; target repair-58f90799d9c5a2e5f5f4-attempt-989245eaef.
 
 | Issue | Affected work | Next action |
 |---|---|---|
@@ -121,6 +121,7 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1b
 | census-0095 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
 | census-0096 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
 | census-0097 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
+| census-0098 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
