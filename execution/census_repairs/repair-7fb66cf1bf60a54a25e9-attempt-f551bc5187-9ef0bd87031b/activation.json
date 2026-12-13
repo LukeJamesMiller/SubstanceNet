@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T020306Z-census-4a16f176",
+  "created_utc": "2026-12-13T02:21:54.667198+00:00",
+  "packet_id": "repair-7fb66cf1bf60a54a25e9-attempt-f551bc5187",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "parent_module_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "module_sha256": "9ef0bd87031bd54e4b51e1268d7d8c9fac57ab65101a19d87b9d5b49508676a2",
+  "seed_module_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "836d5bd8389b5d2437a3fc032021793776d27d9b8dae6535fcabf650599dd481",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "039b309fb1c62d9e0248a5f8630d846b69e24ad6f2293bf9cf0c2666f13f5a6e",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_county_climate.py": "f1a228e48a9bad8c076489feb2e26eedada6bea92a8ef54814df006b5e434019"
+  },
+  "check_sha256": "1dee6246b6e99202acab44a2566fd97bfc490be49c849d5223d57bd115c251e5",
+  "targets": [
+    {
+      "row": 28,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    28
+  ],
+  "unfinished_source_rows": [
+    2,
+    5,
+    33,
+    34,
+    35,
+    47,
+    56
+  ],
+  "result_state": "partial",
+  "cause_keys": [
+    "2270df15a14234a447fef034357cc1a28c36ac3c13142d6b0ec842a52b84aa6c"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.124,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 3795793408,
+      "resident_budget_bytes": 3795793408,
+      "reservation_key": "repair:b3432fa4c87741d493084cbbdd34dfe5",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/b3432fa4c87741d493084cbbdd34dfe5.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n"
+  },
+  "summary": "Repaired row 28’s two HRSA CSV readers: both exports declare an unnamed trailing header position that records may omit. The reader retains all 56 header positions, distinguishes an omitted position from an explicit empty cell, and still rejects records missing named positions. The focused offline check passed both tests, including bounded-sample and malformed-record checks. No production retry was run. Unresolved: row 2 needs native schema links for remote population CSVs and a PEP fixed-width layout; row 5 needs a File Geodatabase reader or retained schema; row 33 needs SAHIE preamble and fixed-width handling; rows 34, 35, and 56 need retained native schema links or confirmed local copies for remote LAUS, QCEW, and LEHD artifacts; row 47 stalled during ACS receipt profiling, and the bottleneck remains undiagnosed.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
