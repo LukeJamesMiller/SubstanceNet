@@ -931,7 +931,7 @@ def _normalise_fields(value, evidence):
                  "unit": item.get("unit") or item.get("units"), "role": item.get("role") or "unspecified",
                  "special_values": item.get("special_values") or item.get("missing_values") or item.get("codes") or {},
                  "evidence": list(evidence), "position": index}
-        for key in ("concept", "universe", "categories", "max_length", "start", "end", "width", "offset", "source_markers", "denominator", "flag_for", "uncertainty_for", "nullable", "precision", "scale", "notes", "note"):
+        for key in ("concept", "universe", "categories", "max_length", "start", "end", "width", "offset", "source_markers", "denominator", "flag_for", "uncertainty_for", "nullable", "precision", "scale", "notes", "note", "source_name", "source_position"):
             if item.get(key) is not None:
                 field[key] = item[key]
         for key in ("storage_type", "physical_type", "native_type", "logical_type", "logical_data_type", "semantic_type", "type_evidence", "logical_type_evidence", "observed_text_pattern"):

@@ -711,7 +711,25 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
         description = str(document.get("format", "")) + " " + str(document.get("representation", ""))
         return "string" if re.search(r"string (?:record )?arrays|ordered string|string.column", description, re.I) else None
 
+    if row == 47:
+        import substancenet_census_worker_acs_archives as acs_archives
+    acs_archive_documents, acs_archive_receipts = {}, {}
+    acs_geography_layout = None
+
     def apply_document(descriptor, document):
+        nonlocal acs_geography_layout
+        if row == 47 and isinstance(document, Mapping):
+            path = descriptor["path"]
+            if path in acs_archives.DESCRIPTORS:
+                acs_archive_documents[path] = (document, evidence(descriptor))
+                if path == acs_archives.CATALOG:
+                    return  # Bind the complete native member inventory below.
+            elif path == acs_archives.DICTIONARY:
+                layout = document.get("templates/2016_SFGeoFileTemplate.xls")
+                if isinstance(layout, Mapping):
+                    acs_geography_layout = (layout, evidence(descriptor))
+            elif match := acs_archives.RECEIPT.fullmatch(path):
+                acs_archive_receipts[match[1]] = ({key: document[key] for key in ("table_id", "member", "member_zip_crc32", "source_member_rows", "provenance") if key in document}, evidence(descriptor))
         reference = evidence(descriptor)
         if not isinstance(document, Mapping):
             return
@@ -869,14 +887,18 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
     cache = ArtifactCache(workspace)
     try:
         metadata_assets = [asset for asset in assets if asset.get("local_path") and asset["format"] in _METADATA_FORMATS
-                           and (asset.get("role") == "metadata" or _DOC_NAMES.search(asset["path"]))
+                           and (asset.get("role") == "metadata" or _DOC_NAMES.search(asset["path"])
+                                or (row == 47 and asset["path"] in acs_archives.DESCRIPTORS))
                            and asset.get("storage_role") != "private_operational_artifact"]
         dictionary_assets = [asset for asset in metadata_assets if re.search(r"dictionary|variables|schema|layout", asset["path"], re.I)]
         # Load only native declarations into the field-meaning index. Individual
         # repeated receipts never expand it into per-record/per-artifact copies.
+        acs_template_document = None
         for descriptor in dictionary_assets:
             try:
                 document = read_document(descriptor)
+                if row == 47 and descriptor["path"] == acs_archives.DICTIONARY:
+                    acs_template_document = document
                 dictionary = _dictionary_fields(document, descriptor["path"])
                 raw_groups = [dictionary] if dictionary else []
                 raw_groups.extend(raw for _, _, raw in _schema_nodes(document))
@@ -896,11 +918,19 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
             if descriptor["asset_id"] in pending:
                 continue
             try:
-                document = read_document(descriptor)
+                if row == 47 and descriptor["path"] == acs_archives.DICTIONARY and acs_template_document is not None:
+                    document, acs_template_document = acs_template_document, None
+                else:
+                    document = read_document(descriptor)
                 apply_document(descriptor, document)
             except (OSError, UnicodeError, ValueError, TypeError) as error:
                 failure(descriptor, error)
             activity(f"describing retained metadata; {metadata_documents:,} documents read", descriptor["path"])
+        if row == 47:
+            acs_archives.bind(by_path, acs_archive_documents, acs_geography_layout,
+                              acs_archive_receipts, register_schema, register_table)
+            acs_archive_documents.clear()
+            acs_archive_receipts.clear()
         # FHWA retains the precise release dictionary alongside every paged
         # original. Its terms/metadata responses are documentary archive members.
         if row == 59:
