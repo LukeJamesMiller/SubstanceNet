@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:08:44.048647+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:08:55.473567+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -25,7 +25,7 @@
 
 **Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $1.4881; model calls 138. GitHub published; last confirmed 2026-12-13T18:08:38.094858+00:00.
+Run cost $1.5206; model calls 142. GitHub published; last confirmed 2026-12-13T18:08:49.437672+00:00.
 
 ## Workers
 
