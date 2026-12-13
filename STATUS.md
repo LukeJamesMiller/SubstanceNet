@@ -3,16 +3,16 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T09:03:58.675321+00:00
+Updated (UTC): 2026-12-13T09:09:01.232615+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 51/54.
 Failed: 1; blocked: 0; finished stages: 1/6.
-Artifact evidence: 48392/66605 applicable artifacts; products 3875/21363; unfinished artifacts 18213.
+Artifact evidence: 48467/66605 applicable artifacts; products 3875/21363; unfinished artifacts 18138.
 Current work: native tables, fields and coverage: 2 sources active; 0 queued; 1 unresolved failures. Agent review waits for a new actionable issue.
-Active workers: 2/8. Last useful progress: 2026-12-13T09:03:55.650759+00:00.
+Active workers: 2/8. Last useful progress: 2026-12-13T09:08:58.771372+00:00.
 Repair supervisor: resolved; packets 31/unlimited; model calls 468/unlimited. Stage B correction targets: 1/1 sources complete; 1 actually retried, 0 completed before retry.
 Owner controls: applied 01c5b5e9e7d0; open questions: Q-050.
-GitHub: published; last confirmed checkpoint before this report: f7c8d2c3a3769803241506201ae1e4c5bfe71eb5 at 2026-12-13T08:58:58.506575+00:00.
+GitHub: published; last confirmed checkpoint before this report: 82c1e148efca8f0c2d151da07c19a624dfd8af49 at 2026-12-13T09:04:01.020381+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
