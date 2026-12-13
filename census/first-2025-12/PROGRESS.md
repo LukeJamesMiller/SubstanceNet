@@ -1,6 +1,6 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T02:25:52.305495+00:00
+Updated (UTC): 2026-12-13T02:25:54.795752+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Snapshot: first-2025-12. Run: 20261213T020306Z-census-4a16f176.
 
@@ -16,10 +16,10 @@ Repair supervisor: **checking**; packets 8/unlimited; model calls 100/unlimited.
 Last useful progress (UTC): 2026-12-13T02:25:51.872612+00:00
 Workers: 3/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7299338240 bytes; unreserved working RAM 3995131392 bytes; production free 79313137664 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [2, 29, 34, 35, 36, 37, 46, 47, 56, 61], 'repair_running': True, 'failed_sources': [2, 29, 34, 35, 36, 37, 46, 56, 61], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7299915776, 'unreserved_bytes': 0, 'reserved_bytes': 6865944576, 'active_reservations': 4, 'workers_resident_bytes': 371335168, 'workers_cpu_seconds': 4688.95446, 'memory_yields': 0, 'operations': {'B:row-18:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 763665920, 'resident_bytes': 161030144, 'peak_resident_bytes': 161030144, 'cpu_seconds': 1047.66, 'pid': 980091, 'virtual_bytes': 172085248, 'processes': 1, 'memory_allowance_bytes': 763665920, 'elapsed_seconds': 1213.445}, 'B:row-59:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 784730112, 'resident_bytes': 175312896, 'peak_resident_bytes': 196374528, 'cpu_seconds': 824.43, 'pid': 981550, 'virtual_bytes': 186572800, 'processes': 1, 'memory_allowance_bytes': 784730112, 'elapsed_seconds': 1115.498}, 'B:row-47:08efd2b95780b983787e4f9eee285b28cf64f59541f6ad2c92db9d21ae9f61c8': {'allowance_bytes': 784407552, 'resident_bytes': 34992128, 'peak_resident_bytes': 34992128, 'cpu_seconds': 47.47, 'pid': 994269, 'virtual_bytes': 44400640, 'pro
-Measured process resources: {'process_cpu_seconds': 4795.404, 'parent_cpu_seconds': 105.37, 'process_cpu_equivalents': 3.146, 'process_resident_bytes': 502693888, 'parent_resident_bytes': 131358720, 'workers_resident_bytes': 371335168, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [2, 29, 34, 35, 36, 37, 46, 47, 56, 61], 'repair_running': True, 'failed_sources': [2, 29, 34, 35, 36, 37, 46, 56, 61], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7282831360, 'unreserved_bytes': 3979185664, 'reserved_bytes': 2332803584, 'active_reservations': 3, 'workers_resident_bytes': 371335168, 'workers_cpu_seconds': 4696.23446, 'memory_yields': 0, 'operations': {'B:row-18:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 763665920, 'resident_bytes': 161030144, 'peak_resident_bytes': 161030144, 'cpu_seconds': 1050.15, 'pid': 980091, 'virtual_bytes': 172085248, 'processes': 1, 'memory_allowance_bytes': 763665920, 'elapsed_seconds': 1216.022}, 'B:row-59:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 784730112, 'resident_bytes': 175312896, 'peak_resident_bytes': 196374528, 'cpu_seconds': 826.69, 'pid': 981550, 'virtual_bytes': 186572800, 'processes': 1, 'memory_allowance_bytes': 784730112, 'elapsed_seconds': 1117.968}, 'B:row-47:08efd2b95780b983787e4f9eee285b28cf64f59541f6ad2c92db9d21ae9f61c8': {'allowance_bytes': 784407552, 'resident_bytes': 34992128, 'peak_resident_bytes': 34992128, 'cpu_seconds': 49.8, 'pid': 994269, 'virtual_bytes': 444006
+Measured process resources: {'process_cpu_seconds': 4802.474, 'parent_cpu_seconds': 105.66, 'process_cpu_equivalents': 2.945, 'process_resident_bytes': 501690368, 'parent_resident_bytes': 130322432, 'workers_resident_bytes': 371367936, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7273578496, 'unreserved_bytes': 3969932800, 'reserved_bytes': 2332803584, 'active_reservations': 3, 'workers_resident_bytes': 371335168, 'workers_cpu_seconds': 4690.03446, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7282831360, 'unreserved_bytes': 3979218432, 'reserved_bytes': 2332803584, 'active_reservations': 3, 'workers_resident_bytes': 371367936, 'workers_cpu_seconds': 4696.81446, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,9 +27,9 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| B-18 | 18 CMS Medicare Part D prescribers | address-2019/part-007.jsonl.gz | stream native structure | 93913088/? decoded bytes | 0s ago | 161030144 / 763665920 bytes |
-| B-54 | 59 FHWA National Highway System | 2025.08.08-0188600.zip | native profile | 1926/6958 assets | 7s ago | 175312896 / 784730112 bytes |
-| B-04 | 47 ACS 5-year county tables |  | native tables, fields and coverage | ?/?  | 49s ago | 34992128 / 784407552 bytes |
+| B-18 | 18 CMS Medicare Part D prescribers | address-2019/part-007.jsonl.gz | stream native structure | 93913088/? decoded bytes | 2s ago | 161030144 / 763665920 bytes |
+| B-54 | 59 FHWA National Highway System | 2025.08.08-0188600.zip | native profile | 1926/6958 assets | 9s ago | 175345664 / 784730112 bytes |
+| B-04 | 47 ACS 5-year county tables |  | native tables, fields and coverage | ?/?  | 51s ago | 34992128 / 784407552 bytes |
 
 ## Issues and next actions
 
@@ -147,10 +147,10 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 1e5206038c2e3ae2d35821458d38c55e139a2d1d at 2026-12-13T02:25:48.937640+00:00.
+Last confirmed remote checkpoint before this report: 672d08ecadd7409ccc117c8b0cb72ca742b9e658 at 2026-12-13T02:25:54.648487+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
-Profile allowance: no total cutoff. Reported profile reads: 237468945 bytes.
+Profile allowance: no total cutoff. Reported profile reads: 237706513 bytes.
 Representation measurement allowance: {'mode': 'finite allowance will be derived from all source/schema/format/grain groups at the metadata checkpoint', 'requested_bytes': 0, 'requested_seconds': 0, 'requested_samples': 0, 'zero_means': 'automatic workload-derived allowance'}
 Routine census model calls: 0; repair model calls: 100. Run estimate: USD 1.0581. Cumulative project estimate: USD 605.7368.
