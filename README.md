@@ -2,9 +2,9 @@
 
 SubstanceNet is a county-level research dataset on substance use in the United States. The `first-2025-12` **collection is closed**. Its 55 selected sources have 15 Complete, 39 Complete with limitations, and one Excluded from first version disposition. These are collection dispositions, not claims that every requested historical observation exists.
 
-The current task is the **native-data census**: inventory retained data, describe tables and fields, assess coverage and relationships, and prepare dataset construction. The dataset class and base configuration are not yet implemented.
+The **native-data census is complete**. Its [report](census/first-2025-12/REPORT.md) describes sizes, native structures, coverage, and retained limitations. The current task is **preservation and cleanup of project data on the Droplet**: save local-only material, verify durable copies, publish restoration mappings, and remove redundant local data. The dataset class and base configuration are not yet implemented.
 
-**Start here:** [current status](STATUS.md) · [census launch and resume](CENSUS.md) · [agent directions](AGENTS.md) · [owner instructions](OVERRIDES.md).
+**Start here:** [current status](STATUS.md) · [storage cleanup instructions](STORAGE_CLEANUP.md) · [agent directions](AGENTS.md) · [owner instructions](OVERRIDES.md).
 
 | Location | Purpose |
 |---|---|
@@ -18,3 +18,4 @@ The current task is the **native-data census**: inventory retained data, describ
 | [Run reports](results/) and [history](docs/history/) | Execution evidence and archived controls. |
 
 The four `SubstanceNet_*Update*.zip` / `SubstanceNet_Deferred_Source_Recovery.zip` files at the repository root are historical packages retained at their original paths. They are not the census installer. `snapshots/check-2025-12/` is historical verification evidence, not a required new collection.
+

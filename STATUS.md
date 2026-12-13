@@ -1,5 +1,21 @@
 # SubstanceNet status
 
+<!-- substancenet-storage:start -->
+## Current task: Droplet storage preservation and cleanup
+
+**State:** prepared; execution on the Droplet has not started.
+
+Save local-only project data to an existing approved durable destination. Verify content and publish restoration records before removing redundant local copies. The owner has authorized these conditional deletions. The completed census remains available below.
+
+| Measure | Current value |
+|---|---|
+| Local files and bytes | Awaiting current filesystem inventory |
+| Newly preserved / removed | Not yet executed |
+| Current work | Preparing the executable task and preservation gate |
+| Next action | Launch storage-cleanup mode using [the task instructions](STORAGE_CLEANUP.md) |
+
+<!-- substancenet-storage:end -->
+
 Run `20261213T174700Z-census-936e0976` · `complete_with_limitations` · Closeout 2026-12-13T21:28:50.749017+00:00.
 
 Stages A–F complete: 55/55 sources inventoried, 54/54 data-bearing sources profiled, one excluded disposition assessed. 537/537 measurement groups complete, zero failed or pending; no active workers. 66,605 asset records, 120,794 native table/partition records, and 245,467 source-qualified field records.
@@ -41,3 +57,4 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 
 [Census findings](census/first-2025-12/REPORT.md) · [Evidence manifest](census/first-2025-12/MANIFEST.json) · [Progress](census/first-2025-12/PROGRESS.md)
 <!-- substancenet-census:end -->
+

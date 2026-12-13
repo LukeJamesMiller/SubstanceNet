@@ -1,5 +1,7 @@
 # Run and direct the SubstanceNet census
 
+**Completed:** the census and final closeout are published. These launch instructions describe the completed census runtime. For the current owner-authorized preservation and cleanup task, use [STORAGE_CLEANUP.md](STORAGE_CLEANUP.md); do not restart the census queue.
+
 Current runtime: **2026-12-census-12**.
 
 ## Required result
@@ -104,3 +106,4 @@ Private credential entry remains available through `substancenet_census_control.
 Runtime catalog cleanup preserves active and referenced catalogs, including reused older catalogs. Source cleanup remains a proposal. Final completion requires source accounting and analyses with explicit limitations, plus confirmed publication when enabled.
 
 Immutable nested catalog evidence is referenced through checked durable dependencies. Linked catalogs use SQLite format version 2; current readers accept versions 1 and 2. A missing dependency fails explicitly. Runtime cleanup preserves the full dependency chain. Public artifact catalogs retain all acquired objects and confirmed locations; large unconfirmed candidate-location lists remain accessible through exact retained catalog references.
+

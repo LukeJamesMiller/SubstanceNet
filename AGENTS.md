@@ -1,11 +1,14 @@
 # SubstanceNet agent directions
 
-The current task is the census of the closed `first-2025-12` collection.
+The current task is preservation and cleanup of project data on the Droplet. The census of the closed `first-2025-12` collection is complete.
 
-1. Read [current owner instructions](OVERRIDES.md), [standing rules](protocols/standing_rules.md), [status](STATUS.md), and [census instructions](CENSUS.md).
-2. Use [collection closeout](collection_records/execution/collection-closeout.json) for source dispositions and [specification section 3](protocols/dataset_specification.md#3-fixed-source-list) for the selected source list. Consult source records and archived rulings when their specific conditions matter.
-3. Run the installed census entry point. Reuse valid receipts. Keep ordinary work deterministic and use bounded repair assistance for actual reader failures.
-4. Maintain terminal and GitHub reports of current work, issues, and progress against the whole. Never infer successful publication from a local commit.
-5. Treat `docs/history/` and superseded update packages as history. Do not restart completed collection tasks or install an old runtime because an archived instruction names it.
+1. Read [current owner instructions](OVERRIDES.md), [the storage task](STORAGE_CLEANUP.md), [standing rules](protocols/standing_rules.md), and [status](STATUS.md).
+2. Execute the storage-cleanup mode of the existing task runner. Inventory actual local project files, verify already-saved copies, preserve local-only data, and remove exact redundant local copies through the preservation gate. The owner has authorized that conditional cleanup.
+3. Use the finished [census manifest](census/first-2025-12/MANIFEST.json), source manifests, object/location/disposition catalogs, and production receipts as evidence. Historical proposal flags do not override the current cleanup authorization.
+4. Use deterministic batch workers for ordinary files. The agent handles exceptions, writes helpers when needed, and continues independent work. Do not restart completed collection or census jobs.
+5. Maintain terminal and GitHub reporting of the current operation, files and bytes relative to the whole task, newly saved and removed data, actual freed space, issues, spending, and confirmed publication. Unresolved unique data prevents a complete result.
+6. Preserve original content through verified durable storage, restore mappings, private evidence, local edits, history, runtime controls, and the cumulative spending ledger. Keep credentials out of files and reports. Do not delete Git internals or live runtime state.
+7. Treat `docs/history/`, old installers, and the completed census launch instructions as history for this task. Dataset construction and the earlier four-source comparison are outside this storage task.
 
-Methods and routine fixes are delegated. New scientific choices and changes to owner rulings require an explicit owner instruction. Preserve data, local work, history, and the spending ledger. Do not put credentials in files or reports.
+Methods and routine fixes are delegated. Existing scientific rulings remain binding. A new owner question is needed only for a concrete missing decision or private storage access that existing instructions do not cover.
+
