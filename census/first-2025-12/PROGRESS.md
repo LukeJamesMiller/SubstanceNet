@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:07:29.335790+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:07:35.666308+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -23,9 +23,9 @@
 
 **Attention:** 71 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.85 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $1.2813; model calls 119. GitHub published; last confirmed 2026-12-13T18:07:28.318251+00:00.
+Run cost $1.2813; model calls 119. GitHub published; last confirmed 2026-12-13T18:07:34.637233+00:00.
 
 ## Workers
 
