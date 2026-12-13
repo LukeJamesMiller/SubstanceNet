@@ -1,12 +1,12 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T16:17:16.996468+00:00
+Updated (UTC): 2026-12-13T16:21:10.263940+00:00
 State: **running**. Stage: **C — relationships and metadata checkpoint**.
 Snapshot: first-2025-12. Run: 20261213T154522Z-census-93f7966d.
 
 Data-bearing source metadata complete: **54/54**. Inventoried: 55/55. Final analysis assessed: 0/55.
 Artifacts inventoried: 66605/66605.
-Tables described: 120794; schemas: 6056; field definitions: 245467; finished stages: 2/6.
+Tables described: 120794; schemas: 6056; field definitions: 245467; finished stages: 3/6.
 Artifact evidence: 66605/66605 applicable artifacts; products 21363/21363; unfinished artifacts 0; unfinished products 0.
 Metadata unfinished: 0; completed metadata awaiting final analysis: 55. Failed: 0; blocked: 0; limited: 0.
 
@@ -14,12 +14,12 @@ Current activity: Resolved the finite representation measurement plan
 Stop reason: none
 Repair supervisor: **watching**; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
 Last useful progress (UTC): 2026-12-13T15:51:18.861664+00:00
-Workers: 1/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7506489344 bytes; unreserved working RAM 2001988096 bytes; production free 19601448960 bytes.
+Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7506489344 bytes; unreserved working RAM 2001988096 bytes; production free 19601448960 bytes.
 
 Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7464435712, 'unreserved_bytes': 6122258432, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 151.731693, 'memory_yields': 10, 'operations': {}}}
-Measured process resources: {'process_cpu_seconds': 1788.262, 'parent_cpu_seconds': 67.84, 'process_cpu_equivalents': 1.027, 'process_resident_bytes': 456818688, 'parent_resident_bytes': 81510400, 'workers_resident_bytes': 375308288, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Measured process resources: {'process_cpu_seconds': 2016.867, 'parent_cpu_seconds': 72.74, 'process_cpu_equivalents': 1.035, 'process_resident_bytes': 78258176, 'parent_resident_bytes': 78258176, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7328509952, 'unreserved_bytes': 227033088, 'reserved_bytes': 6134607872, 'active_reservations': 1, 'workers_resident_bytes': 375308288, 'workers_cpu_seconds': 1720.421693, 'memory_yields': 10}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7284731904, 'unreserved_bytes': 5942554624, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 1944.127363, 'memory_yields': 10}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,7 +27,7 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| analysis | None Whole collection |  | measurement plan | ?/?  | 1558s ago | 375308288 / 6134607872 bytes |
+| — | — | — | Resolved the finite representation measurement plan | — | — | — |
 
 ## Issues and next actions
 
@@ -134,7 +134,7 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 21920f8f367e906b559003e851196f294c6b51da at 2026-12-13T16:12:16.752284+00:00.
+Last confirmed remote checkpoint before this report: 386b568be6234552bfeb5f36d807c30d748cd473 at 2026-12-13T16:17:19.251718+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
