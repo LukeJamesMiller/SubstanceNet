@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:14:17.486567+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:14:28.974670+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -21,11 +21,11 @@
 
 **Measurements:** 481/537 groups complete; 177 sample attempts; 33 successful samples; 56 failed groups; 56 groups pending.
 
-**Attention:** 126 active issues; 1 unanswered questions. Q-051
+**Attention:** 130 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.14 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $2.1222; model calls 234. GitHub published; last confirmed 2026-12-13T18:14:11.555480+00:00.
+Run cost $2.1367; model calls 238. GitHub published; last confirmed 2026-12-13T18:14:22.846924+00:00.
 
 ## Workers
 
@@ -165,6 +165,10 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-1b
 | census-0148 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
 | census-0149 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 158, in <module> ValueError: No complete native record fits the measurement allowance | The agent is diagnosing this job while independent work continues. |
 | census-0150 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0151 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0152 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0153 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0154 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
