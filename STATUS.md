@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:50:02.208507+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:50:15.217329+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -9,14 +9,14 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | complete | 12 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | queued | 532 / 539 tasks |
-| F — Snapshots and dispositions | awaiting validation | 2 / 2 tasks |
+| E — Storage estimates | queued | 534 / 541 tasks |
+| F — Snapshots and dispositions | running | 4 / 5 tasks |
 
 **Agent:** watching; Verified stage E correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** dispatch final catalogs: Prepared the remaining measured-result and decision catalogs
+**Current task:** final report assembly: Assembling the final report from completed catalog receipts
 
-**Tasks:** 549/556 complete; 0 active; 0 failed; 7 queued or blocked.
+**Tasks:** 553/561 complete; 1 active; 0 failed; 7 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
@@ -24,9 +24,9 @@
 
 **Attention:** 415 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.16 GiB; unreserved 5.83 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 1 active / 8 admitted; RAM 0.21 GiB; unreserved 5.33 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $5.2443; model calls 771. GitHub published; last confirmed 2026-12-13T18:47:47.942486+00:00.
+Run cost $5.2443; model calls 771. GitHub published; last confirmed 2026-12-13T18:50:08.837040+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
