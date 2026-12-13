@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T01:54:39.362880+00:00
+Updated (UTC): 2026-12-13T01:55:04.099878+00:00
 State: **running**. Stage: **A — acquisition inventory**.
 Snapshot: first-2025-12. Run: 20261213T015332Z-census-a29a007b.
 
-Sources fully assessed: **0/55**. Inventoried: 53/55. Data-bearing sources profiled: 0/54.
-Artifacts inventoried: 26490; total not yet fixed.
+Sources fully assessed: **0/55**. Inventoried: 54/55. Data-bearing sources profiled: 0/54.
+Artifacts inventoried: 44930; total not yet fixed.
 Tables described: 0; schemas: 0; field definitions: 0; finished stages: 0/6.
-Artifact evidence: 0/26490 applicable artifacts; products 0/6195; unfinished artifacts 26490; unfinished products 6195.
-Failed: 0; blocked: 0; pending: 53; limited: 0.
+Artifact evidence: 0/44930 applicable artifacts; products 0/7413; unfinished artifacts 44930; unfinished products 7413.
+Failed: 0; blocked: 0; pending: 54; limited: 0.
 
 Current activity: acquisition inventory: 2 sources active; 0 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **watching**; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
-Last useful progress (UTC): 2026-12-13T01:54:32.619612+00:00
-Workers: 2/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7533363200 bytes; unreserved working RAM 4716489728 bytes; production free 91297898496 bytes.
+Last useful progress (UTC): 2026-12-13T01:55:02.592255+00:00
+Workers: 1/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7514615808 bytes; unreserved working RAM 4849134592 bytes; production free 91297898496 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7568326656, 'unreserved_bytes': 4752169984, 'reserved_bytes': 1546003456, 'active_reservations': 2, 'workers_resident_bytes': 72024064, 'workers_cpu_seconds': 87.75613899999999, 'memory_yields': 0, 'operations': {'A:row-56:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 790291968, 'resident_bytes': 37081088, 'peak_resident_bytes': 37081088, 'cpu_seconds': 20.28, 'pid': 971872, 'virtual_bytes': 46186496, 'processes': 1, 'memory_allowance_bytes': 790291968, 'elapsed_seconds': 22.531}, 'A:row-47:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 755711488, 'resident_bytes': 34942976, 'peak_resident_bytes': 34942976, 'cpu_seconds': 6.95, 'pid': 972243, 'virtual_bytes': 44183552, 'processes': 1, 'memory_allowance_bytes': 755711488, 'elapsed_seconds': 11.549}}}}
-Measured process resources: {'process_cpu_seconds': 101.756, 'parent_cpu_seconds': 12.79, 'process_cpu_equivalents': 2.044, 'process_resident_bytes': 140709888, 'parent_resident_bytes': 68685824, 'workers_resident_bytes': 72024064, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7566684160, 'unreserved_bytes': 5503738368, 'reserved_bytes': 755711488, 'active_reservations': 1, 'workers_resident_bytes': 34942976, 'workers_cpu_seconds': 135.21313099999998, 'memory_yields': 0, 'operations': {'A:row-47:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 755711488, 'resident_bytes': 34942976, 'peak_resident_bytes': 34942976, 'cpu_seconds': 30.9, 'pid': 972243, 'virtual_bytes': 44183552, 'processes': 1, 'memory_allowance_bytes': 755711488, 'elapsed_seconds': 35.806}}}}
+Measured process resources: {'process_cpu_seconds': 151.383, 'parent_cpu_seconds': 15.22, 'process_cpu_equivalents': 1.982, 'process_resident_bytes': 102895616, 'parent_resident_bytes': 67952640, 'workers_resident_bytes': 34942976, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7579938816, 'unreserved_bytes': 4763782144, 'reserved_bytes': 1546003456, 'active_reservations': 2, 'workers_resident_bytes': 72024064, 'workers_cpu_seconds': 88.96613899999998, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7575212032, 'unreserved_bytes': 5512266240, 'reserved_bytes': 755711488, 'active_reservations': 1, 'workers_resident_bytes': 34942976, 'workers_cpu_seconds': 136.163131, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,8 +27,7 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| A-25 | 56 LEHD origin-destination files |  | acquisition inventory | ?/?  | 23s ago | 37081088 / 790291968 bytes |
-| A-49 | 47 ACS 5-year county tables |  | acquisition inventory | ?/?  | 12s ago | 34942976 / 755711488 bytes |
+| A-49 | 47 ACS 5-year county tables |  | acquisition inventory | ?/?  | 36s ago | 34942976 / 755711488 bytes |
 
 ## Issues and next actions
 
@@ -126,7 +125,7 @@ Control errors: none
 | 53 | Opportunity Insights Social Capital Atlas | Complete | inventoried | done | pending | 10 | 0 | Inventory complete. |
 | 54 | Census county adjacency file | Complete | inventoried | done | pending | 15 | 0 | Inventory complete. |
 | 55 | ACS county-to-county commuting flows | Complete | inventoried | done | pending | 29 | 0 | Inventory complete. |
-| 56 | LEHD origin-destination files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for 754124288 working bytes; completed evidence stays on disk. |
+| 56 | LEHD origin-destination files | Complete with limitations | inventoried | done | pending | 18440 | 0 | Inventory complete. |
 | 57 | IRS county-to-county migration | Complete with limitations | inventoried | done | pending | 35 | 0 | Inventory complete. |
 | 58 | ACS county-to-county migration flows | Complete with limitations | inventoried | done | pending | 845 | 0 | Inventory complete. |
 | 59 | FHWA National Highway System | Complete | inventoried | done | pending | 6958 | 0 | Inventory complete. |
@@ -135,7 +134,7 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: f4ad1141bc89271f7c136e4ddc0614126e992d9c at 2026-12-13T01:54:34.255493+00:00.
+Last confirmed remote checkpoint before this report: 1ec52e61855514e4d44db43e6cd8ca9987e0b384 at 2026-12-13T01:54:41.576923+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
