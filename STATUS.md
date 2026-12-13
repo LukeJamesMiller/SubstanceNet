@@ -1,32 +1,32 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:04:26.804042+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:04:38.782641+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
 | A — Inventory | complete | 55 / 55 sources |
 | B — Native metadata | complete | 54 / 54 data sources |
-| C — Relationships and catalog | queued | 11 / 12 tasks |
+| C — Relationships and catalog | running | 11 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | running | 416 / 539 tasks; 63 failed |
+| E — Storage estimates | failed; repair pending | 461 / 539 tasks; 78 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-0964ed17622eda1ad4c9402e, measurement:layout-measurement-group-11c975428d2f84e03c0fca37, measurement:layout-measurement-group-1c1ab3146da4606056286f36, measurement:layout-meas…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-192b2e40e45799bba3b4279c; target repair-265aa71e1036971eddd4-attempt-b118dfd022
 
-**Current task:** representation measurement: Starting representation measurement
+**Current task:** representation measurement: Representation group failed; independent groups may continue
 
-**Tasks:** 431/555 complete; 4 active; 63 failed; 57 queued or blocked.
+**Tasks:** 476/555 complete; 1 active; 78 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 459/537 groups complete; 72 sample attempts; 6 successful samples; 63 failed groups; 78 groups pending.
+**Measurements:** 459/537 groups complete; 88 sample attempts; 6 successful samples; 78 failed groups; 78 groups pending.
 
-**Attention:** 63 active issues; 1 unanswered questions. Q-051
+**Attention:** 79 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 1 active / 8 admitted; RAM 0.13 GiB; unreserved 5.70 GiB
+**Capacity:** 1 active / 8 admitted; RAM 0.18 GiB; unreserved 5.28 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.7107; model calls 72. GitHub published; last confirmed 2026-12-13T18:04:20.409275+00:00.
+Run cost $0.7394; model calls 77. GitHub published; last confirmed 2026-12-13T18:04:32.931697+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
