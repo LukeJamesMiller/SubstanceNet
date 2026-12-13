@@ -29,7 +29,7 @@ python3 ~/substancenet_census_update_v11.py \
 
 The example preserves the latest run's $20 launch allowance and $650 cumulative project ceiling. Both remain command-line parameters. Explicit local or GitHub controls can override command-line defaults; status shows effective values. Existing private credentials are reused.
 
-The installer waits for the shared supervisor lock, verifies its embedded package and backs up replaced runtime files. It preserves original data, credentials, owner controls, source receipts and spending history. Completed compatible catalogs are reused after input and completion checks. Older checked reader bundles remain preserved as evidence. The update incorporates the three inspected ACS corrections; later activations must match the installed code binding.
+The installer waits for the shared supervisor lock, verifies its embedded package and backs up replaced runtime files. It preserves original data, credentials, owner controls, source receipts and spending history. Completed compatible catalogs are reused after input and completion checks. Older checked reader bundles remain preserved as evidence. The update incorporates the four inspected ACS corrections; later activations must match the installed code binding.
 
 ## Results and progress
 

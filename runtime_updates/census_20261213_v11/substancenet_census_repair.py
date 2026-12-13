@@ -36,7 +36,7 @@ CANDIDATE_NAME = "substancenet_census_inventory.py"
 CHECK_NAME = "check_census_reader.py"
 REPAIR_MODULES = (CANDIDATE_NAME, "substancenet_census_readers.py", "substancenet_census_storage.py",
                   "substancenet_census_analysis.py", "substancenet_census_measurements.py",
-                  "substancenet_census_worker_metadata.py")
+                  "substancenet_census_worker_metadata.py", "substancenet_census_worker_acs_archives.py")
 MAX_SOURCE_BYTES = 500_000
 WORKER_MODULE_NAME = re.compile(r"substancenet_census_worker_[a-z][a-z0-9_]{0,70}\.py")
 REQUIRED_FUNCTIONS = {

@@ -14,11 +14,37 @@ from unittest.mock import patch
 
 from substancenet_census_memory import CensusMemoryCoordinator, MIB
 from substancenet_census_process import _grow_worker_memory_limit, execute_worker
-from substancenet_census_repair import CensusRepairSupervisor
+from substancenet_census_repair import CensusRepairSupervisor, REPAIR_MODULES, _bundle_digest
 from substancenet_execution_census import CensusRun
 
 
 GIB = 1024 * MIB
+
+
+class InstalledHelperBindingTests(unittest.TestCase):
+    def test_installed_acs_archive_helper_is_bound_editable_and_changes_revision(self):
+        helper = "substancenet_census_worker_acs_archives.py"
+        self.assertIn(helper, REPAIR_MODULES)
+        runtime = Path(__file__).resolve().parent.parent
+        supervisor = CensusRepairSupervisor.__new__(CensusRepairSupervisor)
+        supervisor.base_path = runtime / "substancenet_census_inventory.py"
+        supervisor.base_bundle = {name: (runtime / name).read_bytes() for name in REPAIR_MODULES}
+        supervisor.base_sha256 = _bundle_digest(supervisor.base_bundle)
+        supervisor.repository = runtime
+        supervisor.snapshot = "fixture"
+        supervisor.run = SimpleNamespace(workspace=runtime, configuration={})
+        supervisor._migration_candidates = []
+        descriptor = supervisor._descriptor(None, "substancenet_census_inventory", "profile_source")
+        direct = CensusRun.base_binding(CensusRun.__new__(CensusRun), "substancenet_census_inventory", "profile_source")
+        expected_hash = hashlib.sha256(supervisor.base_bundle[helper]).hexdigest()
+        self.assertEqual(descriptor["files"][helper], expected_hash)
+        self.assertEqual(direct["files"][helper], expected_hash)
+        self.assertEqual(direct["revision"], descriptor["revision"])
+        context = supervisor._context([], {"cause_keys": []}, "B", supervisor.base_sha256, runtime)
+        self.assertIn(helper, context["editable_files"])
+        self.assertIn(str(runtime / helper), context["current_runtime_module_paths"])
+        changed = {**supervisor.base_bundle, helper: supervisor.base_bundle[helper] + b"\n# revised archive reader\n"}
+        self.assertNotEqual(_bundle_digest(changed), descriptor["revision"])
 
 
 class MemoryAdmissionTests(unittest.TestCase):

@@ -2,10 +2,10 @@
   "version": "2026-12-census-11",
   "verified_utc": "2026-12-13",
   "tests": {
-    "passed": 68,
+    "passed": 73,
     "skipped": 0,
-    "seconds": 8.688,
-    "scope": "metadata, actual ACS template binding, input validation, immutable catalogs, reporting, actual process memory growth, checked repair identities, six-stage launch and resume"
+    "seconds": 8.986,
+    "scope": "metadata, actual ACS template binding, archive identity and count scope, input validation, immutable catalogs and helper bindings, reporting, actual process memory growth, checked repair identities, six-stage launch and resume"
   },
   "acs_shape": {
     "actual_partition_paths": 12688,
@@ -29,10 +29,10 @@
   },
   "installer": {
     "version": "2026-12-census-11",
-    "package_sha256": "27acd229ac43df1761d3cccca2024296f357be6481dd27556405b7e90c9e115f",
-    "installer_sha256": "a0ccfa7f344b252ac9960560c32282a185ca4fb8d2af5757cf6de84663958c17",
-    "embedded_files": 24,
-    "changed_files": 17,
+    "package_sha256": "93b1710786be0341f7d6dc1bde1ce86bf98652cd2f26da7c23583f3b6b3b54f8",
+    "installer_sha256": "8ff78d8e72b1a5f0da42be6aab6d81283c9ec51788e20028dcc0320f670fd21a",
+    "embedded_files": 25,
+    "changed_files": 18,
     "held_lock_rejected": true,
     "backup_matches_prior_bytes": true,
     "second_install": "unchanged",
