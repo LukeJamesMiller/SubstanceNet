@@ -1,76 +1,98 @@
-# Run and resume the SubstanceNet census
+# Run and direct the SubstanceNet census
 
-The collection is closed. This runtime inventories and profiles the retained `first-2025-12` data, builds metadata catalogs, and prepares the construction assessment. It reuses compatible source and artifact receipts.
+Current runtime: **2026-12-census-9**.
 
-Current release: **2026-12-census-4**.
+The agent completes the census of the closed `first-2025-12` collection. It inventories retained data, describes native structures and coverage, assesses relationships and source contributions, measures representation costs, and prepares construction and cleanup proposals. Valid source and artifact checkpoints remain reusable.
 
-## Install the current update
+## Install this release
 
-Wait for an active SubstanceNet run to return to its shell prompt. Install from the same shell or tmux session that will launch the census. The installer uses the shared run lock and preserves existing runtime backups and census state.
+Use the supplied **substancenet_census_update_v9.py** installer. Older installers in archived repository paths do not install this version. The new installer checks the installed version, uses the existing shared supervisor lock, and backs up replaced files. It preserves data, credentials, owner controls, receipts, and spending history.
 
-Download the current installer:
-
-```bash
-curl --fail --location --retry 3 \
-  https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime_updates/census_20261212/substancenet_census_update.py \
-  --output ~/substancenet_census_update.py
-```
-
-After the download succeeds:
+After uploading the file to your home directory on the Droplet:
 
 ```bash
-python3 ~/substancenet_census_update.py \
-  --runtime ~/substancenet-runtime \
-  --repo ~/SubstanceNet
-```
-
-This update requires the existing execution runtime on this Droplet. The installed manifest identifies the package version and file hashes. Do not install the historical ZIP packages at the repository root for this census.
-
-## Authentication
-
-The launch shell must have the existing authenticated Git setup or a GitHub token exported as `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_API_TOKEN`. Reuse a valid token with repository write access. Do not create a separate token solely for this runtime.
-
-Only when the token is missing from the launch shell, enter it privately:
-
-```bash
-read -r -s -p "GitHub token: " SUBSTANCENET_RELEASE_TOKEN
-printf '\n'
-export SUBSTANCENET_RELEASE_TOKEN
-```
-
-Input is hidden. Start the census in that same shell. A new SSH or tmux shell may not inherit the export. Do not paste the token into GitHub, chat, `OVERRIDES.md`, or a command argument.
-
-Bounded model repairs use the existing `OPENAI_API_KEY` from that shell. If it is absent, deterministic work can still run, but model repairs are unavailable and the status must say so. Supply an existing key privately when repair assistance is needed; a new key is not required solely because the runtime changed.
-
-To enable the repair agent when its key is not already available:
-
-```bash
-if [ -z "${OPENAI_API_KEY:-}" ]; then
-  read -r -s -p "OpenAI API key for reader repairs: " OPENAI_API_KEY
-  printf '\n'
-fi
-export OPENAI_API_KEY
-```
-
-This uses an existing key. It does not create a new account, key, or spending allowance.
-
-## Launch or resume
-
-```bash
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_execution_census.py \
+  --repo ~/SubstanceNet --stop &&
+python3 ~/substancenet_census_update_v9.py \
+  --runtime ~/substancenet-runtime --repo ~/SubstanceNet --wait-for-idle &&
 ~/substancenet-runtime/.venv/bin/python -u \
   ~/substancenet-runtime/substancenet_execution_census.py \
-  --repo ~/SubstanceNet \
-  --production-root /mnt/substancenet_data \
-  --minutes 0
+  --repo ~/SubstanceNet --production-root /mnt/substancenet_data --minutes 0
 ```
 
-`--minutes 0` processes the finite census queue without an overall time cutoff. The runtime still enforces its resource and repair allowances. Use the same snapshot and production root when resuming. Do not delete checkpoints or reinitialize the spending ledger.
+No new model key or Git token is required when existing credentials work. The agent reuses exported credentials and its private credential store. The model key belongs in `OPENAI_API_KEY`; repository credentials belong in `SUBSTANCENET_RELEASE_TOKEN` or another supported Git token variable.
 
-The default model-repair allowance is $10 for the run, within the existing $650 cumulative project ceiling, with at most 40 model calls and three repair packets. Current command arguments are authoritative. Routine census work and progress reporting use no model calls.
+## Live control from GitHub
 
-## Status and stop
+Edit the existing settings table in `OVERRIDES.md`. Keep its acknowledged credential incident row. These defaults are explicit:
 
-Read local status from another shell:
+```markdown
+| Setting | Value |
+|---|---|
+| Acknowledged credential incidents | da57bab |
+| action | run |
+| workers | auto |
+| max_workers | 8 |
+| budget_usd | 10 |
+| project_budget_usd | 650 |
+| max_model_calls | none |
+| max_repair_packets | none |
+| repair_minutes | none |
+```
+
+`none` means no count or assignment-duration cutoff. Existing monetary ceilings remain enforced, including pending request reservations. A zero model-call or packet allowance disables new model work. It does not mean unlimited.
+
+Put current task direction under `## Instructions`. The repair agent receives changed prose at its next model-request boundary. Numeric settings change the running supervisor directly. Status records requested and applied revisions and the effective settings. Invalid edits retain the last valid settings and produce an explicit control error.
+
+Answer current questions in the `**Answer:**` field in `QUESTIONS.md`. For an explicit setting change, an answer can contain a standalone assignment such as `budget_usd=20`. That is an owner decision, not a default increase. Prior questions and rulings remain visible; later explicit owner directions supersede earlier settings.
+
+Remote controls are fetched every 15 seconds by default. Local controls are checked every second. Agent-generated status commits do not count as new owner instructions and do not trigger model review by themselves.
+
+## Live control from another shell
+
+These commands target `~/SubstanceNet` by default. They work while the census is running.
+
+```bash
+# Read effective settings, applied revision, and open questions.
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py status
+
+# Pause new work; current source operations finish and retain their checkpoints.
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py set action pause
+
+# Resume without restarting.
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py set action run
+
+# Change concurrency. Actual admission still depends on memory and disk.
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py set max_workers 12
+
+# Supply task direction.
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py instruct \
+  'Prioritize the current reader failures while independent profiling continues.'
+
+# Answer the actual question number shown in status.
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py answer Q-045 \
+  'Use the original measure and document its limitations.'
+```
+
+Explicit local settings override GitHub until cleared. Use `clear budget_usd`, for example, to return that field to remote control. `clear --all` clears local settings, instructions, and answers; it retains private credentials.
+
+Use the private credential prompt when a credential must be supplied or replaced:
+
+```bash
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py credentials OPENAI_API_KEY
+```
+
+Input is hidden and saved outside the repository with private permissions. The running process reloads it and recreates its model client. The same command supports `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, and `GITHUB_API_TOKEN`. Credential values never belong in questions, overrides, command arguments, or reports.
+
+## Status, waiting, and stopping
 
 ```bash
 ~/substancenet-runtime/.venv/bin/python \
@@ -78,39 +100,50 @@ Read local status from another shell:
   --repo ~/SubstanceNet --status
 ```
 
-Request an orderly stop:
+The agent keeps independent work moving during repairs. Temporary service or capacity failures are retried when their condition changes. Missing credentials, insufficient authorized funds, conflicting owner edits, or genuine missing evidence are named explicitly. A waiting agent stays available for live direction and makes no model calls merely to wait.
 
-```bash
-~/substancenet-runtime/.venv/bin/python \
-  ~/substancenet-runtime/substancenet_execution_census.py \
-  --repo ~/SubstanceNet --stop
-```
+`--minutes 0` has no overall time cutoff. `--exit-when-blocked` is an explicit batch-mode option for an incomplete report and exit; it is not the default. Disabling model repairs does not disable the live control interface.
 
-Completed receipts remain available. Restart with the launch command to resume. Do not launch concurrent SubstanceNet supervisors; they share the same lock.
+`--no-publish` disables remote synchronization and publication. It does not disable model repairs; checked corrections can run from immutable private bundles. `--no-development` separately disables model repairs.
 
-## What completion means
+`set action stop` requests exit and remains an explicit local instruction until changed to `run`. The existing `--stop` command is an orderly one-time stop request; a later normal launch consumes that saved stop and resumes.
 
-| Stage | Work |
+## Resource and measurement controls
+
+| Control | Default and meaning |
 |---|---|
-| A | Acquisition and retained-artifact inventory. |
-| B | Native tables, fields, and observed coverage. |
-| C | Relationships and the metadata checkpoint. |
-| D | Source contributions. |
-| E | Master-data and storage estimates. |
-| F | Future snapshots and cleanup proposal. |
+| Concurrent source workers | 8 requested; no CPU-core or arbitrary 16-worker cap. Available work and measured memory determine actual admission. |
+| Operating RAM reserve | 768 MiB; protects the supervisor and operating system. |
+| Repair RAM reserve | 512 MiB; keeps capacity available for technical diagnosis and checks. |
+| Initial source working set | At least 512 MiB when capacity permits; grows from observed demand. Source processes release memory on exit. |
+| Memory retries | Two larger-memory attempts, then diagnosis of a smaller-memory implementation; this does not end the census. |
+| Disk reserve | `reserve_gb=5`; capacity is rechecked rather than causing an automatic exit. |
+| No-progress diagnosis | `worker_stall_seconds=300`; requests diagnosis, not automatic failure of a progressing long task. |
+| Total profile read cutoff | `profile_read_gib=0`: none. |
+| Metadata document cutoff | `metadata_max_mib=0`: none. |
+| Value-statistics samples | `sample_rows=1000`, `sample_bytes=2097152`; native tables and required fields remain exhaustively described. |
+| Representation measurements | Zero probe overrides mean an allowance derived from all planned source/schema/format/grain groups. Unmeasured groups remain unfinished. |
+| One representation group | Primary sample: 16 MiB, 10,000 rows, 120 seconds. At most one refinement: 64 MiB, 40,000 rows, 480 seconds. Refinement follows multiple tables, over 25% chunk-density difference, or failure to fit one complete record. These sample sizes are implementation parameters the repair agent can revise. |
+| Probe operation and workspace | Aggregate automatic allowance: 80 MiB, 600 seconds, two attempts per group; temporary-space estimate 512 MiB above the disk reserve; interpreter check 30 seconds. `probe_minutes` changes the aggregate allowance, not the 120/480-second per-attempt deadlines. A per-attempt timeout remains an explicit repairable issue. |
+| Model request operation | `repair_request_seconds=120`; a timeout is a recoverable request condition, not a lifetime call cutoff. Unknown charges stay reserved. |
+| Repair shell operation | `repair_shell_seconds=120`; adjustable live. Private work and pending tool steps survive interruptions. |
+| Model input/output buffers | `repair_max_input_bytes=120000`, `repair_max_output_tokens=5000`; ranged reads, precise edits, and retained continuation avoid whole-module rewrites. |
+| Individual repair file | 500,000 bytes in the shared worker's file tool; split larger implementations into supported helper modules. This is a code-file tool bound, not a source-data or total-work limit. |
+| Repair tool text buffers | Shell command 20,000 characters; returned shell output 12,000-byte tail; focused-check output 6,000-byte tail; paged file reads target 24,000 bytes. Read longer evidence in ranges or write command output to a file. These are fixed tool buffers in this release. |
+| Model | Existing `gpt-6.2-sol`, reasoning effort `low`; effort can be changed through live controls. |
+| Child checkpoint grace | 15 seconds after an explicit stop or cooperative restart before the owned child is terminated. Durable work remains retained. |
+| Legacy `--batches` | Deprecated; accepted only for compatibility and reported as having no scheduling effect. |
 
-The terminal and GitHub report current work, completed and total sources, stage completion, active workers, issues, read/model allowances, and publication state. A retained checkpoint displayed during preparation has not yet been revalidated for the new launch.
+The complete setting reference is installed as `census_update/LIVE_CONTROLS.md` and published beside the census progress report as `LIVE_CONTROLS.md`. Work buffers and individual-operation timeouts do not certify unfinished work as complete. The RAM reserves and child checkpoint grace are implementation parameters, not live owner settings in this release. The agent can revise supported reader/analysis helpers and install private Python dependencies; replacing the running supervisor, publisher, or memory controller still requires a runtime update.
 
-Published outputs are written under `census/first-2025-12/`: `PROGRESS.md`, `progress.json`, `REPORT.md`, `MANIFEST.json`, and catalog shards. `STATUS.md` links the live report. A local completion or commit does not establish GitHub publication; use the recorded confirmed publication state. Documented source limitations may yield `complete_with_limitations`. Technical failures must remain visible.
+Conversion measurements cover supported local delimited, JSON, and workbook tables. Remote-only payloads and unsupported native formats retain their native representation with explicit reasons. Unsupported counts/sizes remain `Unknown` and use native fallback; the report does not assert an all-Parquet estimate for them. Markdown summaries show selected examples; the full catalogs retain membership and evidence. Serialization uses 16 MiB shards and lossless 1 MiB fragments for oversized records.
 
-The census does not restart collection, compare historical revisions, or delete retained source data. Dataset class construction follows its findings under the existing owner authorization.
+## Publication and completion
 
-## Corrections in this release
+`STATUS.md` links detailed work and issues under `census/first-2025-12/`. Terminal and GitHub counts come from the same state. The report distinguishes completed local work from confirmed remote publication.
 
-- Git authentication metadata no longer enters the legacy scanner as a credential value. Literal environment-variable names remain valid documentation; actual credential values remain rejected.
-- Authentication reports identify the selected route and distinguish configuration from a passed push preflight.
-- Native profiling uses the existing Parquet virtual environment, including when both environments link to the same Python binary. Only old profiles carrying the specific unavailable-reader limitation are refreshed; unrelated successful receipts remain reusable.
-- Representation-probe subprocesses handle admitted large CSV fields and the existing Latin-1 encoding annotation.
-- Repository synchronization accommodates the first generated census status block while retaining unrelated local files, local history, and remote control updates.
+Publication outages do not prevent safe local census work. The agent preserves local commits, synchronizes later owner edits, and retries publishing. Concurrent question answers and generated question updates are merged while retaining settled rulings and unrelated owner text. Final completion requires all six stages, all required evidence, and confirmed publication when publication is enabled.
 
-Focused offline checks cover these corrections, actual override/development/publication integration, all six census stages, completed-receipt reuse, source-failure isolation, and the actual status-document cleanup. Publication checks use a local test remote; real GitHub access is established by the launch preflight. The update itself is not evidence that the production census has completed.
+Verified earlier reader corrections remain available for their exact targets after an upgrade. Changed or newly supplied local files are detected using source inventory observations, without repeated payload hashing. Working fixtures, backups, license notices, and real acquired datasets retain distinct dispositions.
+
+The census does not reopen collection or silently choose new scientific filters, imputations, geographic mappings, or graph edges. Those remain explicit owner decisions. Runtime catalog cleanup runs only after complete work and confirmed publication, with no active workers or analysis. It deletes only recognized, unreferenced runtime databases, retains a private audit, and preserves originals, active references, recovery evidence, and artifact checkpoints. An unknown reference holds cleanup without turning completed science into a failed run.

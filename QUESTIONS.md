@@ -187,3 +187,12 @@ Ruling: [Exact owner ruling and record](https://github.com/LukeJamesMiller/Subst
 ## Q-044 (ruled)
 
 Ruling: [Exact owner ruling and record](https://github.com/LukeJamesMiller/SubstanceNet/blob/179d7d4f3a3305654adfe1a3faae507a00f6934f/QUESTIONS.md#q-044-ruled).
+
+<!-- substancenet-census-questions:start -->
+## Live census questions
+
+Edit **Answer:** below and commit to GitHub, or use the local `answer` command. The running agent acknowledges new answers in status.
+
+No current questions. Technical work continues without asking again about settled permissions.
+
+<!-- substancenet-census-questions:end -->
