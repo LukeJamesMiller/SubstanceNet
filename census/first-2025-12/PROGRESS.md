@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:27:34.511036+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:27:47.014275+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -8,24 +8,24 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | complete | 12 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | failed; repair pending | 527 / 539 tasks; 12 failed |
+| E — Storage estimates | failed; repair pending | 528 / 539 tasks; 11 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-2d53edd89e650908fcc414b0; target repair-b8164751cff4a6c78abe-attempt-4c7d1c113a
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-90200d97516d8a083bdda82f, measurement:layout-measurement-group-c2a5a1975a797a5ba13fabd3, measurement:layout-measurement-group-f06c30bcb80df88bf7d750ef; target repair-32d88940d…
 
-**Current task:** representation measurement: Manifest-only group resolved without an encoding measurement
+**Current task:** representation measurement: Representation group completed and committed
 
-**Tasks:** 543/555 complete; 0 active; 12 failed; 0 queued or blocked.
+**Tasks:** 544/555 complete; 0 active; 11 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 525/537 groups complete; 220 sample attempts; 64 successful samples; 12 failed groups; 12 groups pending.
+**Measurements:** 526/537 groups complete; 220 sample attempts; 64 successful samples; 11 failed groups; 11 groups pending.
 
-**Attention:** 139 active issues; 1 unanswered questions. Q-051
+**Attention:** 138 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $3.7872; model calls 453. GitHub published; last confirmed 2026-12-13T18:27:33.376629+00:00.
+Run cost $3.8020; model calls 457. GitHub published; last confirmed 2026-12-13T18:27:40.939993+00:00.
 
 ## Workers
 
@@ -35,14 +35,13 @@ Run cost $3.7872; model calls 453. GitHub published; last confirmed 2026-12-13T1
 
 ## Failures and repairs
 
-Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-2d53edd89e650908fcc414b0; target repair-b8164751cff4a6c78abe-attempt-4c7d1c113a.
+Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-90200d97516d8a083bdda82f, measurement:layout-measurement-group-c2a5a1975a797a5ba13fabd3, measurement:layout-measurement-group-f06c30bcb80df88bf7d750ef; target repair-32d88940d….
 
 | Issue | Affected work | Next action |
 |---|---|---|
 | census-0008 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0011 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0015 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
-| census-0017 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 121, in <module> ValueError: Payload header differs from the recorded complete native schema | The agent is diagnosing this job while independent work continues. |
 | census-0020 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0023 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
 | census-0031 | ValueError: Complete measurement disagrees with recorded native row count | The agent is diagnosing this job while independent work continues. |
@@ -56,7 +55,6 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-2d
 | census-0083 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1824, in… |
 | census-0085 | Repair needs attention: ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet… | ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "<string>", line 4, in <module> File "/home/substancenet/substancenet-parquet/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1824, in… |
 | census-0086 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
-| census-0089 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 137, in <module> ValueError: Payload header differs from the recorded complete native schema within the bounded sample | The agent is diagnosing this job while independent work continues. |
 | census-0098 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0099 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0100 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
@@ -178,6 +176,7 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-2d
 | census-0239 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0240 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0241 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0242 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
