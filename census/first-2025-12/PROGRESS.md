@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:25:06.648701+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:25:19.479008+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -21,11 +21,11 @@
 
 **Measurements:** 518/537 groups complete; 220 sample attempts; 64 successful samples; 19 failed groups; 19 groups pending.
 
-**Attention:** 140 active issues; 1 unanswered questions. Q-051
+**Attention:** 142 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $3.4804; model calls 417. GitHub published; last confirmed 2026-12-13T18:25:00.450169+00:00.
+Run cost $3.5431; model calls 423. GitHub published; last confirmed 2026-12-13T18:25:13.336134+00:00.
 
 ## Workers
 
@@ -179,6 +179,8 @@ Agent action: reviewing; Agent reviewing measurement:layout-measurement-group-9c
 | census-0233 | RuntimeError: Representation probe failed: Traceback (most recent call last): File "<string>", line 153, in <module> File "<string>", line 36, in lines UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 19: invalid contin… | The agent is diagnosing this job while independent work continues. |
 | census-0234 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0235 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0236 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0237 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
