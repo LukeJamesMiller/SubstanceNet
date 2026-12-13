@@ -1,21 +1,21 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:02:31.756654+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:03:00.172677+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
 | A — Inventory | complete | 55 / 55 sources |
 | B — Native metadata | complete | 54 / 54 data sources |
-| C — Relationships and catalog | running | 0 / 1 tasks |
+| C — Relationships and catalog | awaiting validation | 1 / 1 tasks |
 | D — Source contributions | waiting |  |
 | E — Storage estimates | waiting |  |
 | F — Snapshots and dispositions | waiting |  |
 
 **Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** source contribution: Assessing source contribution and recorded coverage
+**Current task:** resume prepared work: Reusing the prepared analysis and completed catalog tasks
 
-**Tasks:** 1/2 complete; 1 active; 0 failed; 0 queued or blocked.
+**Tasks:** 2/2 complete; 0 active; 0 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
@@ -23,15 +23,15 @@
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 1 active / 8 admitted; RAM 0.69 GiB; unreserved 4.76 GiB; idle: All currently ready independent jobs are running.
+**Capacity:** 0 active / 8 admitted; RAM 0.12 GiB; unreserved 5.79 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.5741; model calls 51. GitHub published; last confirmed 2026-12-13T18:02:30.769112+00:00.
+Run cost $0.5741; model calls 51. GitHub published; last confirmed 2026-12-13T18:02:35.518143+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| phase:prepare_analysis | source contribution | Whole collection | 54 / 55 sources; update 364s ago |
+| — | No worker active | See capacity/agent action above | — |
 
 ## Failures and repairs
 
