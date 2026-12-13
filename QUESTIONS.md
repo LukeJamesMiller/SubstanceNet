@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**No open questions.** Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-046**.
+**1 open question.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-047**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -202,5 +202,15 @@ Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** OPENAI_API_KEY has been populated.**
+
+### Q-046 — Census credentials needs attention
+
+**Status:** awaiting owner
+
+OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
+Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
+Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
+
+**Answer:** 
 
 <!-- substancenet-census-questions:end -->
