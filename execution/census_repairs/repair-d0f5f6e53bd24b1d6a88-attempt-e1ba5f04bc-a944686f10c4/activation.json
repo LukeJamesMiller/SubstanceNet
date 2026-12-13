@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T020306Z-census-4a16f176",
+  "created_utc": "2026-12-13T02:34:38.404336+00:00",
+  "packet_id": "repair-d0f5f6e53bd24b1d6a88-attempt-e1ba5f04bc",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "parent_module_sha256": "c3c7cb296621fb9b0eab6a09c6c83b730824a96c795f13a7ccd4e53fc2313304",
+  "module_sha256": "a944686f10c42c79d99f08dc1925fbbc1550c3b510cd7b0d4f655122c582ca9a",
+  "seed_module_sha256": "c3c7cb296621fb9b0eab6a09c6c83b730824a96c795f13a7ccd4e53fc2313304",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "c9ec4ae8517d683915b905d91764b36c57cde426b10f3142ac1f74a64dd0ac81",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_county_climate.py": "25397c9fe29c6f2d095ef45d83d56928475dd6ba2126e748ba303b1b65bd8cf4"
+  },
+  "check_sha256": "6d93f8a8575dbaa80f3fc5cef864a9c2a3a65f00a6caa67e62b7e2529f588540",
+  "targets": [
+    {
+      "row": 61,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    61
+  ],
+  "unfinished_source_rows": [],
+  "result_state": "complete",
+  "cause_keys": [
+    "cedf3a38964712f33994e09d14ca6aab71bf993f8eaf0e657d9e3e3cbdb967f4"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.794,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 605490176,
+      "resident_budget_bytes": 605490176,
+      "reservation_key": "repair:0df7d1c419f340e4909db49f8fac6d65",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/0df7d1c419f340e4909db49f8fac6d65.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.325s\n\nOK\n"
+  },
+  "summary": "Repaired row 61 Stage B: county-readme.txt is classified as documentation, and the native county-to-climate-division crosswalk reader preserves all three identifier fields and their evidence references. Sample statistics are explicitly bounded; malformed records encountered during reading and exhausted read allowances leave the artifact pending. Both focused offline unittests passed. Production retry was not run.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}

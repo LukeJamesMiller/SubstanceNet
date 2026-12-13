@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**3 open questions.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-049**.
+**2 open questions.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-051**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -205,25 +205,52 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 ### Q-046 — Census credentials needs attention
 
-**Status:** awaiting owner
+**Status:** answered; acknowledged
 
 OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
 Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
-**Answer:** 
+**Answer:** close this if you have the key**
 
 ### Q-047 — Census credentials needs attention
 
-**Status:** awaiting owner
+**Status:** answered; acknowledged
 
 OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
 Affected rows: 2, 5, 28, 29, 33, 34, 35, 36, 37, 56, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
-**Answer:** 
+**Answer:** close this if you have the key**
 
 ### Q-048 — Census repair needs owner input
+
+**Status:** answered; acknowledged
+
+Stage B correction targets: 0/1 sources complete; 1 actually retried, 0 completed before retry.
+Affected rows: 2, 34, 35, 37, 61
+Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
+
+**Answer:** What is it you need? What is the problem, you have free access to the folder.**
+
+### Q-049 — GitHub publication needs attention
+
+**Status:** awaiting owner
+
+Git push failed: To https://github.com/LukeJamesMiller/SubstanceNet.git
+ ! [rejected]            HEAD -> main (fetch first)
+error: failed to push some refs to 'https://github.com/LukeJamesMiller/SubstanceNet.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+Census work and local checkpoints continue. Publication is retried automatically.
+
+**Answer:** 
+
+### Q-050 — Census repair needs owner input
 
 **Status:** awaiting owner
 
