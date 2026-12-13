@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T174700Z-census-936e0976",
+  "created_utc": "2026-12-13T18:17:26.347704+00:00",
+  "packet_id": "repair-910d4de4f44e505e4659-attempt-c96458dac1",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "evidence_contract": "census-metadata-1",
+  "parent_module_sha256": "4ca60e24e00a48a844958683a26ccb9a723cfb631de73a985ae8345d6aed2d95",
+  "module_sha256": "d0b2dbb4f85380c01a5bd6797f62ca6f4b0251fb2cf210d6bd88b558a7083113",
+  "seed_module_sha256": "4ca60e24e00a48a844958683a26ccb9a723cfb631de73a985ae8345d6aed2d95",
+  "files": {
+    "substancenet_census_analysis.py": "cfbcb9fbcc4300c57638695c95435a01df7ebf7322573014f9d62792f3907e97",
+    "substancenet_census_inventory.py": "9b6bbd4e1884695a393347be0dd5331e6019dab1e8e0d2a46fe583b6a8b8101b",
+    "substancenet_census_measurements.py": "68e24ad3079a952a7dfa677140efd5b229080675e0d9ede7ffde4650290b83ce",
+    "substancenet_census_policy.py": "9da49ff23f73a60b92a7734264c358e56d1ffd80393c467d0a0de8fe68b482ec",
+    "substancenet_census_publication.py": "b7fa4e1851042758e20a3f077d7bcd244512984809d49603a9dc260e0b79848a",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "3c87309cc82536231bb041fda6a36fa99c259e99b7eb40e2c372f589fb1e7df6",
+    "substancenet_census_sync.py": "d9e07dff85aaca03489595bc7cc595278203e58c27cc26cec17343d9c7542bf5",
+    "substancenet_census_worker_acs_archives.py": "7b5537c38270941fe337cfbbe0a8c6fa15714e5d3ddea46acce6a2809afb1f27",
+    "substancenet_census_worker_catalog.py": "db5cf4107ce830543d2a49eadf612be058228a94f4be0eb4b5e332a92db63a0f",
+    "substancenet_census_worker_collection.py": "64bd94dcaed2af4b2ebd48c2c8994b9ec1fc0bc0167c5e01bf1b99fe451a38c9",
+    "substancenet_census_worker_measurement.py": "57ae11b9561cf139b10a59e68611562ad14a98f71b8a8486d1d3bc5855c39c96",
+    "substancenet_census_worker_metadata.py": "1bb0405fe5454ece225238996edb27eee12e732f8a8e1bc0ac3c01279ff585e4"
+  },
+  "check_sha256": "3d71e61e1b71cb09b9890483b78faa43ae215f4738b9e04cb687298708c0d872",
+  "targets": [
+    {
+      "row": 0,
+      "stage": "E"
+    }
+  ],
+  "repaired_source_rows": [
+    0
+  ],
+  "unfinished_source_rows": [],
+  "work_targets": [
+    {
+      "work_id": "measurement:layout-measurement-group-c0b93d59dc394928f3e0e0e6",
+      "input_signature": "metadata-measurement-plan-v3-989f4df61114b615cfe9d225",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-ffd9a2584517af883d49a3e2",
+      "input_signature": "metadata-measurement-plan-v3-d016daf4b12a3c3eb3c21e36",
+      "stage": "E"
+    }
+  ],
+  "policy_changed": false,
+  "result_state": "complete",
+  "cause_keys": [
+    "1731f60b26c340a7200aeba63292d05743f1bf99fc38a6d39777314e50e41cd4"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.316,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 536870912,
+      "resident_budget_bytes": 536870912,
+      "maximum_address_space_bytes": 6828949504,
+      "reservation_key": "repair:6b71a324c5bd46b6901773f0305d6ab5",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/6b71a324c5bd46b6901773f0305d6ab5.pid",
+      "policy": "learned initial repair working set; guarded growth uses only unreserved host RAM",
+      "completed": true
+    },
+    "output": "/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-8orp5wgr'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-up_9pd21'>\n  _warnings.warn(warn_message, ResourceWarning)\n/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/census-analysis-kpulf218'>\n  _warnings.warn(warn_message, ResourceWarning)\n.\n----------------------------------------------------------------------\nRan 1 test in 0.066s\n\nOK\n"
+  },
+  "summary": "Fixed Stage E planning for both failed FCC measurement groups. The local JSON files are manifests for retained native bundles, not observation payloads. The planner preserves their evidence, reports the alternate encoding estimate as unknown, and no longer schedules manifest probes. One focused offline unittest passed, verifying that repeated planning does not probe the manifests, recorded metadata is unchanged, and genuine JSON payloads remain eligible. Ready for the production retry; the production census was not rerun.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
