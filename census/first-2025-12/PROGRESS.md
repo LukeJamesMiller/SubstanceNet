@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:59:39.169320+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:01:27.702646+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -11,7 +11,7 @@
 | E — Storage estimates | waiting |  |
 | F — Snapshots and dispositions | waiting |  |
 
-**Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
+**Agent:** reviewing; Agent reviewing phase:prepare_analysis; target repair-04f26db7779da623ec7c-attempt-9b918c7ef5
 
 **Current task:** source contribution: Assessing source contribution and recorded coverage
 
@@ -23,19 +23,19 @@
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 1 active / 8 admitted; RAM 0.69 GiB; unreserved 4.76 GiB; idle: All currently ready independent jobs are running.
+**Capacity:** 1 active / 8 admitted; RAM 0.69 GiB; unreserved 4.79 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.1932; model calls 29. GitHub published; last confirmed 2026-12-13T17:54:38.920483+00:00.
+Run cost $0.1932; model calls 29. GitHub published; last confirmed 2026-12-13T17:59:43.267318+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| phase:prepare_analysis | source contribution | Whole collection | 54 / 55 sources; update 191s ago |
+| phase:prepare_analysis | source contribution | Whole collection | 54 / 55 sources; update 300s ago |
 
 ## Failures and repairs
 
-Agent action: watching; Verified stage C correction committed for rows 0; 0 selected sources still need work..
+Agent action: reviewing; Agent reviewing phase:prepare_analysis; target repair-04f26db7779da623ec7c-attempt-9b918c7ef5.
 
 | Issue | Affected work | Next action |
 |---|---|---|
