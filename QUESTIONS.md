@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**1 open question.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-051**.
+**No open questions.** Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-051**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -225,13 +225,15 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 ### Q-048 — Census repair needs owner input
 
-**Status:** answered; acknowledged
+**Status:** resolved
 
 Stage B correction targets: 0/1 sources complete; 1 actually retried, 0 completed before retry.
 Affected rows: 2, 34, 35, 37, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** What is it you need? What is the problem, you have free access to the folder.**
+
+**Resolution:** This was a technical repair outcome. The agent owns its diagnosis and retry; no owner decision is required.
 
 ### Q-049 — GitHub publication needs attention
 
@@ -254,12 +256,14 @@ Census work and local checkpoints continue. Publication is retried automatically
 
 ### Q-050 — Census repair needs owner input
 
-**Status:** awaiting owner
+**Status:** resolved
 
 Stage B correction targets: 1/2 sources complete; 2 actually retried, 0 completed before retry.
 Affected rows: 35
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** 
+
+**Resolution:** This was a technical repair outcome. The agent owns its diagnosis and retry; no owner decision is required.
 
 <!-- substancenet-census-questions:end -->
