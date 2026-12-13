@@ -227,8 +227,8 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 **Status:** awaiting owner
 
-Rows 34 and 35 remain pending. Row 34 needs read-only access to the retained LAUS originals in Drive, or exact native headers tied to the manifest objects; the published variables file documents four measures, not the original table schemas. Row 35 needs read-only access to the retained QCEW ZIPs in Drive, or complete per-archive member inventories and verified header mappings. The local 2023 ZIP does not establish the contents of the other years, and the retained checks contain member counts and samples, not complete inventories. No code changed and no focused test ran because the available evidence does not support a verified reader correction.
-Affected rows: 2, 34, 35, 36, 37, 61
+Stage B correction targets: 0/1 sources complete; 1 actually retried, 0 completed before retry.
+Affected rows: 2, 34, 35, 37, 61
 Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
 
 **Answer:** 
