@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:58:29.207811+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:58:42.152186+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -12,21 +12,21 @@
 | E — Storage estimates | failed; repair pending | 537 / 541 tasks; 4 failed |
 | F — Snapshots and dispositions | awaiting validation | 5 / 5 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-24e275c46b01384fede1c3c4, measurement:layout-measurement-group-6995cac35e29904f244ec5bc, measurement:layout-measurement-group-344dd08c66980c7fac623000; target repair-18dffefb6…
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-89bf70df4dd0921d4f2d41ed; target repair-abf3b5c1dcbf3cc67ff2-attempt-bc7b0b2fab
 
-**Current task:** metadata checkpoint complete: Metadata checkpoint complete; independent remaining tasks continue
+**Current task:** representation measurement: Representation group failed; independent groups may continue
 
 **Tasks:** 557/561 complete; 0 active; 4 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 533/537 groups complete; 228 sample attempts; 68 successful samples; 4 failed groups; 4 groups pending.
+**Measurements:** 533/537 groups complete; 231 sample attempts; 68 successful samples; 4 failed groups; 4 groups pending.
 
-**Attention:** 459 active issues; 2 unanswered questions. Q-051; Q-052
+**Attention:** 460 active issues; 2 unanswered questions. Q-051; Q-052
 
 **Capacity:** 0 active / 8 admitted; RAM 0.17 GiB; unreserved 5.80 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $5.7684; model calls 846. GitHub published; last confirmed 2026-12-13T18:58:28.113658+00:00.
+Run cost $5.7922; model calls 851. GitHub published; last confirmed 2026-12-13T18:58:35.255312+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
