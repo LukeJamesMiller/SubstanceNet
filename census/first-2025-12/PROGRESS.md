@@ -1,43 +1,37 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:48:32.040994+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:48:42.418701+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
 | A — Inventory | complete | 55 / 55 sources |
-| B — Native metadata | running | 44 / 54 data sources |
-| C — Relationships and catalog | waiting |  |
+| B — Native metadata | complete | 54 / 54 data sources |
+| C — Relationships and catalog | running | 0 / 1 tasks |
 | D — Source contributions | waiting |  |
 | E — Storage estimates | waiting |  |
 | F — Snapshots and dispositions | waiting |  |
 
 **Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** source metadata, sizes, types and temporal coverage: 8 sources active; 3 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+**Current task:** prepare analysis: Starting prepare analysis
 
-**Tasks:** 1/1 complete; 0 active; 0 failed; 0 queued or blocked.
+**Tasks:** 1/2 complete; 1 active; 0 failed; 0 queued or blocked.
 
-**Metadata:** 44 / 54 data sources; 18,533 / 66,605 applicable artifacts.
+**Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
 **Measurements:** Measurement groups are not planned yet.
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 7 active / 8 admitted; RAM 0.47 GiB; unreserved 0.72 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 1 active / 8 admitted; RAM 0.18 GiB; unreserved 5.21 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:26.637981+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:37.230661+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| B-39 | source metadata, sizes, types and temporal coverage | ACS 5-year county tables | work count not yet reported; update 6s ago |
-| B-43 | source metadata, sizes, types and temporal coverage | FCC broadband data | work count not yet reported; update 4s ago |
-| B-47 | source metadata, sizes, types and temporal coverage | Census county adjacency file | work count not yet reported; update 2s ago |
-| B-49 | source metadata, sizes, types and temporal coverage | LEHD origin-destination files | work count not yet reported; update 1s ago |
-| B-50 | checkpoint reuse | ACS county-to-county migration flows | 97,626 / 97,626 files; update 0s ago |
-| B-51 | source metadata, sizes, types and temporal coverage | FHWA National Highway System | work count not yet reported; update 0s ago |
-| B-52 | source metadata, sizes, types and temporal coverage | Census Gazetteer county file | work count not yet reported; update 0s ago |
+| phase:prepare_analysis | prepare analysis | Whole collection | work count not yet reported; update 4s ago |
 
 ## Failures and repairs
 
@@ -56,9 +50,9 @@ Agent action: watching; Verified stage C correction committed for rows 0; 0 sele
 | 3 | OMB metropolitan and micropolitan delineation files | complete | complete | profiled |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | complete | complete | profiled |
 | 5 | HUD Continuum of Care boundary files | complete | complete | profiled |
-| 6 | Census Gazetteer county file | complete | pending | running |
-| 7 | NCHS Urban-Rural Classification Scheme for Counties | complete | pending | inventoried |
-| 8 | HIDTA county designations | complete | pending | inventoried |
+| 6 | Census Gazetteer county file | complete | complete | profiled |
+| 7 | NCHS Urban-Rural Classification Scheme for Counties | complete | complete | profiled |
+| 8 | HIDTA county designations | complete | complete | profiled |
 | 9 | CDC WONDER multiple cause of death | complete | complete | profiled |
 | 10 | CDC provisional county overdose counts | complete | complete | profiled |
 | 11 | NCHS model-based county overdose rates | complete | complete | profiled |
@@ -92,20 +86,20 @@ Agent action: watching; Verified stage C correction committed for rows 0; 0 sele
 | 44 | HUD Point-in-Time counts | complete | complete | profiled |
 | 45 | Eviction Lab | complete | complete | profiled |
 | 46 | FBI Crime Data Explorer | complete | complete | profiled |
-| 47 | ACS 5-year county tables | complete | pending | running |
+| 47 | ACS 5-year county tables | complete | complete | profiled |
 | 48 | CDC Social Vulnerability Index | complete | complete | profiled |
 | 49 | USDA rural-urban continuum codes | complete | complete | profiled |
-| 50 | FCC broadband data | complete | pending | running |
+| 50 | FCC broadband data | complete | complete | profiled |
 | 51 | MIT Election Lab county presidential returns | complete | complete | profiled |
 | 52 | Joint Economic Committee social capital index | complete | complete | profiled |
 | 53 | Opportunity Insights Social Capital Atlas | complete | complete | profiled |
-| 54 | Census county adjacency file | complete | pending | running |
+| 54 | Census county adjacency file | complete | complete | profiled |
 | 55 | ACS county-to-county commuting flows | complete | complete | profiled |
-| 56 | LEHD origin-destination files | complete | pending | running |
+| 56 | LEHD origin-destination files | complete | complete | profiled |
 | 57 | IRS county-to-county migration | complete | complete | profiled |
-| 58 | ACS county-to-county migration flows | complete | pending | running |
-| 59 | FHWA National Highway System | complete | pending | running |
-| 61 | NOAA county climate series (nClimDiv) | complete | pending | inventoried |
+| 58 | ACS county-to-county migration flows | complete | complete | profiled |
+| 59 | FHWA National Highway System | complete | complete | profiled |
+| 61 | NOAA county climate series (nClimDiv) | complete | complete | profiled |
 
 ## Questions and live controls
 

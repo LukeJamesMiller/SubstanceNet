@@ -1,32 +1,32 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:48:32.040994+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:48:42.418701+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
 | A — Inventory | complete | 55 / 55 sources |
-| B — Native metadata | running | 44 / 54 data sources |
-| C — Relationships and catalog | waiting |  |
+| B — Native metadata | complete | 54 / 54 data sources |
+| C — Relationships and catalog | running | 0 / 1 tasks |
 | D — Source contributions | waiting |  |
 | E — Storage estimates | waiting |  |
 | F — Snapshots and dispositions | waiting |  |
 
 **Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** source metadata, sizes, types and temporal coverage: 8 sources active; 3 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+**Current task:** prepare analysis: Starting prepare analysis
 
-**Tasks:** 1/1 complete; 0 active; 0 failed; 0 queued or blocked.
+**Tasks:** 1/2 complete; 1 active; 0 failed; 0 queued or blocked.
 
-**Metadata:** 44 / 54 data sources; 18,533 / 66,605 applicable artifacts.
+**Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
 **Measurements:** Measurement groups are not planned yet.
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 7 active / 8 admitted; RAM 0.47 GiB; unreserved 0.72 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 1 active / 8 admitted; RAM 0.18 GiB; unreserved 5.21 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:26.637981+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:48:37.230661+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
