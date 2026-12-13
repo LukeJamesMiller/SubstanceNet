@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T19:02:13.326581+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T19:02:25.748012+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -12,7 +12,7 @@
 | E — Storage estimates | awaiting validation | 541 / 541 tasks |
 | F — Snapshots and dispositions | running | 4 / 5 tasks |
 
-**Agent:** reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-62196df0ae
+**Agent:** reviewing; Agent reviewing publication; target repair-e3c9bc5d0a4ae7b061b7-attempt-cb5853af6b
 
 **Current task:** prepare catalog jobs: Starting prepare catalog jobs
 
@@ -22,11 +22,11 @@
 
 **Measurements:** 537/537 groups complete; 232 sample attempts; 69 successful samples; 0 failed groups; 0 groups pending.
 
-**Attention:** 479 active issues; 2 unanswered questions. Q-051; Q-052
+**Attention:** 482 active issues; 2 unanswered questions. Q-051; Q-052
 
-**Capacity:** 1 active / 8 admitted; RAM 0.23 GiB; unreserved 5.11 GiB; idle: All currently ready independent jobs are running.
+**Capacity:** 1 active / 8 admitted; RAM 0.26 GiB; unreserved 5.09 GiB; idle: All currently ready independent jobs are running.
 
-Run cost $6.1522; model calls 906. GitHub published; last confirmed 2026-12-13T19:02:07.094503+00:00.
+Run cost $6.1613; model calls 909. GitHub published; last confirmed 2026-12-13T19:02:19.344822+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
