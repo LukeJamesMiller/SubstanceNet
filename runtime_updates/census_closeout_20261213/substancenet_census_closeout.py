@@ -97,6 +97,7 @@ def parser():
     result.add_argument("--max-model-calls", type=int, help="Optional explicit call limit; omission inherits owner controls, normally unlimited.")
     result.add_argument("--minutes", type=float, default=0, help="Optional elapsed-time limit; 0 means no elapsed-time cutoff.")
     result.add_argument("--status", action="store_true")
+    result.add_argument("--json", action="store_true", help="Use machine-readable JSON with --status.")
     result.add_argument("--stop", action="store_true")
     result.add_argument("--check", action="store_true", help="Validate imports, saved task, credentials and controls without model calls or publication.")
     return result
@@ -759,7 +760,22 @@ def main(argv=None):
     runtime = load_runtime(args.runtime)
     runner = TaskRunner(args, runtime)
     if args.status:
-        print(json.dumps(read_json(runner.latest_path), indent=2))
+        saved = read_json(runner.latest_path)
+        if args.json:
+            print(json.dumps(saved, indent=2))
+        elif not saved:
+            print("CLOSEOUT not started | No closeout execution has been recorded.")
+        else:
+            spending, settings = saved.get("spending", {}), saved.get("settings", {})
+            publication = saved.get("publication", {})
+            print(f"CLOSEOUT {saved.get('state', 'unknown')} | step {saved.get('step', 1)}/5\n"
+                  f"Updated UTC: {saved.get('updated_utc', 'unknown')}\n"
+                  f"Current: {saved.get('activity', '')}\n"
+                  f"Remaining: {saved.get('remaining', '')}\n"
+                  f"Issue: {saved.get('issue') or 'none'}\n"
+                  f"Model calls: {saved.get('model_calls', 0)} / {settings.get('max_model_calls') if settings.get('max_model_calls') is not None else 'unlimited'}; "
+                  f"run ${spending.get('run_usd', 0):.4f}; project ${spending.get('project_usd', 0):.4f}\n"
+                  f"GitHub: {publication.get('state', 'not yet confirmed')}; commit {publication.get('commit', 'none')}")
         return 0
     if args.stop:
         atomic_json(runner.stop_path, {"requested_utc": now()})
