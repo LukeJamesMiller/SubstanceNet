@@ -1,10 +1,10 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:37.102769+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T17:47:46.051873+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
-| A — Inventory | running | 0 / 55 sources |
+| A — Inventory | running | 15 / 55 sources |
 | B — Native metadata | waiting | 0 / 54 data sources |
 | C — Relationships and catalog | waiting |  |
 | D — Source contributions | waiting |  |
@@ -13,32 +13,30 @@
 
 **Agent:** watching; Verified stage C correction committed for rows 0; 0 selected sources still need work.
 
-**Current task:** acquisition inventory: 8 sources active; 47 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
+**Current task:** acquisition inventory: 7 sources active; 34 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 
 **Tasks:** 1/1 complete; 0 active; 0 failed; 0 queued or blocked.
 
-**Metadata:** 0 / 54 data sources; 0 / 0 applicable artifacts.
+**Metadata:** 0 / 54 data sources; 0 / 2,375 applicable artifacts.
 
 **Measurements:** Measurement groups are not planned yet.
 
 **Attention:** 0 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 8 active / 8 admitted; RAM 0.42 GiB; unreserved 0.07 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
+**Capacity:** 6 active / 8 admitted; RAM 0.39 GiB; unreserved 1.36 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:31.913016+00:00.
+Run cost $0.0477; model calls 8. GitHub published; last confirmed 2026-12-13T17:47:40.905828+00:00.
 
 ## Workers
 
 | Worker | Operation | Current file/source | Work completed / total |
 |---|---|---|---|
-| A-01 | inventory | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | work count not yet reported; update 26s ago |
-| A-02 | inventory | Census county population estimates | work count not yet reported; update 26s ago |
-| A-03 | inventory | OMB metropolitan and micropolitan delineation files | 81,647 / not fixed files; update 6s ago |
-| A-04 | inventory | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 26s ago |
-| A-05 | inventory | HUD Continuum of Care boundary files | work count not yet reported; update 26s ago |
-| A-06 | inventory | Census Gazetteer county file | work count not yet reported; update 26s ago |
-| A-07 | inventory | NCHS Urban-Rural Classification Scheme for Counties | work count not yet reported; update 26s ago |
-| A-08 | inventory | HIDTA county designations | work count not yet reported; update 22s ago |
+| A-04 | inventory | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | work count not yet reported; update 35s ago |
+| A-10 | acquisition inventory | NCHS model-based county overdose rates | work count not yet reported; update 4s ago |
+| A-13 | acquisition inventory | CDC opioid dispensing rates | work count not yet reported; update 3s ago |
+| A-18 | acquisition inventory | CMS Medicare Part D prescribers | work count not yet reported; update 1s ago |
+| A-19 | acquisition inventory | DEA NFLIS-Drug public data | work count not yet reported; update 1s ago |
+| A-21 | acquisition inventory | CBP nationwide drug seizures | work count not yet reported; update 0s ago |
 
 ## Failures and repairs
 
@@ -52,30 +50,30 @@ Agent action: watching; Verified stage C correction committed for rows 0; 0 sele
 
 | Row | Source | Inventory | Metadata | State |
 |---:|---|---|---|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | pending | pending | running |
-| 2 | Census county population estimates | pending | pending | running |
-| 3 | OMB metropolitan and micropolitan delineation files | pending | pending | running |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | complete | pending | inventoried |
+| 2 | Census county population estimates | complete | pending | inventoried |
+| 3 | OMB metropolitan and micropolitan delineation files | complete | pending | inventoried |
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | pending | pending | running |
-| 5 | HUD Continuum of Care boundary files | pending | pending | running |
-| 6 | Census Gazetteer county file | pending | pending | running |
-| 7 | NCHS Urban-Rural Classification Scheme for Counties | pending | pending | running |
-| 8 | HIDTA county designations | pending | pending | running |
+| 5 | HUD Continuum of Care boundary files | complete | pending | inventoried |
+| 6 | Census Gazetteer county file | complete | pending | inventoried |
+| 7 | NCHS Urban-Rural Classification Scheme for Counties | complete | pending | inventoried |
+| 8 | HIDTA county designations | complete | pending | inventoried |
 | 9 | CDC WONDER multiple cause of death | pending | pending | pending |
-| 10 | CDC provisional county overdose counts | pending | pending | pending |
-| 11 | NCHS model-based county overdose rates | pending | pending | pending |
-| 12 | CDC provisional overdose counts by drug class | pending | pending | pending |
-| 13 | NCHS provisional COVID-19 deaths by county | pending | pending | pending |
-| 14 | CDC opioid dispensing rates | pending | pending | pending |
-| 15 | CDC buprenorphine and naloxone dispensing rates | pending | pending | pending |
-| 16 | CMS Medicare Part D opioid prescribing rates by geography | pending | pending | pending |
-| 17 | CMS Medicaid opioid prescribing rates by geography | pending | pending | pending |
-| 18 | CMS Medicare Part D prescribers | pending | pending | pending |
-| 21 | DEA NFLIS-Drug public data | pending | pending | pending |
-| 22 | DEA ARCOS retail drug summary reports | pending | pending | pending |
-| 23 | CBP nationwide drug seizures | pending | pending | pending |
+| 10 | CDC provisional county overdose counts | complete | pending | inventoried |
+| 11 | NCHS model-based county overdose rates | pending | pending | running |
+| 12 | CDC provisional overdose counts by drug class | complete | pending | inventoried |
+| 13 | NCHS provisional COVID-19 deaths by county | complete | pending | inventoried |
+| 14 | CDC opioid dispensing rates | pending | pending | running |
+| 15 | CDC buprenorphine and naloxone dispensing rates | complete | pending | inventoried |
+| 16 | CMS Medicare Part D opioid prescribing rates by geography | complete | pending | inventoried |
+| 17 | CMS Medicaid opioid prescribing rates by geography | complete | pending | inventoried |
+| 18 | CMS Medicare Part D prescribers | pending | pending | running |
+| 21 | DEA NFLIS-Drug public data | pending | pending | running |
+| 22 | DEA ARCOS retail drug summary reports | complete | pending | inventoried |
+| 23 | CBP nationwide drug seizures | pending | pending | running |
 | 24 | CDC AtlasPlus | pending | pending | pending |
 | 26 | CMS NPPES provider registry | pending | pending | pending |
-| 27 | HRSA shortage area designations | pending | pending | pending |
+| 27 | HRSA shortage area designations | complete | pending | inventoried |
 | 28 | HRSA health center sites | pending | pending | pending |
 | 29 | CMS Provider of Services file | pending | pending | pending |
 | 32 | CDC PLACES | pending | pending | pending |
