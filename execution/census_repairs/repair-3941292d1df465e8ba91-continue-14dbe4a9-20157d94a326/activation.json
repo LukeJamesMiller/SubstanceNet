@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T002205Z-census-b64e2f12",
+  "created_utc": "2026-12-13T00:24:23.508661+00:00",
+  "packet_id": "repair-3941292d1df465e8ba91-continue-14dbe4a9",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5",
+  "parent_module_sha256": "6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5",
+  "module_sha256": "20157d94a326bac4c1b7e16adac15e2adc57048a778018b13da6a6297ab83f81",
+  "seed_module_sha256": "6e3340f8ca78920f4214e8a9c8a2e144895b752d95e62375c153524daa61c5d5",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "b8a4eccb22ae28afdd120a2b20016a01a447225914a63a78708af80d90e2d3d7",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "a88dbec50980362a629be4180af43c161291bff9d8529362a7383f561a915b89",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_saipe.py": "ee8fb5d4cd325899eb1f06665e9924233b8dea5517831b7d22381bb4ca654803"
+  },
+  "check_sha256": "ac95cc163d16346e9687e631daadfc06c1aba805f6ad65d03c15962e1182433a",
+  "targets": [
+    {
+      "row": 37,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    37
+  ],
+  "unfinished_source_rows": [
+    5,
+    22,
+    28,
+    33,
+    34
+  ],
+  "result_state": "partial",
+  "cause_keys": [
+    "60aff78af72ae94d8033fc3d742938dbff819aabe5b69d2cce96fc164a79c1af"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.255,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 2128061952,
+      "resident_budget_bytes": 2128061952,
+      "reservation_key": "repair:5804f2b751614b77ad30adc44143a358",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/5804f2b751614b77ad30adc44143a358.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\n"
+  },
+  "summary": "Repaired row 37 with a fixed-width SAIPE reader that retains all 32 documented fields, counts records independently of the bounded statistics sample, and leaves malformed, cancelled, or allowance-exhausted reads unfinished. All 3 focused synthetic tests passed. Unresolved: row 5 needs File Geodatabase layer schemas or a container reader; row 22 needs identification and handling of the retained justice-policy.body files; row 28 needs a documented explanation of the 56-column header versus 55-value records and identification of official-site-map.original; row 33 needs SAHIE preamble and fixed-width layout handling; row 34 needs exact retained schemas or confirmed readable copies linked to the remote BLS objects. Incomplete source edits were saved privately and the pre-attempt source files were restored.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
