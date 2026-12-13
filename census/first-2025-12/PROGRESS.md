@@ -1,6 +1,6 @@
 # Census progress
 
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:42:16.275096+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:42:27.962724+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -21,11 +21,11 @@
 
 **Measurements:** 530/537 groups complete; 221 sample attempts; 65 successful samples; 7 failed groups; 7 groups pending.
 
-**Attention:** 336 active issues; 1 unanswered questions. Q-051
+**Attention:** 339 active issues; 1 unanswered questions. Q-051
 
 **Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $4.9465; model calls 691. GitHub published; last confirmed 2026-12-13T18:42:10.160853+00:00.
+Run cost $4.9578; model calls 694. GitHub published; last confirmed 2026-12-13T18:42:21.748538+00:00.
 
 ## Workers
 
@@ -375,6 +375,9 @@ Agent action: continuation_pending; ValueError: Repair declared source rows outs
 | census-0450 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0451 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 | census-0452 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0453 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0454 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
+| census-0455 | Repair needs attention: ValueError: Repair declared source rows outside the selected diagnostic targets. | ValueError: Repair declared source rows outside the selected diagnostic targets. |
 
 ## Source progress
 
