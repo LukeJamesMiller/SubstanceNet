@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T174700Z-census-936e0976",
+  "created_utc": "2026-12-13T17:47:23.317724+00:00",
+  "packet_id": "repair-a3309cc8326b7b077d92-attempt-3eca6ee428",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "evidence_contract": "census-metadata-1",
+  "parent_module_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "module_sha256": "0eda9c4db5d650f0655306af1866e8ed8beeed10d90fb1b09250dd3716c5e50f",
+  "seed_module_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "files": {
+    "substancenet_census_analysis.py": "e0cbca10cff5a6c44c858102cf1086c2b3fd93ce333c820cd048bb2ac965677f",
+    "substancenet_census_inventory.py": "9b6bbd4e1884695a393347be0dd5331e6019dab1e8e0d2a46fe583b6a8b8101b",
+    "substancenet_census_measurements.py": "51dbdfabe7bbfb13c3d246ac8e5e8cdfbff03067af7b0f22b704d7259b3b9616",
+    "substancenet_census_policy.py": "9da49ff23f73a60b92a7734264c358e56d1ffd80393c467d0a0de8fe68b482ec",
+    "substancenet_census_publication.py": "b7fa4e1851042758e20a3f077d7bcd244512984809d49603a9dc260e0b79848a",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "3c87309cc82536231bb041fda6a36fa99c259e99b7eb40e2c372f589fb1e7df6",
+    "substancenet_census_sync.py": "d9e07dff85aaca03489595bc7cc595278203e58c27cc26cec17343d9c7542bf5",
+    "substancenet_census_worker_acs_archives.py": "7b5537c38270941fe337cfbbe0a8c6fa15714e5d3ddea46acce6a2809afb1f27",
+    "substancenet_census_worker_catalog.py": "43e5b6be2009d0a1f19b6e6e5f37992804bde2dd57d3f6a7519bb3b98efa03b7",
+    "substancenet_census_worker_collection.py": "64bd94dcaed2af4b2ebd48c2c8994b9ec1fc0bc0167c5e01bf1b99fe451a38c9",
+    "substancenet_census_worker_measurement.py": "57ae11b9561cf139b10a59e68611562ad14a98f71b8a8486d1d3bc5855c39c96",
+    "substancenet_census_worker_metadata.py": "1bb0405fe5454ece225238996edb27eee12e732f8a8e1bc0ac3c01279ff585e4"
+  },
+  "check_sha256": "16e5dd4fb32d461804b1805c80486df8af6a73423385e03ef25ac2a6913da125",
+  "targets": [
+    {
+      "row": 0,
+      "stage": "C"
+    }
+  ],
+  "repaired_source_rows": [
+    0
+  ],
+  "unfinished_source_rows": [],
+  "work_targets": [
+    {
+      "work_id": "workflow-policy",
+      "input_signature": "1075b9d538d5d86d1e36c96174fdea8e34f1bed47a19dfaf3160e9ee24030ea4",
+      "stage": "workflow"
+    }
+  ],
+  "policy_changed": true,
+  "result_state": "complete",
+  "cause_keys": [
+    "72c26572b4598b0dbefe4d2d52714e94d7514386581d13ea690aabf51020fc5a"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.146,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 536870912,
+      "resident_budget_bytes": 536870912,
+      "maximum_address_space_bytes": 6887415808,
+      "reservation_key": "repair:62503ef530914a20973580a791deb3ee",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/62503ef530914a20973580a791deb3ee.pid",
+      "policy": "learned initial repair working set; guarded growth uses only unreserved host RAM",
+      "completed": true
+    },
+    "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  "summary": "Updated the census scheduler to put jobs that fit available working memory first, retain all ready jobs, and break priority ties deterministically. The focused offline unittest passed (1 test), verifying that a memory-constrained retry remains queued, regains priority when it fits, and does not change configured worker or diagnostic limits. Ready for the production retry; census completion was not verified.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
