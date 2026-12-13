@@ -1,6 +1,6 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T02:03:07.359343+00:00
+Updated (UTC): 2026-12-13T02:03:14.866025+00:00
 State: **running**. Stage: **A — acquisition inventory**.
 Snapshot: first-2025-12. Run: 20261213T020306Z-census-4a16f176.
 
@@ -8,18 +8,18 @@ Sources fully assessed: **0/55**. Inventoried: 0/55. Data-bearing sources profil
 Artifacts inventoried: 0; total not yet fixed.
 Tables described: 0; schemas: 0; field definitions: 0; finished stages: 0/6.
 Artifact evidence: 0/0 applicable artifacts; products 0/0; unfinished artifacts 0; unfinished products 0.
-Failed: 0; blocked: 0; pending: 55; limited: 0.
+Failed: 0; blocked: 0; pending: 47; limited: 0.
 
-Current activity: Synchronizing the repository and checking the closed collection.
+Current activity: acquisition inventory: 8 sources active; 47 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **watching**; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
-Last useful progress (UTC): 2026-12-13T02:03:06.006286+00:00
-Workers: 0/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7714971648 bytes; unreserved working RAM 6372769792 bytes; production free 89076441088 bytes.
+Last useful progress (UTC): 2026-12-13T02:03:13.145516+00:00
+Workers: 8/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7291944960 bytes; unreserved working RAM 0 bytes; production free 89076375552 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 0, 'repair_targets': [], 'repair_running': False}
-Measured process resources: {'process_cpu_seconds': 0.67, 'parent_cpu_seconds': 0.67, 'process_cpu_equivalents': 0.43, 'process_resident_bytes': 47992832, 'parent_resident_bytes': 47992832, 'workers_resident_bytes': 0, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 47, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7501115392, 'unreserved_bytes': 83185664, 'reserved_bytes': 6391046144, 'active_reservations': 8, 'workers_resident_bytes': 315293696, 'workers_cpu_seconds': 8.2, 'memory_yields': 0, 'operations': {'A:row-1:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 798880768, 'resident_bytes': 34918400, 'peak_resident_bytes': 34918400, 'cpu_seconds': 0.15, 'pid': 977987, 'virtual_bytes': 44175360, 'processes': 1, 'memory_allowance_bytes': 798880768, 'elapsed_seconds': 7.034}, 'A:row-2:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 798880768, 'resident_bytes': 34873344, 'peak_resident_bytes': 34873344, 'cpu_seconds': 0.53, 'pid': 977988, 'virtual_bytes': 44290048, 'processes': 1, 'memory_allowance_bytes': 798880768, 'elapsed_seconds': 7.018}, 'A:row-3:43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5': {'allowance_bytes': 798880768, 'resident_bytes': 71139328, 'pea
+Measured process resources: {'process_cpu_seconds': 9.75, 'parent_cpu_seconds': 1.25, 'process_cpu_equivalents': 1.054, 'process_resident_bytes': 366608384, 'parent_resident_bytes': 49352704, 'workers_resident_bytes': 317255680, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7733223424, 'unreserved_bytes': 6391046144, 'reserved_bytes': 0, 'active_reservations': 0, 'workers_resident_bytes': 0, 'workers_cpu_seconds': 0.0, 'memory_yields': 0}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7497666560, 'unreserved_bytes': 81698816, 'reserved_bytes': 6391046144, 'active_reservations': 8, 'workers_resident_bytes': 317255680, 'workers_cpu_seconds': 8.5, 'memory_yields': 0}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,7 +27,14 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| — | — | — | Synchronizing the repository and checking the closed collection. | — | — | — |
+| A-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | inventory | ?/?  | 2s ago | 34918400 / 798880768 bytes |
+| A-02 | 2 Census county population estimates |  | inventory | ?/?  | 1s ago | 34873344 / 798880768 bytes |
+| A-03 | 3 OMB metropolitan and micropolitan delineation files |  | inventory | 36517/? files | 2s ago | 73101312 / 798880768 bytes |
+| A-04 | 4 HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files |  | inventory | ?/?  | 1s ago | 34775040 / 798880768 bytes |
+| A-05 | 5 HUD Continuum of Care boundary files |  | inventory | ?/?  | 1s ago | 35045376 / 798880768 bytes |
+| A-06 | 6 Census Gazetteer county file |  | inventory | ?/?  | 1s ago | 34942976 / 798880768 bytes |
+| A-07 | 7 NCHS Urban-Rural Classification Scheme for Counties |  | inventory | ?/?  | 2s ago | 34791424 / 798880768 bytes |
+| A-08 | 8 HIDTA county designations |  | inventory | ?/?  | 2s ago | 34807808 / 798880768 bytes |
 
 ## Issues and next actions
 
@@ -75,14 +82,14 @@ Control errors: none
 
 | Row | Source | Collection state | Census state | Inventory | Profile | Artifacts | Fields | Current work / limitation |
 |---:|---|---|---|---|---|---:|---:|---|
-| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | pending | pending | pending | 0 | 0 | Annual lists cover every study vintage. Change notes group 2014–2020; release timing is not an effective date. The Connecticut crosswalk supplies identifiers, not weights. [Reconstruction checks](../results/archive/2026-12/20261203T210841Z-8a6345a0.md#annual-census-estimates-geography-workbooks). |
-| 2 | Census county population estimates | Complete with limitations | pending | pending | pending | 0 | 0 | [Annual county totals and joint demographics](census-population/closure.md) cover July 2017–2025. Vintage 2015 is the predecessor. Puerto Rico has no identified joint race and Hispanic-origin file. |
-| 3 | OMB metropolitan and micropolitan delineation files | Complete | pending | pending | pending | 0 | 0 | Six delineations and their six bulletins verified, including July 2015. |
-| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | pending | pending | pending | 0 | 0 | All 36 national HUD quarters reconstruct 1,947,460 relationships. County vintage is unknown. Both decennial Census relationship files (2010 and 2020) reconstruct separately; they describe polygon intersections, not postal ratios. |
-| 5 | HUD Continuum of Care boundary files | Complete with limitations | pending | pending | pending | 0 | 0 | [All 136 originals parsed](hud-coc/closure.md). The 2016 vintage is retained; its first publication date is unverified. |
-| 6 | Census Gazetteer county file | Complete | pending | pending | pending | 0 | 0 | Inventoried county editions collected; native centroids and area are not derived county distances. |
-| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | pending | pending | pending | 0 | 0 | Both authorized classification files reconstructed. Unmatched identifiers are documented, not corrected. |
-| 8 | HIDTA county designations | Complete with limitations | pending | pending | pending | 0 | 0 | All inventoried notices, report sections and the 2025 announcement are parsed. The [federal catalog search](hidta-designations/catalog-review/HIDTA_JANUARY_2017_FINDING.md) did not verify January 2017 membership. Change notices and later regional descriptions cannot supply that baseline. |
+| 1 | Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
+| 2 | Census county population estimates | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
+| 3 | OMB metropolitan and micropolitan delineation files | Complete | running | pending | pending | 0 | 0 | Inventoried 36,517 production filesystem entries |
+| 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
+| 5 | HUD Continuum of Care boundary files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
+| 6 | Census Gazetteer county file | Complete | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
+| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
+| 8 | HIDTA county designations | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
 | 9 | CDC WONDER multiple cause of death | Complete with limitations | pending | pending | pending | 0 | 0 | Approved annual and monthly county exports. Source zeros and suppression retained; 2025 provisional. Existing TSV originals are directly usable. |
 | 10 | CDC provisional county overdose counts | Complete with limitations | pending | pending | pending | 0 | 0 | Retain the collected county series. January 2017–December 2019 ending months remain unavailable on the tested recovery routes. Closed for this version under the owner's final collection instruction; no new search or coverage claim. |
 | 11 | NCHS model-based county overdose rates | Complete with limitations | pending | pending | pending | 0 | 0 | NCHS ends in 2021. The [CDC supplement](cdc-miov/README.md) adds 9,423 county-years for overdose in 2022–2024. Intent coverage and rate methods differ. Its June 2025–May 2026 period is not calendar 2025. |
@@ -133,8 +140,8 @@ Control errors: none
 
 ## Publication and resources
 
-Current publication state: pending.
-Last confirmed remote checkpoint before this report: df391915bf623e37eefa920e11a7cf61c73ab0b8 at 2026-12-13T02:02:47.133811+00:00.
+Current publication state: published.
+Last confirmed remote checkpoint before this report: 96bdd6976aca7d7ddbf2ab81789bca811700a520 at 2026-12-13T02:03:09.774342+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
