@@ -1,25 +1,25 @@
 # SubstanceNet census progress
 
-Updated (UTC): 2026-12-13T15:45:31.495051+00:00
+Updated (UTC): 2026-12-13T15:45:49.492488+00:00
 State: **running**. Stage: **A — acquisition inventory**.
 Snapshot: first-2025-12. Run: 20261213T154522Z-census-93f7966d.
 
-Data-bearing source metadata complete: **0/54**. Inventoried: 0/55. Final analysis assessed: 0/55.
-Artifacts inventoried: 0; total not yet fixed.
+Data-bearing source metadata complete: **0/54**. Inventoried: 1/55. Final analysis assessed: 0/55.
+Artifacts inventoried: 9; total not yet fixed.
 Tables described: 0; schemas: 0; field definitions: 0; finished stages: 0/6.
-Artifact evidence: 0/0 applicable artifacts; products 0/0; unfinished artifacts 0; unfinished products 0.
+Artifact evidence: 0/9 applicable artifacts; products 0/4; unfinished artifacts 9; unfinished products 4.
 Metadata unfinished: 54; completed metadata awaiting final analysis: 0. Failed: 0; blocked: 0; limited: 0.
 
 Current activity: acquisition inventory: 8 sources active; 47 queued; 0 unresolved failures. Agent review waits for a new actionable issue.
 Stop reason: none
 Repair supervisor: **watching**; packets 0/unlimited; model calls 0/unlimited. Owner controls applied to the running repair supervisor; unfinished work will be reconsidered.
-Last useful progress (UTC): 2026-12-13T15:45:29.878035+00:00
-Workers: 8/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7438663680 bytes; unreserved working RAM 40397824 bytes; production free 19654889472 bytes.
+Last useful progress (UTC): 2026-12-13T15:45:49.287649+00:00
+Workers: 7/8. Requested 8; effective CPUs 4.0 (no worker cap); available RAM 7422291968 bytes; unreserved working RAM 81009664 bytes; production free 19644985344 bytes.
 
-Worker queue: {'mode': 'event-driven', 'queued_sources': 47, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7440105472, 'unreserved_bytes': 44411904, 'reserved_bytes': 6364029952, 'active_reservations': 8, 'workers_resident_bytes': 310513664, 'workers_cpu_seconds': 6.932327, 'memory_yields': 10, 'operations': {'A:row-1': {'allowance_bytes': 795001344, 'resident_bytes': 36069376, 'peak_resident_bytes': 36069376, 'cpu_seconds': 0.18, 'pid': 1324785, 'virtual_bytes': 45223936, 'processes': 1, 'memory_allowance_bytes': 795001344, 'elapsed_seconds': 7.38, 'address_space_remaining_bytes': 759677440, 'memory_maximum_bytes': 6934728704}, 'A:row-2': {'allowance_bytes': 795001344, 'resident_bytes': 36069376, 'peak_resident_bytes': 36069376, 'cpu_seconds': 0.6, 'pid': 1324787, 'virtual_bytes': 45219840, 'processes': 1, 'address_space_remaining_bytes': 759620096, 'memory_maximum_bytes': 6934691840, 'memory_allowance_bytes': 795001344, 'elapsed_seconds': 7.357}, 'A:row-3': {'allowance_bytes': 795001344, 'resident_bytes': 36106240, 'peak_resident_bytes': 36106240, 
-Measured process resources: {'process_cpu_seconds': 8.762, 'parent_cpu_seconds': 1.83, 'process_cpu_equivalents': 0.819, 'process_resident_bytes': 359829504, 'parent_resident_bytes': 49315840, 'workers_resident_bytes': 310513664, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
+Worker queue: {'mode': 'event-driven', 'queued_sources': 47, 'repair_targets': [], 'repair_running': False, 'failed_sources': [], 'restarting_sources': [], 'stall_diagnosis_seconds': 300.0, 'memory_waiting_sources': [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61], 'memory': {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7438278656, 'unreserved_bytes': 90213376, 'reserved_bytes': 6364029952, 'active_reservations': 8, 'workers_resident_bytes': 358141952, 'workers_cpu_seconds': 20.722327000000003, 'memory_yields': 10, 'operations': {'A:row-1': {'allowance_bytes': 795001344, 'resident_bytes': 36069376, 'peak_resident_bytes': 36069376, 'cpu_seconds': 0.2, 'pid': 1324785, 'virtual_bytes': 45223936, 'processes': 1, 'memory_allowance_bytes': 795001344, 'elapsed_seconds': 25.125, 'address_space_remaining_bytes': 759677440, 'memory_maximum_bytes': 6934728704}, 'A:row-2': {'allowance_bytes': 795001344, 'resident_bytes': 36069376, 'peak_resident_bytes': 36069376, 'cpu_seconds': 0.61, 'pid': 1324787, 'virtual_bytes': 45219840, 'processes': 1, 'address_space_remaining_bytes': 759620096, 'memory_maximum_bytes': 6934691840, 'memory_allowance_bytes': 795001344, 'elapsed_seconds': 25.112}, 'A:row-3': {'allowance_bytes': 795001344, 'resident_bytes': 36106240, 'peak_resident_bytes
+Measured process resources: {'process_cpu_seconds': 24.114, 'parent_cpu_seconds': 3.15, 'process_cpu_equivalents': 0.861, 'process_resident_bytes': 375926784, 'parent_resident_bytes': 49709056, 'workers_resident_bytes': 326217728, 'effective_cpu_count': 4.0, 'scope': 'supervisor and observed owned process trees; repair tools share reserved memory admission'}
 
-Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7440105472, 'unreserved_bytes': 44411904, 'reserved_bytes': 6364029952, 'active_reservations': 8, 'workers_resident_bytes': 310513664, 'workers_cpu_seconds': 6.932327, 'memory_yields': 10}
+Memory management: source and analysis processes exit after durable writes; catalogs remain on disk. {'mode': 'isolated processes with disk-backed evidence', 'headroom_bytes': 805306368, 'repair_reserve_bytes': 536870912, 'available_bytes': 7425757184, 'unreserved_bytes': 840769024, 'reserved_bytes': 5569028608, 'active_reservations': 7, 'workers_resident_bytes': 326217728, 'workers_cpu_seconds': 20.963982, 'memory_yields': 10}
 
 Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanup follows completed work and confirmed publication.'}
 
@@ -27,14 +27,13 @@ Runtime catalog cleanup: {'state': 'deferred', 'reason': 'Runtime catalog cleanu
 
 | Worker | Source | Artifact | Operation | Progress | Last progress | RAM used / reserved |
 |---|---|---|---|---|---|---|
-| A-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | inventory | ?/?  | 2s ago | 36069376 / 795001344 bytes |
-| A-02 | 2 Census county population estimates |  | inventory | ?/?  | 1s ago | 36069376 / 795001344 bytes |
-| A-03 | 3 OMB metropolitan and micropolitan delineation files |  | inventory | ?/?  | 2s ago | 36106240 / 795001344 bytes |
-| A-04 | 4 HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files |  | inventory | ?/?  | 2s ago | 36159488 / 795001344 bytes |
-| A-05 | 5 HUD Continuum of Care boundary files |  | inventory | ?/?  | 1s ago | 36114432 / 795001344 bytes |
-| A-06 | 6 Census Gazetteer county file |  | inventory | ?/?  | 1s ago | 36171776 / 795001344 bytes |
-| A-07 | 7 NCHS Urban-Rural Classification Scheme for Counties |  | inventory | 26039/? files | 2s ago | 57753600 / 795001344 bytes |
-| A-08 | 8 HIDTA county designations |  | acquisition inventory | ?/?  | 4s ago | 36069376 / 799020544 bytes |
+| A-01 | 1 Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk |  | inventory | ?/?  | 19s ago | 36069376 / 795001344 bytes |
+| A-02 | 2 Census county population estimates |  | inventory | ?/?  | 19s ago | 36069376 / 795001344 bytes |
+| A-03 | 3 OMB metropolitan and micropolitan delineation files |  | inventory | ?/?  | 20s ago | 36106240 / 795001344 bytes |
+| A-04 | 4 HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files |  | inventory | ?/?  | 20s ago | 36159488 / 795001344 bytes |
+| A-05 | 5 HUD Continuum of Care boundary files |  | inventory | ?/?  | 19s ago | 36114432 / 795001344 bytes |
+| A-06 | 6 Census Gazetteer county file |  | inventory | ?/?  | 19s ago | 36171776 / 795001344 bytes |
+| A-08 | 8 HIDTA county designations |  | inventory | ?/?  | 17s ago | 109527040 / 799020544 bytes |
 
 ## Issues and next actions
 
@@ -88,8 +87,8 @@ Control errors: none
 | 4 | HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
 | 5 | HUD Continuum of Care boundary files | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
 | 6 | Census Gazetteer county file | Complete | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
-| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | running | pending | pending | 0 | 0 | Inventoried 26,039 production filesystem entries |
-| 8 | HIDTA county designations | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for 799213568 working bytes; completed evidence stays on disk. |
+| 7 | NCHS Urban-Rural Classification Scheme for Counties | Complete | inventoried | done | pending | 9 | 0 | Inventory complete. |
+| 8 | HIDTA county designations | Complete with limitations | running | pending | pending | 0 | 0 | Waiting for this launch's shared production inventory |
 | 9 | CDC WONDER multiple cause of death | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 799213568 working bytes; completed evidence stays on disk. |
 | 10 | CDC provisional county overdose counts | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 799213568 working bytes; completed evidence stays on disk. |
 | 11 | NCHS model-based county overdose rates | Complete with limitations | pending | pending | pending | 0 | 0 | Waiting for 799213568 working bytes; completed evidence stays on disk. |
@@ -141,7 +140,7 @@ Control errors: none
 ## Publication and resources
 
 Current publication state: published.
-Last confirmed remote checkpoint before this report: 9a64b7a83ae0a0a2b3db7529f82515ab8e6d549d at 2026-12-13T15:45:26.383243+00:00.
+Last confirmed remote checkpoint before this report: 08241794325ae7d065a7f4ebd7a489d09f7020f5 at 2026-12-13T15:45:33.642883+00:00.
 Any local checkpoint newer than that confirmation is pending until a successful push.
 Publication issue: none.
 Git authentication route: environment_credential_askpass; environment source: SUBSTANCENET_RELEASE_TOKEN; push preflight: passed.
