@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:03:50.206847+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:04:01.819638+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -9,24 +9,24 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | queued | 11 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | running | 231 / 539 tasks; 39 failed |
+| E — Storage estimates | running | 289 / 539 tasks; 47 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-080f457b45e54ecfe336e77b; target repair-dc2e4a1c33d7c9c42563-attempt-8bbbdda6f0
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-0964ed17622eda1ad4c9402e, measurement:layout-measurement-group-11c975428d2f84e03c0fca37, measurement:layout-measurement-group-1c1ab3146da4606056286f36, measurement:layout-meas…
 
-**Current task:** representation measurement: Representation group failed; independent groups may continue
+**Current task:** representation measurement: Starting representation measurement
 
-**Tasks:** 246/555 complete; 7 active; 39 failed; 263 queued or blocked.
+**Tasks:** 304/555 complete; 5 active; 47 failed; 199 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 454/537 groups complete; 39 sample attempts; 0 successful samples; 39 failed groups; 83 groups pending.
+**Measurements:** 457/537 groups complete; 53 sample attempts; 3 successful samples; 48 failed groups; 80 groups pending.
 
-**Attention:** 39 active issues; 1 unanswered questions. Q-051
+**Attention:** 48 active issues; 1 unanswered questions. Q-051
 
-**Capacity:** 0 active / 8 admitted; RAM 0.13 GiB; unreserved 5.74 GiB; idle reason: representation measurement: Representation group failed; independent groups may continue
+**Capacity:** 3 active / 8 admitted; RAM 0.25 GiB; unreserved 3.43 GiB
 
-Run cost $0.6616; model calls 63. GitHub published; last confirmed 2026-12-13T18:03:48.873511+00:00.
+Run cost $0.6945; model calls 67. GitHub published; last confirmed 2026-12-13T18:03:55.998606+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
