@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**2 open questions.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-053**.
+**No open questions.** Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-053**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -266,7 +266,7 @@ Answer here or change OVERRIDES.md / the local census control command. The runni
 
 ### Q-051 — Census analysis needs attention
 
-**Status:** awaiting owner
+**Status:** resolved
 
 Representation probe failed: Traceback (most recent call last):
   File "<string>", line 121, in <module>
@@ -278,12 +278,16 @@ ValueError: Payload header differs from the recorded complete native schema
 
 **Answer:** 
 
+**Resolution:** The historical payload-header failure is superseded by the completed measurement receipts: all 537 group IDs and plan fingerprints match the completed plan, no groups failed or remain pending, and the receipts account for 76,355 prediction records. This does not remove scientific or native-evidence limitations.
+
 ### Q-052 — Original four-source baseline needs identification
 
-**Status:** awaiting owner
+**Status:** resolved
 
 The original four-source baseline is not identified in the available explicit owner instructions or retained specifications. Name the existing four source rows in an answer or baseline_rows setting; existing explicit choices are reused and no new baseline is selected
 
 **Answer:** 
+
+**Resolution:** Not applicable: outside current census scope. The owner clarified this census does not build on the earlier four-source work; no comparison or replacement baseline is required.
 
 <!-- substancenet-census-questions:end -->

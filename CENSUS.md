@@ -4,7 +4,7 @@ Current runtime: **2026-12-census-12**.
 
 ## Required result
 
-Produce a complete accounting of the closed `first-2025-12` collection: acquired products and artifacts; native tables, fields, data types, identifiers, units and grain; temporal coverage, frequency, pooled periods and vintages; conditional relationships; source contributions; storage and master-representation estimates; and future-snapshot and preservation proposals. Compare the full collection and the recorded four-source baseline where the baseline is explicitly identified. Missing baseline identities remain a named decision, never an invented source set.
+Produce a complete accounting of the closed `first-2025-12` collection: acquired products and artifacts; native tables, fields, data types, identifiers, units and grain; temporal coverage, frequency, pooled periods and vintages; conditional relationships; source contributions; storage and master-representation estimates; and future-snapshot and preservation proposals. Not applicable: outside current census scope. The owner clarified this census does not build on the earlier four-source work.
 
 Use manifests, dictionaries, collection receipts and validated census results first. Describe a shared schema once and reference it from its partitions. Inspect payloads to answer a specific missing census question. Account for every acquired product without requiring fresh structural validation of every record. Preserve recorded, measured, inferred, estimated and unknown evidence classes. File dates and filename hints are not verified observation periods.
 

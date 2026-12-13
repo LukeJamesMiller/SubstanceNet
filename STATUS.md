@@ -1,51 +1,11 @@
 # SubstanceNet status
 
-<!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T19:08:43.924463+00:00
+Run `20261213T174700Z-census-936e0976` · `complete_with_limitations` · Closeout 2026-12-13T21:28:50.749017+00:00.
 
-| Stage | State | Completed / total |
-|---|---|---|
-| A — Inventory | complete | 55 / 55 sources |
-| B — Native metadata | complete | 54 / 54 data sources |
-| C — Relationships and catalog | complete | 12 / 12 tasks |
-| D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | awaiting validation | 541 / 541 tasks |
-| F — Snapshots and dispositions | running | 4 / 5 tasks |
+Stages A–F complete: 55/55 sources inventoried, 54/54 data-bearing sources profiled, one excluded disposition assessed. 537/537 measurement groups complete, zero failed or pending; no active workers. 66,605 asset records, 120,794 native table/partition records, and 245,467 source-qualified field records.
 
-**Agent:** continuation_pending; ValueError: Focused repair check failed with exit 1: Traceback (most recent call last): File "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9…
+Not applicable: outside current census scope. The owner clarified this census does not build on the earlier four-source work.
 
-**Current task:** final report complete: Final census report and manifest assembled; publication can commit this consistent result
+The historical header mismatch and oversized inline allowance are superseded by completed receipts and catalog references. Historical repair records are retained. Genuine limitations are documented in the report. Publication confirmation is tracked separately.
 
-**Tasks:** 560/561 complete; 1 active; 0 failed; 0 queued or blocked.
-
-**Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
-
-**Measurements:** 537/537 groups complete; 232 sample attempts; 69 successful samples; 0 failed groups; 0 groups pending.
-
-**Attention:** 583 active issues; 2 unanswered questions. Q-051; Q-052
-
-**Capacity:** 1 active / 8 admitted; RAM 0.23 GiB; unreserved 5.33 GiB; idle: All currently ready independent jobs are running.
-
-Run cost $6.4771; model calls 1009. GitHub published; last confirmed 2026-12-13T19:08:37.605761+00:00.
-
-[Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
-
-<!-- substancenet-census:end -->
-
-<!-- substancenet-execution:start -->
-## Closed collection
-
-Collection sources: selected: 55; Complete with limitations: 39; Complete: 15; Excluded from first version: 1.
-
-Closed (UTC): 2026-12-12T16:51:43.653780+00:00. Remaining rows: none.
-
-The last collection run completed six deterministic tasks and used no model calls. Its recorded cumulative project estimate was $603.7719. These are collection closeout figures; current census usage is reported separately.
-
-[Source dispositions and limitations](collection_records/PROGRESS.md) · [Machine-readable closeout](collection_records/execution/collection-closeout.json).
-<!-- substancenet-execution:end -->
-
-## Evidence and history
-
-[Run reports](results/) · [Runtime notes](RUNTIME_NOTES.md) · [Pre-census status and controls](docs/history/pre-census-20261212/README.md).
-
-Historical access, collection, and FCC transfer narratives are archived. Their earlier technical failures do not reopen the closed collection.
+[Report](census/first-2025-12/REPORT.md) · [Manifest](census/first-2025-12/MANIFEST.json)

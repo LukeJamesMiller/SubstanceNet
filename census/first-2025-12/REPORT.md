@@ -15,7 +15,7 @@ All selected source rows are represented. Evidence limitations remain explicit.
 
 Census metadata assessed: **55/55 sources**. Pending metadata sources: **0**. Measurement groups complete: **537/537**. These are evidence/work counts, not an elapsed-time percentage.
 
-Native metadata and storage findings are available; the original four-source comparison is explicitly deferred pending its source identities.
+Not applicable: outside current census scope. The owner clarified this census does not build on the earlier four-source work. Closeout assembled 2026-12-13T21:28:50.749017+00:00. See the [measurement allowance](MEASUREMENT_ALLOWANCE.json) for completed groups and catalog references.
 
 ## Storage
 
@@ -167,7 +167,7 @@ Standalone sizes include shared objects. Removal bytes count only objects that n
 
 ### Four-source reference
 
-The original four-source construction was not identified from an explicit available specification. That decision remains open. Collection and source-removal views cover the available source records identified above; baseline-addition results remain unresolved rather than guessed.
+Not applicable: outside current census scope. The owner clarified this census does not build on the earlier four-source work. Collection and source-removal views remain in scope.
 
 ## Relationships and coverage
 
@@ -184,7 +184,7 @@ The original four-source construction was not identified from an explicit availa
 
 Every source has an assessment in the relationship catalog. A shared field name does not establish a shared meaning. County/ZIP/ZCTA namespaces, geography vintage, pooled periods, populations and denominators remain explicit conditions. Native observation coverage and evidence are attached to each table.
 
-Complete recorded key summaries, where retained, are compared as sets within identical explicit namespace/vintage/time/population/grain scopes. The coverage-comparison catalog gives union, intersection, source-only keys, and baseline additions. These are key counts and do not assert a joined cohort, row multiplicity, or crosswalk allocation.
+Complete recorded key summaries, where retained, are compared as sets within identical explicit namespace/vintage/time/population/grain scopes. The coverage-comparison catalog gives union, intersection, source-only keys and source overlaps. These are key counts and do not assert a joined cohort, row multiplicity, or crosswalk allocation.
 
 ## Representation measurements
 
@@ -761,7 +761,6 @@ Convenience samples support the stated scenarios, not statistical confidence int
 
 ## Material limitations and decisions
 
-- The original four-source baseline is not identified in the available explicit owner instructions or retained specifications (1 linked findings.) Next: Name the existing four source rows in an answer or baseline_rows setting; existing explicit choices are reused and no new baseline is selected Owner decision required.
 - Rows 18, 47, 59: 252 fields have no extracted definition; source dictionary references and native names are retained. (3 linked findings.) Next: Resolve meanings from the specific retained dictionary; no data-row scan can establish an undocumented meaning.
 - 2894 source-assigned private objects are retained without completed publication registration (1 linked findings.) Next: Reconcile their authoritative and recovery locations before choosing dispositions
 - Rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61: 63 source-qualified field definitions have no supported meaning in the retained documentation read by this census. (51 linked findings.) Next: Resolve the specific field definitions from retained publisher dictionaries; leave unsupported meanings explicit.
