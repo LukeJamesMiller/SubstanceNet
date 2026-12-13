@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:26:33.874630+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:26:45.949964+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -9,24 +9,24 @@
 | B — Native metadata | complete | 54 / 54 data sources |
 | C — Relationships and catalog | complete | 12 / 12 tasks |
 | D — Source contributions | awaiting validation | 2 / 2 tasks |
-| E — Storage estimates | failed; repair pending | 525 / 539 tasks; 14 failed |
+| E — Storage estimates | failed; repair pending | 527 / 539 tasks; 12 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-c0b93d59dc394928f3e0e0e6, measurement:layout-measurement-group-ffd9a2584517af883d49a3e2; target repair-89b15eeb499f9345540f-attempt-d2cad85d67
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-2d53edd89e650908fcc414b0; target repair-b8164751cff4a6c78abe-attempt-af71def81c
 
-**Current task:** representation measurement: Representation group completed and committed
+**Current task:** representation measurement: Manifest-only group resolved without an encoding measurement
 
-**Tasks:** 541/555 complete; 0 active; 14 failed; 0 queued or blocked.
+**Tasks:** 543/555 complete; 0 active; 12 failed; 0 queued or blocked.
 
 **Metadata:** 54 / 54 data sources; 66,605 / 66,605 applicable artifacts.
 
-**Measurements:** 523/537 groups complete; 220 sample attempts; 64 successful samples; 14 failed groups; 14 groups pending.
+**Measurements:** 525/537 groups complete; 220 sample attempts; 64 successful samples; 12 failed groups; 12 groups pending.
 
-**Attention:** 138 active issues; 1 unanswered questions. Q-051
+**Attention:** 137 active issues; 1 unanswered questions. Q-051
 
 **Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.81 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $3.6877; model calls 438. GitHub published; last confirmed 2026-12-13T18:26:32.578468+00:00.
+Run cost $3.7024; model calls 442. GitHub published; last confirmed 2026-12-13T18:26:39.806801+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
