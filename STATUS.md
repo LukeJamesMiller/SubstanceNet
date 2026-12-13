@@ -3,15 +3,15 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T00:14:11.617102+00:00
+Updated (UTC): 2026-12-13T00:14:20.469950+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 19/54.
-Failed: 3; blocked: 0; finished stages: 1/6.
-Native evidence: 3516/66605 applicable artifacts; products 415/21444; unfinished artifacts 63089.
-Current work: native tables, fields and coverage: 8 sources active; 24 queued; 3 unresolved failures. Agent review waits for a new actionable issue.
-Active workers: 8/8. Last useful progress: 2026-12-13T00:14:11.331831+00:00.
-Repair supervisor: unchanged; packets 0/40; model calls 0/40. No new repair cause: 0 access/transport/recovery holds; 3 unchanged failures already attempted.
-GitHub: published; last confirmed checkpoint before this report: b500ce2e416405a7011fcd4ecf829cf841e4e974 at 2026-12-13T00:14:05.889619+00:00.
+Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 24/54.
+Failed: 6; blocked: 0; finished stages: 1/6.
+Native evidence: 5143/66605 applicable artifacts; products 972/21444; unfinished artifacts 61462.
+Current work: native tables, fields and coverage: 8 sources active; 17 queued; 6 unresolved failures. Agent review waits for a new actionable issue.
+Active workers: 7/8. Last useful progress: 2026-12-13T00:14:20.433376+00:00.
+Repair supervisor: unchanged; packets 0/40; model calls 0/40. No new repair cause: 0 access/transport/recovery holds; 6 unchanged failures already attempted.
+GitHub: published; last confirmed checkpoint before this report: ae1dc5d5bc6883647d0d64d5f355a87b43607aaf at 2026-12-13T00:14:15.035564+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
