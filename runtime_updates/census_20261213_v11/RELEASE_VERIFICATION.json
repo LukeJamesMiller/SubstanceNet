@@ -2,10 +2,10 @@
   "version": "2026-12-census-11",
   "verified_utc": "2026-12-13",
   "tests": {
-    "passed": 73,
+    "passed": 76,
     "skipped": 0,
-    "seconds": 8.986,
-    "scope": "metadata, actual ACS template binding, archive identity and count scope, input validation, immutable catalogs and helper bindings, reporting, actual process memory growth, checked repair identities, six-stage launch and resume"
+    "seconds": 8.619,
+    "scope": "metadata, actual ACS template binding, archive identity and count scope, input validation, immutable catalogs and helper bindings, reporting, actual process memory growth, checked repair identities, six-stage launch and resume; retained native sequence/text bindings with explicit count and inference scope"
   },
   "acs_shape": {
     "actual_partition_paths": 12688,
@@ -29,8 +29,8 @@
   },
   "installer": {
     "version": "2026-12-census-11",
-    "package_sha256": "93b1710786be0341f7d6dc1bde1ce86bf98652cd2f26da7c23583f3b6b3b54f8",
-    "installer_sha256": "8ff78d8e72b1a5f0da42be6aab6d81283c9ec51788e20028dcc0320f670fd21a",
+    "package_sha256": "6c6055d6563443acfb8e522fc0cab94e7a726eea87c2f0a395f15add452dc357",
+    "installer_sha256": "b8a67f4f04f99c6da6f5e3283fdcdb44a94c3021ef51334d2f43ba35536eb5e6",
     "embedded_files": 25,
     "changed_files": 18,
     "held_lock_rejected": true,

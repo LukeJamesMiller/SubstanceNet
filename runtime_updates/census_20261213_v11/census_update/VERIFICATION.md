@@ -18,11 +18,11 @@ The linked-catalog tests forbid candidate-list iteration during save. Whole read
 
 The ACS scale fixture exercises the actual retained 2016 dictionary, 12,688 actual estimate/margin partition paths and 6,344 binding-receipt fixtures. Counts are supplied only where an actual retained receipt establishes them. The fixture includes large repeated candidate-location evidence and exercises input validation before profiling and durable output saving.
 
-The four inspected ACS repairs from the running agent are retained. Archive-specific tests verify original hashes, complete member inventories, member CRCs and linked receipts before registering native layouts. Missing or mismatched provenance leaves the archive pending. Missing member counts remain unknown even if an archive-level count exists. Native names and positions survive normalization. The geography description explicitly covers its CSV layout; TXT/XLSX layouts remain unvalidated. These bindings use zero payload reads, and the archive helper is included in the immutable worker code binding.
+The five inspected ACS repairs from the running agent through 2026-12-13 14:56 UTC are retained. Archive-specific tests verify original hashes, complete member inventories, member CRCs and linked receipts before registering native layouts. Missing or mismatched provenance leaves the archive pending. Missing member counts remain unknown even if an archive-level count exists. Native names and positions survive normalization. The geography description explicitly covers its CSV layout; TXT/XLSX layouts remain unvalidated. Sequence groups distinguish recorded partition counts from unknown group totals; national template inference remains explicit. Text descriptors retain their recorded native headers and physical-line count scope. These bindings use zero payload reads, and the archive helper is included in the immutable worker code binding.
 
 ## Final results
 
-**73 tests passed in 8.986 seconds; no tests skipped.** The combined run includes the actual six-stage supervisor/subprocess launch and a second launch reusing completed receipts, with zero paid model calls.
+**76 tests passed in 8.619 seconds; no tests skipped.** The combined run includes the actual six-stage supervisor/subprocess launch and a second launch reusing completed receipts, with zero paid model calls.
 
 | ACS-shaped fixture phase | Seconds |
 |---|---:|

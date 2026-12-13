@@ -715,6 +715,7 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
         import substancenet_census_worker_acs_archives as acs_archives
     acs_archive_documents, acs_archive_receipts = {}, {}
     acs_geography_layout = None
+    acs_native_sequence_links = {}
 
     def apply_document(descriptor, document):
         nonlocal acs_geography_layout
@@ -845,6 +846,12 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
                                         acs_2016_schemas[key] = register_schema(fields, template_reference, default_type="text")
                                         break
                                 if key in acs_2016_schemas:
+                                    original = document.get("inputs", {}).get(acs_archives.SEQUENCE, {})
+                                    member = details.get("source_member")
+                                    if isinstance(member, str) and original.get("sha256"):
+                                        acs_native_sequence_links[member] = (
+                                            original["sha256"], details.get("source_bytes"), details.get("native_records"),
+                                            acs_2016_schemas[key], reference)
                                     count = details.get("county_rows")
                                     register_table(target, acs_2016_schemas[key], context, reference,
                                                    count=count if type(count) is int else None,
@@ -928,7 +935,8 @@ def profile_source(repository, snapshot, record, workspace, options, emit, cance
             activity(f"describing retained metadata; {metadata_documents:,} documents read", descriptor["path"])
         if row == 47:
             acs_archives.bind(by_path, acs_archive_documents, acs_geography_layout,
-                              acs_archive_receipts, register_schema, register_table)
+                              acs_archive_receipts, register_schema, register_table, acs_native_sequence_links)
+            acs_native_sequence_links.clear()
             acs_archive_documents.clear()
             acs_archive_receipts.clear()
         # FHWA retains the precise release dictionary alongside every paged

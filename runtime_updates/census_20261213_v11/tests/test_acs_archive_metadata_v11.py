@@ -108,6 +108,106 @@ class ACSArchiveMetadataTests(unittest.TestCase):
             self.assertFalse(result["evidence_completion"]["complete"])
             self.assertFalse(any(table["asset_id"] == acs.DATA for table in result["tables"]))
 
+    def sequence_descriptor(self, include_national=True):
+        canonical = "data/m20165wy0001000.txt"
+        national = "data/m20165us0001000.txt"
+        alias = "auxiliary/duplicate.txt"
+        members = {canonical: 100}
+        if include_national:
+            members[national] = 90
+        profile = {"member_bytes": members, "auxiliary_member_bytes": {alias: 100},
+                   "members_screened": len(members) + 1,
+                   "auxiliary_member_sha256": {alias: "d" * 64},
+                   "auxiliary_comparison": {"identical": True, "canonical_member": canonical,
+                       "canonical_sha256": "d" * 64, "canonical_bytes": 100}}
+        return {"file_name": acs.SEQUENCE, "sha256": "d" * 64, "profile": profile}, canonical, national, alias
+
+    def test_sequence_and_text_bindings_keep_subtotal_and_inference_explicit(self):
+        doc, canonical, national, alias = self.sequence_descriptor()
+        assets = {acs.SEQUENCE: {"path": acs.SEQUENCE, "sha256": doc["sha256"]}}
+        documents = {acs.SEQUENCE + ".reassembly.json": (doc, "sequence-receipt")}
+        for name, header, count in ((acs.TEXT[0], "TABLE_ID|LINE|LABEL", 50), (acs.TEXT[1], "GEO_ID|NAME", 616690)):
+            descriptor = {"file_name": name, "sha256": "e" * 64, "profile": {"header": header, "following_lines": count}}
+            assets[name] = {"path": name, "sha256": descriptor["sha256"]}
+            documents[name + ".sidecar.json"] = descriptor, name + ".sidecar.json"
+        layout = {"schema_id": "margin", "fields": ["LOGRECNO", "B01001_001"]}
+        links = {canonical: (doc["sha256"], 100, 1229, layout, "source-member-receipt")}
+        tables = []
+        def run():
+            tables.clear()
+            acs.bind(assets, documents, None, {}, lambda fields, ref, **kw: fields,
+                     lambda asset, fields, document, ref, **kw: tables.append((asset["path"], fields, kw)), links)
+        run()
+        self.assertEqual([item[0] for item in tables], [*acs.TEXT, acs.SEQUENCE])
+        self.assertIn("GEO_ID", tables[1][1])
+        self.assertEqual(tables[1][2]["count"], 616690)
+        sequence = tables[2][2]
+        self.assertIs(tables[2][1], layout)
+        self.assertIsNone(sequence["count"])
+        self.assertIsNone(sequence["row_count"])
+        self.assertEqual(sequence["recorded_partition_rows"], 1229)
+        self.assertFalse(sequence["complete"])
+        partitions = {item["member"]: item for item in sequence["native_partitions"]}
+        self.assertEqual(partitions[national]["schema_evidence"], "Inferred")
+        self.assertIsNone(partitions[national]["row_count"])
+        self.assertEqual(partitions[alias]["duplicate_of"], canonical)
+        links.clear()
+        assets[acs.TEXT[0]]["sha256"] = "mismatch"
+        run()
+        self.assertEqual([item[0] for item in tables], [acs.TEXT[1]])
+
+    def test_duplicate_alias_does_not_inflate_or_complete_group_count(self):
+        doc, canonical, _, _ = self.sequence_descriptor(include_national=False)
+        layout = {"schema_id": "margin", "fields": ["LOGRECNO", "B01001_001"]}
+        links = {canonical: (doc["sha256"], 100, 1229, layout, "source-member-receipt")}
+        tables = []
+        acs.bind_sequences({"sha256": doc["sha256"]}, doc, doc["profile"], "receipt", links,
+                           lambda *args, **kwargs: tables.append(kwargs))
+        self.assertEqual(len(tables), 1)
+        self.assertIsNone(tables[0]["row_count"])
+        self.assertEqual(tables[0]["recorded_partition_rows"], 1229)
+        self.assertTrue(tables[0]["complete"])
+        doc["profile"]["auxiliary_comparison"]["canonical_sha256"] = "mismatch"
+        tables.clear()
+        acs.bind_sequences({"sha256": doc["sha256"]}, doc, doc["profile"], "receipt", links,
+                           lambda *args, **kwargs: tables.append(kwargs))
+        self.assertEqual(tables, [])
+
+    def test_verified_sequence_links_reach_full_metadata_profile(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = self.fixture(root)
+            dictionary_path = root / acs.DICTIONARY
+            with gzip.open(dictionary_path, "rt") as stream:
+                dictionary = json.load(stream)
+            dictionary["templates/Seq1.xls"] = {"sha256": "f" * 64, "sheets": [{"name": "M", "active_columns": 3,
+                "rows": [["FILEID", "LOGRECNO", "B01001_001"], ["File", "Record", "Population"]]}]}
+            with gzip.open(dictionary_path, "wt") as stream:
+                json.dump(dictionary, stream)
+            doc, canonical, _, _ = self.sequence_descriptor()
+            receipt = {"template_member": "templates/Seq1.xls", "inputs": {acs.SEQUENCE: {"sha256": doc["sha256"]}},
+                "members": {"m": {"sha256": "e" * 64, "template_sha256": "f" * 64, "worksheet": "M",
+                    "columns": 3, "trailing_unlabeled_blank_columns": 0, "county_rows": 3,
+                    "source_member": canonical, "source_bytes": 100, "native_records": 1229}}}
+            for index, (name, document) in enumerate(((acs.SEQUENCE + ".reassembly.json", doc), ("2012-2016/wy/0001/receipt.json", receipt))):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(document))
+                source["assets"].append(asset(name, "sequence-metadata-" + str(index), local=path, role="metadata", row=47))
+            original = asset(acs.SEQUENCE, acs.SEQUENCE, role="original", row=47, metadata_value={"row_count": 999999})
+            original["sha256"] = doc["sha256"]
+            derived = asset("2012-2016/wy/0001/m.csv.gz", "derived-margin", row=47)
+            derived["sha256"] = "e" * 64
+            source["assets"].extend([original, derived])
+            result = self.profile(root, source)
+            self.assertTrue(result["evidence_completion"]["complete"], result["evidence_completion"]["pending"])
+            table = next(item for item in result["tables"] if item["asset_id"] == acs.SEQUENCE)
+            self.assertIsNone(table["row_count"])
+            self.assertEqual(table["recorded_partition_rows"], 1229)
+            self.assertEqual(table["schema_evidence"], "Inferred")
+            self.assertFalse(table["schema_complete"])
+            self.assertEqual(next(item for item in result["tables"] if item["asset_id"] == "derived-margin")["row_count"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()
