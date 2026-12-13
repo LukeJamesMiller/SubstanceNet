@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T174700Z-census-936e0976",
+  "created_utc": "2026-12-13T19:01:50.143989+00:00",
+  "packet_id": "repair-faaf94cd33c9a6a0eb42-attempt-6d16587aa5",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "7b31f23dca49e1018aa63012bed887aa4435e138a32df6cbba9aaa74a13df63b",
+  "evidence_contract": "census-metadata-1",
+  "parent_module_sha256": "37d2d21cf90b1bb71ffb78502b96d416afa47d7163fb22c6349c2d42da527e86",
+  "module_sha256": "c674a2877d29a6b2ed151e1dfc00516a010fefd628b705b10dd4b750ee9539e1",
+  "seed_module_sha256": "37d2d21cf90b1bb71ffb78502b96d416afa47d7163fb22c6349c2d42da527e86",
+  "files": {
+    "substancenet_census_analysis.py": "cfbcb9fbcc4300c57638695c95435a01df7ebf7322573014f9d62792f3907e97",
+    "substancenet_census_inventory.py": "9b6bbd4e1884695a393347be0dd5331e6019dab1e8e0d2a46fe583b6a8b8101b",
+    "substancenet_census_measurements.py": "6f21f34e4fda366e35e741fca4cf09578992e96fab7f21e244fed6be7052798b",
+    "substancenet_census_policy.py": "9da49ff23f73a60b92a7734264c358e56d1ffd80393c467d0a0de8fe68b482ec",
+    "substancenet_census_publication.py": "b7fa4e1851042758e20a3f077d7bcd244512984809d49603a9dc260e0b79848a",
+    "substancenet_census_readers.py": "cfdde9af5f93bf6276a82aedb06da3e17c2a36135e1c8fd831a3f036ab8fa021",
+    "substancenet_census_storage.py": "3c87309cc82536231bb041fda6a36fa99c259e99b7eb40e2c372f589fb1e7df6",
+    "substancenet_census_sync.py": "d9e07dff85aaca03489595bc7cc595278203e58c27cc26cec17343d9c7542bf5",
+    "substancenet_census_worker_acs_archives.py": "7b5537c38270941fe337cfbbe0a8c6fa15714e5d3ddea46acce6a2809afb1f27",
+    "substancenet_census_worker_catalog.py": "db5cf4107ce830543d2a49eadf612be058228a94f4be0eb4b5e332a92db63a0f",
+    "substancenet_census_worker_collection.py": "64bd94dcaed2af4b2ebd48c2c8994b9ec1fc0bc0167c5e01bf1b99fe451a38c9",
+    "substancenet_census_worker_measurement.py": "8986523147b960ce8d71b2c185d1f02fcbd4b5fb1426735ca59e2317ad34aa8f",
+    "substancenet_census_worker_metadata.py": "1bb0405fe5454ece225238996edb27eee12e732f8a8e1bc0ac3c01279ff585e4"
+  },
+  "check_sha256": "be327bee0a83bdfc7a515953a55f2b3e3924af49a9351fd3de920c51c7e034e2",
+  "targets": [
+    {
+      "row": 0,
+      "stage": "E"
+    }
+  ],
+  "repaired_source_rows": [
+    0
+  ],
+  "unfinished_source_rows": [],
+  "work_targets": [
+    {
+      "work_id": "measurement:layout-measurement-group-6995cac35e29904f244ec5bc",
+      "input_signature": "metadata-measurement-plan-v3-2c0d5a37dcb999f1ae90520a",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-24e275c46b01384fede1c3c4",
+      "input_signature": "metadata-measurement-plan-v3-38a341ab0dfd4c13206434dd",
+      "stage": "E"
+    },
+    {
+      "work_id": "measurement:layout-measurement-group-344dd08c66980c7fac623000",
+      "input_signature": "metadata-measurement-plan-v3-8529af22e00a1a182c14aff1",
+      "stage": "E"
+    }
+  ],
+  "policy_changed": false,
+  "result_state": "complete",
+  "cause_keys": [
+    "13fb0307af3c24239b2800455f0dd5e4bf15367ab12d577795d7c70eefae2919"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.346,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 536870912,
+      "resident_budget_bytes": 536870912,
+      "maximum_address_space_bytes": 6804676608,
+      "reservation_key": "repair:71319e90fe9c42399fd609e26ace1651",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/71319e90fe9c42399fd609e26ace1651.pid",
+      "policy": "learned initial repair working set; guarded growth uses only unreserved host RAM",
+      "completed": true
+    },
+    "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.066s\n\nOK\n"
+  },
+  "summary": "Fixed all three failed stage-E jobs: persisted jobs now recognize the iQIES manifests and FCC profile as metadata about exports, not observation payloads. The worker retains a disposition for every artifact without claiming an export encoding size. The focused offline unittest passed all three cases, verifying zero sampling attempts, unchanged job inputs, and reuse on retry. Ready for the production retry; the production census was not run.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
