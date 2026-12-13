@@ -1,7 +1,7 @@
 # SubstanceNet status
 
 <!-- substancenet-census:start -->
-**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:15:54.205057+00:00
+**Census: running** · Run `20261213T174700Z-census-936e0976` · Updated 2026-12-13T18:16:05.522476+00:00
 
 | Stage | State | Completed / total |
 |---|---|---|
@@ -12,7 +12,7 @@
 | E — Storage estimates | failed; repair pending | 483 / 539 tasks; 56 failed |
 | F — Snapshots and dispositions | awaiting validation | 1 / 1 tasks |
 
-**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-bbddc428daca51e23ad2b27d, measurement:layout-measurement-group-ebf21f06ef5229c270579757; target repair-dae3a94142f69f7fa8f8-attempt-e367ce53d7
+**Agent:** reviewing; Agent reviewing measurement:layout-measurement-group-bbddc428daca51e23ad2b27d, measurement:layout-measurement-group-ebf21f06ef5229c270579757; target repair-dae3a94142f69f7fa8f8-attempt-803847b4a4
 
 **Current task:** representation measurement: Representation group failed; independent groups may continue
 
@@ -22,11 +22,11 @@
 
 **Measurements:** 481/537 groups complete; 182 sample attempts; 33 successful samples; 56 failed groups; 56 groups pending.
 
-**Attention:** 146 active issues; 1 unanswered questions. Q-051
+**Attention:** 148 active issues; 1 unanswered questions. Q-051
 
 **Capacity:** 0 active / 8 admitted; RAM 0.15 GiB; unreserved 5.82 GiB; idle: No independent ready jobs remain; unresolved work is with the agent or its recorded dependency.
 
-Run cost $2.2501; model calls 261. GitHub published; last confirmed 2026-12-13T18:15:48.309070+00:00.
+Run cost $2.2732; model calls 265. GitHub published; last confirmed 2026-12-13T18:15:59.591863+00:00.
 
 [Every source and issue](census/first-2025-12/PROGRESS.md) · [Census findings](census/first-2025-12/REPORT.md) · [Machine-readable status](census/first-2025-12/progress.json)
 
