@@ -3,16 +3,16 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T02:21:58.729145+00:00
+Updated (UTC): 2026-12-13T02:22:06.936075+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
-Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 39/54.
+Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 40/54.
 Failed: 10; blocked: 0; finished stages: 1/6.
-Artifact evidence: 36601/66605 applicable artifacts; products 3075/21376; unfinished artifacts 30004.
-Current work: native tables, fields and coverage: 5 sources active; 0 queued; 10 unresolved failures. Agent reviewing rows 2, 5, 29, 33, 34, 35, 36, 37, 47, 56, 61.
-Active workers: 5/8. Last useful progress: 2026-12-13T02:21:58.672307+00:00.
-Repair supervisor: repairing; packets 4/unlimited; model calls 22/unlimited. Census repair: api start
+Artifact evidence: 36647/66605 applicable artifacts; products 3077/21376; unfinished artifacts 29958.
+Current work: native tables, fields and coverage: 4 sources active; 0 queued; 10 unresolved failures. Agent reviewing rows 2, 5, 29, 33, 34, 35, 36, 37, 47, 56, 61.
+Active workers: 4/8. Last useful progress: 2026-12-13T02:22:04.562328+00:00.
+Repair supervisor: repairing; packets 4/unlimited; model calls 25/unlimited. Census repair: api start
 Owner controls: applied 11e302dcef6e; open questions: Q-046, Q-047, Q-048.
-GitHub: published; last confirmed checkpoint before this report: 99c9da12bd4cd83b95f5504e67886a28b810fdd7 at 2026-12-13T02:21:57.432158+00:00.
+GitHub: published; last confirmed checkpoint before this report: d5de7f783c3becd02f06530945bc32c9441a89e4 at 2026-12-13T02:22:01.696759+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
