@@ -3,16 +3,16 @@
 <!-- substancenet-census:start -->
 ## Current census
 
-Updated (UTC): 2026-12-13T02:25:54.795752+00:00
+Updated (UTC): 2026-12-13T02:26:02.875184+00:00
 State: **running**. Stage: **B — native tables, fields and coverage**.
 Sources assessed: **0/55**; inventoried: 55/55; data-bearing sources profiled: 42/54.
-Failed: 9; blocked: 0; finished stages: 1/6.
-Artifact evidence: 36916/66605 applicable artifacts; products 3188/21376; unfinished artifacts 29689.
-Current work: native tables, fields and coverage: 3 sources active; 0 queued; 9 unresolved failures. Agent reviewing rows 2, 29, 34, 35, 36, 37, 46, 47, 56, 61.
-Active workers: 3/8. Last useful progress: 2026-12-13T02:25:51.872612+00:00.
-Repair supervisor: checking; packets 8/unlimited; model calls 100/unlimited. Checking the worker correction against its focused reproduction.
+Failed: 8; blocked: 0; finished stages: 1/6.
+Artifact evidence: 36928/66605 applicable artifacts; products 3188/21376; unfinished artifacts 29677.
+Current work: native tables, fields and coverage: 4 sources active; 0 queued; 8 unresolved failures. Agent reviewing rows 2, 34, 35, 36, 37, 46, 56, 61.
+Active workers: 4/8. Last useful progress: 2026-12-13T02:26:01.945626+00:00.
+Repair supervisor: repairing; packets 9/unlimited; model calls 103/unlimited. Census repair: development shell start — Find retained native copies and local resolution code
 Owner controls: applied 11e302dcef6e; open questions: Q-046, Q-047, Q-048.
-GitHub: published; last confirmed checkpoint before this report: 672d08ecadd7409ccc117c8b0cb72ca742b9e658 at 2026-12-13T02:25:54.648487+00:00.
+GitHub: published; last confirmed checkpoint before this report: f95df2fc52c49975657e1523c323c53bd1011fca at 2026-12-13T02:25:57.701588+00:00.
 [Current work, every source and issues](census/first-2025-12/PROGRESS.md) · [Census report](census/first-2025-12/REPORT.md) · [Machine-readable progress](census/first-2025-12/progress.json)
 Collection remains closed; its recorded dispositions below are unchanged.
 <!-- substancenet-census:end -->
