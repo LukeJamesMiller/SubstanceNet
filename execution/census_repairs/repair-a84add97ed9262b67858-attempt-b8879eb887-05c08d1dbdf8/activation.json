@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "snapshot": "first-2025-12",
+  "run_id": "20261213T020306Z-census-4a16f176",
+  "created_utc": "2026-12-13T03:17:10.779715+00:00",
+  "packet_id": "repair-a84add97ed9262b67858-attempt-b8879eb887",
+  "state": "tested_for_retry",
+  "runtime_base_sha256": "43e4192b169bd5d5be7af5c812fa552c6868cb4c69458f1cfa6994e7e70fb3f5",
+  "parent_module_sha256": "097ae09216be9de1ce2ba1643b74636dd0e2a51f12987ae5b75afde988500d5e",
+  "module_sha256": "05c08d1dbdf80ab324660e35d709a4d75cf3cf7117911e77626c731ee7a376d1",
+  "seed_module_sha256": "097ae09216be9de1ce2ba1643b74636dd0e2a51f12987ae5b75afde988500d5e",
+  "files": {
+    "substancenet_census_analysis.py": "54806621a4643a75025dc24fc66bd3ffaff988ed32359c99379d390efb049e9a",
+    "substancenet_census_inventory.py": "6cd53ca70def758c36a78b723e960273adec24b81f075566061d1cf3fa8ec022",
+    "substancenet_census_measurements.py": "4aacea325015a48442488bce97f29cc17fd5f1696c7d340d8f1e75cca42d5792",
+    "substancenet_census_readers.py": "82315789226cef4ebf2d92233a64bd3f84a777e64577cd2a4ddacd971a2b85ca",
+    "substancenet_census_storage.py": "87329ee7ae7f8af6d12277282fd0c257926b62b3bb3c81ff4b171a462b77698c",
+    "substancenet_census_worker_county_climate.py": "f1a228e48a9bad8c076489feb2e26eedada6bea92a8ef54814df006b5e434019",
+    "substancenet_census_worker_fbi_asr.py": "bd25e6bbbda16cf0832855b37425ef234b21711d2a1dc25a7c32fe04e5b826e2",
+    "substancenet_census_worker_fbi_sql.py": "06514d2d4fd3c62f8449c7dbcce973afebb07d25693a4da0f20e933845ec3297"
+  },
+  "check_sha256": "212f858500d92d6506bc7184c1615e81264b9fb49a1716722f6d57b8911c9691",
+  "targets": [
+    {
+      "row": 46,
+      "stage": "B"
+    }
+  ],
+  "repaired_source_rows": [
+    46
+  ],
+  "unfinished_source_rows": [],
+  "result_state": "complete",
+  "cause_keys": [
+    "a7ec4b17955f3298059e6554d22e7d720c5715d8796c10ca20b15060734284b0"
+  ],
+  "focused_check": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 0.222,
+    "command": [
+      "/home/substancenet/substancenet-runtime/.venv/bin/python",
+      "-B",
+      "check_census_reader.py"
+    ],
+    "memory_guard": {
+      "address_space_bytes": 3720974336,
+      "resident_budget_bytes": 3720974336,
+      "reservation_key": "repair:02ed3372be7447f389c5ce0e3563ba5d",
+      "pid_path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-memory/02ed3372be7447f389c5ce0e3563ba5d.pid",
+      "policy": "available host RAM minus operating reserve and unconsumed source reservations"
+    },
+    "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.007s\n\nOK\n"
+  },
+  "summary": "Repaired row 46’s three failing 2017 FBI ASR summary members with a fixed-width reader based on the retained layouts. It accounts for all 564 byte positions per record, preserves reporting flags and native count encodings, and labels bounded statistics as samples. The focused offline check passed both tests, including coverage that malformed records and exhausted read allowances remain unfinished. The production census was not rerun.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "publication_state": "repository_checkpoint",
+  "activation_policy": "immutable code bound only to later task invocations",
+  "scope": "Technical census code; retained inputs, successful evidence, owner limits and rulings preserved."
+}
