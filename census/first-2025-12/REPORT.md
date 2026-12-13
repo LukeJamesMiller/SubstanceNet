@@ -1,6 +1,6 @@
 # SubstanceNet census — current results
 
-Snapshot: **first-2025-12**. State: **partial; census in progress**. Updated (UTC): 2026-12-13T13:57:31.068597+00:00.
+Snapshot: **first-2025-12**. State: **partial; census in progress**. Updated (UTC): 2026-12-13T13:58:01.699211+00:00.
 Run: 20261213T134952Z-census-bc69361c. Available source records: **55/55**; metadata assessed: **54/55**.
 
 These are the current run's available facts. This report replaces any earlier completed report while remaining work proceeds.
