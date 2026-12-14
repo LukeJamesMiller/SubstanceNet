@@ -94,7 +94,9 @@ def parser():
     result.add_argument("--production-root", type=Path, default=Path("/mnt/substancenet_data"))
     result.add_argument("--instructions", type=Path, help="Optional task file; otherwise use the instructions already saved with census_control instruct.")
     result.add_argument("--snapshot", default="first-2025-12")
-    result.add_argument("--budget-usd", type=float, help="Closeout model allowance. Omission inherits the last saved census allowance.")
+    result.add_argument("--budget-usd", type=float, help="Absolute model allowance; existing project spending cap is retained.")
+    result.add_argument("--additional-model-budget-usd", type=float, help="One-time increase to the saved task model allowance; retains project cap and ledger.")
+    result.add_argument("--expected-task-id", help="Require the existing storage task; refuse an accidental task fork.")
     result.add_argument("--project-budget-usd", type=float, help="Existing cumulative project cap; its ledger is retained.")
     result.add_argument("--max-model-calls", type=int, help="Optional explicit call limit; omission inherits owner controls, normally unlimited.")
     result.add_argument("--minutes", type=float, default=0, help="Optional elapsed-time limit; 0 means no elapsed-time cutoff.")
@@ -150,6 +152,13 @@ there is no implicit packet, lifetime call, source read, or elapsed-time cutoff.
 
 
 STORAGE_RULES = """Execute the owner's authorized SubstanceNet storage cleanup now.
+This is the autonomous Sol supervisor for exceptional technical failures.
+The existing parallel deterministic worker already performs routine transfers.
+Inspect the live ledger, Git worktree and symlink target; implement focused
+repairs, test the affected files and continue to verified completion.
+Never return a proposal or ask the owner for routine commands you can execute.
+Do not start a competing top-level worker while holding the shared lock.
+Dirty tracked content must be backed up by its actual bytes, not inferred from HEAD.
 The current owner task supersedes earlier proposal-only/no-deletion census scope.
 The data on the Droplet must be durably saved elsewhere or removed locally only
 after its preservation is verified. The owner has authorized that work. No second
@@ -277,7 +286,16 @@ class TaskRunner:
         self.cli_settings = {key: getattr(args, key) for key in ("budget_usd", "project_budget_usd", "max_model_calls") if getattr(args, key) is not None}
         self.previous_control_settings = {}
         self.verification, self.accounting = load_helpers()
-        self.storage_helper = importlib.import_module("substancenet_storage_cleanup") if self.storage_mode else None
+        if self.storage_mode:
+            # Use the deterministic worker's currently deployed incremental preservation gate,
+            # not the older helper embedded in this closeout runner.
+            sys.path.insert(0, str(self.repository))
+            import substancenet_storage_finish
+            sys.modules.pop("substancenet_storage_cleanup", None)
+            substancenet_storage_finish.load_embedded_modules()
+            self.storage_helper = importlib.import_module("substancenet_storage_cleanup")
+        else:
+            self.storage_helper = None
 
     def log(self, event, **details):
         record = {"time": now(), "event": event, **details}
@@ -426,10 +444,20 @@ class TaskRunner:
         if not self.source_run_id:
             raise RuntimeError("The saved census run identity is missing; preserve the local result before starting closeout.")
         task_key = hashlib.sha256((self.args.snapshot + "\0" + self.source_run_id + "\0" + task).encode()).hexdigest()[:20]
+        if self.storage_mode and self.args.expected_task_id and task_key != self.args.expected_task_id:
+            raise RuntimeError("Instructions do not identify task " + self.args.expected_task_id + "; refusing to create a new storage ledger.")
         self.task_directory = self.directory / task_key
         self.task_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.receipt_path = self.task_directory / "task.json"
         prior = read_json(self.receipt_path)
+        if self.storage_mode and self.args.additional_model_budget_usd:
+            if not prior or "budget_usd" not in prior.get("settings", {}):
+                raise RuntimeError("Saved task budget is missing; cannot safely calculate an incremental allowance.")
+            updated_cap = float(prior["settings"]["budget_usd"]) + float(self.args.additional_model_budget_usd)
+            if not math.isfinite(updated_cap):
+                raise ValueError("Increased task model allowance must be finite.")
+            self.cli_settings["budget_usd"] = updated_cap
+            self.settings["budget_usd"] = updated_cap
         self.run_id = prior.get("run_id") or (time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + self.task_mode + "-" + uuid.uuid4().hex[:8])
         self.event_path = self.task_directory / "events.jsonl"
         self.journal_path = self.task_directory / "conversation.json"
@@ -477,8 +505,19 @@ class TaskRunner:
                               {"role": "user", "content": "CURRENT OWNER TASK:\n" + task + "\n\nExisting owner controls:\n" + settings["planning_instructions"] + "\n\nExecution context:\n" + json.dumps(context)}]
         journal = read_json(self.journal_path)
         self.messages = journal.get("messages") or list(self.base_messages)
-        if self.storage_mode and journal.get("messages"):
-            self.messages.append({"role": "user", "content": "Resumed the same storage task. Current owner instructions and answers:\n" + settings["planning_instructions"]})
+        if self.storage_mode:
+            live_summary = self.storage_helper.summarize(self.storage_config_path)
+            evidence = {"counts": live_summary.get("counts", {}),
+                        "inventory_complete": live_summary.get("inventory_complete"),
+                        "sample_blockers": live_summary.get("blockers", [])[:12],
+                        "task_key": task_key}
+            self.messages.append({"role": "user", "content":
+                "AUTONOMOUS EXCEPTION-RECOVERY HANDOFF: Resume only this existing storage "
+                "task and its deterministic helper. Inspect SQLite held rows and actual "
+                "Git changes, fix the failing operation, preserve changed original bytes, "
+                "publish restoration receipts, and finish. No competing supervisor under "
+                "the shared lock. Current owner instructions:\n" +
+                settings["planning_instructions"] + "\nCurrent storage evidence:\n" + json.dumps(evidence)})
         self.pending_tools = journal.get("pending_tools", [])
         self.pending_owner_update = None
         self.previously_completed = prior.get("state") in {"complete", "complete_with_limitations"} and bool(prior.get("verification"))
@@ -490,7 +529,12 @@ class TaskRunner:
     def prepare_storage_context(self):
         """Expose the deterministic helper and its private ledger configuration."""
         for name in ("substancenet_storage_cleanup", "substancenet_drive_transfer"):
-            if name in EMBEDDED_MODULES:
+            if self.storage_mode:
+                import base64
+                import zlib
+                from substancenet_storage_finish import EMBEDDED_MODULES as optimized_modules
+                source = zlib.decompress(base64.b64decode(optimized_modules[name]))
+            elif name in EMBEDDED_MODULES:
                 import base64
                 import zlib
                 source = zlib.decompress(base64.b64decode(EMBEDDED_MODULES[name]))
@@ -501,17 +545,22 @@ class TaskRunner:
             helper_path.chmod(0o600)
         self.storage_config_path = self.task_directory / "storage-config.json"
         config = read_json(self.storage_config_path)
-        config.update({"repository": str(self.repository),
-                  "roots": [str(self.args.production_root.expanduser().resolve()), str(self.repository),
-                            str(Path.home() / "substancenet-release-staging")],
-                  "protected_paths": [str(self.state_directory), str(self.runtime_directory),
-                                      str(self.work_directory), str(self.repository / ".git"),
-                                      str(self.repository / "storage" / "cleanup" / self.data["task_key"]),
-                                      str(self.repository / "STORAGE_CLEANUP_PROGRESS.md"),
-                                      str(self.repository / "STATUS.md"), str(self.repository / "QUESTIONS.md")],
-                  "session_directory": str(self.task_directory / "storage"),
-                  "repository_output_directory": str(self.repository / "storage" / "cleanup" / self.data["task_key"]),
-                  "task_key": self.data["task_key"], "source_run_id": self.source_run_id})
+        mandatory = {"repository": str(self.repository),
+                     "session_directory": str(self.task_directory / "storage"),
+                     "repository_output_directory": str(self.repository / "storage" / "cleanup" / self.data["task_key"]),
+                     "task_key": self.data["task_key"], "source_run_id": self.source_run_id}
+        if config:
+            for key, value in mandatory.items():
+                if config.get(key) != value:
+                    raise RuntimeError("Existing storage configuration identity differs at " + key)
+        else:
+            config.update(mandatory, roots=[str(self.args.production_root.expanduser().resolve()),
+                                           str(self.repository), str(Path.home() / "substancenet-release-staging")])
+        config["protected_paths"] = sorted(set(config.get("protected_paths", [])) | {
+            str(self.state_directory), str(self.runtime_directory), str(self.work_directory),
+            str(self.repository / ".git"), str(self.repository / "storage" / "cleanup" / self.data["task_key"]),
+            str(self.repository / "STORAGE_CLEANUP_PROGRESS.md"), str(self.repository / "STATUS.md"),
+            str(self.repository / "QUESTIONS.md")})
         atomic_json(self.storage_config_path, config)
         self.data["storage_config"] = str(self.storage_config_path)
         if not self.args.check:
@@ -1076,10 +1125,16 @@ class TaskRunner:
 
 def main(argv=None):
     args = parser().parse_args(argv)
-    for name in ("budget_usd", "project_budget_usd", "minutes", "max_model_calls"):
+    for name in ("budget_usd", "project_budget_usd", "minutes", "max_model_calls", "additional_model_budget_usd"):
         value = getattr(args, name)
         if value is not None and (not math.isfinite(value) or value < 0 or name == "project_budget_usd" and value == 0):
             parser().error(name.replace("_", "-") + " must be finite and nonnegative; project budget must be positive.")
+    if args.additional_model_budget_usd is not None and args.additional_model_budget_usd <= 0:
+        parser().error("--additional-model-budget-usd must be positive.")
+    if args.additional_model_budget_usd is not None and args.budget_usd is not None:
+        parser().error("Specify either --budget-usd or --additional-model-budget-usd.")
+    if args.expected_task_id is not None and not re.fullmatch(r"[0-9a-f]{20}", args.expected_task_id):
+        parser().error("--expected-task-id must be 20 hexadecimal characters.")
     runtime = load_runtime(args.runtime)
     runner = TaskRunner(args, runtime)
     if args.status:
