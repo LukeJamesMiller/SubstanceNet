@@ -1,14 +1,15 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T20:18:57.174599+00:00
+Updated UTC: 2026-12-14T20:20:04.040797+00:00
 
 State: **running**. Step **4/5**.
 
-Current operation: Indexing existing preservation receipts and census asset metadata once
+Current operation: Publishing incremental restoration receipts before retiring verified originals
 
 Remaining: 64,551 files / 131,718,467,458 bytes remain; 114,547 deleted; 58 held; 150 required retained.
 
-Issue: None
+Issue: Restoration publication is pending: Git push failed: fatal: could not read Username for 'https://github.com': terminal prompts disabled
+
 
 | Work | Files | Bytes |
 |---|---:|---:|
@@ -19,7 +20,7 @@ Issue: None
 | Remaining | 64,551 | 131,718,467,458 |
 | Held | 58 | 15,164,580 |
 
-Workers: 0 packing/hashing; 0 uploading. Available RAM: 7,691,911,168 bytes; worker RSS: 0 bytes.
+Workers: 4 packing/hashing; 0 uploading. Available RAM: 7,633,522,688 bytes; worker RSS: 134,426,624 bytes.
 
 Capacity: Within measured resource headroom.
 
