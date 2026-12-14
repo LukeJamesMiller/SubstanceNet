@@ -479,6 +479,22 @@
       "sha256": "cc4a0a0ab3dd9fbbca149329e55c907965b310861a42e8ad2eaa3583ce401178",
       "size_bytes": 3567,
       "record_count": 9
+    },
+    {
+      "sequence": 56,
+      "path": "storage/cleanup/44f47fb56c17eb047092/RESTORATION-DELTA-3cb5706612ab490eb0b75c2b90e6e0c6.jsonl",
+      "kind": "restoration",
+      "sha256": "4c7654e8886e987174970c38be3ea6a4bf00cd3513b529cbfd9ba62dbaa6f549",
+      "size_bytes": 5713,
+      "record_count": 4
+    },
+    {
+      "sequence": 57,
+      "path": "storage/cleanup/44f47fb56c17eb047092/DISPOSITION-CHANGES-096670a50a5f40b49693eedc71743f27.jsonl",
+      "kind": "disposition",
+      "sha256": "ccb7d4c73a6c830df7c6f5b0721554d6535363c2d082da0dbd303b25bbb8f2c3",
+      "size_bytes": 4347,
+      "record_count": 8
     }
   ],
   "restore": "Read base restoration records and restoration deltas; receipts retain exact source and destination identities.",
