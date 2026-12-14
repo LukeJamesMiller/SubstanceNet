@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Checked remaining cross-filename Git candidates against confirmed remote main; no additional matches. Grouped pending workspace material using the existing ledger without reading payloads.
+State: **running**. Resume existing published-copy matching without the short command cutoff
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
