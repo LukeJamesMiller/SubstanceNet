@@ -8,6 +8,20 @@
 
 ## Instructions
 
+### Current task: finish storage cleanup efficiently
+
+The census is complete. Finish the authorized storage cleanup using the existing ledger and completed preservation work. This direction supersedes earlier census-task and cleanup-method instructions where they would restart completed work or require redundant processing.
+
+At the next agent decision, repair the throughput bottleneck in the supplied storage helper and its batch worker before starting another large operation. The helper is code the agent may optimize; its current per-file procedure is not an immutable requirement. Apply the repair and continue execution rather than returning a proposal or waiting for another permission request.
+
+Reuse validated content identities and published restoration receipts while their recorded local file identity and durable remote object identity remain valid. Establish missing content identity once. Recheck unchanged local file identity immediately before removal. Do not repeat full-content hashing or downloads merely because preparation and deletion are separate steps, and do not compare historical dataset versions.
+
+Batch Git tree/index reads and index updates. Replace per-file Git subprocess chains and repeated blob reads with batch operations or cached results. Use indexed ledger lookups and batch durable deletion intents and results while retaining recovery after interruption. Run independent verification and transfer work concurrently when actual memory and storage throughput support it. Deterministic work does not need a model call per file.
+
+Keep the existing inventory, receipts, file dispositions and completed deletions. Preserve compatibility with the running launcher's helper API and ledger schema. Save the repair so a later resume does not silently restore the slow worker. Resume remaining work from its checkpoints.
+
+A recoverable saved copy and a published restoration mapping remain prerequisites for deleting a local file. Existing rules for private material, credentials, active work and spending continue to apply. Report the actual change applied, the current operation, files and bytes completed and remaining, and measured throughput from completed batches. Keep progress descriptions consistent with the live counters.
+
 ### Current task: complete the census
 
 Complete the native-data census of the closed `first-2025-12` collection. The saved [collection closeout](collection_records/execution/collection-closeout.json) is the collection authority: 55 selected sources, including 15 Complete, 39 Complete with limitations, and one Excluded from first version. Census assessment includes the excluded source and records its disposition; do not represent it as collected data.
