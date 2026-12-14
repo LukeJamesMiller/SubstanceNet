@@ -101,19 +101,33 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
             try:
                 asset = lookup('assets', table['asset_id'])
                 schema = lookup('schemas', table['schema_id'])
-                if not asset.get('acquired') or asset.get('format') != fmt or not asset.get('sha256'):
-                    raise ValueError('No matching acquired whole-file artifact with frozen SHA-256')
                 source = asset['evidence_reference']
-                if source != f'snapshots/first-2025-12/row_{source_row:02d}/' + asset['path']:
+                digest = asset.get('sha256')
+                size = asset['size_bytes']
+                restore_source = source
+                private_occurrence = task == 'row-02-table-66b473cee7510d92c0142078'
+                if private_occurrence:
+                    prefix = 'private-production/production-jobs/'
+                    if source != asset['path'] or not source.startswith(prefix) or '..' in Path(source).parts:
+                        raise ValueError('Unexpected private production selector')
+                    restore_source = '/mnt/substancenet_data/production-jobs/' + source.removeprefix(prefix)
+                    candidates = list(index.candidates(path=restore_source, size_bytes=size))
+                    digests = {r['sha256'] for r in candidates if r['path'] == restore_source}
+                    if len(digests) != 1 or (digest and digest not in digests):
+                        raise ValueError('Private production path has no unique exact preservation digest')
+                    digest = next(iter(digests))
+                elif source != f'snapshots/first-2025-12/row_{source_row:02d}/' + asset['path']:
                     raise ValueError('Source selector is not a scoped source artifact path')
+                if not asset.get('acquired') or asset.get('format') != fmt or not digest:
+                    raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
                 if fmt != 'xlsx' and table['name'] != asset['path']:
                     raise ValueError('CSV selector is not the whole asset')
                 try:
-                    path = resolver.resolve(path=source, sha256=asset['sha256'], size_bytes=asset['size_bytes'])
+                    path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
                 except SourceReferenceError as error:
-                    if source_row != 2 or not str(error).startswith('No cleanup preservation receipt'):
+                    if private_occurrence or source_row != 2 or not str(error).startswith('No cleanup preservation receipt'):
                         raise
-                    path = restore_population_split(resolver, source, asset['sha256'], asset['size_bytes'])
+                    path = restore_population_split(resolver, source, digest, size)
                 fields = [dict(f, native_name=f['name'], native_position=f['position'] + 1,
                                census_native_position=f['position'], census_position_convention='zero_based')
                           for f in schema['fields']]
@@ -129,7 +143,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                               for pos, name in enumerate(prefix, 1)] + fields
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
-                if source_row == 2 and (task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
+                if source_row == 2 and (private_occurrence or task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
                     # Frozen row-02 collectors decode original population CSVs as
                     # Latin-1; grouped ages explicitly documents the F1 spelling.
                     reader['encoding'] = 'latin-1'
@@ -138,7 +152,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     reader['preserve_empty_records'] = True
                 descriptor = dict(source_row=source_row, source_occurrence_id=asset['asset_id'], table_id=task,
                     schema_id=table['schema_id'], artifact=dict(asset_id=asset['asset_id'], path=str(path),
-                    source_path=source, sha256=asset['sha256'], identity_basis='verified_sha256',
+                    source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
                     native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=table['name']),
                     lineage=dict(level='direct_record_field'), metadata=dict(census_table=table))
