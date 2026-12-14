@@ -43,6 +43,7 @@ import contextlib
 import csv
 import gzip
 import zipfile
+import tarfile
 import hashlib
 import io
 import json
@@ -169,8 +170,11 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError(f"reader.{key} must be a positive integer")
     if reader["format"] in {"csv", "tsv"}:
         _require_text(reader, "encoding")
-        if "zip_member" in reader:
-            _require_text(reader, "zip_member")
+        for selector in ("zip_member", "tar_member"):
+            if selector in reader:
+                _require_text(reader, selector)
+        if "zip_member" in reader and "tar_member" in reader:
+            raise MasterDataError("Select exactly one archive member convention")
         if reader.get("input_compression") not in {None, "gzip"}:
             raise MasterDataError("Unsupported text input compression")
         if reader.get("header_records") not in (0, 1) or isinstance(reader.get("header_records"), bool):
@@ -193,8 +197,11 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("reader.max_field_characters must be positive")
     elif reader["format"] in {"json_object", "json_array", "jsonl"}:
         _require_text(reader, "encoding")
-        if "zip_member" in reader:
-            _require_text(reader, "zip_member")
+        for selector in ("zip_member", "tar_member"):
+            if selector in reader:
+                _require_text(reader, selector)
+        if "zip_member" in reader and "tar_member" in reader:
+            raise MasterDataError("Select exactly one archive member convention")
         if reader.get("input_compression") not in {None, "gzip"} or reader.get("header_records", 0) != 0:
             raise MasterDataError("Invalid JSON object input layout")
         reader["header_records"] = 0
@@ -205,8 +212,11 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("JSON object requires a positive document size bound")
     elif reader["format"] == "fixed_width":
         _require_text(reader, "encoding")
-        if "zip_member" in reader:
-            _require_text(reader, "zip_member")
+        for selector in ("zip_member", "tar_member"):
+            if selector in reader:
+                _require_text(reader, selector)
+        if "zip_member" in reader and "tar_member" in reader:
+            raise MasterDataError("Select exactly one archive member convention")
         if reader.get("input_compression") not in {None, "gzip"}:
             raise MasterDataError("Unsupported fixed-width input compression")
         widths = reader.get("character_widths")
@@ -389,11 +399,12 @@ class _DigestReader(io.RawIOBase):
 
 @contextlib.contextmanager
 def _open_text_payload(descriptor, digest_state):
-    """Open a whole artifact or an exact ZIP member without extracting paths."""
+    """Open a whole artifact or an exact archive member without extracting paths."""
     path = Path(descriptor["artifact"]["path"])
     member = descriptor["reader"].get("zip_member")
+    tar_member = descriptor["reader"].get("tar_member")
     with path.open("rb") as source:
-        if member is None:
+        if member is None and tar_member is None:
             digest_reader = _DigestReader(source)
             with io.BufferedReader(digest_reader) as raw:
                 yield raw
@@ -405,12 +416,22 @@ def _open_text_payload(descriptor, digest_state):
                 for block in iter(lambda: source.read(1024 * 1024), b""):
                     hasher.update(block)
                 digest = hasher.hexdigest()
-            with zipfile.ZipFile(source) as archive:
-                matches = [item for item in archive.infolist() if item.filename == member]
-                if len(matches) != 1 or matches[0].is_dir():
-                    raise MasterDataError(f"ZIP member must identify exactly one file: {member!r}")
-                with archive.open(matches[0]) as raw:
-                    yield raw
+            if tar_member is not None:
+                source.seek(0)
+                # The index is needed to reject ambiguous duplicate member names.
+                with tarfile.open(fileobj=source, mode="r:*") as archive:
+                    matches = [item for item in archive if item.name == tar_member]
+                    if len(matches) != 1 or not matches[0].isfile():
+                        raise MasterDataError(f"TAR member must identify exactly one regular file: {tar_member!r}")
+                    with archive.extractfile(matches[0]) as raw:
+                        yield raw
+            else:
+                with zipfile.ZipFile(source) as archive:
+                    matches = [item for item in archive.infolist() if item.filename == member]
+                    if len(matches) != 1 or matches[0].is_dir():
+                        raise MasterDataError(f"ZIP member must identify exactly one file: {member!r}")
+                    with archive.open(matches[0]) as raw:
+                        yield raw
             digest_state.append(digest)
 
 
@@ -709,14 +730,15 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     convention = _record_locator_convention(reader)
     if reader["format"] in {"csv", "tsv"}:
         context = {key: reader[key] for key in ("encoding", "delimiter", "quotechar", "escapechar", "doublequote")}
-        if "zip_member" in reader:
-            context["zip_member"] = reader["zip_member"]
+        for selector in ("zip_member", "tar_member"):
+            if selector in reader:
+                context[selector] = reader[selector]
         first_ordinal = reader["header_records"] + 1
     elif reader["format"] == "fixed_width":
-        context = {key: reader[key] for key in ("encoding", "character_widths", "zip_member") if key in reader}
+        context = {key: reader[key] for key in ("encoding", "character_widths", "zip_member", "tar_member") if key in reader}
         first_ordinal = 1
     elif reader["format"] in {"json_object", "json_array", "jsonl"}:
-        context = {key: reader[key] for key in ("encoding", "zip_member") if key in reader}
+        context = {key: reader[key] for key in ("encoding", "zip_member", "tar_member") if key in reader}
         first_ordinal = 1
     elif reader["format"] == "xlsx":
         context = {"sheet": reader["sheet"]}
