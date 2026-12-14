@@ -25,7 +25,7 @@ import threading
 import time
 import uuid
 
-VERSION = "2026-12-14-drive-finish-1"
+VERSION = "2026-12-14-drive-finish-2"
 MIB = 1024 * 1024
 GIB = 1024 * MIB
 READ_BYTES = 1024 * 1024
@@ -430,8 +430,6 @@ class DeterministicCleanup:
             def stream(self, url):
                 raise PreservationError("Stored provider checksum is unavailable; this run does not download backup payloads for verification")
         self.gate = StorageCleanup(self.config_path, remote_client=MetadataClient())
-        if not self.gate._get("inventory_complete"):
-            raise RuntimeError("The saved inventory is incomplete; inspect its recorded scan errors before resuming")
         self.gate.db.executescript("""
             CREATE TABLE IF NOT EXISTS drive_finish_queue(
               path TEXT PRIMARY KEY,state TEXT NOT NULL,job_id TEXT,force_upload INTEGER NOT NULL DEFAULT 0,
@@ -449,6 +447,7 @@ class DeterministicCleanup:
         self.drive = DriveTransfer(self.arguments.drive_remote, self.arguments.drive_folder_id,
                                    self.drive_directory, progress_callback=lambda *args, **kwargs: self.heartbeat())
         self.gate.drive_transfer = self.drive
+        self.reconcile_incomplete_inventory()
         self.data.update(state="running", step=4, activity=self.operation, issue="",
                          deterministic_worker_version=VERSION, deterministic_model_calls=0,
                          deterministic_started_utc=utc_now())
@@ -471,11 +470,15 @@ class DeterministicCleanup:
             self.private_destination_error = type(error).__name__ + ": " + str(error)
             self.log("private_destination_pending", reason=self.private_destination_error)
         self.candidates = PreservationCandidates(self.gate, progress_callback=lambda *args, **kwargs: self.tick())
-        self.operation = "Indexing existing preservation receipts and census asset metadata once"
-        self.candidates.build()
+        self.operation = "Matching remaining files to completed upload records"
         self.recover_jobs()
         self.recover_receipts()
         self.populate_queue(retry_held=True)
+        self.recover_uploaded_holds()
+        if any(self.operational_reason(row[0]) is None for row in self.gate.db.execute(
+                "SELECT path FROM drive_finish_queue WHERE state='pending'")):
+            self.operation = "Indexing preservation candidates for files without a reusable upload record"
+            self.candidates.build()
         self.resolve_private_storage_question()
         self.publish_checkpoint("Resume deterministic Drive cleanup", required=False)
         self.monitor_thread = threading.Thread(target=self.monitor_resources, name="storage-memory-monitor", daemon=True)
@@ -646,14 +649,18 @@ class DeterministicCleanup:
                 raise
             from substancenet_census_controls import safe_text
             publication = {"state": "pending", "reason": safe_text(str(error)), "time": utc_now()}
+        finally:
+            # Synchronization can change HEAD/index even if the subsequent push fails.
+            self.gate.git_indexes.clear()
+            self.gate.git_heads.clear()
         self.data["publication"] = publication
         self.data["storage_publication_paths"] = paths
         self.last_publication = time.monotonic()
-        self.save_state(summary)
         if publication.get("state") != "published":
             self.next_publication_attempt = time.monotonic() + 60
             reason = "Restoration publication is pending: " + str(publication.get("reason", "unknown cause"))
             self.data["issue"] = reason
+            self.save_state(summary)
             if required:
                 raise RuntimeError(reason)
             self.log("publication_pending", reason=reason)
@@ -661,8 +668,12 @@ class DeterministicCleanup:
         if receipts:
             self.gate.confirm_publication(publication["commit"])
         self.next_publication_attempt = 0.0
-        self.data["issue"] = ""
+        if str(self.data.get("issue") or "").startswith("Restoration publication is pending:"):
+            self.data["issue"] = ""
+        if self.data.get("state") == "blocked" and not self.data.get("issue"):
+            self.data["issue"] = "Cleanup remains blocked; inspect the recorded file holds and scan errors"
         self.publication_pending = False
+        self.save_state(summary)
         return publication
 
     def monitor_resources(self):
@@ -724,6 +735,18 @@ class DeterministicCleanup:
             "SELECT path FROM files WHERE status IN ('preserved','authorized')"))
         self.refresh_reserved_inodes()
 
+    def reconcile_incomplete_inventory(self):
+        if self.gate._get("inventory_complete"):
+            return
+        self.operation = "Reconciling saved inventory scan errors using file metadata"
+        self.log("inventory_resume", message="Retrying the incomplete inventory once; no payload hashing or backup download")
+        summary = self.gate.inventory()
+        if not summary.get("inventory_complete"):
+            errors = [f"{row['path']}: {row['reason']}" for row in self.gate.db.execute(
+                "SELECT path,reason FROM scan_errors ORDER BY path LIMIT 5")]
+            detail = "; ".join(errors) or "inspect its recorded scan errors"
+            raise RuntimeError("The saved inventory remains incomplete after metadata reconciliation: " + detail)
+
     def populate_queue(self, *, retry_held=False):
         self.gate.db.execute("""INSERT OR IGNORE INTO drive_finish_queue(path,state,updated_utc)
             SELECT path,'pending',? FROM files WHERE status IN ('pending','held')""", (utc_now(),))
@@ -778,6 +801,91 @@ class DeterministicCleanup:
             self.gate.db.execute("UPDATE drive_finish_jobs SET state=?,error=NULL,updated_utc=? WHERE job_id=?",
                                  (state, utc_now(), row["job_id"]))
         self.gate.db.commit()
+
+    def recover_uploaded_holds(self):
+        """Reuse completed uploads whose source registration was previously held.
+
+        The recorded member digest and identity are sufficient to select a replay.
+        process_ready_jobs performs fresh destination verification and the usual
+        preparation gate; this step neither reads payloads nor authorizes unlink.
+        """
+        held_paths = {row[0] for row in self.gate.db.execute("SELECT path FROM files WHERE status='held'")}
+        if not held_paths:
+            return {"jobs": 0, "files": 0}
+        self.gate.git_indexes.clear()
+        self.gate.git_heads.clear()
+        claimed_paths = set()
+        for row in self.gate.db.execute(
+                "SELECT job_path FROM drive_finish_jobs WHERE state IN ('queued','running','ready')"):
+            job = read_json(row[0])
+            claimed_paths.update(entry["path"] for entry in job["files"])
+        recovered_jobs = recovered_files = 0
+        saved_jobs = self.gate.db.execute(
+            "SELECT * FROM drive_finish_jobs WHERE phase='upload' AND state IN ('complete','held') "
+            "ORDER BY updated_utc DESC,job_id DESC").fetchall()
+        for row in saved_jobs:
+            self.tick()
+            job_path = Path(row["job_path"])
+            if (job_path.is_symlink() or not job_path.is_file()
+                    or job_path.parent.resolve() != self.jobs_directory.resolve()
+                    or job_path.name != row["job_id"] + ".json"):
+                self.log("saved_upload_unavailable", message="Saved upload descriptor is missing or outside its private job directory")
+                continue
+            result_path = job_path.with_suffix(".upload.result.json")
+            if result_path.is_symlink() or not result_path.is_file():
+                continue
+            try:
+                job = read_json(job_path)
+                result = read_json(result_path)
+                proof, payload = result.get("proof", {}), job.get("payload", {})
+                if (result.get("state") != "complete" or proof.get("kind") != "drive"
+                        or not re.fullmatch(r"[0-9a-f]{64}", str(payload.get("sha256", "")))
+                        or proof.get("sha256") != payload["sha256"]
+                        or not isinstance(payload.get("size_bytes"), int)
+                        or isinstance(payload["size_bytes"], bool) or payload["size_bytes"] < 0
+                        or proof.get("size_bytes") != payload["size_bytes"]):
+                    continue
+                source_paths = {entry["path"] for entry in job["files"]}
+                members = job.get("members") or [job["direct_member"]]
+                selected_paths = []
+                for member in members:
+                    path = member["path"]
+                    if path not in held_paths or path in claimed_paths or path not in source_paths:
+                        continue
+                    if not job.get("members") and (path != payload.get("path")
+                            or member["sha256"] != payload["sha256"] or member["size_bytes"] != payload["size_bytes"]):
+                        continue
+                    try:
+                        self.seed_worker_hash(member, persist=False)
+                    except (OSError, ValueError, RuntimeError, KeyError):
+                        # A stale upload does not supersede the current source version.
+                        continue
+                    selected_paths.append(path)
+                if not selected_paths:
+                    continue
+                job["recovered_registration_paths"] = sorted(set(selected_paths))
+                job["recovered_registration_utc"] = utc_now()
+                write_json(job_path, job)
+                self.gate.db.execute(
+                    "UPDATE drive_finish_jobs SET state='ready',error=NULL,updated_utc=? WHERE job_id=?",
+                    (utc_now(), row["job_id"]))
+                for path in job["recovered_registration_paths"]:
+                    self.gate.db.execute("""INSERT INTO drive_finish_queue(path,state,job_id,force_upload,error,updated_utc)
+                        VALUES (?,'assigned',?,0,NULL,?) ON CONFLICT(path) DO UPDATE SET
+                        state='assigned',job_id=excluded.job_id,force_upload=0,error=NULL,updated_utc=excluded.updated_utc""",
+                                         (path, row["job_id"], utc_now()))
+                claimed_paths.update(selected_paths)
+                recovered_jobs += 1
+                recovered_files += len(set(selected_paths))
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                self.log("saved_upload_unavailable", message=f"{row['job_id']}: {type(error).__name__}; normal preservation remains available")
+        self.gate.db.commit()
+        self.refresh_reserved_inodes()
+        result = {"jobs": recovered_jobs, "files": recovered_files}
+        self.data["recovered_upload_registration"] = result
+        if recovered_files:
+            self.log("upload_registration_recovered", message=f"Reusing {recovered_jobs} completed uploads for {recovered_files} held files; metadata registration only")
+        return result
 
     def operational_reason(self, path):
         path = Path(path)
@@ -1000,6 +1108,7 @@ class DeterministicCleanup:
         return handled
 
     def process_ready_jobs(self):
+        recovered_git_cache_cleared = False
         for row in self.gate.db.execute("SELECT * FROM drive_finish_jobs WHERE state='ready' ORDER BY updated_utc").fetchall():
             self.tick()
             job_path = Path(row["job_path"])
@@ -1009,9 +1118,36 @@ class DeterministicCleanup:
                 raise RuntimeError("Ready cleanup job has no complete durable result")
             if row["phase"] == "upload":
                 proof = result["proof"]
+                selected_paths = job.get("recovered_registration_paths")
+                if selected_paths is not None:
+                    selected_paths = set(selected_paths)
+                    if not recovered_git_cache_cleared:
+                        self.gate.git_indexes.clear()
+                        self.gate.git_heads.clear()
+                        recovered_git_cache_cleared = True
+                    try:
+                        # A saved upload result is only a locator. If its current
+                        # remote bytes cannot be verified, preserve these sources
+                        # through the ordinary upload queue instead of holding them
+                        # indefinitely on stale evidence.
+                        current_proof = self.gate._destination(proof, proof["size_bytes"], proof["sha256"])
+                        proof = {**current_proof, "newly_saved": proof.get("newly_saved", True)}
+                    except (OSError, ValueError, RuntimeError, KeyError) as error:
+                        if isinstance(error, InterruptedError):
+                            raise
+                        for path in selected_paths:
+                            self.gate.db.execute("""UPDATE drive_finish_queue SET state='pending',job_id=NULL,
+                                force_upload=1,error=NULL,updated_utc=? WHERE path=? AND path IN
+                                (SELECT path FROM files WHERE status IN ('pending','held'))""", (utc_now(), path))
+                        self.finish_job(row["job_id"], job, held=True)
+                        self.log("saved_upload_needs_backup", message=f"{row['job_id']}: saved destination is unavailable; "
+                                 f"{len(selected_paths)} files returned to the backup queue ({type(error).__name__})")
+                        continue
                 if job.get("members"):
                     valid = []
                     for member in job["members"]:
+                        if selected_paths is not None and member["path"] not in selected_paths:
+                            continue
                         current = self.gate.db.execute("SELECT status FROM files WHERE path=?", (member["path"],)).fetchone()
                         if current and current["status"] in {"deleted", "retained_required", "preserved", "authorized"}:
                             continue
@@ -1043,6 +1179,11 @@ class DeterministicCleanup:
                                     self.mark_held([member["path"]], type(member_error).__name__ + ": " + str(member_error))
                 else:
                     member = job["direct_member"]
+                    current = self.gate.db.execute("SELECT status FROM files WHERE path=?", (member["path"],)).fetchone()
+                    if ((selected_paths is not None and member["path"] not in selected_paths)
+                            or current and current["status"] in {"deleted", "retained_required", "preserved", "authorized"}):
+                        self.finish_job(row["job_id"], job)
+                        continue
                     try:
                         with self.gate.batch_preparation():
                             self.prepare_candidate(member, proof, private=job["requires_private"], newly_saved=proof.get("newly_saved", True))
@@ -1077,7 +1218,9 @@ class DeterministicCleanup:
             else:
                 self.finish_job(row["job_id"], job)
                 continue
-            job["remote_path"] = f"cleanup/{self.task_id}/objects/{job['payload']['sha256']}{suffix}"
+            recovery_suffix = ("-recovery-" + job["job_id"]
+                               if any(entry.get("force_upload") for entry in job["files"]) else "")
+            job["remote_path"] = f"cleanup/{self.task_id}/objects/{job['payload']['sha256']}{recovery_suffix}{suffix}"
             write_json(job_path, job)
             self.gate.db.execute("UPDATE drive_finish_jobs SET phase='upload',state='queued',updated_utc=? WHERE job_id=?",
                                  (utc_now(), row["job_id"]))
