@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Published restoration mappings at a9397698e1a75a78de620e6701e8a27d60b09892, confirmed them, and retired 5,610 verified copies (448,477,731 logical bytes) in 39.6 seconds. Repaired the reuse worker to snapshot candidates before updating SQLite.
+State: **running**. Verify pending snapshot copies against confirmed Git blobs
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
