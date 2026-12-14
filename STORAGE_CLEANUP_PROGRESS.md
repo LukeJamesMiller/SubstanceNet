@@ -1,14 +1,14 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T02:37:18.190606+00:00
+Updated UTC: 2026-12-14T02:39:55.730076+00:00
 
-State: **running**. Step **4/5**.
+State: **running**. Step **2/5**.
 
-Current operation: Published reuse mappings on GitHub main and retired 14,644 verified files in 22.12 seconds (~662 files/s).
+Current operation: Checked current published GitHub Release digests: 3,484 pending candidates checked in 37 seconds; no new matches.
 
-Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 113,448 verified offsite (102,967,766,920 bytes); 14 newly saved (20,964,431,287 bytes); 113,298 retired (102,961,810,243 logical bytes; 100,048,850,944 allocated bytes at final unlink); 150 operational; 65,800 remaining (138,667,199,148 bytes); zero recorded blocked.
+Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 113,448 verified offsite; 14 newly saved (20,964,431,287 bytes); 113,298 retired (102,961,810,243 logical bytes; 100,048,850,944 allocated bytes at final unlink); 150 operational; 65,800 pending (138,667,199,148 bytes).
 
-Issue: Remaining files still need matching or preservation. Latest restoration batch confirmed at 6a06c1b514e82e673fdf4ca4c9a6fcf481b100f6.
+Issue: Pending is not a final disposition. The largest remaining group is the census workspace (8,362 files; 124,605,713,355 bytes). No retirement in this batch.
 
 Inventoried: 179248 files; 241634966068 bytes  
 Remote verified: 113448 files; 102967766920 bytes  
