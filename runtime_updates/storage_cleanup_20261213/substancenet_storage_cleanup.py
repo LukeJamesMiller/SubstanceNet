@@ -505,15 +505,30 @@ class StorageCleanup:
                 raise PreservationError("Published Git blob missing")
             if not preparing and proof.get("blob") == blob and proof.get("sha256") == checksum and proof.get("size_bytes") == size:
                 return proof
-            actual_size = int(self._git("cat-file", "-s", blob).stdout)
-            if actual_size != size:
-                raise PreservationError("Published Git blob size differs from local file")
-            process = subprocess.Popen(["git", "-C", str(self.repository), "cat-file", "blob", blob], stdout=subprocess.PIPE)
-            actual = hashlib.sha256()
-            for block in iter(lambda: process.stdout.read(CHUNK), b""):
-                actual.update(block)
-            process.stdout.close()
-            if process.wait() or actual.hexdigest() != checksum:
+            if not hasattr(self, '_blob_reader'):
+                self._blob_reader = subprocess.Popen(
+                    ["git", "-C", str(self.repository), "cat-file", "--batch"],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                self._blob_digests = {}
+            if blob not in self._blob_digests:
+                process = self._blob_reader
+                process.stdin.write(blob.encode() + b"\n")
+                process.stdin.flush()
+                header = process.stdout.readline().split()
+                if len(header) != 3 or header[:2] != [blob.encode(), b"blob"]:
+                    raise PreservationError("Published Git blob batch response invalid")
+                actual_size = remaining = int(header[2])
+                actual = hashlib.sha256()
+                while remaining:
+                    block = process.stdout.read(min(CHUNK, remaining))
+                    if not block:
+                        raise PreservationError("Truncated Git blob")
+                    remaining -= len(block)
+                    actual.update(block)
+                if process.stdout.read(1) != b"\n":
+                    raise PreservationError("Invalid Git blob framing")
+                self._blob_digests[blob] = actual_size, actual.hexdigest()
+            if self._blob_digests[blob] != (size, checksum):
                 raise PreservationError("Published Git blob hash differs from local file")
             return {"kind": kind, "repository": REPOSITORY, "commit": commit, "path": relative,
                     "blob": blob, "size_bytes": size, "sha256": checksum, "verified_utc": now()}
@@ -574,7 +589,10 @@ class StorageCleanup:
                 "restore_content": ["git", "-C", str(tree), "restore", "--worktree", "--source=HEAD", "--", relative]}
 
     def _save_prepared(self, path, destination, checksum, before, newly_saved=False):
-        tracked = self._tracked(path)
+        verified = None
+        if destination.get("kind") == "git" and destination.get("sha256") == checksum:
+            verified = {"worktree": str(self.repository), "path": destination["path"], "blob": destination["blob"]}
+        tracked = self._tracked(path, verified=verified)
         receipt = {"version": VERSION, "path": str(path), "sha256": checksum, "size_bytes": before["size_bytes"],
                    "identity": before, "destination": destination, "git_worktree": tracked,
                    "newly_saved": bool(newly_saved), "prepared_utc": now(),
@@ -838,45 +856,60 @@ class StorageCleanup:
         self.git_heads.clear()
         selected = set(map(str, paths)) if paths is not None else None
         deleted = held = 0
-        rows = self.db.execute("SELECT path FROM files WHERE status='authorized' ORDER BY publication_commit,publication_path,path")
-        for pointer in rows:
-            if selected is not None and pointer["path"] not in selected:
-                continue
-            path = pointer["path"]
-            try:
-                row = self._row(path)
-                receipt = json.loads(row["receipt"])
-                if not Path(path).exists():
-                    raise PreservationError("File disappeared before the recorded unlink")
-                self._published_receipt(row)
-                checksum, before = self._hash(path)
-                if checksum != receipt["sha256"] or not self._identity_matches(receipt["identity"], before):
-                    raise PreservationError("File changed after its preservation receipt")
-                self._destination(receipt["destination"], before["size_bytes"], checksum)
-                tracked = self._tracked(path, verified=receipt["git_worktree"])
-                if tracked != receipt["git_worktree"]:
-                    raise PreservationError("Git index or worktree identity changed after preservation")
-                if tracked:
-                    self._git("update-index", "--skip-worktree", "--", tracked["path"], cwd=tracked["worktree"])
-                current = identity(path)
-                if stable_identity(current) != stable_identity(before):
-                    raise PreservationError("File changed immediately before deletion")
-                # Write-ahead receipt already published; keep the intent durable for interrupted unlinks.
-                self.db.execute("UPDATE files SET status='unlinking',reason='Published receipt verified; unlink intent recorded' WHERE path=?", (path,))
-                self.db.commit()
-                after_unlink = self._unlink_verified(path, current)
-                if current["links"] > 1 and all(current[k] == after_unlink[k] for k in ("device", "inode", "size_bytes", "mtime_ns", "mode", "uid")):
-                    self.db.execute("INSERT OR REPLACE INTO link_changes VALUES (?,?,?)", (canonical(stable_identity(current)), canonical(stable_identity(after_unlink)), row["receipt_id"]))
-                reclaimed = current["allocated_bytes"] if current["links"] == 1 else 0
-                self.db.execute("UPDATE files SET status='deleted',deleted_utc=?,reclaimed_bytes=?,reason=NULL WHERE path=?", (now(), reclaimed, path))
-                self.db.commit()
-                deleted += 1
-                # Only our recorded unlink may advance an alias ctime without rereading its bytes.
-                # Any other ctime/size/mtime change invalidates the saved content hash.
-            except (OSError, ValueError, PreservationError, KeyError) as error:
-                self.db.execute("UPDATE files SET status='held',reason=? WHERE path=?", (type(error).__name__ + ": " + str(error), path))
-                self.db.commit()
-                held += 1
+        rows = self.db.execute("SELECT path FROM files WHERE status='authorized' ORDER BY publication_commit,publication_path,path").fetchall()
+        rows = [r for r in rows if selected is None or r["path"] in selected]
+        failures = (OSError, ValueError, PreservationError, KeyError)
+        def hold(path, error):
+            self.db.execute("UPDATE files SET status='held',reason=? WHERE path=?", (type(error).__name__ + ": " + str(error), path))
+        for offset in range(0, len(rows), 256):
+            ready, tracked_groups = [], {}
+            for pointer in rows[offset:offset + 256]:
+                path = pointer["path"]
+                try:
+                    row = self._row(path)
+                    receipt = json.loads(row["receipt"])
+                    self._published_receipt(row)
+                    before = identity(path)
+                    if not self._identity_matches(receipt["identity"], before):
+                        raise PreservationError("File changed after its preservation receipt")
+                    self._destination(receipt["destination"], before["size_bytes"], receipt["sha256"])
+                    tracked = self._tracked(path, verified=receipt["git_worktree"])
+                    if tracked != receipt["git_worktree"]:
+                        raise PreservationError("Git index or worktree identity changed after preservation")
+                    if tracked:
+                        tracked_groups.setdefault(tracked["worktree"], []).append(tracked["path"])
+                    ready.append((path, row, before, tracked))
+                except failures as error:
+                    hold(path, error)
+                    held += 1
+            index_errors = {}
+            for tree, names in tracked_groups.items():
+                try:
+                    subprocess.run(["git", "-C", tree, "update-index", "--skip-worktree", "-z", "--stdin"],
+                                   input=b"".join(os.fsencode(n) + b"\0" for n in names),
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True)
+                except (OSError, subprocess.CalledProcessError):
+                    index_errors[tree] = PreservationError("Batch Git skip-worktree update failed")
+            self.db.executemany("UPDATE files SET status='unlinking',reason='Published receipt verified; unlink intent recorded' WHERE path=?",
+                                ((p,) for p, _, _, _ in ready))
+            self.db.commit()
+            for path, row, before, tracked in ready:
+                try:
+                    if tracked and tracked["worktree"] in index_errors:
+                        raise index_errors[tracked["worktree"]]
+                    current = identity(path)
+                    if not self._identity_matches(before, current):
+                        raise PreservationError("File changed immediately before deletion")
+                    after_unlink = self._unlink_verified(path, current)
+                    if current["links"] > 1 and all(current[k] == after_unlink[k] for k in ("device", "inode", "size_bytes", "mtime_ns", "mode", "uid")):
+                        self.db.execute("INSERT OR REPLACE INTO link_changes VALUES (?,?,?)", (canonical(stable_identity(current)), canonical(stable_identity(after_unlink)), row["receipt_id"]))
+                    reclaimed = current["allocated_bytes"] if current["links"] == 1 else 0
+                    self.db.execute("UPDATE files SET status='deleted',deleted_utc=?,reclaimed_bytes=?,reason=NULL WHERE path=?", (now(), reclaimed, path))
+                    deleted += 1
+                except failures as error:
+                    hold(path, error)
+                    held += 1
+            self.db.commit()
         return {"deleted_files_this_batch": deleted, "held_files_this_batch": held, "summary": self.summarize()}
 
     def summarize(self):
