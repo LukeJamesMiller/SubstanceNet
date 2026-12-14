@@ -75,6 +75,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
     resolver = ExactArtifactResolver(store, index, allow_network=True)
     catalog = sqlite3.connect(f'file:{inputs / "catalog.sqlite3"}?mode=ro', uri=True)
     family = {1: 'geography', 2: 'population'}.get(source_row, f'row-{source_row:02d}-csv')
+    if workbook_only and source_row != 1:
+        family = f'row-{source_row:02d}-xlsx'
     journal = work / f'{family}-jobs.jsonl'
     latest = {}
     latin1_tasks = set()
@@ -130,7 +132,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 continue
             if workbook_only and fmt != 'xlsx':
                 continue
-            if fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv'}) or not table.get('schema_complete'):
+            if (not workbook_only and fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv'})) or not table.get('schema_complete'):
                 continue
             task = table['table_id']
             if retry_failed and latest.get(task, {}).get('state') != 'failed':
@@ -186,7 +188,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                               for pos, name in enumerate(prefix, 1)] + fields
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
-                if source_row not in (1, 2):
+                if fmt != 'xlsx' and source_row not in (1, 2):
                     sampling = table.get('sampling') or {}
                     if source_row in (7, 32) and sampling.get('encoding'):
                         # Frozen census inventory CSV profiler uses comma for CSV
