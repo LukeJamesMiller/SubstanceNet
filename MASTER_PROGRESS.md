@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:05:56.970005+00:00
+Updated UTC: 2026-12-14T23:07:04.290375+00:00
 
 State: **running**. Stage **2/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Direct production slice validated
 
-Remaining: Resolve archive member layouts, validate a production aggregate, implement remaining readers, convert and reconcile coverage, and assemble and validate the release.
+Remaining: Map actual archive member layouts, validate a production aggregate trace, implement remaining readers, then convert, reconcile, package and validate.
 
-Issue: The reader map measures indexed catalog records, not usability or converted coverage; no upload-ready release exists.
+Issue: The ZIP test was synthetic and adds no measured production coverage. The release is not upload-ready.
 
 | Measure | Count |
 |---|---:|
@@ -26,7 +26,7 @@ Issue: The reader map measures indexed catalog records, not usability or convert
 | selected sources | 55 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $0.2429 / $30; project $0.2429 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $0.3996 / $30; project $0.3996 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
