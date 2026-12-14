@@ -160,8 +160,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("artifact.sha256 must be an actual 64-character SHA-256; object_id is not a digest")
 
     reader = normalized.get("reader")
-    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "json_object", "parquet"}:
-        raise MasterDataError("reader.format must be csv, tsv, fixed_width, json_object, or parquet; other reader families remain pending")
+    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "json_object", "json_array", "parquet"}:
+        raise MasterDataError("reader.format must be csv, tsv, fixed_width, json_object, json_array, or parquet; other reader families remain pending")
     reader.setdefault("batch_rows", 32768)
     reader.setdefault("batch_bytes", 8 * 1024 * 1024)
     for key in ("batch_rows", "batch_bytes"):
@@ -189,7 +189,7 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("skipinitialspace would discard published field whitespace; use a qualified format adapter")
         if reader["max_field_characters"] <= 0:
             raise MasterDataError("reader.max_field_characters must be positive")
-    elif reader["format"] == "json_object":
+    elif reader["format"] in {"json_object", "json_array"}:
         _require_text(reader, "encoding")
         if "zip_member" in reader:
             _require_text(reader, "zip_member")
@@ -422,8 +422,8 @@ def _fixed_width_records(text, widths):
         yield values
 
 
-def _json_object_records(text, names, limit):
-    """Project exact value lexemes from a bounded top-level object."""
+def _json_object_records(text, names, limit, *, array=False):
+    """Project exact value lexemes from a bounded root object or array of objects."""
     document = text.read(limit + 1)
     if len(document) > limit:
         raise MasterDataError("JSON document exceeds the configured reader bound")
@@ -439,27 +439,41 @@ def _json_object_records(text, names, limit):
         if not document.startswith(token, index):
             raise MasterDataError(f"Expected JSON token {token!r} at character {index}")
         return whitespace(index + len(token))
-    index = consume(0, "{")
-    values = {}
-    if not document.startswith("}", index):
-        while True:
-            if not document.startswith('"', index):
-                raise MasterDataError("Expected a JSON object property name")
-            name, end = decoder.raw_decode(document, index)
-            if name in values:
-                raise MasterDataError("Duplicate JSON property requires an occurrence-aware layout")
-            start = consume(end, ":")
-            _, end = decoder.raw_decode(document, start)
-            values[name] = document[start:end]
-            index = whitespace(end)
-            if document.startswith("}", index):
-                break
-            index = consume(index, ",")
-    if consume(index, "}") != len(document):
-        raise MasterDataError("Unexpected material after the JSON object")
-    if len(names) != len(values) or set(names) != values.keys():
-        raise MasterDataError("JSON properties do not match the explicit native field mapping")
-    yield [values[name] for name in names]
+    def record(index):
+        index = consume(index, "{")
+        values = {}
+        if not document.startswith("}", index):
+            while True:
+                if not document.startswith('"', index):
+                    raise MasterDataError("Expected a JSON object property name")
+                name, end = decoder.raw_decode(document, index)
+                if name in values:
+                    raise MasterDataError("Duplicate JSON property requires an occurrence-aware layout")
+                start = consume(end, ":")
+                _, end = decoder.raw_decode(document, start)
+                values[name] = document[start:end]
+                index = whitespace(end)
+                if document.startswith("}", index):
+                    break
+                index = consume(index, ",")
+        if len(names) != len(values) or set(names) != values.keys():
+            raise MasterDataError("JSON properties do not match the explicit native field mapping")
+        return consume(index, "}"), [values[name] for name in names]
+    if array:
+        index = consume(0, "[")
+        if not document.startswith("]", index):
+            while True:
+                index, values = record(index)
+                yield values
+                if document.startswith("]", index):
+                    break
+                index = consume(index, ",")
+        index = consume(index, "]")
+    else:
+        index, values = record(0)
+        yield values
+    if index != len(document):
+        raise MasterDataError("Unexpected material after the JSON root")
 
 
 def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, Any]:
@@ -499,8 +513,9 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
             with io.TextIOWrapper(decoded, encoding=reader["encoding"], newline="") as text:
                 records = (_fixed_width_records(text, reader["character_widths"])
                            if reader["format"] == "fixed_width" else
-                           _json_object_records(text, native_names, reader["max_document_characters"])
-                           if reader["format"] == "json_object" else csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
+                           _json_object_records(text, native_names, reader["max_document_characters"],
+                                                array=reader["format"] == "json_array")
+                           if reader["format"] in {"json_object", "json_array"} else csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
                                      escapechar=reader["escapechar"], doublequote=reader["doublequote"], strict=True))
                 with parquet.ParquetWriter(output_path, schema, compression=reader["compression"],
                                            use_dictionary=True, version="2.6") as writer:
@@ -533,7 +548,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
     for field in fields:
         field["physical_column"] = field["master_column"]
         field["arrow_type"] = "large_string"
-        field["representation"] = ("exact_decoded_json_value_lexeme" if reader["format"] == "json_object"
+        field["representation"] = ("exact_decoded_json_value_lexeme" if reader["format"] in {"json_object", "json_array"}
                                    else "decoded_published_lexical_token")
     return {"input_sha256": input_sha256, "row_count": row_count,
             "physical_schema_sha256": hashlib.sha256(schema.serialize().to_pybytes()).hexdigest(),
@@ -609,6 +624,7 @@ def _adopt_parquet_table(descriptor: dict[str, Any], staging: Path) -> dict[str,
 def _record_locator_convention(reader):
     return {"fixed_width": "one_based_original_text_line",
             "json_object": "one_based_root_json_object",
+            "json_array": "one_based_root_json_array_element",
             "parquet": "one_based_original_parquet_record_ordinal"}.get(
                 reader["format"], "one_based_logical_source_record_including_header")
 
@@ -624,7 +640,7 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     elif reader["format"] == "fixed_width":
         context = {key: reader[key] for key in ("encoding", "character_widths", "zip_member") if key in reader}
         first_ordinal = 1
-    elif reader["format"] == "json_object":
+    elif reader["format"] in {"json_object", "json_array"}:
         context = {key: reader[key] for key in ("encoding", "zip_member") if key in reader}
         first_ordinal = 1
     else:
