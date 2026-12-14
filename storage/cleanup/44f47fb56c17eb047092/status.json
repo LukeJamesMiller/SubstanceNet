@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T20:27:26.776794+00:00",
+  "updated_utc": "2026-12-14T20:28:30.265831+00:00",
   "state": "blocked",
   "complete": false,
   "inventory_complete": true,
   "counts": {
     "files_total": 179248,
     "bytes_total": 241634966068,
-    "remote_verified_files": 114710,
-    "remote_verified_bytes": 159428542562,
-    "newly_saved_files": 27,
-    "newly_saved_bytes": 70476475239,
+    "remote_verified_files": 114719,
+    "remote_verified_bytes": 184234385010,
+    "newly_saved_files": 36,
+    "newly_saved_bytes": 95282317687,
     "deleted_files": 114547,
     "deleted_bytes": 109910541933,
     "remaining_files": 64551,
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 70591717376,
+      "free_bytes": 70591496192,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 110888882176,
+      "free_bytes": 110888538112,
       "total_bytes": 165295407104
     }
   ],
@@ -54,12 +54,12 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 57322033152
+      "free_bytes_change": 57321811968
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 47509901312
+      "free_bytes_change": 47509557248
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",

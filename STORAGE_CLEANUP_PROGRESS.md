@@ -1,6 +1,6 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T20:27:27.052255+00:00
+Updated UTC: 2026-12-14T20:28:30.528626+00:00
 
 State: **running**. Step **4/5**.
 
@@ -14,13 +14,13 @@ Issue: Restoration publication is pending: Git push failed: fatal: could not rea
 | Work | Files | Bytes |
 |---|---:|---:|
 | Inventoried | 179,248 | 241,634,966,068 |
-| Verified off-host | 114,710 | 159,428,542,562 |
-| Newly saved | 27 | 70,476,475,239 |
+| Verified off-host | 114,719 | 184,234,385,010 |
+| Newly saved | 36 | 95,282,317,687 |
 | Deleted | 114,547 | 109,910,541,933 |
 | Remaining | 64,551 | 131,718,467,458 |
 | Held | 58 | 15,164,580 |
 
-Workers: 1 packing/hashing; 8 uploading. Available RAM: 7,049,424,896 bytes; worker RSS: 1,222,443,008 bytes.
+Workers: 3 packing/hashing; 8 uploading. Available RAM: 7,008,002,048 bytes; worker RSS: 1,285,812,224 bytes.
 
 Capacity: Transfer backlog is full; uploads continue before more archives are staged.
 
