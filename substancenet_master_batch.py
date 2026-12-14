@@ -117,9 +117,19 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 fields = [dict(f, native_name=f['name'], native_position=f['position'] + 1,
                                census_native_position=f['position'], census_position_convention='zero_based')
                           for f in schema['fields']]
+                if task == 'row-02-table-caaa2de780c8291cc82b9fbd':
+                    # This frozen dictionary enumerates only population measures.
+                    # Its positions are dictionary positions, not CSV selectors.
+                    prefix = ('SUMLEV', 'REGION', 'DIVISION', 'STATE', 'COUNTY', 'STNAME', 'CTYNAME')
+                    fields = [dict(f, native_position=f['native_position'] + len(prefix),
+                                   census_position_scope='dictionary_measure_list', census_position_convention='zero_based_dictionary') for f in fields]
+                    fields = [dict(native_name=name, native_position=pos,
+                                   field_id=f'{task}-native-position-{pos}',
+                                   census_position_scope='not_listed_in_dictionary')
+                              for pos, name in enumerate(prefix, 1)] + fields
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
-                if source_row == 2 and task in latin1_tasks:
+                if source_row == 2 and (task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
                     # Frozen row-02 collectors decode original population CSVs as
                     # Latin-1; grouped ages explicitly documents the F1 spelling.
                     reader['encoding'] = 'latin-1'
