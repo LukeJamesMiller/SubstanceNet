@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Reconciled the local deletion ledger and published Q-053 for the private quarantine originals. Existing preservation and retirement checkpoints remain intact.
+State: **running**. Match remaining production files against verified recovery objects
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->

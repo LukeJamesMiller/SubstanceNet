@@ -1,10 +1,10 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T03:21:10.991330+00:00
+Updated UTC: 2026-12-14T03:28:32.708645+00:00
 
 State: **running**. Step **4/5**.
 
-Current operation: Reconciled the local deletion ledger and published Q-053 for the private quarantine originals. Existing preservation and retirement checkpoints remain intact.
+Current operation: Match remaining production files against verified recovery objects
 
 Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink). 150 required files retained, and 64,551 files (131,718,467,458 bytes) remain outside that category.
 
