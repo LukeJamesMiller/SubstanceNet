@@ -27,3 +27,12 @@ The owner authorized the master implementation on December 14, 2026. The reposit
 
 The [previous status](docs/history/pre-master-20261214/STATUS.md) retains the final census and cleanup reporting. Their historical flags do not reopen those tasks.
 
+
+
+<!-- substancenet-master:start -->
+## Parquet master
+
+State: **running**. Loading the Parquet master journal and exact input contracts
+
+[Current operation, coverage, resources and master-stage spending](MASTER_PROGRESS.md)
+<!-- substancenet-master:end -->

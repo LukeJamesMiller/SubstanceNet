@@ -1,0 +1,48 @@
+{
+  "version": "2026-12-14-parquet-master-1",
+  "run_id": "20261214T230036Z-parquet-master-125380b1",
+  "task_key": "517bfebe48b5ebafe1c6",
+  "snapshot": "first-2025-12",
+  "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
+  "state": "running",
+  "step": 1,
+  "activity": "Loading the Parquet master journal and exact input contracts",
+  "remaining": "Readers, native conversion, provenance and upload-ready packages",
+  "issue": "",
+  "updated_utc": "2026-12-14T23:00:36.596059+00:00",
+  "model_calls": 0,
+  "spending": {
+    "run_usd": 0.0,
+    "project_usd": 0.0,
+    "remaining_usd": 30.0,
+    "run_reserved_usd": 0.0,
+    "project_reserved_usd": 0.0
+  },
+  "settings": {
+    "action": "run",
+    "budget_usd": 30.0,
+    "project_budget_usd": 200.0,
+    "max_model_calls": null,
+    "reasoning_effort": "low",
+    "repair_request_seconds": 120.0,
+    "repair_max_output_tokens": 5000,
+    "repair_max_input_bytes": 120000,
+    "max_workers": 8,
+    "shell_seconds": 30.0,
+    "github_seconds": 300.0
+  },
+  "budget_epoch": "parquet-master-v1",
+  "resources": {
+    "available_bytes": 7714283520,
+    "total_bytes": 8326934528,
+    "cpu_capacity": 4,
+    "headroom_bytes": 832693452,
+    "process_tree_rss_bytes": 37715968,
+    "disk_free_bytes": 201834831872
+  },
+  "publication": null,
+  "counts": {},
+  "workers": [],
+  "issues": [],
+  "publication_preparation": "not yet assembled"
+}
