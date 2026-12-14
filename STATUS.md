@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Restored the missing owner override byte-for-byte from verified Git; published two additional restoration mappings and retired both verified copies.
+State: **running**. Published reuse mappings on GitHub main and retired 14,644 verified files in 22.12 seconds (~662 files/s).
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
