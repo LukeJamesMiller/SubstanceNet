@@ -26,23 +26,33 @@ def _text(element):
     return ''.join(n.text or '' for n in element.findall(NS + 't') + element.findall(NS + 'r/' + NS + 't'))
 
 
-def worksheet_rows(path, name, width, workspace):
+def _worksheet_member(z, name):
+    workbook = ET.fromstring(z.read('xl/workbook.xml'))
+    sheets = [s for s in workbook.findall(NS + 'sheets/' + NS + 'sheet') if s.get('name') == name]
+    if len(sheets) != 1:
+        raise ValueError(f'Expected one worksheet named {name!r}')
+    rels = ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))
+    targets = [r.attrib['Target'] for r in rels if r.get('Id') == sheets[0].get(RID) and r.get('Type', '').endswith('/worksheet') and r.get('TargetMode') != 'External']
+    if len(targets) != 1:
+        raise ValueError('Worksheet lacks a unique internal relationship')
+    target = targets[0]
+    member = posixpath.normpath(target.lstrip('/') if target.startswith('/') else 'xl/' + target)
+    return member
+
+
+def worksheet_member(path, name):
+    with ZipFile(path) as z:
+        return _worksheet_member(z, name)
+
+
+def worksheet_rows(path, name, width, workspace, *, first_row=1):
     """Yield (member, worksheet row number, position-aligned cell structures).
 
     Encoded numeric values remain lexical OOXML values with their explicit type
     and style; no date inference or formula evaluation is performed.
     """
     with ZipFile(path) as z, tempfile.TemporaryDirectory(dir=workspace) as tmp, closing(sqlite3.connect(Path(tmp) / 'strings.db')) as db:
-        workbook = ET.fromstring(z.read('xl/workbook.xml'))
-        sheets = [s for s in workbook.findall(NS + 'sheets/' + NS + 'sheet') if s.get('name') == name]
-        if len(sheets) != 1:
-            raise ValueError(f'Expected one worksheet named {name!r}')
-        rels = ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))
-        targets = [r.attrib['Target'] for r in rels if r.get('Id') == sheets[0].get(RID) and r.get('Type', '').endswith('/worksheet') and r.get('TargetMode') != 'External']
-        if len(targets) != 1:
-            raise ValueError('Worksheet lacks a unique internal relationship')
-        target = targets[0]
-        member = posixpath.normpath(target.lstrip('/') if target.startswith('/') else 'xl/' + target)
+        member = _worksheet_member(z, name)
         db.execute('CREATE TABLE strings (id INTEGER PRIMARY KEY, value TEXT NOT NULL)')
         if 'xl/sharedStrings.xml' in z.namelist():
             with z.open('xl/sharedStrings.xml') as src:
@@ -54,6 +64,8 @@ def worksheet_rows(path, name, width, workspace):
                 if ordinal <= previous:
                     raise ValueError('Non-increasing native worksheet row coordinates')
                 previous = ordinal
+                if ordinal < first_row:
+                    continue
                 fields = [None] * width
                 col = 0
                 for cell in row.findall(NS + 'c'):

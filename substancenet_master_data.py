@@ -160,8 +160,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("artifact.sha256 must be an actual 64-character SHA-256; object_id is not a digest")
 
     reader = normalized.get("reader")
-    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "json_object", "json_array", "parquet"}:
-        raise MasterDataError("reader.format must be csv, tsv, fixed_width, json_object, json_array, or parquet; other reader families remain pending")
+    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "json_object", "json_array", "xlsx", "parquet"}:
+        raise MasterDataError("reader.format must be csv, tsv, fixed_width, json_object, json_array, xlsx, or parquet; other reader families remain pending")
     reader.setdefault("batch_rows", 32768)
     reader.setdefault("batch_bytes", 8 * 1024 * 1024)
     for key in ("batch_rows", "batch_bytes"):
@@ -215,6 +215,12 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
         reader["header_records"] = 0
         reader.setdefault("compression", "zstd")
         reader.setdefault("max_field_characters", 16 * 1024 * 1024)
+    elif reader["format"] == "xlsx":
+        _require_text(reader, "sheet")
+        reader.setdefault("first_row", 1)
+        if type(reader["first_row"]) is not int or reader["first_row"] < 1:
+            raise MasterDataError("xlsx first_row must be a positive worksheet coordinate")
+        reader.setdefault("compression", "zstd")
     else:
         reader.setdefault("adoption_mode", "reference")
         if reader["adoption_mode"] not in {"reference", "hardlink", "copy"}:
@@ -621,8 +627,63 @@ def _adopt_parquet_table(descriptor: dict[str, Any], staging: Path) -> dict[str,
                            "pages_reencoded": False}}
 
 
+def _convert_workbook(descriptor, staging):
+    from substancenet_master_xlsx import worksheet_rows, worksheet_member
+
+    arrow, _, parquet = _arrow()
+    artifact, reader, fields = (descriptor[key] for key in ("artifact", "reader", "fields"))
+    path = Path(artifact["path"])
+    digest = _verified_input_digest(descriptor, _stat_identity(path)) or _file_digest(path)
+    member = worksheet_member(path, reader["sheet"])
+    cell_type = arrow.struct([arrow.field(key, arrow.large_string()) for key in
+                              ("kind", "style", "value", "text", "formula", "formula_attributes")])
+    schema = arrow.schema([arrow.field(RECORD_ORDINAL_COLUMN, arrow.int64(), nullable=False)] +
+                          [arrow.field(field["master_column"], cell_type) for field in fields])
+    output = staging / "data.parquet"
+    columns = [[] for _ in schema]
+    runs = []
+    count = size = 0
+    with parquet.ParquetWriter(output, schema, compression=reader["compression"]) as writer:
+        def flush():
+            if columns[0]:
+                writer.write_batch(arrow.RecordBatch.from_arrays(columns, schema=schema))
+                for column in columns:
+                    column.clear()
+
+        for _, ordinal, cells in worksheet_rows(path, reader["sheet"], len(fields), staging,
+                                                 first_row=reader["first_row"]):
+            if runs and runs[-1][1] + 1 == ordinal:
+                runs[-1][1] = ordinal
+            else:
+                runs.append([ordinal, ordinal])
+            columns[0].append(ordinal)
+            for column, cell in zip(columns[1:], cells):
+                if cell is not None:
+                    if cell["formula_attributes"] is not None:
+                        cell["formula_attributes"] = _canonical_json(cell["formula_attributes"])
+                    size += sum(4 * len(v) for v in cell.values() if v is not None)
+                column.append(cell)
+            count += 1
+            if len(columns[0]) >= reader["batch_rows"] or size >= reader["batch_bytes"]:
+                flush()
+                size = 0
+        flush()
+    footer_count = parquet.ParquetFile(output).metadata.num_rows
+    if footer_count != count:
+        raise MasterDataError("Workbook conversion count differs from footer")
+    for field in fields:
+        field.update(physical_column=field["master_column"], arrow_type=str(cell_type),
+                     representation="ooxml_cell_with_lexical_value_and_formula")
+    return dict(input_sha256=digest, row_count=count, sha256=_file_digest(output), size=output.stat().st_size,
+                filename=output.name, disposition="converted", portable=True, worksheet_member=member,
+                ordinal_runs=runs, physical_schema=str(schema),
+                physical_schema_sha256=hashlib.sha256(schema.serialize().to_pybytes()).hexdigest(),
+                validation=dict(record_count_from_conversion=count, record_count_from_parquet_footer=footer_count,
+                                field_count=len(fields), null_policy="unrepresented_cell_is_null"))
+
+
 def _record_locator_convention(reader):
-    return {"fixed_width": "one_based_original_text_line",
+    return {"xlsx": "one_based_worksheet_row_coordinate", "fixed_width": "one_based_original_text_line",
             "json_object": "one_based_root_json_object",
             "json_array": "one_based_root_json_array_element",
             "parquet": "one_based_original_parquet_record_ordinal"}.get(
@@ -643,6 +704,9 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     elif reader["format"] in {"json_object", "json_array"}:
         context = {key: reader[key] for key in ("encoding", "zip_member") if key in reader}
         first_ordinal = 1
+    elif reader["format"] == "xlsx":
+        context = {"sheet": reader["sheet"]}
+        first_ordinal = reader["first_row"]
     else:
         context = {}
         first_ordinal = 1
@@ -740,6 +804,8 @@ def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resum
     public_descriptor["artifact"].pop("verification", None)
     implementation = {"core_version": CORE_VERSION, "reader_code_sha256": _file_digest(Path(__file__)),
                       "pyarrow_version": arrow.__version__, "python_version": sys.version.split()[0]}
+    if normalized["reader"]["format"] == "xlsx":
+        implementation["xlsx_code_sha256"] = _file_digest(Path(__file__).with_name("substancenet_master_xlsx.py"))
     request_fingerprint = _digest({"descriptor": public_descriptor, "implementation": implementation})
     if resume:
         cached = _cached_manifest(root, request_fingerprint, input_path, input_stat)
@@ -752,6 +818,7 @@ def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resum
     staging = Path(tempfile.mkdtemp(prefix="table-", dir=staging_parent))
     try:
         converted = (_adopt_parquet_table(normalized, staging) if normalized["reader"]["format"] == "parquet"
+                     else _convert_workbook(normalized, staging) if normalized["reader"]["format"] == "xlsx"
                      else _convert_text_table(normalized, staging))
         current_stat = _stat_identity(input_path)
         if converted.get("source_stat_before_link") is not None:
@@ -773,6 +840,8 @@ def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resum
         final_directory = root / table_directory
         manifest_path = str(table_directory / "TABLE.json")
         record_identity = _record_identity(normalized)
+        if "ordinal_runs" in converted:
+            record_identity.update(ordinal_runs=converted["ordinal_runs"], worksheet_member=converted["worksheet_member"])
         gaps = _lineage_gaps(normalized)
         package_gaps = [key for key in ("package_id", "member_path") if not normalized["artifact"].get(key)]
         data_file = {"sha256": converted["sha256"], "size": converted["size"],
@@ -962,7 +1031,14 @@ class MasterInterface:
             raise MasterDataError("Record namespace is absent from this committed master")
         table = self._table(master_table_id)
         first = table["record_identity"]["first_native_ordinal"]
-        if not first <= ordinal < first + table["row_count"]:
+        runs = table["record_identity"].get("ordinal_runs")
+        if runs is None:
+            present = first <= ordinal < first + table["row_count"]
+        else:
+            from bisect import bisect_right
+            index = bisect_right(runs, [ordinal, float("inf")]) - 1
+            present = index >= 0 and ordinal <= runs[index][1]
+        if not present:
             raise MasterDataError("Record ordinal is outside the committed native table")
         descriptor = table["descriptor"]
         field_metadata = dict(self._field(table, field))
@@ -970,6 +1046,8 @@ class MasterInterface:
                     "native_record_ordinal": ordinal, "native_field_position": field_metadata["native_position"],
                     "native_field_name": field_metadata["native_name"], "native_table": descriptor["native_table"],
                     "reader": descriptor["reader"]}
+        if runs is not None:
+            selector["worksheet_member"] = table["record_identity"]["worksheet_member"]
         if field_metadata.get("native_path") is not None:
             selector["native_field_path"] = field_metadata["native_path"]
         result = {"master_record_id": record_id, "master_table_id": table["master_table_id"],
