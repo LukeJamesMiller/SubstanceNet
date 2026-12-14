@@ -179,6 +179,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             reader.setdefault("delimiter", "\t")
         if not isinstance(reader.get("delimiter"), str) or len(reader["delimiter"]) != 1:
             raise MasterDataError("reader.delimiter must be an explicit single character")
+        if type(reader.get("preserve_empty_records", False)) is not bool:
+            raise MasterDataError("preserve_empty_records must be boolean")
         reader.setdefault("quotechar", '"')
         reader.setdefault("escapechar", None)
         reader.setdefault("doublequote", True)
@@ -496,7 +498,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
     fields = descriptor["fields"]
     native_names = [field["native_name"] for field in fields]
     schema = arrow.schema([arrow.field(RECORD_ORDINAL_COLUMN, arrow.int64(), nullable=False)] + [
-        arrow.field(field["master_column"], arrow.large_string(), nullable=False,
+        arrow.field(field["master_column"], arrow.large_string(), nullable=reader.get("preserve_empty_records", False),
                     metadata={b"field_id": field["field_id"].encode("utf-8"),
                               b"native_position": str(field["native_position"]).encode("ascii")})
         for field in fields], metadata={b"substancenet_schema": SCHEMA_VERSION.encode("ascii"),
@@ -540,12 +542,14 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                                 if values != native_names:
                                     raise MasterDataError("CSV header does not match the explicit native field names/positions")
                                 continue
+                            if not values and reader.get("preserve_empty_records"):
+                                values = [None] * len(fields)
                             if len(values) != len(fields):
                                 raise MasterDataError(f"Native logical record {ordinal} has {len(values)} fields; expected {len(fields)}. No row was dropped.")
                             buffered_columns[0].append(ordinal)
                             for index, value in enumerate(values, start=1):
                                 buffered_columns[index].append(value)
-                                buffered_bytes += 4 * len(value)
+                                buffered_bytes += 4 * len(value) if value is not None else 0
                             row_count += 1
                             if len(buffered_columns[0]) >= reader["batch_rows"] or buffered_bytes >= reader["batch_bytes"]:
                                 flush(writer)

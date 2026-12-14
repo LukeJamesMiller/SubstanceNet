@@ -39,10 +39,16 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
     family = 'geography' if source_row == 1 else 'population'
     journal = work / f'{family}-jobs.jsonl'
     latest = {}
+    latin1_tasks = set()
+    empty_record_tasks = set()
     if journal.exists():
         with journal.open(encoding="utf-8") as previous:
             for line in previous:
                 event = json.loads(line)
+                if "'utf-8' codec can't decode byte 0xf1" in event.get('message', ''):
+                    latin1_tasks.add(event['task_id'])
+                if 'has 0 fields; expected' in event.get('message', '') or event.get('preserve_empty_records'):
+                    empty_record_tasks.add(event['task_id'])
                 if event["state"] in {"failed", "validated"}:
                     latest[event["task_id"]] = event
     totals = dict(converted_tables=0, records_written=0, bytes_written=0)
@@ -113,8 +119,12 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                           for f in schema['fields']]
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
-                prior = latest.get(task, {})
-                if 'has 0 fields; expected' in prior.get('message', '') or prior.get('preserve_empty_records'):
+                if source_row == 2 and task in latin1_tasks:
+                    # Frozen row-02 collectors decode original population CSVs as
+                    # Latin-1; grouped ages explicitly documents the F1 spelling.
+                    reader['encoding'] = 'latin-1'
+                    reader['encoding_evidence'] = 'frozen row-02 collectors; derive_county_grouped_ages.py'
+                if task in empty_record_tasks:
                     reader['preserve_empty_records'] = True
                 descriptor = dict(source_row=source_row, source_occurrence_id=asset['asset_id'], table_id=task,
                     schema_id=table['schema_id'], artifact=dict(asset_id=asset['asset_id'], path=str(path),
