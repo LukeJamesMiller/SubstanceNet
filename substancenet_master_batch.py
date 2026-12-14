@@ -187,7 +187,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
                 if source_row not in (1, 2):
-                    sampling = table.get('sampling', {})
+                    sampling = table.get('sampling') or {}
                     if source_row in (7, 32) and sampling.get('encoding'):
                         # Frozen census inventory CSV profiler uses comma for CSV
                         # and records the reversible decoding fallback verbatim.
@@ -196,6 +196,11 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                                       'latin-1 (reversible fallback; publisher encoding unverified)' else encoding,
                                       delimiter=sampling.get('delimiter', ','),
                                       encoding_evidence=encoding)
+                    elif source_row == 45 and not sampling and fmt == 'csv':
+                        # Retained metadata lacks a sampling receipt. Try strict
+                        # UTF-8 comma-separated parsing; the core verifies the
+                        # exact native header and every logical record width.
+                        reader['encoding_evidence'] = 'strict UTF-8 decode; no publisher encoding claim'
                     else:
                         reader.update(encoding=sampling['encoding'], delimiter=sampling['delimiter'])
                 if source_row == 2 and (private_occurrence or task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
