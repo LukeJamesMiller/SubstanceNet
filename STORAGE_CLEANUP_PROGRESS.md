@@ -1,14 +1,14 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T20:42:47.507338+00:00
+Updated UTC: 2026-12-14T20:43:18.857797+00:00
 
-State: **running**. Step **4/5**.
+State: **blocked**. Step **4/5**.
 
-Current operation: Publishing incremental restoration receipts before retiring verified originals
+Current operation: Completed all currently actionable cleanup; inspect the specific held-file reasons
 
 Remaining: 115 files / 464,922,513 bytes remain; 178,980 deleted; 115 held; 159 required retained.
 
-Issue: None
+Issue: Remaining files have concrete recorded holds; independent work is complete
 
 | Work | Files | Bytes |
 |---|---:|---:|
@@ -19,7 +19,7 @@ Issue: None
 | Remaining | 115 | 464,922,513 |
 | Held | 115 | 464,922,513 |
 
-Workers: 0 packing/hashing; 0 uploading. Available RAM: 7,570,219,008 bytes; worker RSS: 0 bytes.
+Workers: 0 packing/hashing; 0 uploading. Available RAM: 7,553,228,800 bytes; worker RSS: 0 bytes.
 
 Capacity: Within measured resource headroom.
 

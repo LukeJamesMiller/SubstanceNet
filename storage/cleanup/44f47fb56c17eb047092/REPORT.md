@@ -1,6 +1,6 @@
 # Droplet storage cleanup
 
-Updated UTC: 2026-12-14T20:42:47.489627+00:00
+Updated UTC: 2026-12-14T20:43:18.838510+00:00
 
 State: **blocked**.
 
