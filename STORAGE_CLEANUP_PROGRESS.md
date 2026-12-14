@@ -1,20 +1,20 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T02:47:20.202564+00:00
+Updated UTC: 2026-12-14T02:48:31.177379+00:00
 
-State: **running**. Step **2/5**.
+State: **running**. Step **4/5**.
 
-Current operation: Repair stale-tag matching using stable asset IDs and verify ordered ACS originals
+Current operation: Confirmed GitHub commit fa44b6a and retired one ACS original after checking all ordered Release parts. Confirmation and retirement took 7.79 seconds combined.
 
-Remaining: 113,298 retired (102,961,810,243 logical bytes); 65,742 pending (138,652,034,568 logical bytes) plus 58 held (15,164,580 bytes). Largest pending group: census row_59 (71 files, 45,466,855,318 bytes).
+Remaining: 113,299 files retired. The prior checkpoint had 65,742 pending, 58 held; the ACS file is now retired. Other pending material still needs matching or preservation.
 
-Issue: No verified approved private destination for quarantine originals. Independent preservation remains outstanding.
+Issue: Quarantined originals still lack a verified approved private destination. Independent work remains.
 
 Inventoried: 179248 files; 241634966068 bytes  
-Remote verified: 113448 files; 102967766920 bytes  
+Remote verified: 113449 files; 109915321698 bytes  
 Newly saved: 14 files; 20964431287 bytes  
-Deleted: 113298 files; 102961810243 bytes  
-Remaining: 65800 files; 138667199148 bytes  
+Deleted: 113299 files; 109909365021 bytes  
+Remaining: 65799 files; 131719644370 bytes  
 Blocked: 58 files; 15164580 bytes
 
 [Storage audit](storage/cleanup/44f47fb56c17eb047092/)
