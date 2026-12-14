@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:13:31.598884+00:00
+Updated UTC: 2026-12-14T23:15:21.947006+00:00
 
 State: **running**. Stage **2/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Direct production slice validated
 
-Remaining: Integrate workbook reader with Parquet and provenance, validate an exact workbook slice, complete other readers and batch conversion, reconcile coverage, package and validate.
+Remaining: Implement remaining native readers and deterministic production batches; reconcile coverage, package originals and validate the release.
 
-Issue: Workbook reader has not been integrated into production conversion; historical aggregate executable recipe remains unlocated.
+Issue: Historical executable aggregate recipe remains unlocated; the frozen receipt records the transformation, and the production trace retains the gap.
 
 | Measure | Count |
 |---|---:|
@@ -26,7 +26,7 @@ Issue: Workbook reader has not been integrated into production conversion; histo
 | selected sources | 55 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $1.0625 / $30; project $1.0625 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $1.2596 / $30; project $1.2596 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 

@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 2,
-  "activity": "Published streaming OOXML worksheet parser and passed focused coordinate/value check",
-  "remaining": "Integrate workbook reader with Parquet and provenance, validate an exact workbook slice, complete other readers and batch conversion, reconcile coverage, package and validate.",
-  "issue": "Workbook reader has not been integrated into production conversion; historical aggregate executable recipe remains unlocated.",
-  "updated_utc": "2026-12-14T23:13:31.592134+00:00",
-  "model_calls": 146,
+  "activity": "Validated exact 2019 Census geography workbook conversion, cell lineage and restart reuse",
+  "remaining": "Implement remaining native readers and deterministic production batches; reconcile coverage, package originals and validate the release.",
+  "issue": "Historical executable aggregate recipe remains unlocated; the frozen receipt records the transformation, and the production trace retains the gap.",
+  "updated_utc": "2026-12-14T23:15:21.931519+00:00",
+  "model_calls": 175,
   "spending": {
-    "run_usd": 1.0625004,
-    "project_usd": 1.0625004,
-    "remaining_usd": 28.9374996,
+    "run_usd": 1.2596085,
+    "project_usd": 1.2596085,
+    "remaining_usd": 28.7403915,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,9 +33,9 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7681568768,
-    "disk_free_bytes": 195835654144,
-    "process_tree_rss_bytes": 74633216,
+    "available_bytes": 7686320128,
+    "disk_free_bytes": 195833004032,
+    "process_tree_rss_bytes": 74649600,
     "throttling_reason": null,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -43,8 +43,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "b979f25cdbe948edcff90691670bbad97ec973b3",
-    "time": "2026-12-14T23:13:29.516671+00:00"
+    "commit": "e5f840c0e607eb68d84597c356d0ebf7e47b7160",
+    "time": "2026-12-14T23:15:17.028205+00:00"
   },
   "counts": {
     "bytes_read": null,
