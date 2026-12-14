@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:43:11.807349+00:00
+Updated UTC: 2026-12-14T23:46:00.694724+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,20 +8,20 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-58-xlsx batch
 
-Remaining: Continue pending row 58 worksheets, resolve failed workbooks and remaining reader families, then reconcile coverage and assemble the linked release.
+Remaining: 804 schema-complete row 58 workbook candidates remain unattempted. Continue independent conversion and reconcile remaining reader families, coverage, provenance and packaging.
 
-Issue: Earlier workbook failures remain: source selector mismatches in rows 27 and 40, worksheet selector mismatch in row 42, and out-of-schema cells in row 55.
+Issue: Rows 27 and 40 failures involve private production occurrences without census SHA-256 values; exact restoration receipts and source roles require reconciliation.
 
 | Measure | Count |
 |---|---:|
-| bytes written | 26406266 |
+| bytes written | 29126386 |
 | concrete conversion exceptions | 0 |
-| converted tables | 100 |
+| converted tables | 120 |
 | reader work remaining | unknown |
-| records written | 646802 |
+| records written | 649609 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $2.6362 / $30; project $2.6362 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $2.6701 / $30; project $2.6701 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
