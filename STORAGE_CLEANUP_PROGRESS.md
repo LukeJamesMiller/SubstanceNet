@@ -1,20 +1,20 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T00:54:41.921479+00:00
+Updated UTC: 2026-12-14T01:57:27.625579+00:00
 
 State: **running**. Step **4/5**.
 
-Current operation: Verify pending snapshot copies against confirmed Git blobs
+Current operation: Resumed verified retirement using published restoration receipts after materializing the SQLite selection before writes. Retired 13,679 files in 989 seconds (13.8 files/s), with no holds in the batch.
 
-Remaining: Inventory: 179,248 files / 241,634,957,763 logical bytes. Verified and retired: 23,026 / 75,095,445,756. Operationally retained: 152 / 6,067,970. Pending: 156,070 / 166,533,444,037. No newly saved or formally blocked files.
+Remaining: 107,605 files / 163,733,362,135 logical bytes pending. Total retired: 71,491 files / 77,895,527,658 logical bytes. Operationally retained: 152 files / 6,067,970 bytes. No newly saved or formally blocked files.
 
-Issue: Remaining files still need classification, preservation matching, or a new durable copy. This is not a final audit.
+Issue: Remaining material still needs matching, classification, or durable preservation. Per-file Git index writes and durable commits were not batched in this repair.
 
 Inventoried: 179248 files; 241634957763 bytes  
-Remote verified: 31134 files; 75683465553 bytes  
+Remote verified: 71644 files; 77901596837 bytes  
 Newly saved: 0 files; 0 bytes  
-Deleted: 23026 files; 75095445756 bytes  
-Remaining: 156070 files; 166533444037 bytes  
+Deleted: 71491 files; 77895527658 bytes  
+Remaining: 107605 files; 163733362135 bytes  
 Blocked: 0 files; 0 bytes
 
 [Storage audit](storage/cleanup/44f47fb56c17eb047092/)
