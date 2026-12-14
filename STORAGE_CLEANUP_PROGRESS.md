@@ -1,10 +1,10 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T02:56:34.160937+00:00
+Updated UTC: 2026-12-14T03:02:56.170645+00:00
 
 State: **running**. Step **4/5**.
 
-Current operation: Published and confirmed restoration checkpoint 46da6cf5e5b10fb2d1df482d9017c5fdec6364d5; retired 1,248 verified files (1,176,912 logical bytes) in 4.93 seconds using the existing batched helper.
+Current operation: Match remaining production files against verified preserved content
 
 Remaining: 179,248 files inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes). 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink). 64,551 remain outside 150 required files.
 
