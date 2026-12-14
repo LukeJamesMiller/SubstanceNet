@@ -475,7 +475,8 @@ class DeterministicCleanup:
         self.recover_receipts()
         self.populate_queue(retry_held=True)
         self.recover_uploaded_holds()
-        if self.gate.db.execute("SELECT 1 FROM drive_finish_queue WHERE state='pending' LIMIT 1").fetchone():
+        if any(self.operational_reason(row[0]) is None for row in self.gate.db.execute(
+                "SELECT path FROM drive_finish_queue WHERE state='pending'")):
             self.operation = "Indexing preservation candidates for files without a reusable upload record"
             self.candidates.build()
         self.resolve_private_storage_question()
@@ -1217,7 +1218,9 @@ class DeterministicCleanup:
             else:
                 self.finish_job(row["job_id"], job)
                 continue
-            job["remote_path"] = f"cleanup/{self.task_id}/objects/{job['payload']['sha256']}{suffix}"
+            recovery_suffix = ("-recovery-" + job["job_id"]
+                               if any(entry.get("force_upload") for entry in job["files"]) else "")
+            job["remote_path"] = f"cleanup/{self.task_id}/objects/{job['payload']['sha256']}{recovery_suffix}{suffix}"
             write_json(job_path, job)
             self.gate.db.execute("UPDATE drive_finish_jobs SET phase='upload',state='queued',updated_utc=? WHERE job_id=?",
                                  (utc_now(), row["job_id"]))

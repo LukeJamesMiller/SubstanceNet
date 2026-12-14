@@ -4,7 +4,7 @@ Implementation package dated December 14, 2026. This document describes the auth
 
 ## Held-file correction: version 2026-12-14-drive-finish-2
 
-The last confirmed bulk audit left 115 files / 464,922,513 bytes held because their tracked worktree bytes differed from Git HEAD. The v1 guard rejected those files even after their exact contents had been uploaded. This version accepts their content-specific private Drive backups while preserving the Git index and history. Their restoration records recover the backed-up worktree bytes, rather than substituting a different Git version.
+The last confirmed bulk audit left 115 files / 464,922,513 bytes held because their tracked worktree bytes differed from Git HEAD. The v1 guard could reject those files even when their exact contents had already been uploaded. This version accepts their content-specific private Drive backups while preserving the Git index and history. Each remaining file's current backup coverage must still be checked during resume. Its restoration record recovers the backed-up worktree bytes, rather than substituting a different Git version.
 
 The runner first matches completed upload descriptors against the remaining current file identities. Valid matches require only current Drive size/checksum metadata and receipt publication before deletion. It skips the full preservation-candidate rebuild when completed uploads cover the remaining work. A missing or invalid prior upload returns its current source files to the ordinary parallel backup queue. A new backup hashes content while copying it; no backup-payload download or historical-version comparison is required.
 
