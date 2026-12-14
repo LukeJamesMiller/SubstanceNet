@@ -1,0 +1,112 @@
+"""Pilot deterministic batch for frozen Census geography CSV and XLSX layouts."""
+import argparse
+import json
+import resource
+import shutil
+import sqlite3
+from pathlib import Path
+
+from substancenet_master_catalog import (ExactArtifactResolver, GitMetadataStore,
+                                         RestorationIndex, VerifiedFileCache)
+from substancenet_master_data import _write_json, build_table
+
+
+def run(repo, work, crosswalk_only=False):
+    inputs = work / 'inputs'
+    cache = VerifiedFileCache(inputs / 'cache')
+    index = RestorationIndex(inputs / 'restoration.sqlite3')
+    store = GitMetadataStore(repo, cache)
+    resolver = ExactArtifactResolver(store, index, allow_network=True)
+    catalog = sqlite3.connect(f'file:{inputs / "catalog.sqlite3"}?mode=ro', uri=True)
+    journal = work / 'geography-jobs.jsonl'
+    totals = dict(converted_tables=0, records_written=0, bytes_written=0)
+    issues = []
+
+    def progress(task=None):
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+        cgroup = Path('/sys/fs/cgroup')
+        def metric(name):
+            path = cgroup / name
+            return path.read_text().strip() if path.exists() else None
+        available = next(int(line.split()[1]) * 1024 for line in
+                         Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
+        _write_json(work / 'progress.json', dict(stage=3, activity='Frozen Census geography pilot batch',
+            counts=dict(totals, usable_structured_tables=None, reader_work_remaining=None,
+                        concrete_conversion_exceptions=0),
+            workers=[dict(task_id=task, source_row=1, activity='Restore and convert', state='running', rss_bytes=rss)] if task else [],
+            resources=dict(available_bytes=available, process_tree_rss_bytes=None, worker_peak_rss_bytes=rss,
+                           cgroup_cpu_max=metric('cpu.max'), cgroup_memory_max=metric('memory.max'),
+                           disk_free_bytes=shutil.disk_usage(work).free), issues=issues,
+            publication_preparation='Private batch; package not assembled'))
+
+    def record(task, state, **detail):
+        with journal.open('a', encoding='utf-8') as handle:
+            handle.write(json.dumps(dict(task_id=task, state=state, **detail), ensure_ascii=False) + '\n')
+
+    def lookup(kind, identity):
+        matches = catalog.execute('SELECT payload FROM records WHERE catalog=? AND identity=? LIMIT 2',
+                                  (kind, identity)).fetchall()
+        if len(matches) != 1:
+            raise ValueError(f'Expected one {kind} record for {identity}; got {len(matches)}')
+        return json.loads(matches[0][0])
+
+    try:
+        for payload, in catalog.execute("SELECT payload FROM records WHERE catalog='tables' AND source_row=1 ORDER BY ordinal"):
+            table = json.loads(payload)
+            fmt = table.get('format')
+            if table["table_id"] != "row-01-table-2d8adfbb77fcedb73b000bde" and crosswalk_only:
+                continue
+            if fmt not in {'csv.gz', 'xlsx'} or not table.get('schema_complete'):
+                continue
+            task = table['table_id']
+            record(task, 'planned')
+            record(task, 'running')
+            progress(task)
+            try:
+                asset = lookup('assets', table['asset_id'])
+                schema = lookup('schemas', table['schema_id'])
+                if not asset.get('acquired') or asset.get('format') != fmt or not asset.get('sha256'):
+                    raise ValueError('No matching acquired whole-file artifact with frozen SHA-256')
+                source = asset['evidence_reference']
+                if source != 'snapshots/first-2025-12/row_01/' + asset['path']:
+                    raise ValueError('Source selector is not a scoped row 01 artifact path')
+                if fmt == 'csv.gz' and table['name'] != asset['path']:
+                    raise ValueError('CSV selector is not the whole asset')
+                path = resolver.resolve(path=source, sha256=asset['sha256'], size_bytes=asset['size_bytes'])
+                fields = [dict(f, native_name=f['name'], native_position=f['position'] + 1,
+                               census_native_position=f['position'], census_position_convention='zero_based')
+                          for f in schema['fields']]
+                reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
+                          dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip'))
+                descriptor = dict(source_row=1, source_occurrence_id=asset['asset_id'], table_id=task,
+                    schema_id=table['schema_id'], artifact=dict(asset_id=asset['asset_id'], path=str(path),
+                    source_path=source, sha256=asset['sha256'], identity_basis='verified_sha256',
+                    verification=cache.verification(path)), fields=fields, reader=reader,
+                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=table['name']),
+                    lineage=dict(level='direct_record_field'), metadata=dict(census_table=table))
+                result = build_table(descriptor, work / 'geography-batch')
+                record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
+                       rows=result['row_count'], packaging='pending')
+                totals['converted_tables'] += 1
+                totals['records_written'] += result['row_count']
+                totals['bytes_written'] += sum(f['size'] for f in result['data_files'])
+            except (ValueError, KeyError, RuntimeError, OSError) as exc:
+                issue = dict(task_id=task, message=str(exc), disposition='repair_pending')
+                issues.append(issue)
+                record(task, 'failed', message=str(exc))
+            progress()
+    finally:
+        catalog.close()
+        resolver.close()
+        index.close()
+        cache.close()
+    print(json.dumps(dict(totals, failed=len(issues))))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, required=True)
+    parser.add_argument('--workspace', type=Path, required=True)
+    parser.add_argument("--crosswalk-only", action="store_true")
+    args = parser.parse_args()
+    run(args.repo, args.workspace, args.crosswalk_only)
