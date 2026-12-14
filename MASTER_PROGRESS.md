@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:51:09.192573+00:00
+Updated UTC: 2026-12-14T23:56:10.132597+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,11 +14,11 @@ Issue: Rows 27 and 40 failures involve private production occurrences without ce
 
 | Measure | Count |
 |---|---:|
-| bytes written | 57453501 |
+| bytes written | 116642698 |
 | concrete conversion exceptions | 0 |
-| converted tables | 241 |
+| converted tables | 503 |
 | reader work remaining | unknown |
-| records written | 1306193 |
+| records written | 2679829 |
 | usable structured tables | unknown |
 
 Master spending epoch: `parquet-master-v1`. Run $2.6780 / $30; project $2.6780 / $200; pending reservations $0.0000.

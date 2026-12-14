@@ -9,7 +9,7 @@
   "activity": "Process all remaining unattempted schema-complete migration worksheets with durable per-table receipts",
   "remaining": "804 schema-complete row 58 workbook candidates remain unattempted. Continue independent conversion and reconcile remaining reader families, coverage, provenance and packaging.",
   "issue": "Rows 27 and 40 failures involve private production occurrences without census SHA-256 values; exact restoration receipts and source roles require reconciliation.",
-  "updated_utc": "2026-12-14T23:51:09.177023+00:00",
+  "updated_utc": "2026-12-14T23:56:10.119327+00:00",
   "model_calls": 403,
   "spending": {
     "run_usd": 2.6779923,
@@ -33,11 +33,11 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7547166720,
+    "available_bytes": 7522111488,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 189454172160,
-    "process_tree_rss_bytes": 291168256,
+    "disk_free_bytes": 189346344960,
+    "process_tree_rss_bytes": 286068736,
     "worker_peak_rss_bytes": 247672832,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -45,15 +45,15 @@
   },
   "publication": {
     "state": "published",
-    "commit": "6bd865e76bce1623609f3096d73ce5f0ec2e1730",
-    "time": "2026-12-14T23:46:02.888746+00:00"
+    "commit": "7fc983623882bfaafc77a100bf47426eb0dd49c8",
+    "time": "2026-12-14T23:51:11.488762+00:00"
   },
   "counts": {
-    "bytes_written": 57453501,
+    "bytes_written": 116642698,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 241,
+    "converted_tables": 503,
     "reader_work_remaining": null,
-    "records_written": 1306193,
+    "records_written": 2679829,
     "usable_structured_tables": null
   },
   "workers": [
@@ -62,7 +62,7 @@
       "rss_bytes": 247672832,
       "source_row": 58,
       "state": "running",
-      "task_id": "row-58-table-7e2d7359a302ac13d6791067"
+      "task_id": "row-58-table-ba661ba04b88c9b7fd9844c3"
     }
   ],
   "issues": [],
