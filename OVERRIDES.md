@@ -8,29 +8,23 @@
 
 ## Instructions
 
-### Current task: finish storage cleanup efficiently
+### Current task: autonomous Sol exception recovery (December 14, 2026)
 
-The census is complete. Finish the authorized storage cleanup using the existing ledger and completed preservation work. This direction supersedes earlier census-task and cleanup-method instructions where they would restart completed work or require redundant processing.
+The established parallel Drive worker has saved and retired the bulk data. The remaining task is 115 held tracked files totaling 464,922,513 bytes, plus a release-staging symbolic-link inventory error. The 115 holds report `Tracked path has uncommitted changes; do not retire it`. The known groups are 32 census catalog files, 82 historical repair-workspace files, and one historical handoff document. These are routine technical failures, not owner decisions. Continue the **same** storage task `44f47fb56c17eb047092` using its existing SQLite journal, Drive credentials, published receipts, archive jobs and cumulative spending ledger. Do not restart collection or census, begin a new storage inventory, or repeat finished uploads.
 
-At the next agent decision, repair the throughput bottleneck in the supplied storage helper and its batch worker before starting another large operation. The helper is code the agent may optimize; its current per-file procedure is not an immutable requirement. Apply the repair and continue execution rather than returning a proposal or waiting for another permission request.
+The owner directs the existing Sol supervisor to **reason, inspect actual logs and Git state, correct code, test the affected operation and retry autonomously** until the preservation audit is complete. It must not stop at proposals, ask the owner to execute available shell commands, or require approval for technical fixes. Keep bulk transfers, hashes, Git batching and publication deterministic and parallel under measured CPU, RAM and disk admission. Spend model tokens only on exceptions, hypotheses, code repair and final decisions. Preserve the ability to change methods when the evidence warrants it; do not artificially constrain the supervisor to a rigid series of commands or one-shot script.
 
-Reuse validated content identities and published restoration receipts while their recorded local file identity and durable remote object identity remain valid. Establish missing content identity once. Recheck unchanged local file identity immediately before removal. Do not repeat full-content hashing or downloads merely because preparation and deletion are separate steps, and do not compare historical dataset versions.
+Resolve the changed tracked files by comparing their actual local bytes, committed versions, index state and existing off-host receipts. Preserve unique local edits before any deletion. An old Git HEAD blob is **not** preservation of different worktree bytes. The agent may modify the existing preservation gate to support such local differences, provided it records a correct content-specific recovery method, publishes the restoration record and verifies it before retiring the file. Never hard-reset, discard edits, force-push, or use unchecked deletion. For the staging symlink, resolve its target and document whether it was already included in the inventory; do not follow an untrusted or out-of-scope link.
 
-Batch Git tree/index reads and index updates. Replace per-file Git subprocess chains and repeated blob reads with batch operations or cached results. Use indexed ledger lookups and batch durable deletion intents and results while retaining recovery after interruption. Run independent verification and transfer work concurrently when actual memory and storage throughput support it. Deterministic work does not need a model call per file.
+The deterministic worker is `substancenet_storage_finish.py`. If it is idle/blocked, the Sol supervisor should inspect and operate on the existing ledger through its available shell and GitHub publication tools. Do not start a second top-level supervisor while the shared lock is held. Reuse cached verified hashes and content identities, and avoid redundant large scans, full remote downloads and report rewrites. A safe, verified fix may be applied directly to the installed implementation.
 
-Keep the existing inventory, receipts, file dispositions and completed deletions. Preserve compatibility with the running launcher's helper API and ledger schema. Save the repair so a later resume does not silently restore the slow worker. Resume remaining work from its checkpoints.
+The end condition is **zero unresolved in-scope files**, published restoration records for all retired data, a documented disposition for the configured staging root, and matching shell/GitHub completion reports. Report work in progress, actual counts and spending. Escalate only when a genuinely new owner decision, access authorization or spending-cap increase is required; a Git or symlink implementation problem is not an owner question.
 
-A recoverable saved copy and a published restoration mapping remain prerequisites for deleting a local file. Existing rules for private material, credentials, active work and spending continue to apply. Report the actual change applied, the current operation, files and bytes completed and remaining, and measured throughput from completed batches. Keep progress descriptions consistent with the live counters.
+### Historical instruction: throughput repair (implemented)
 
-#### Observed cleanup bottleneck and publication collision
+The former per-file Git operations, redundant verification downloads and repeated full-report rewrites were already replaced by the deterministic parallel Drive worker. Do not redo those completed throughput repairs solely because earlier logs mention them.
 
-The 2026-12-14T01:37:58Z terminal report shows heartbeat publication failing because Git's index.lock already exists while the cleanup worker continues deleting files. The published helper still performs one update-index operation per tracked deletion and separate database commits for each file. Git metadata caching alone has not completed the requested throughput repair.
-
-At the next agent decision, finish batching Git index updates and durable journal operations. Coordinate index-changing cleanup operations with report publication; independent verification and transfer work may run concurrently. Handle a busy index through coordinated scheduling and retry. Remove a lock file only if its owner has been checked and the lock is established to be stale.
-
-Resume the same ledger and remaining work. Make reports show the actual active worker count and operation, the current counters, measured throughput, and the last successful publication separately from any pending publication failure. Generate remaining-work prose from the same counter snapshot instead of retaining an obsolete sentence. A busy publication must not be described as a current successful publication.
-
-### Current task: complete the census
+### Historical task: complete the census (finished)
 
 Complete the native-data census of the closed `first-2025-12` collection. The saved [collection closeout](collection_records/execution/collection-closeout.json) is the collection authority: 55 selected sources, including 15 Complete, 39 Complete with limitations, and one Excluded from first version. Census assessment includes the excluded source and records its disposition; do not represent it as collected data.
 
