@@ -1,14 +1,14 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T03:17:19.187000+00:00
+Updated UTC: 2026-12-14T03:21:10.991330+00:00
 
 State: **running**. Step **4/5**.
 
-Current operation: Identify remaining verification batches and inspect retirement gate
+Current operation: Reconciled the local deletion ledger and published Q-053 for the private quarantine originals. Existing preservation and retirement checkpoints remain intact.
 
-Remaining: 179,248 files inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes). 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink). 64,551 remain outside 150 required files.
+Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink). 150 required files retained, and 64,551 files (131,718,467,458 bytes) remain outside that category.
 
-Issue: 58 files (15,164,580 bytes) held for private storage; 64,493 other remaining files need reconciliation, including 124.61 GB pending in the production census workspace.
+Issue: Q-053 holds 58 files (15,164,580 bytes). The other 64,493 files are pending, not owner-blocked. Observed free space increased by 57,322,745,856 bytes on the production volume and 48,671,137,792 bytes on the checkout filesystem.
 
 Inventoried: 179248 files; 241634966068 bytes  
 Remote verified: 114697 files; 109916498610 bytes  
