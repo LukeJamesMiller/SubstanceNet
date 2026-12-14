@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Published restart-safe population CSV parser settings; verified failed-only retry queue",
-  "remaining": "Resolve two population inputs and eleven geography lineage mismatches; implement remaining readers, reconcile coverage, package and validate.",
-  "issue": "Population journal has 310 validated tables; focused retry confirmed two remaining failures (header mismatch and no matching acquired artifact with frozen digest). Release not assembled.",
-  "updated_utc": "2026-12-14T23:28:44.487664+00:00",
-  "model_calls": 278,
+  "activity": "Validated both remaining row 02 pilot CSV occurrences; latest journal states show 312 validated CSV tables.",
+  "remaining": "Resolve eleven derived geography lineage mismatches, implement remaining readers and source batches, reconcile coverage, package and validate.",
+  "issue": "Derived geography headers differ from the original worksheet schemas; exact derivation lineage remains to be verified.",
+  "updated_utc": "2026-12-14T23:30:19.687650+00:00",
+  "model_calls": 299,
   "spending": {
-    "run_usd": 1.9281851,
-    "project_usd": 1.9281851,
-    "remaining_usd": 28.0718149,
+    "run_usd": 2.0468495,
+    "project_usd": 2.0468495,
+    "remaining_usd": 27.9531505,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,41 +33,30 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7675527168,
+    "available_bytes": 7688564736,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 191583072256,
+    "disk_free_bytes": 191582371840,
     "process_tree_rss_bytes": 71684096,
-    "worker_peak_rss_bytes": 73043968,
+    "worker_peak_rss_bytes": 81252352,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "62326d3eacae385c596ee6cbb33d8b2aa69eae18",
-    "time": "2026-12-14T23:28:41.875436+00:00"
+    "commit": "8976295fd823fc28d653101c80026db8f2d109da",
+    "time": "2026-12-14T23:30:13.800787+00:00"
   },
   "counts": {
-    "bytes_written": 0,
+    "bytes_written": 252396,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 0,
+    "converted_tables": 1,
     "reader_work_remaining": null,
-    "records_written": 0,
+    "records_written": 3194,
     "usable_structured_tables": null
   },
   "workers": [],
-  "issues": [
-    {
-      "disposition": "repair_pending",
-      "message": "No matching acquired whole-file artifact with frozen SHA-256",
-      "task_id": "row-02-table-66b473cee7510d92c0142078"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV header does not match the explicit native field names/positions",
-      "task_id": "row-02-table-caaa2de780c8291cc82b9fbd"
-    }
-  ],
+  "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
