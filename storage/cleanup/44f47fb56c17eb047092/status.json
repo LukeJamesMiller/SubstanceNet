@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T21:35:11.710037+00:00",
+  "updated_utc": "2026-12-14T21:35:30.199143+00:00",
   "state": "running",
   "complete": false,
   "inventory_complete": true,
   "counts": {
     "files_total": 179255,
     "bytes_total": 241635411563,
-    "remote_verified_files": 179254,
-    "remote_verified_bytes": 241635263052,
-    "newly_saved_files": 64564,
-    "newly_saved_bytes": 152682891112,
-    "deleted_files": 178980,
-    "deleted_bytes": 241163910869,
-    "remaining_files": 116,
-    "remaining_bytes": 465071024,
+    "remote_verified_files": 179255,
+    "remote_verified_bytes": 241635411563,
+    "newly_saved_files": 64565,
+    "newly_saved_bytes": 152683039623,
+    "deleted_files": 179095,
+    "deleted_bytes": 241628833382,
+    "remaining_files": 1,
+    "remaining_bytes": 148511,
     "blocked_files": 0,
     "blocked_bytes": 0,
     "retained_required_files": 159,
     "retained_required_bytes": 6429670
   },
   "inventoried_allocated_bytes": 238888710144,
-  "reclaimed_allocated_bytes": 238416920576,
+  "reclaimed_allocated_bytes": 238882037760,
   "filesystems_before": [
     {
       "device": 2048,
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 199345369088,
+      "free_bytes": 201834688512,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 109091864576,
+      "free_bytes": 109551833088,
       "total_bytes": 165295407104
     }
   ],
@@ -54,12 +54,12 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 186075684864
+      "free_bytes_change": 188565004288
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 45712883712
+      "free_bytes_change": 46172852224
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
