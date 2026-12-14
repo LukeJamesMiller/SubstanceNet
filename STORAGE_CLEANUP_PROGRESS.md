@@ -1,10 +1,10 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T03:43:23.951121+00:00
+Updated UTC: 2026-12-14T03:51:39.310235+00:00
 
 State: **running**. Step **4/5**.
 
-Current operation: Reconciled the existing batched retirement ledger and Release preservation receipts; no new retirement in this checkpoint.
+Current operation: Match remaining files against confirmed Git blobs without publishing payloads
 
 Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 114,697 recorded verified, including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink); 150 required retained. 64,551 remain (131,718,467,458 bytes).
 
