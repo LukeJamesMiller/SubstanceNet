@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:04:27.360354+00:00
+Updated UTC: 2026-12-14T23:05:56.970005+00:00
 
 State: **running**. Stage **2/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Direct production slice validated
 
-Remaining: Validate a production aggregate, implement remaining reader families, convert and reconcile full coverage, and assemble and validate release packages.
+Remaining: Resolve archive member layouts, validate a production aggregate, implement remaining readers, convert and reconcile coverage, and assemble and validate the release.
 
-Issue: No upload-ready release exists yet; the direct slice is local implementation evidence only.
+Issue: The reader map measures indexed catalog records, not usability or converted coverage; no upload-ready release exists.
 
 | Measure | Count |
 |---|---:|
@@ -26,7 +26,7 @@ Issue: No upload-ready release exists yet; the direct slice is local implementat
 | selected sources | 55 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $0.1504 / $30; project $0.1504 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $0.2429 / $30; project $0.2429 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
