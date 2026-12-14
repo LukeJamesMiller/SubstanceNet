@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T20:34:15.949871+00:00",
+  "updated_utc": "2026-12-14T20:35:36.763767+00:00",
   "state": "blocked",
   "complete": false,
   "inventory_complete": true,
   "counts": {
     "files_total": 179248,
     "bytes_total": 241634966068,
-    "remote_verified_files": 131839,
-    "remote_verified_bytes": 241114210431,
-    "newly_saved_files": 17155,
-    "newly_saved_bytes": 152162135475,
+    "remote_verified_files": 148136,
+    "remote_verified_bytes": 241152675283,
+    "newly_saved_files": 33452,
+    "newly_saved_bytes": 152200600327,
     "deleted_files": 114547,
     "deleted_bytes": 109910541933,
     "remaining_files": 64551,
     "remaining_bytes": 131718467458,
-    "blocked_files": 46,
-    "blocked_bytes": 353686044,
+    "blocked_files": 132,
+    "blocked_bytes": 464928514,
     "retained_required_files": 150,
     "retained_required_bytes": 5956677
   },
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 62847922176,
+      "free_bytes": 62810349568,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 110746218496,
+      "free_bytes": 110608273408,
       "total_bytes": 165295407104
     }
   ],
@@ -54,12 +54,12 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 49578237952
+      "free_bytes_change": 49540665344
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 47367237632
+      "free_bytes_change": 47229292544
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
@@ -149,7 +149,31 @@
       "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
     },
     {
+      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/contributions-00001.jsonl",
+      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/dispositions-00001.jsonl",
+      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/dispositions-00002.jsonl",
+      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/dispositions-00003.jsonl",
+      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
+    },
+    {
       "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/issues-00001.jsonl",
+      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/locations-00001.jsonl",
+      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
+    },
+    {
+      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/locations-00002.jsonl",
       "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
     },
     {
@@ -157,32 +181,8 @@
       "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
     },
     {
-      "path": "/home/substancenet/SubstanceNet/collection_records/fcc-form477/archive-route-check/HANDOFF.md",
+      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/objects-00001.jsonl",
       "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T211151Z-census-bb2b3fa8/repair-0211531aea888fa9b9cf/code/substancenet_census_readers.py",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T154522Z-census-93f7966d/repair-6e1dea2942200f389943-attempt-49515fb5c0/code/substancenet_census_measurements.py",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-6e3fe9e5b8e3e907892e-attempt-a774e822af/code/substancenet_census_worker_catalog.py",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261213T174700Z-census-936e0976/repair-e3c9bc5d0a4ae7b061b7-attempt-b828eb6f6a/code/substancenet_census_worker_catalog.py",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/doi-datalumos.body",
-      "reason": "Private quarantine originals: no verified approved private preservation destination; retain locally."
-    },
-    {
-      "path": "/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/doi-harvard.body",
-      "reason": "Private quarantine originals: no verified approved private preservation destination; retain locally."
     }
   ],
   "excluded_paths": [
