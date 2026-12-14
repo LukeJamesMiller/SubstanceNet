@@ -11,7 +11,7 @@ from substancenet_master_catalog import (ExactArtifactResolver, GitMetadataStore
 from substancenet_master_data import _write_json, build_table
 
 
-def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1):
+def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
     index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -20,6 +20,13 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1):
     catalog = sqlite3.connect(f'file:{inputs / "catalog.sqlite3"}?mode=ro', uri=True)
     family = 'geography' if source_row == 1 else 'population'
     journal = work / f'{family}-jobs.jsonl'
+    latest = {}
+    if journal.exists():
+        with journal.open(encoding="utf-8") as previous:
+            for line in previous:
+                event = json.loads(line)
+                if event["state"] in {"failed", "validated"}:
+                    latest[event["task_id"]] = event
     totals = dict(converted_tables=0, records_written=0, bytes_written=0)
     issues = []
 
@@ -62,6 +69,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1):
             if fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv'}) or not table.get('schema_complete'):
                 continue
             task = table['table_id']
+            if retry_failed and latest.get(task, {}).get('state') != 'failed':
+                continue
             record(task, 'planned')
             record(task, 'running')
             progress(task)
@@ -81,6 +90,9 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1):
                           for f in schema['fields']]
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
+                prior = latest.get(task, {})
+                if 'has 0 fields; expected' in prior.get('message', '') or prior.get('preserve_empty_records'):
+                    reader['preserve_empty_records'] = True
                 descriptor = dict(source_row=source_row, source_occurrence_id=asset['asset_id'], table_id=task,
                     schema_id=table['schema_id'], artifact=dict(asset_id=asset['asset_id'], path=str(path),
                     source_path=source, sha256=asset['sha256'], identity_basis='verified_sha256',
@@ -89,7 +101,9 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1):
                     lineage=dict(level='direct_record_field'), metadata=dict(census_table=table))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
-                       rows=result['row_count'], packaging='pending')
+                       rows=result['row_count'], packaging='pending',
+                       request_fingerprint=result['request_fingerprint'],
+                       preserve_empty_records=reader.get('preserve_empty_records', False))
                 totals['converted_tables'] += 1
                 totals['records_written'] += result['row_count']
                 totals['bytes_written'] += sum(f['size'] for f in result['data_files'])
@@ -113,5 +127,7 @@ if __name__ == '__main__':
     parser.add_argument("--crosswalk-only", action="store_true")
     parser.add_argument("--workbook-only", action="store_true")
     parser.add_argument("--source-row", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--retry-failed", action="store_true",
+                        help="Select only previously failed jobs; counts describe this invocation")
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row)
+    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed)
