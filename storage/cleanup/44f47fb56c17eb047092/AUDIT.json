@@ -191,6 +191,38 @@
       "sha256": "8161e1f998bfb1895f458f359e2b9a5ce236f343a4793ec2747bdedda9c04fc9",
       "size_bytes": 1971825,
       "record_count": 4234
+    },
+    {
+      "sequence": 20,
+      "path": "storage/cleanup/44f47fb56c17eb047092/RESTORATION-DELTA-b6f3b6e622b848ffadca1c633fde8ddd.jsonl",
+      "kind": "restoration",
+      "sha256": "dc2e6676cb988662c4a94653b304fd6870cfff9eef16f8c4375f90bf897e201f",
+      "size_bytes": 8388190,
+      "record_count": 4615
+    },
+    {
+      "sequence": 21,
+      "path": "storage/cleanup/44f47fb56c17eb047092/RESTORATION-DELTA-d65d6631799b46e59c961fd45d865b38.jsonl",
+      "kind": "restoration",
+      "sha256": "993d714c4220fdf14776459fb4a8587d0f285ec16117f2234275ef04afce4b8b",
+      "size_bytes": 8388529,
+      "record_count": 4618
+    },
+    {
+      "sequence": 22,
+      "path": "storage/cleanup/44f47fb56c17eb047092/RESTORATION-DELTA-6aeeb59f6e5e42a58d3e3dee1660ef50.jsonl",
+      "kind": "restoration",
+      "sha256": "bee0a07d87e0d309ad88bf04d99429564aafc8ddd0063735a17b1eef8b3a86a2",
+      "size_bytes": 6575677,
+      "record_count": 3622
+    },
+    {
+      "sequence": 23,
+      "path": "storage/cleanup/44f47fb56c17eb047092/DISPOSITION-CHANGES-811f8da518554f068239c9c68b2bd1f1.jsonl",
+      "kind": "disposition",
+      "sha256": "10bf12e85c6d123b09a8831a94bf8372de0534951bae76f829335a26df4aee9f",
+      "size_bytes": 5851812,
+      "record_count": 12861
     }
   ],
   "restore": "Read base restoration records and restoration deltas; receipts retain exact source and destination identities.",
