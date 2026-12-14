@@ -1,6 +1,6 @@
 # Droplet storage cleanup
 
-Updated UTC: 2026-12-14T03:55:56.137511+00:00
+Updated UTC: 2026-12-14T20:18:57.156917+00:00
 
 State: **blocked**.
 
@@ -16,6 +16,10 @@ State: **blocked**.
 Allocated bytes unlinked (actual free-space change is in status.json): **107001946112**.
 
 Protected operational directories, required code/control documents, and filesystem recovery entries are retained. Every deleted file has an off-host verification and a restoration receipt published before deletion. Logical file bytes and allocated filesystem bytes are separate; hard-linked copies do not each release disk blocks.
+
+## Audit format
+
+[AUDIT.json](AUDIT.json) identifies the retained published base and ordered immutable delta shards. Restoration deltas add receipts. Disposition changes replace the previous record for each path. Unchanged historical shards are not rewritten for progress updates.
 
 ## Current blockers
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T03:55:52.866210+00:00",
+  "updated_utc": "2026-12-14T20:18:56.944602+00:00",
   "state": "blocked",
   "complete": false,
   "inventory_complete": true,
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 70592417792,
+      "free_bytes": 70592393216,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 112040538112,
+      "free_bytes": 110890033152,
       "total_bytes": 165295407104
     }
   ],
@@ -54,12 +54,12 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 57322733568
+      "free_bytes_change": 57322708992
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 48661557248
+      "free_bytes_change": 47511052288
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
@@ -849,13 +849,13 @@
   ],
   "operational_protected_paths": [
     "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d",
+    "/home/substancenet/SubstanceNet/.git",
+    "/home/substancenet/SubstanceNet/QUESTIONS.md",
+    "/home/substancenet/SubstanceNet/STATUS.md",
+    "/home/substancenet/SubstanceNet/STORAGE_CLEANUP_PROGRESS.md",
+    "/home/substancenet/SubstanceNet/storage/cleanup/44f47fb56c17eb047092",
     "/home/substancenet/substancenet-runtime",
     "/mnt/substancenet_data/storage-cleanup/44f47fb56c17eb047092",
-    "/home/substancenet/SubstanceNet/.git",
-    "/home/substancenet/SubstanceNet/storage/cleanup/44f47fb56c17eb047092",
-    "/home/substancenet/SubstanceNet/STORAGE_CLEANUP_PROGRESS.md",
-    "/home/substancenet/SubstanceNet/STATUS.md",
-    "/home/substancenet/SubstanceNet/QUESTIONS.md",
     "/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/storage-cleanup/44f47fb56c17eb047092/storage",
     "/home/substancenet/SubstanceNet/.git"
   ],

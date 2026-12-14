@@ -2,7 +2,7 @@
 
 ## Current decisions
 
-**1 open question.** See Live census questions below. Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-054**.
+**No open questions.** Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-054**.
 
 Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
 
@@ -292,7 +292,7 @@ The original four-source baseline is not identified in the available explicit ow
 
 ### Q-053 — Private storage destination for quarantined originals
 
-**Status:** awaiting owner
+**Status:** resolved
 
 The ledger holds 58 private quarantine originals (15,164,580 logical bytes). Existing public Release publication is not authorized for these originals, and no usable private transfer route was found in the current shell. Please identify the approved private folder by stable ID and provision the installed transfer helper with access privately; do not paste credentials. This does not cover the still-unclassified files.
 
@@ -303,5 +303,7 @@ Suggested answers:
 - Keep these originals on the Droplet pending a later destination decision
 
 **Answer:** 
+
+**Resolution:** Owner supplied the Drive destination and completed rclone authentication. The deterministic cleanup worker verified a writable private destination and uses the existing cleanup authorization.
 
 <!-- substancenet-census-questions:end -->

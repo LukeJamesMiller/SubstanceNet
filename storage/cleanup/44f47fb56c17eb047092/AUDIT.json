@@ -1,0 +1,54 @@
+{
+  "format": "published-base-and-ordered-deltas-v1",
+  "base": {
+    "commit": "ee05c1e8c81dcaa8729c4e39e3a820c01c3de943",
+    "disposition_paths": [
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00001.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00002.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00003.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00004.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00005.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00006.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00007.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00008.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00009.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/DISPOSITIONS-00010.jsonl"
+    ],
+    "meaning": "Retained published audit; later disposition records replace earlier records for the same path.",
+    "recorded_utc": "2026-12-14T20:18:55.993355+00:00",
+    "restoration_paths": [
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00001.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00002.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00003.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00004.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00005.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00006.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00007.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00008.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00009.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00010.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00011.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00012.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00013.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00014.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00015.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00016.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00017.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00018.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00019.jsonl",
+      "storage/cleanup/44f47fb56c17eb047092/RESTORATION-00020.jsonl"
+    ]
+  },
+  "shards": [
+    {
+      "sequence": 1,
+      "path": "storage/cleanup/44f47fb56c17eb047092/RESTORATION-DELTA-2192423261334834a6efe96d8ec66536.jsonl",
+      "kind": "restoration",
+      "sha256": "117400bb7e22b77a9a4d9deeb59ad567db1bbcd0fff3e3e116bc888359b44372",
+      "size_bytes": 234498,
+      "record_count": 150
+    }
+  ],
+  "restore": "Read base restoration records and restoration deltas; receipts retain exact source and destination identities.",
+  "dispositions": "Read the base dispositions at its recorded commit, then apply disposition shards in sequence order by path."
+}

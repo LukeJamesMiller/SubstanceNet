@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **blocked**. BudgetExceeded: Request reservation $0.665470 exceeds the remaining allowance $0.649313.
+State: **running**. Indexing existing preservation receipts and census asset metadata once
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
