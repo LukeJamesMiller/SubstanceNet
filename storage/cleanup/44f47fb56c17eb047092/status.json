@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T21:36:24.799195+00:00",
+  "updated_utc": "2026-12-14T21:36:54.393145+00:00",
   "state": "complete",
   "complete": true,
   "inventory_complete": true,
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 201834844160,
+      "free_bytes": 201834840064,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 109551833088,
+      "free_bytes": 109551775744,
       "total_bytes": 165295407104
     }
   ],
@@ -54,12 +54,12 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 188565159936
+      "free_bytes_change": 188565155840
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 46172852224
+      "free_bytes_change": 46172794880
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
