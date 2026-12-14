@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Resumed verified retirement using published restoration receipts after materializing the SQLite selection before writes. Retired 13,679 files in 989 seconds (13.8 files/s), with no holds in the batch.
+State: **running**. Match remaining pending files against current GitHub Release asset digests
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
