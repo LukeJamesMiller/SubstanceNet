@@ -1,14 +1,14 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T02:07:58.094736+00:00
+Updated UTC: 2026-12-14T02:12:20.643876+00:00
 
-State: **running**. Step **4/5**.
+State: **running**. Step **2/5**.
 
-Current operation: Match remaining pending files against current GitHub Release asset digests
+Current operation: Checked current GitHub Release digests for 5,129 size-matched pending files; none matched. Checked the 2015 ACS split Release route; the attempted tag returned 404.
 
-Remaining: 107,605 files / 163,733,362,135 logical bytes pending. Total retired: 71,491 files / 77,895,527,658 logical bytes. Operationally retained: 152 files / 6,067,970 bytes. No newly saved or formally blocked files.
+Remaining: 179,248 inventoried (241,634,963,126 logical bytes); 71,643 verified offsite; 71,492 retired (77,895,528,867 logical bytes); 151 retained for operations; 107,605 pending (163,733,373,050 logical bytes); zero newly saved or formally blocked.
 
-Issue: Remaining material still needs matching, classification, or durable preservation. Per-file Git index writes and durable commits were not batched in this repair.
+Issue: 2015 ACS manifests contain planned asset URLs, not verified preservation. Large census SQLite and WAL files also remain pending; no deletion or upload was authorized by these checks.
 
 Inventoried: 179248 files; 241634963126 bytes  
 Remote verified: 71643 files; 77901590076 bytes  

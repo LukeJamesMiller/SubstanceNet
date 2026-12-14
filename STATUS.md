@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Match remaining pending files against current GitHub Release asset digests
+State: **running**. Checked current GitHub Release digests for 5,129 size-matched pending files; none matched. Checked the 2015 ACS split Release route; the attempted tag returned 404.
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
