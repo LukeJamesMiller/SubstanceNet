@@ -22,6 +22,14 @@ Keep the existing inventory, receipts, file dispositions and completed deletions
 
 A recoverable saved copy and a published restoration mapping remain prerequisites for deleting a local file. Existing rules for private material, credentials, active work and spending continue to apply. Report the actual change applied, the current operation, files and bytes completed and remaining, and measured throughput from completed batches. Keep progress descriptions consistent with the live counters.
 
+#### Observed cleanup bottleneck and publication collision
+
+The 2026-12-14T01:37:58Z terminal report shows heartbeat publication failing because Git's index.lock already exists while the cleanup worker continues deleting files. The published helper still performs one update-index operation per tracked deletion and separate database commits for each file. Git metadata caching alone has not completed the requested throughput repair.
+
+At the next agent decision, finish batching Git index updates and durable journal operations. Coordinate index-changing cleanup operations with report publication; independent verification and transfer work may run concurrently. Handle a busy index through coordinated scheduling and retry. Remove a lock file only if its owner has been checked and the lock is established to be stale.
+
+Resume the same ledger and remaining work. Make reports show the actual active worker count and operation, the current counters, measured throughput, and the last successful publication separately from any pending publication failure. Generate remaining-work prose from the same counter snapshot instead of retaining an obsolete sentence. A busy publication must not be described as a current successful publication.
+
 ### Current task: complete the census
 
 Complete the native-data census of the closed `first-2025-12` collection. The saved [collection closeout](collection_records/execution/collection-closeout.json) is the collection authority: 55 selected sources, including 15 Complete, 39 Complete with limitations, and one Excluded from first version. Census assessment includes the excluded source and records its disposition; do not represent it as collected data.
