@@ -41,6 +41,8 @@ from __future__ import annotations
 import argparse
 import contextlib
 import csv
+import gzip
+import zipfile
 import hashlib
 import io
 import json
@@ -167,6 +169,10 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError(f"reader.{key} must be a positive integer")
     if reader["format"] in {"csv", "tsv"}:
         _require_text(reader, "encoding")
+        if "zip_member" in reader:
+            _require_text(reader, "zip_member")
+        if reader.get("input_compression") not in {None, "gzip"}:
+            raise MasterDataError("Unsupported text input compression")
         if reader.get("header_records") not in (0, 1) or isinstance(reader.get("header_records"), bool):
             raise MasterDataError("reader.header_records must explicitly be 0 or 1; sectioned layouts require their own reader")
         if reader["format"] == "tsv":
@@ -345,6 +351,33 @@ class _DigestReader(io.RawIOBase):
         return count
 
 
+@contextlib.contextmanager
+def _open_text_payload(descriptor, digest_state):
+    """Open a whole artifact or an exact ZIP member without extracting paths."""
+    path = Path(descriptor["artifact"]["path"])
+    member = descriptor["reader"].get("zip_member")
+    with path.open("rb") as source:
+        if member is None:
+            digest_reader = _DigestReader(source)
+            with io.BufferedReader(digest_reader) as raw:
+                yield raw
+            digest_state.append(digest_reader.digest.hexdigest())
+        else:
+            digest = _verified_input_digest(descriptor, _stat_identity(path))
+            if digest is None:
+                hasher = hashlib.sha256()
+                for block in iter(lambda: source.read(1024 * 1024), b""):
+                    hasher.update(block)
+                digest = hasher.hexdigest()
+            with zipfile.ZipFile(source) as archive:
+                matches = [item for item in archive.infolist() if item.filename == member]
+                if len(matches) != 1 or matches[0].is_dir():
+                    raise MasterDataError(f"ZIP member must identify exactly one file: {member!r}")
+                with archive.open(matches[0]) as raw:
+                    yield raw
+            digest_state.append(digest)
+
+
 def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, Any]:
     arrow, _, parquet = _arrow()
     reader = descriptor["reader"]
@@ -376,9 +409,10 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
     previous_field_limit = csv.field_size_limit()
     csv.field_size_limit(reader["max_field_characters"])
     try:
-        with Path(descriptor["artifact"]["path"]).open("rb") as source:
-            digest_reader = _DigestReader(source)
-            with io.TextIOWrapper(io.BufferedReader(digest_reader), encoding=reader["encoding"], newline="") as text:
+        digest_state = []
+        with _open_text_payload(descriptor, digest_state) as raw:
+            decoded = gzip.GzipFile(fileobj=raw) if reader.get("input_compression") == "gzip" else raw
+            with io.TextIOWrapper(decoded, encoding=reader["encoding"], newline="") as text:
                 records = csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
                                      escapechar=reader["escapechar"], doublequote=reader["doublequote"], strict=True)
                 with parquet.ParquetWriter(output_path, schema, compression=reader["compression"],
@@ -403,7 +437,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                         flush(writer)
                     except csv.Error as error:
                         raise MasterDataError(f"CSV parsing failed near physical line {records.line_num}: {error}. No partial table was committed.") from error
-            input_sha256 = digest_reader.digest.hexdigest()
+        input_sha256 = digest_state[0]
     finally:
         csv.field_size_limit(previous_field_limit)
     footer = parquet.ParquetFile(output_path)
@@ -489,6 +523,8 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     if reader["format"] in {"csv", "tsv"}:
         convention = "one_based_logical_source_record_including_header"
         context = {key: reader[key] for key in ("encoding", "delimiter", "quotechar", "escapechar", "doublequote")}
+        if "zip_member" in reader:
+            context["zip_member"] = reader["zip_member"]
         first_ordinal = reader["header_records"] + 1
     else:
         convention = "one_based_original_parquet_record_ordinal"
