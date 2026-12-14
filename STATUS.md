@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Resume approved ACS uploads with recovered transfer code and prepare locally verified restoration receipts
+State: **running**. Confirmed GitHub restoration receipts and retired 14 newly preserved files through the existing batched helper.
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
