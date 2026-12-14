@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated 120 more row 58 migration worksheets, writing 649,609 records and 29,126,386 Parquet bytes with no failures in this batch.",
+  "activity": "Process all remaining unattempted schema-complete migration worksheets with durable per-table receipts",
   "remaining": "804 schema-complete row 58 workbook candidates remain unattempted. Continue independent conversion and reconcile remaining reader families, coverage, provenance and packaging.",
   "issue": "Rows 27 and 40 failures involve private production occurrences without census SHA-256 values; exact restoration receipts and source roles require reconciliation.",
-  "updated_utc": "2026-12-14T23:46:00.682329+00:00",
-  "model_calls": 401,
+  "updated_utc": "2026-12-14T23:51:09.177023+00:00",
+  "model_calls": 403,
   "spending": {
-    "run_usd": 2.6700588,
-    "project_usd": 2.6700588,
-    "remaining_usd": 27.3299412,
+    "run_usd": 2.6779923,
+    "project_usd": 2.6779923,
+    "remaining_usd": 27.3220077,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,30 +33,38 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7709818880,
+    "available_bytes": 7547166720,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 189556080640,
-    "process_tree_rss_bytes": 71823360,
-    "worker_peak_rss_bytes": 244199424,
+    "disk_free_bytes": 189454172160,
+    "process_tree_rss_bytes": 291168256,
+    "worker_peak_rss_bytes": 247672832,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "b41d988dab8e830537e83cc1f95ec618510d6577",
-    "time": "2026-12-14T23:43:13.941788+00:00"
+    "commit": "6bd865e76bce1623609f3096d73ce5f0ec2e1730",
+    "time": "2026-12-14T23:46:02.888746+00:00"
   },
   "counts": {
-    "bytes_written": 29126386,
+    "bytes_written": 57453501,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 120,
+    "converted_tables": 241,
     "reader_work_remaining": null,
-    "records_written": 649609,
+    "records_written": 1306193,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Restore and convert",
+      "rss_bytes": 247672832,
+      "source_row": 58,
+      "state": "running",
+      "task_id": "row-58-table-7e2d7359a302ac13d6791067"
+    }
+  ],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
