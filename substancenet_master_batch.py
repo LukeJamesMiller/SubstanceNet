@@ -29,6 +29,44 @@ def restore_population_split(resolver, source, digest, size):
                                  destination=dict(kind='github_split', parts=parts)))
 
 
+GEOGRAPHY_CODE = '1c61e41433379132e35f1d7050e132b60235fd87'
+GEOGRAPHY_LAYOUT = 'snapshots/first-2025-12/row_01/annual-geographies-layouts.json'
+GEOGRAPHY_LAYOUT_SHA = 'eb374e01d9b25f838da06fc8eeaa15785947b88b5c33bdf64c17a3749fb8b81f'
+GEOGRAPHY_COLUMNS = ('geo_type', 'geo_code', 'geo_vintage', 'period_start', 'period_end',
+                     'variable', 'value_as_published', 'value', 'value_flag', 'source_release', 'worksheet_row')
+
+
+def geography_derivative(catalog, layout, task, name):
+    path = str(Path(GEOGRAPHY_LAYOUT).with_name(layout['input']))
+    matches = catalog.execute("""
+        SELECT t.payload,a.payload FROM records a JOIN records t
+          ON json_extract(t.payload,'$.asset_id')=a.identity
+        WHERE a.catalog='assets' AND t.catalog='tables' AND a.source_row=1 AND t.source_row=1
+          AND json_extract(a.payload,'$.evidence_reference')=?
+          AND json_extract(a.payload,'$.sha256')=? AND json_extract(t.payload,'$.name')=?
+    """, (path, layout['sha256'], layout['sheet'])).fetchall()
+    if len(matches) != 1:
+        raise ValueError(f'Expected one exact geography worksheet input; found {len(matches)} for {name}')
+    table, asset = map(json.loads, matches[0])
+    fields = [dict(field_id=f'{task}-output-field-{i}', native_position=i, native_name=column)
+              for i, column in enumerate(GEOGRAPHY_COLUMNS, 1)]
+    transform = dict(transformation_id=f'{task}-unpivot-v1', code_commit=GEOGRAPHY_CODE,
+        code_path='collectors/derive_annual_geographies.py', grouping_keys=['worksheet_row', 'variable'],
+        operation='Historical worksheet unpivot without aggregation: skip title, header and empty rows; '
+                  'emit one record per worksheet field in physical row and field order.',
+        inputs=[dict(artifact_id=asset['asset_id'], table_id=table['table_id'], sha256=asset['sha256'],
+                     member='xl/worksheets/sheet1.xml', worksheet=layout['sheet'])],
+        configuration=dict(layout=layout, layout_path=GEOGRAPHY_LAYOUT, layout_sha256=GEOGRAPHY_LAYOUT_SHA,
+            field_mapping=dict(variable='worksheet header', value_as_published='worksheet cell lexical value',
+                worksheet_row='physical worksheet row', geo_type='native summary level label',
+                geo_code='concatenate native level-specific code components; see LEVELS in recorded code',
+                geo_vintage='filename year', source_release='filename year',
+                period_start='filename year + -01-01', period_end='filename year + -12-31',
+                value='empty string', value_flag='observed'),
+            qualifications='Year labels and period strings are inherited derivative values, not inferred observation dates.'))
+    return fields, dict(level='input_tables_and_transformation', transformation=transform)
+
+
 def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
@@ -51,6 +89,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     empty_record_tasks.add(event['task_id'])
                 if event["state"] in {"failed", "validated"}:
                     latest[event["task_id"]] = event
+    layouts = (GitMetadataStore(repo, cache, revision='92e2758a1d402022440d8b0efa69c7801fc4a27d')
+               .json(GEOGRAPHY_LAYOUT, sha256=GEOGRAPHY_LAYOUT_SHA)) if source_row == 1 else {}
     totals = dict(converted_tables=0, records_written=0, bytes_written=0)
     issues = []
 
@@ -150,12 +190,17 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     reader['encoding_evidence'] = 'frozen row-02 collectors; derive_county_grouped_ages.py'
                 if task in empty_record_tasks:
                     reader['preserve_empty_records'] = True
+                lineage = dict(level='direct_record_field')
+                schema_id = table['schema_id']
+                if fmt == 'csv.gz' and table['name'] in layouts:
+                    fields, lineage = geography_derivative(catalog, layouts[table['name']], task, table['name'])
+                    schema_id = task + '-historical-unpivot-schema-v1'
                 descriptor = dict(source_row=source_row, source_occurrence_id=asset['asset_id'], table_id=task,
-                    schema_id=table['schema_id'], artifact=dict(asset_id=asset['asset_id'], path=str(path),
+                    schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
                     source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
                     native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=table['name']),
-                    lineage=dict(level='direct_record_field'), metadata=dict(census_table=table))
+                    lineage=lineage, metadata=dict(census_table=table))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
                        rows=result['row_count'], packaging='pending',
