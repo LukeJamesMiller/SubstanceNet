@@ -1,14 +1,14 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T03:28:32.708645+00:00
+Updated UTC: 2026-12-14T03:31:02.886259+00:00
 
-State: **running**. Step **4/5**.
+State: **running**. Step **2/5**.
 
-Current operation: Match remaining production files against verified recovery objects
+Current operation: Checked pending files against confirmed GitHub main using batched tree matching; neither the size/name pass nor the exact snapshot pass established any new content matches.
 
-Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink). 150 required files retained, and 64,551 files (131,718,467,458 bytes) remain outside that category.
+Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink); 150 required files retained. 64,551 files (131,718,467,458 bytes) remain outside required retention.
 
-Issue: Q-053 holds 58 files (15,164,580 bytes). The other 64,493 files are pending, not owner-blocked. Observed free space increased by 57,322,745,856 bytes on the production volume and 48,671,137,792 bytes on the checkout filesystem.
+Issue: Q-053 holds 58 files (15,164,580 bytes). The other 64,493 files are pending, not owner-blocked. The largest pending subtree is the production-volume census workspace: 8,360 files (124,605,708,175 bytes). No files were retired in these matching passes.
 
 Inventoried: 179248 files; 241634966068 bytes  
 Remote verified: 114697 files; 109916498610 bytes  
