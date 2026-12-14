@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:07:04.290375+00:00
+Updated UTC: 2026-12-14T23:10:20.738777+00:00
 
 State: **running**. Stage **2/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Direct production slice validated
 
-Remaining: Map actual archive member layouts, validate a production aggregate trace, implement remaining readers, then convert, reconcile, package and validate.
+Remaining: Locate historical recipe; map archive member layouts and implement and run remaining reader batches before reconciliation and packaging.
 
-Issue: The ZIP test was synthetic and adds no measured production coverage. The release is not upload-ready.
+Issue: The operation receipt is preserved, but executable historical recipe evidence is still missing. No upload-ready release exists.
 
 | Measure | Count |
 |---|---:|
@@ -26,7 +26,7 @@ Issue: The ZIP test was synthetic and adds no measured production coverage. The 
 | selected sources | 55 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $0.3996 / $30; project $0.3996 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $0.7728 / $30; project $0.7728 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 

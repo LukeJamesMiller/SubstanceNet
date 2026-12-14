@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 2,
-  "activity": "Implemented and smoke-tested exact ZIP member streaming for CSV/TSV; published the reader change.",
-  "remaining": "Map actual archive member layouts, validate a production aggregate trace, implement remaining readers, then convert, reconcile, package and validate.",
-  "issue": "The ZIP test was synthetic and adds no measured production coverage. The release is not upload-ready.",
-  "updated_utc": "2026-12-14T23:07:04.279906+00:00",
-  "model_calls": 51,
+  "activity": "Verified production 2017-JT00 county-flow adoption, scan, and trace: 812,820 output rows and 100 exact census input tables.",
+  "remaining": "Locate historical recipe; map archive member layouts and implement and run remaining reader batches before reconciliation and packaging.",
+  "issue": "The operation receipt is preserved, but executable historical recipe evidence is still missing. No upload-ready release exists.",
+  "updated_utc": "2026-12-14T23:10:20.728371+00:00",
+  "model_calls": 104,
   "spending": {
-    "run_usd": 0.3996203,
-    "project_usd": 0.3996203,
-    "remaining_usd": 29.6003797,
+    "run_usd": 0.7728477,
+    "project_usd": 0.7728477,
+    "remaining_usd": 29.2271523,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,9 +33,9 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7661744128,
-    "disk_free_bytes": 195842473984,
-    "process_tree_rss_bytes": 74321920,
+    "available_bytes": 7637143552,
+    "disk_free_bytes": 195835727872,
+    "process_tree_rss_bytes": 74477568,
     "throttling_reason": null,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -43,8 +43,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "c51abba184b794ab31b3f632faebffc3c2ea2d2b",
-    "time": "2026-12-14T23:07:02.212217+00:00"
+    "commit": "238c4a32e3e7f667c383ec1e350f0899055a9e42",
+    "time": "2026-12-14T23:10:18.657723+00:00"
   },
   "counts": {
     "bytes_read": null,
