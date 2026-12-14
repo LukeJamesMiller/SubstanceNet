@@ -1,16 +1,16 @@
 # Droplet storage cleanup
 
-Updated UTC: 2026-12-14T20:43:18.838510+00:00
+Updated UTC: 2026-12-14T21:34:57.670903+00:00
 
 State: **blocked**.
 
 | Work | Files | Bytes |
 |---|---:|---:|
-| Inventoried | 179,254 | 241,635,263,052 |
+| Inventoried | 179,255 | 241,635,411,563 |
 | Verified off-host | 179,139 | 241,170,340,539 |
 | Newly saved off-host | 64,449 | 152,217,968,599 |
 | Local copies deleted | 178,980 | 241,163,910,869 |
-| Remaining work | 115 | 464,922,513 |
+| Remaining work | 116 | 465,071,024 |
 | Held | 115 | 464,922,513 |
 
 Allocated bytes unlinked (actual free-space change is in status.json): **238416920576**.
@@ -21,9 +21,14 @@ Protected operational directories, required code/control documents, and filesyst
 
 [AUDIT.json](AUDIT.json) identifies the retained published base and ordered immutable delta shards. Restoration deltas add receipts. Disposition changes replace the previous record for each path. Unchanged historical shards are not rewritten for progress updates.
 
+## Held-file reasons
+
+| Reason | Files | Bytes |
+|---|---:|---:|
+| PreservationError: Tracked path has uncommitted changes; do not retire it | 115 | 464,922,513 |
+
 ## Current blockers
 
-- {'path': '/home/substancenet/substancenet-release-staging', 'reason': 'Configured root is a symbolic link'}
 - {'path': '/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00010.jsonl', 'reason': 'PreservationError: Tracked path has uncommitted changes; do not retire it'}
 - {'path': '/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00011.jsonl', 'reason': 'PreservationError: Tracked path has uncommitted changes; do not retire it'}
 - {'path': '/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00012.jsonl', 'reason': 'PreservationError: Tracked path has uncommitted changes; do not retire it'}

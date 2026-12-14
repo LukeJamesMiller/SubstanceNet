@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T20:43:18.526946+00:00",
+  "updated_utc": "2026-12-14T21:34:57.365250+00:00",
   "state": "blocked",
   "complete": false,
-  "inventory_complete": false,
+  "inventory_complete": true,
   "counts": {
-    "files_total": 179254,
-    "bytes_total": 241635263052,
+    "files_total": 179255,
+    "bytes_total": 241635411563,
     "remote_verified_files": 179139,
     "remote_verified_bytes": 241170340539,
     "newly_saved_files": 64449,
     "newly_saved_bytes": 152217968599,
     "deleted_files": 178980,
     "deleted_bytes": 241163910869,
-    "remaining_files": 115,
-    "remaining_bytes": 464922513,
+    "remaining_files": 116,
+    "remaining_bytes": 465071024,
     "blocked_files": 115,
     "blocked_bytes": 464922513,
     "retained_required_files": 159,
     "retained_required_bytes": 6429670
   },
-  "inventoried_allocated_bytes": 238888566784,
+  "inventoried_allocated_bytes": 238888710144,
   "reclaimed_allocated_bytes": 238416920576,
   "filesystems_before": [
     {
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 199345438720,
+      "free_bytes": 199345369088,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 110300905472,
+      "free_bytes": 109092638720,
       "total_bytes": 165295407104
     }
   ],
@@ -54,20 +54,16 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 186075754496
+      "free_bytes_change": 186075684864
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 46921924608
+      "free_bytes_change": 45713657856
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
   "blockers": [
-    {
-      "path": "/home/substancenet/substancenet-release-staging",
-      "reason": "Configured root is a symbolic link"
-    },
     {
       "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00010.jsonl",
       "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
@@ -189,6 +185,13 @@
       "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
     }
   ],
+  "held_reason_summary": [
+    {
+      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it",
+      "files": 115,
+      "bytes": 464922513
+    }
+  ],
   "excluded_paths": [
     {
       "path": "/home/substancenet/SubstanceNet/.git",
@@ -209,6 +212,10 @@
     {
       "path": "/home/substancenet/SubstanceNet/storage/cleanup/44f47fb56c17eb047092",
       "reason": "Operational or Git-internal protected directory"
+    },
+    {
+      "path": "/home/substancenet/substancenet-release-staging",
+      "reason": "Configured root aliases an already inventoried directory: /mnt/substancenet_data/substancenet-release-staging"
     },
     {
       "path": "/mnt/substancenet_data/census/e9ec1268e482f85d/first-2025-12/repair-workspaces/20261212T184143Z-census-1f19819f/repair-d556835cb57f9cbdd61a/code/.git",
