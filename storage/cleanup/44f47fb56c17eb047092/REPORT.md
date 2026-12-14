@@ -1,19 +1,19 @@
 # Droplet storage cleanup
 
-Updated UTC: 2026-12-14T20:37:49.948208+00:00
+Updated UTC: 2026-12-14T20:41:17.879094+00:00
 
 State: **blocked**.
 
 | Work | Files | Bytes |
 |---|---:|---:|
 | Inventoried | 179,248 | 241,634,966,068 |
-| Verified off-host | 172,861 | 241,169,441,288 |
-| Newly saved off-host | 58,177 | 152,217,366,332 |
-| Local copies deleted | 114,547 | 109,910,541,933 |
-| Remaining work | 64,551 | 131,718,467,458 |
+| Verified off-host | 179,133 | 241,170,043,555 |
+| Newly saved off-host | 64,449 | 152,217,968,599 |
+| Local copies deleted | 172,711 | 241,163,484,611 |
+| Remaining work | 6,387 | 465,524,780 |
 | Held | 115 | 464,922,513 |
 
-Allocated bytes unlinked (actual free-space change is in status.json): **107001946112**.
+Allocated bytes unlinked (actual free-space change is in status.json): **238391410688**.
 
 Protected operational directories, required code/control documents, and filesystem recovery entries are retained. Every deleted file has an off-host verification and a restoration receipt published before deletion. Logical file bytes and allocated filesystem bytes are separate; hard-linked copies do not each release disk blocks.
 

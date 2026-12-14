@@ -327,6 +327,62 @@
       "sha256": "c577a8e4a337ae88ab8360ec7a6711fe9fc5f223fa242cb96afd16bec8bdd13e",
       "size_bytes": 5664273,
       "record_count": 12373
+    },
+    {
+      "sequence": 37,
+      "path": "storage/cleanup/44f47fb56c17eb047092/RESTORATION-DELTA-d9fa19b645f241d0993e7b3f715fd9f7.jsonl",
+      "kind": "restoration",
+      "sha256": "b33c7b1422dabcd8113fcc8ac867681cab58fba9a8e9e1c3904c181eaf2b9dde",
+      "size_bytes": 8387809,
+      "record_count": 4421
+    },
+    {
+      "sequence": 38,
+      "path": "storage/cleanup/44f47fb56c17eb047092/RESTORATION-DELTA-3878764c5a1e49679e1c4cb00c73aa52.jsonl",
+      "kind": "restoration",
+      "sha256": "c6a5b7fef9ccf7a8386af0564acb6838a2acf9aac4fb9c4a07f51b272090aed3",
+      "size_bytes": 3508776,
+      "record_count": 1851
+    },
+    {
+      "sequence": 39,
+      "path": "storage/cleanup/44f47fb56c17eb047092/DISPOSITION-CHANGES-494d4ef5547a4808b22ea6716daa6bb5.jsonl",
+      "kind": "disposition",
+      "sha256": "f572a3efdde287df30c44e459964e2ea6c44ff353040dc2ed21b907b4c8172f9",
+      "size_bytes": 8388371,
+      "record_count": 14164
+    },
+    {
+      "sequence": 40,
+      "path": "storage/cleanup/44f47fb56c17eb047092/DISPOSITION-CHANGES-af4c95d92ae94ec18857272bafb1d884.jsonl",
+      "kind": "disposition",
+      "sha256": "b5f476c77907c490fe29f728dea0e76cd019b3786414ea68750db9f6ce82bfa4",
+      "size_bytes": 8388469,
+      "record_count": 13882
+    },
+    {
+      "sequence": 41,
+      "path": "storage/cleanup/44f47fb56c17eb047092/DISPOSITION-CHANGES-e7507c3c853d4172bf73bb7690622a35.jsonl",
+      "kind": "disposition",
+      "sha256": "5c82c514f132a7bb42224d0e1dea96b18972924d7191c9259994c323f479f483",
+      "size_bytes": 8388464,
+      "record_count": 13824
+    },
+    {
+      "sequence": 42,
+      "path": "storage/cleanup/44f47fb56c17eb047092/DISPOSITION-CHANGES-0281010c620b48c6a60a94f3c2a5f425.jsonl",
+      "kind": "disposition",
+      "sha256": "2453d617ac7c04535ce4bc77887d77670620734b0936b713072ee5acd35a02e0",
+      "size_bytes": 8388515,
+      "record_count": 14302
+    },
+    {
+      "sequence": 43,
+      "path": "storage/cleanup/44f47fb56c17eb047092/DISPOSITION-CHANGES-fe1b94cdf3fd4a2e8d0adad5ffbaee41.jsonl",
+      "kind": "disposition",
+      "sha256": "5d6d11db1f30c683f11397df90dbb7b7e7bcb1f65c57a6645c285bc6d3dcdef9",
+      "size_bytes": 5264288,
+      "record_count": 8414
     }
   ],
   "restore": "Read base restoration records and restoration deltas; receipts retain exact source and destination identities.",
