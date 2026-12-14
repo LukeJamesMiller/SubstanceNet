@@ -160,8 +160,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("artifact.sha256 must be an actual 64-character SHA-256; object_id is not a digest")
 
     reader = normalized.get("reader")
-    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "parquet"}:
-        raise MasterDataError("reader.format must be csv, tsv, or parquet; other reader families remain pending")
+    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "parquet"}:
+        raise MasterDataError("reader.format must be csv, tsv, fixed_width, or parquet; other reader families remain pending")
     reader.setdefault("batch_rows", 32768)
     reader.setdefault("batch_bytes", 8 * 1024 * 1024)
     for key in ("batch_rows", "batch_bytes"):
@@ -189,6 +189,20 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("skipinitialspace would discard published field whitespace; use a qualified format adapter")
         if reader["max_field_characters"] <= 0:
             raise MasterDataError("reader.max_field_characters must be positive")
+    elif reader["format"] == "fixed_width":
+        _require_text(reader, "encoding")
+        if "zip_member" in reader:
+            _require_text(reader, "zip_member")
+        if reader.get("input_compression") not in {None, "gzip"}:
+            raise MasterDataError("Unsupported fixed-width input compression")
+        widths = reader.get("character_widths")
+        if not isinstance(widths, list) or not widths or any(type(w) is not int or w <= 0 for w in widths):
+            raise MasterDataError("Fixed-width layouts require positive decoded character widths")
+        if reader.get("header_records", 0) != 0:
+            raise MasterDataError("Fixed-width header layouts require a separate adapter")
+        reader["header_records"] = 0
+        reader.setdefault("compression", "zstd")
+        reader.setdefault("max_field_characters", 16 * 1024 * 1024)
     else:
         reader.setdefault("adoption_mode", "reference")
         if reader["adoption_mode"] not in {"reference", "hardlink", "copy"}:
@@ -213,6 +227,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             census_position = field.get("census_native_position")
             if not isinstance(census_position, int) or field["native_position"] != census_position + 1:
                 raise MasterDataError("Explicit census zero-based positions must be retained and mapped to native_position plus one")
+    if reader["format"] == "fixed_width" and len(reader["character_widths"]) != len(fields):
+        raise MasterDataError("Fixed-width layout must cover every field")
     fields.sort(key=lambda field: field["native_position"])
     if [field["native_position"] for field in fields] != list(range(1, len(fields) + 1)):
         raise MasterDataError("native_position must cover every input field once, from 1 through the field count")
@@ -378,6 +394,22 @@ def _open_text_payload(descriptor, digest_state):
             digest_state.append(digest)
 
 
+def _fixed_width_records(text, widths):
+    end = sum(widths)
+    ordinal = 0
+    while line := text.readline(end + 3):
+        ordinal += 1
+        line = line.removesuffix("\n").removesuffix("\r")
+        if len(line) != end:
+            raise MasterDataError(f"Fixed-width record {ordinal} has {len(line)} decoded characters; expected {end}")
+        start = 0
+        values = []
+        for width in widths:
+            values.append(line[start:start + width])
+            start += width
+        yield values
+
+
 def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, Any]:
     arrow, _, parquet = _arrow()
     reader = descriptor["reader"]
@@ -388,7 +420,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                     metadata={b"field_id": field["field_id"].encode("utf-8"),
                               b"native_position": str(field["native_position"]).encode("ascii")})
         for field in fields], metadata={b"substancenet_schema": SCHEMA_VERSION.encode("ascii"),
-                                       b"locator_convention": b"one_based_logical_source_record_including_header"})
+                                       b"locator_convention": _record_locator_convention(reader).encode("ascii")})
     output_path = staging / "data.parquet"
     row_count = 0
     buffered_bytes = 0
@@ -413,8 +445,9 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
         with _open_text_payload(descriptor, digest_state) as raw:
             decoded = gzip.GzipFile(fileobj=raw) if reader.get("input_compression") == "gzip" else raw
             with io.TextIOWrapper(decoded, encoding=reader["encoding"], newline="") as text:
-                records = csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
-                                     escapechar=reader["escapechar"], doublequote=reader["doublequote"], strict=True)
+                records = (_fixed_width_records(text, reader["character_widths"])
+                           if reader["format"] == "fixed_width" else csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
+                                     escapechar=reader["escapechar"], doublequote=reader["doublequote"], strict=True))
                 with parquet.ParquetWriter(output_path, schema, compression=reader["compression"],
                                            use_dictionary=True, version="2.6") as writer:
                     try:
@@ -518,16 +551,24 @@ def _adopt_parquet_table(descriptor: dict[str, Any], staging: Path) -> dict[str,
                            "pages_reencoded": False}}
 
 
+def _record_locator_convention(reader):
+    return {"fixed_width": "one_based_original_text_line",
+            "parquet": "one_based_original_parquet_record_ordinal"}.get(
+                reader["format"], "one_based_logical_source_record_including_header")
+
+
 def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     reader = descriptor["reader"]
+    convention = _record_locator_convention(reader)
     if reader["format"] in {"csv", "tsv"}:
-        convention = "one_based_logical_source_record_including_header"
         context = {key: reader[key] for key in ("encoding", "delimiter", "quotechar", "escapechar", "doublequote")}
         if "zip_member" in reader:
             context["zip_member"] = reader["zip_member"]
         first_ordinal = reader["header_records"] + 1
+    elif reader["format"] == "fixed_width":
+        context = {key: reader[key] for key in ("encoding", "character_widths", "zip_member") if key in reader}
+        first_ordinal = 1
     else:
-        convention = "one_based_original_parquet_record_ordinal"
         context = {}
         first_ordinal = 1
     namespace_definition = {"encoding_version": "snmr-v1", "source_occurrence_id": descriptor["source_occurrence_id"],
