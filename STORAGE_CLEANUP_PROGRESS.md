@@ -1,14 +1,14 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T03:40:48.587576+00:00
+Updated UTC: 2026-12-14T03:43:23.951121+00:00
 
-State: **running**. Step **2/5**.
+State: **running**. Step **4/5**.
 
-Current operation: Resume existing published-copy matching without the short command cutoff
+Current operation: Reconciled the existing batched retirement ledger and Release preservation receipts; no new retirement in this checkpoint.
 
-Remaining: 179,248 files inventoried (241,634,966,068 logical bytes); 114,697 verified offsite, including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink); 150 required files retained. 64,551 files (131,718,467,458 bytes) remain outside required retention.
+Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 114,697 recorded verified, including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink); 150 required retained. 64,551 remain (131,718,467,458 bytes).
 
-Issue: TimeoutError: The selected command timeout elapsed; its working files remain available.
+Issue: 58 private quarantine files (15,164,580 bytes) held without a verified approved private destination. Independent work remains: 64,493 pending, dominated by completed census SQLite catalogs and associated WAL files; no public upload of those files has been authorized by this checkpoint.
 
 Inventoried: 179248 files; 241634966068 bytes  
 Remote verified: 114697 files; 109916498610 bytes  
