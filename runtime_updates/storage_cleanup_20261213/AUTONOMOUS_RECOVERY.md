@@ -1,10 +1,16 @@
-# Autonomous Sol exception recovery for the existing storage cleanup
+# Historical Sol exception-recovery launch
+
+This launch was superseded on December 14, 2026 by the corrected existing-task continuation in [DRIVE_FINISH.md](DRIVE_FINISH.md). Use the repaired `substancenet_storage_finish.py` worker for the current held-file backup checks and deletions.
+
+The earlier model supervisor was observed making frequent calls and context compactions without a new published cleanup result. The owner permits useful paid diagnosis but directs ordinary backup verification, missing uploads, and deletion to proceed efficiently. No new model-budget increase is part of the corrected continuation.
+
+## Earlier runbook (historical)
 
 December 14, 2026. This is a runbook, **not a claim that the droplet was remotely started**.
 
 The existing cleanup task is `44f47fb56c17eb047092`. The parallel deterministic phase deleted 178,980 files, retained 159 required operational files, and left 115 files (464,922,513 bytes) held because tracked worktree contents differ from Git HEAD. The held groups are 32 census catalog files, 82 old repair workspace files, and one handoff document. The release-staging root symlink also requires inventory reconciliation. The established private Drive remote is `substancenet_drive`.
 
-## Launch
+## Historical launch — do not repeat for this continuation
 
 Use the **unchanged original** `~/SubstanceNet_Storage_Cleanup.md` instruction file. It is part of the existing task ID; editing it or downloading a revised instruction file would fork the ledger.
 

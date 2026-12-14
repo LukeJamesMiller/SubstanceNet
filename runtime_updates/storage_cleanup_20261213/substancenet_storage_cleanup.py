@@ -53,15 +53,18 @@ Destination schemas:
 GitHub Releases must be published, asset uploaded, size/hash matching a current API response.
 If the provider supplies no SHA-256 digest, stream and hash the remote object once per batch.
 A split original is matched against ordered byte segments of the actual local file.
-Git objects must occur in a confirmed origin/main ancestor. Never retire dirty tracked files.
+Git objects must occur in a confirmed origin/main ancestor. Staged or unmerged changes remain
+held. Modified working-tree bytes require exact verified private Drive preservation, an
+unchanged stage-zero index, and a published receipt identifying the preserved edited bytes.
 Archive membership is verified against every listed local file before receipts are prepared;
 only ordinary regular-file members are accepted. Do not put credentials, private runtime state,
 or private logs in public archives. Use existing Release upload workers for public files;
 this helper does not upload files or overwrite remote assets.
 Every deletion has a restoration receipt committed on GitHub BEFORE unlinking. Git-tracked
 working copies use skip-worktree, retaining their index and history. The receipt records a
-restore command. Restoring that file uses git update-index --no-skip-worktree -- PATH, followed
-by git restore --worktree --source=COMMIT -- PATH (after preserving any new local edits).
+restore command. Clear skip-worktree before restoration. Clean tracked bytes can be restored
+from their confirmed Git content. A modified_worktree receipt instead restores the exact
+bytes identified by receipt.destination; restoring HEAD is not a replacement for those edits.
 CLI: --config FILE inventory|status|export --output DIR|confirm --commit SHA|retire|verify.
 CLI prepare --batch FILE consumes JSONL {path,destination,newly_saved} entries. Batch workers
 can call the Python API to avoid model calls per file. Errors hold only affected files.
@@ -215,6 +218,7 @@ class StorageCleanup:
         self.remote_cache = {}
         self.git_verified = set()
         self.git_trees = {}
+        self.git_tree_modes = {}
         self.git_indexes = {}
         self.git_heads = {}
         self.git_fetched = False
@@ -319,20 +323,46 @@ class StorageCleanup:
         self.db.commit()
         scanned = 0
         seen_roots = []
+        covered_roots = []
+        alias_targets = {}
+        for candidate in self.roots:
+            try:
+                if candidate.is_symlink():
+                    alias_targets[candidate] = candidate.resolve(strict=True)
+                elif candidate.is_dir() and candidate.resolve(strict=True) == candidate:
+                    covered_roots.append(candidate)
+            except (OSError, RuntimeError):
+                continue
+        target_directories = set(alias_targets.values())
+        inventoried_targets = set()
+        covered_aliases = []
         for root in sorted(self.roots, key=lambda p: len(p.parts)):
             if any(root == previous or root.is_relative_to(previous) for previous in seen_roots):
                 continue
             seen_roots.append(root)
+            if root.is_symlink():
+                try:
+                    target = alias_targets.get(root)
+                    covered = target is not None and target.is_dir() and any(
+                        target == other or target.is_relative_to(other) for other in covered_roots if other != root)
+                except (OSError, RuntimeError):
+                    target, covered = None, False
+                if covered:
+                    covered_aliases.append((root, target))
+                else:
+                    reason = ("Configured root symbolic link has no valid directory target" if target is None or not target.is_dir()
+                              else "Configured root symbolic-link target is outside the declared real roots: " + str(target))
+                    self.db.execute("INSERT OR REPLACE INTO scan_errors VALUES (?,?)", (str(root), reason))
+                continue
             if not root.exists():
                 self.db.execute("INSERT OR REPLACE INTO exclusions VALUES (?,?)", (str(root), "Configured optional root is absent"))
-                continue
-            if root.is_symlink():
-                self.db.execute("INSERT OR REPLACE INTO scan_errors VALUES (?,?)", (str(root), "Configured root is a symbolic link"))
                 continue
             def failed(error):
                 self.db.execute("INSERT OR REPLACE INTO scan_errors VALUES (?,?)", (str(error.filename or root), type(error).__name__))
             for directory, directories, filenames in os.walk(root, followlinks=False, onerror=failed):
                 directory = Path(directory)
+                if directory in target_directories:
+                    inventoried_targets.add(directory)
                 allowed = []
                 for name in directories:
                     candidate = directory / name
@@ -371,6 +401,24 @@ class StorageCleanup:
                             self.db.commit()
                     except OSError as error:
                         failed(error)
+        # A lexical prefix alone is not coverage: the target may have been pruned
+        # by a protected-directory rule or never reached after a traversal error.
+        excluded_directories = [(Path(row["path"]), row["reason"]) for row in self.db.execute(
+            "SELECT path,reason FROM exclusions")]
+        for root, target in covered_aliases:
+            if target in inventoried_targets:
+                reason = "Configured root aliases an already inventoried directory: " + str(target)
+            else:
+                exclusion = next((reason for path, reason in excluded_directories
+                                  if target == path or target.is_relative_to(path)), None)
+                if exclusion is None and self._is_protected(target):
+                    exclusion = "Operational or Git-internal protected directory"
+                if exclusion is None:
+                    self.db.execute("INSERT OR REPLACE INTO scan_errors VALUES (?,?)", (
+                        str(root), "Configured root target was not reached during the declared real-root inventory: " + str(target)))
+                    continue
+                reason = "Configured root aliases an excluded directory: " + str(target) + "; " + exclusion
+            self.db.execute("INSERT OR REPLACE INTO exclusions VALUES (?,?)", (str(root), reason))
         # An unexplained disappearance is not proof of preservation.
         for row in self.db.execute("SELECT path,status FROM files WHERE status!='deleted'"):
             if not Path(row["path"]).exists():
@@ -629,17 +677,20 @@ class StorageCleanup:
     def _tree_blobs(self, tree, commit):
         key = (tree, commit)
         if key not in self.git_trees:
-            blobs = {}
+            blobs, modes = {}, {}
             for record in self._git("ls-tree", "-rz", commit, cwd=tree).stdout.split(b"\0"):
                 if record:
                     meta, name = record.split(b"\t", 1)
                     mode, kind, oid = meta.decode().split()
                     if kind == "blob" and mode in {"100644", "100755"}:
                         blobs[os.fsdecode(name)] = oid
+                        modes[os.fsdecode(name)] = mode
             self.git_trees[key] = blobs
+            self.git_tree_modes[key] = modes
         return self.git_trees[key]
 
-    def _tracked(self, path, verified=None):
+    def _tracked(self, path, verified=None, *, preserved=None):
+        path = self._safe_path(path)
         tree = None
         for parent in Path(path).parents:
             if (parent / ".git").exists():
@@ -664,21 +715,69 @@ class StorageCleanup:
         fields = records[0]
         head = self._git("rev-parse", "HEAD", cwd=tree).stdout.decode().strip() if tree not in self.git_heads else self.git_heads[tree]
         self.git_heads[tree] = head
-        if self._tree_blobs(tree, head).get(relative) != fields[1]:
+        if (self._tree_blobs(tree, head).get(relative) != fields[1]
+                or self.git_tree_modes[(tree, head)].get(relative) != fields[0]):
             raise PreservationError("Tracked path has staged changes; preserve its edits first")
-        if not verified or verified.get("blob") != fields[1] or verified.get("worktree") != str(tree) or verified.get("path") != relative:
+        record = {"worktree": str(tree), "path": relative, "blob": fields[1],
+                  "restore": ["git", "-C", str(tree), "update-index", "--no-skip-worktree", "--", relative],
+                  "restore_content": ["git", "-C", str(tree), "restore", "--worktree", "--source=HEAD", "--", relative]}
+
+        def modified_record(checksum, size):
+            return {**record, "modified_worktree": True, "index_mode": fields[0],
+                    "worktree_sha256": checksum, "worktree_size_bytes": size,
+                    "restore_content": {"source": "receipt.destination", "path": str(path),
+                                        "sha256": checksum, "size_bytes": size,
+                                        "require_exact_bytes": True}}
+
+        index_matches = bool(verified and verified.get("blob") == fields[1]
+                             and verified.get("worktree") == str(tree) and verified.get("path") == relative)
+        if verified and verified.get("modified_worktree") is True:
+            if not index_matches or verified.get("index_mode") != fields[0]:
+                raise PreservationError("Git index changed after the modified-worktree preservation receipt")
+            checksum, size = verified.get("worktree_sha256"), verified.get("worktree_size_bytes")
+            row, current = self._row(path), identity(path)
+            if (not re.fullmatch(r"[0-9a-f]{64}", str(checksum)) or isinstance(size, bool)
+                    or size != current["size_bytes"] or row["sha256"] != checksum or not row["hash_identity"]
+                    or not self._identity_matches(json.loads(row["hash_identity"]), current)):
+                raise PreservationError("Modified working-tree content differs from its preserved identity")
+            return modified_record(checksum, size)
+
+        if not index_matches:
             actual_blob = self._git("hash-object", "--no-filters", "--", str(path), cwd=tree).stdout.decode().strip()
             if actual_blob != fields[1]:
-                raise PreservationError("Tracked path has uncommitted changes; do not retire it")
-        return {"worktree": str(tree), "path": relative, "blob": fields[1],
-                "restore": ["git", "-C", str(tree), "update-index", "--no-skip-worktree", "--", relative],
-                "restore_content": ["git", "-C", str(tree), "restore", "--worktree", "--source=HEAD", "--", relative]}
+                if not preserved:
+                    raise PreservationError("Tracked path has uncommitted changes; do not retire it")
+                checksum, before = preserved["sha256"], preserved["identity"]
+                size, destination = before["size_bytes"], preserved["destination"]
+                row, current = self._row(path), identity(path)
+                if (not re.fullmatch(r"[0-9a-f]{64}", str(checksum)) or not stat.S_ISREG(current["mode"])
+                        or not self._identity_matches(json.loads(row["identity"]), before)
+                        or not self._identity_matches(before, current)):
+                    raise PreservationError("Modified working-tree source differs from its preservation identity")
+                if (row["sha256"] and row["hash_identity"]
+                        and self._identity_matches(json.loads(row["hash_identity"]), current)
+                        and row["sha256"] != checksum):
+                    raise PreservationError("Modified working-tree checksum conflicts with its valid saved checksum")
+                if destination.get("kind") == "drive":
+                    private = self._destination(destination, size, checksum)
+                elif (destination.get("kind") == "archive_member"
+                      and destination.get("archive", {}).get("kind") == "drive"):
+                    self._destination(destination, size, checksum)
+                    archive = destination["archive"]
+                    private = self._destination(archive, archive["size_bytes"], archive["sha256"])
+                else:
+                    raise PreservationError("Modified working-tree bytes require verified private Drive preservation")
+                if private.get("private") is not True:
+                    raise PreservationError("Modified working-tree bytes require verified private Drive preservation")
+                return modified_record(checksum, size)
+        return record
 
     def _save_prepared(self, path, destination, checksum, before, newly_saved=False):
         verified = None
         if destination.get("kind") == "git" and destination.get("sha256") == checksum:
             verified = {"worktree": str(self.repository), "path": destination["path"], "blob": destination["blob"]}
-        tracked = self._tracked(path, verified=verified)
+        tracked = self._tracked(path, verified=verified,
+                                preserved={"sha256": checksum, "identity": before, "destination": destination})
         receipt = {"version": VERSION, "path": str(path), "sha256": checksum, "size_bytes": before["size_bytes"],
                    "identity": before, "destination": destination, "git_worktree": tracked,
                    "newly_saved": bool(newly_saved), "prepared_utc": now(),
@@ -1003,6 +1102,12 @@ class StorageCleanup:
                       + "## Audit format\n\n[AUDIT.json](AUDIT.json) identifies the retained published base and ordered immutable delta shards. "
                       + "Restoration deltas add receipts. Disposition changes replace the previous record for each path. "
                       + "Unchanged historical shards are not rewritten for progress updates.\n\n"
+                      + "## Held-file reasons\n\n"
+                      + (("| Reason | Files | Bytes |\n|---|---:|---:|\n"
+                          + "\n".join("| " + str(item["reason"]).replace("|", "\\|").replace("\n", " ")
+                                      + f" | {item['files']:,} | {item['bytes']:,} |"
+                                      for item in summary["held_reason_summary"]))
+                         if summary["held_reason_summary"] else "None.") + "\n\n"
                       + "## Current blockers\n\n" + ("\n".join("- " + str(b) for b in summary["blockers"]) or "None.") + "\n")
             self._write_report_bytes(output / "REPORT.md", report.encode())
             directory_fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
@@ -1174,6 +1279,9 @@ class StorageCleanup:
         newly = self.db.execute("SELECT COUNT(*) n,COALESCE(SUM(size),0) bytes FROM files WHERE newly_saved=1 AND receipt IS NOT NULL").fetchone()
         complete = bool(self._get("inventory_complete")) and remaining == 0 and not errors
         blocked = [dict(r) for r in self.db.execute("SELECT path,reason FROM files WHERE status='held' ORDER BY path LIMIT 30")]
+        held_reasons = [dict(r) for r in self.db.execute(
+            "SELECT COALESCE(reason,'No recorded reason') reason,COUNT(*) files,COALESCE(SUM(size),0) bytes "
+            "FROM files WHERE status='held' GROUP BY reason ORDER BY files DESC,reason")]
         counts = {"files_total": total, "bytes_total": sum(v["bytes"] for v in groups.values()),
                   "remote_verified_files": n(["preserved", "authorized", "unlinking", "deleted", "retained_required"], "files"),
                   "remote_verified_bytes": n(["preserved", "authorized", "unlinking", "deleted", "retained_required"], "bytes"),
@@ -1195,7 +1303,8 @@ class StorageCleanup:
                 "filesystems_before": self._get("filesystems_before"), "filesystems_current": current_filesystems,
                 "observed_free_space_change": observed_deltas,
                 "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
-                "blockers": errors + blocked, "excluded_paths": [dict(r) for r in self.db.execute("SELECT path,reason FROM exclusions ORDER BY path")],
+                "blockers": errors + blocked, "held_reason_summary": held_reasons,
+                "excluded_paths": [dict(r) for r in self.db.execute("SELECT path,reason FROM exclusions ORDER BY path")],
                 "operational_protected_paths": list(map(str, self.protected)), "database": str(self.session / "storage.sqlite")}
 
     def verify_completion(self, require_complete=True):
