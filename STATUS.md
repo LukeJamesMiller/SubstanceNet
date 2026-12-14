@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Verified 833 more files against existing GitHub Release assets, published restoration mappings at 3896970c41f6a61fdffb17ca360c7f664081c770, and retired all 833 after rechecking. Cumulative: 179,248 inventoried (241,634,957,763 logical bytes); 9,743 verified and retired (74,321,192,062 logical bytes; 71,630,823,424 allocated bytes at final unlink).
+State: **running**. Verify Git-backed data and retain installed code with recovery proof
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
