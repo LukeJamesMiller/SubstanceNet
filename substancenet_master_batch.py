@@ -67,7 +67,7 @@ def geography_derivative(catalog, layout, task, name):
     return fields, dict(level='input_tables_and_transformation', transformation=transform)
 
 
-def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None):
+def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
     index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -136,6 +136,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
             if (not workbook_only and fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv'})) or not table.get('schema_complete'):
                 continue
             task = table['table_id']
+            if pending_only and task in latest:
+                continue
             if retry_failed and latest.get(task, {}).get('state') != 'failed':
                 continue
             if limit is not None and attempted >= limit:
@@ -258,8 +260,9 @@ if __name__ == '__main__':
     parser.add_argument("--crosswalk-only", action="store_true")
     parser.add_argument("--workbook-only", action="store_true")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--pending-only", action="store_true", help="Select jobs without a prior validated or failed receipt")
     parser.add_argument("--source-row", type=int, default=1)
     parser.add_argument("--retry-failed", action="store_true",
                         help="Select only previously failed jobs; counts describe this invocation")
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit)
+    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only)
