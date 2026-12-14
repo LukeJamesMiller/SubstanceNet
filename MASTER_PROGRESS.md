@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:12:18.227093+00:00
+Updated UTC: 2026-12-14T23:13:31.598884+00:00
 
 State: **running**. Stage **2/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Direct production slice validated
 
-Remaining: Bind array reader to frozen layouts; implement workbook, database, geospatial and structured-document readers; execute conversion and reconcile, package and validate the release.
+Remaining: Integrate workbook reader with Parquet and provenance, validate an exact workbook slice, complete other readers and batch conversion, reconcile coverage, package and validate.
 
-Issue: Array reader has not yet been validated on a production table. Historical executable aggregate recipe remains missing; release not assembled.
+Issue: Workbook reader has not been integrated into production conversion; historical aggregate executable recipe remains unlocated.
 
 | Measure | Count |
 |---|---:|
@@ -26,7 +26,7 @@ Issue: Array reader has not yet been validated on a production table. Historical
 | selected sources | 55 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $0.9774 / $30; project $0.9774 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $1.0625 / $30; project $1.0625 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 

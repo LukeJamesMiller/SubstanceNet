@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 2,
-  "activity": "Published bounded JSON root-array reader; focused parsing checks passed",
-  "remaining": "Bind array reader to frozen layouts; implement workbook, database, geospatial and structured-document readers; execute conversion and reconcile, package and validate the release.",
-  "issue": "Array reader has not yet been validated on a production table. Historical executable aggregate recipe remains missing; release not assembled.",
-  "updated_utc": "2026-12-14T23:12:18.217906+00:00",
-  "model_calls": 131,
+  "activity": "Published streaming OOXML worksheet parser and passed focused coordinate/value check",
+  "remaining": "Integrate workbook reader with Parquet and provenance, validate an exact workbook slice, complete other readers and batch conversion, reconcile coverage, package and validate.",
+  "issue": "Workbook reader has not been integrated into production conversion; historical aggregate executable recipe remains unlocated.",
+  "updated_utc": "2026-12-14T23:13:31.592134+00:00",
+  "model_calls": 146,
   "spending": {
-    "run_usd": 0.9774,
-    "project_usd": 0.9774,
-    "remaining_usd": 29.0226,
+    "run_usd": 1.0625004,
+    "project_usd": 1.0625004,
+    "remaining_usd": 28.9374996,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,9 +33,9 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7672147968,
+    "available_bytes": 7681568768,
     "disk_free_bytes": 195835654144,
-    "process_tree_rss_bytes": 74563584,
+    "process_tree_rss_bytes": 74633216,
     "throttling_reason": null,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -43,8 +43,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "0df0099a7555f0ccab99e09853fbb78776cb1a07",
-    "time": "2026-12-14T23:12:16.151143+00:00"
+    "commit": "b979f25cdbe948edcff90691670bbad97ec973b3",
+    "time": "2026-12-14T23:13:29.516671+00:00"
   },
   "counts": {
     "bytes_read": null,
