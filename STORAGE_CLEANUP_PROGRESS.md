@@ -1,10 +1,10 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T02:42:08.267561+00:00
+Updated UTC: 2026-12-14T02:47:20.202564+00:00
 
 State: **running**. Step **2/5**.
 
-Current operation: Recorded private quarantine holds in the cleanup ledger; no files removed in this batch.
+Current operation: Repair stale-tag matching using stable asset IDs and verify ordered ACS originals
 
 Remaining: 113,298 retired (102,961,810,243 logical bytes); 65,742 pending (138,652,034,568 logical bytes) plus 58 held (15,164,580 bytes). Largest pending group: census row_59 (71 files, 45,466,855,318 bytes).
 

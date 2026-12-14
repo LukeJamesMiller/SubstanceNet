@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Recorded private quarantine holds in the cleanup ledger; no files removed in this batch.
+State: **running**. Repair stale-tag matching using stable asset IDs and verify ordered ACS originals
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->
