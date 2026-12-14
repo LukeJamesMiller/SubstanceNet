@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:25:08.761696+00:00
+Updated UTC: 2026-12-14T23:28:44.496891+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census population batch
 
-Remaining: Verify encoding, repair the header and private-artifact cases, and continue remaining native readers, conversion, reconciliation, packaging and release validation.
+Remaining: Resolve two population inputs and eleven geography lineage mismatches; implement remaining readers, reconcile coverage, package and validate.
 
-Issue: No newly validated tables on retry: 40 UTF-8 errors, one header mismatch and one artifact lacking a frozen digest.
+Issue: Population journal has 310 validated tables; focused retry confirmed two remaining failures (header mismatch and no matching acquired artifact with frozen digest). Release not assembled.
 
 | Measure | Count |
 |---|---:|
@@ -21,7 +21,7 @@ Issue: No newly validated tables on retry: 40 UTF-8 errors, one header mismatch 
 | records written | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $1.8676 / $30; project $1.8676 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $1.9282 / $30; project $1.9282 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
