@@ -166,7 +166,9 @@ class StorageCleanup:
           hash_identity TEXT,reason TEXT,receipt_id TEXT,receipt TEXT,publication_commit TEXT,publication_path TEXT,
           newly_saved INTEGER NOT NULL DEFAULT 0,deleted_utc TEXT,reclaimed_bytes INTEGER NOT NULL DEFAULT 0);
         CREATE UNIQUE INDEX IF NOT EXISTS receipts ON files(receipt_id) WHERE receipt_id IS NOT NULL;
+        CREATE INDEX IF NOT EXISTS file_receipt ON files(receipt_id) WHERE receipt_id IS NOT NULL;
         CREATE INDEX IF NOT EXISTS file_status ON files(status);
+        CREATE INDEX IF NOT EXISTS file_content_inode ON files(device,inode,hash_identity) WHERE sha256 IS NOT NULL;
         CREATE TABLE IF NOT EXISTS scan_errors(path TEXT PRIMARY KEY,reason TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS exclusions(path TEXT PRIMARY KEY,reason TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS link_changes(before_identity TEXT PRIMARY KEY,after_identity TEXT NOT NULL,receipt_id TEXT NOT NULL);
@@ -175,6 +177,10 @@ class StorageCleanup:
         self.client = remote_client or RemoteClient()
         self.remote_cache = {}
         self.git_verified = set()
+        self.git_trees = {}
+        self.git_indexes = {}
+        self.git_heads = {}
+        self.git_fetched = False
         self.receipt_cache = None
         self._setdefault("created_utc", now())
         self._setdefault("inventory_complete", False)
@@ -427,16 +433,18 @@ class StorageCleanup:
                         and parsed.path.strip("/").removesuffix(".git") == REPOSITORY)
         if not accepted:
             raise PreservationError("Origin is not the established SubstanceNet repository")
-        environment = dict(os.environ)
-        try:
-            from substancenet_census_auth import census_git_authentication
-        except ImportError:
-            # The standalone helper can still use a previously configured Git credential helper/SSH.
-            environment.setdefault("GIT_TERMINAL_PROMPT", "0")
-            self._git("fetch", "--no-tags", "origin", "main", environment=environment)
-        else:
-            with census_git_authentication(self.repository, environment=environment):
+        if not self.git_fetched:
+            environment = dict(os.environ)
+            try:
+                from substancenet_census_auth import census_git_authentication
+            except ImportError:
+                # The standalone helper can still use a previously configured Git credential helper/SSH.
+                environment.setdefault("GIT_TERMINAL_PROMPT", "0")
                 self._git("fetch", "--no-tags", "origin", "main", environment=environment)
+            else:
+                with census_git_authentication(self.repository, environment=environment):
+                    self._git("fetch", "--no-tags", "origin", "main", environment=environment)
+            self.git_fetched = True
         if self._git("merge-base", "--is-ancestor", commit, "refs/remotes/origin/main", check=False).returncode:
             raise PreservationError("Receipt/object commit is not confirmed on origin/main")
         self.git_verified.add(commit)
@@ -492,7 +500,11 @@ class StorageCleanup:
             commit = str(proof["commit"])
             relative = safe_relative(proof["path"])
             self._published_commit(commit)
-            blob = self._git("rev-parse", f"{commit}:{relative}").stdout.decode().strip()
+            blob = self._tree_blobs(self.repository, commit).get(relative)
+            if not blob:
+                raise PreservationError("Published Git blob missing")
+            if not preparing and proof.get("blob") == blob and proof.get("sha256") == checksum and proof.get("size_bytes") == size:
+                return proof
             actual_size = int(self._git("cat-file", "-s", blob).stdout)
             if actual_size != size:
                 raise PreservationError("Published Git blob size differs from local file")
@@ -513,7 +525,20 @@ class StorageCleanup:
             return proof
         raise PreservationError("Unsupported preservation proof; archive members require prepare_archive")
 
-    def _tracked(self, path):
+    def _tree_blobs(self, tree, commit):
+        key = (tree, commit)
+        if key not in self.git_trees:
+            blobs = {}
+            for record in self._git("ls-tree", "-rz", commit, cwd=tree).stdout.split(b"\0"):
+                if record:
+                    meta, name = record.split(b"\t", 1)
+                    mode, kind, oid = meta.decode().split()
+                    if kind == "blob" and mode in {"100644", "100755"}:
+                        blobs[os.fsdecode(name)] = oid
+            self.git_trees[key] = blobs
+        return self.git_trees[key]
+
+    def _tracked(self, path, verified=None):
         tree = None
         for parent in Path(path).parents:
             if (parent / ".git").exists():
@@ -522,20 +547,28 @@ class StorageCleanup:
         if tree is None:
             return None
         relative = str(Path(path).relative_to(tree))
-        stage = self._git("ls-files", "--stage", "-z", "--", relative, cwd=tree).stdout
-        if not stage:
+        index = self.git_indexes.get(tree)
+        if index is None:
+            index = {}
+            for record in self._git("ls-files", "--stage", "-z", cwd=tree).stdout.split(b"\0"):
+                if record:
+                    meta, name = record.split(b"\t", 1)
+                    index.setdefault(os.fsdecode(name), []).append(meta.decode().split())
+            self.git_indexes[tree] = index
+        records = index.get(relative)
+        if not records:
             return None
-        records = stage.split(b"\0")
-        if len([r for r in records if r]) != 1:
+        if len(records) != 1 or records[0][2] != "0":
             raise PreservationError("Tracked path has an unresolved Git index state")
-        fields = records[0].split(b"\t", 1)[0].decode().split()
-        if len(fields) != 3 or fields[2] != "0":
-            raise PreservationError("Tracked path has a merge conflict")
-        if self._git("diff", "--cached", "--quiet", "--", relative, cwd=tree, check=False).returncode:
+        fields = records[0]
+        head = self._git("rev-parse", "HEAD", cwd=tree).stdout.decode().strip() if tree not in self.git_heads else self.git_heads[tree]
+        self.git_heads[tree] = head
+        if self._tree_blobs(tree, head).get(relative) != fields[1]:
             raise PreservationError("Tracked path has staged changes; preserve its edits first")
-        actual_blob = self._git("hash-object", "--no-filters", "--", str(path), cwd=tree).stdout.decode().strip()
-        if actual_blob != fields[1]:
-            raise PreservationError("Tracked path has uncommitted changes; do not retire it")
+        if not verified or verified.get("blob") != fields[1] or verified.get("worktree") != str(tree) or verified.get("path") != relative:
+            actual_blob = self._git("hash-object", "--no-filters", "--", str(path), cwd=tree).stdout.decode().strip()
+            if actual_blob != fields[1]:
+                raise PreservationError("Tracked path has uncommitted changes; do not retire it")
         return {"worktree": str(tree), "path": relative, "blob": fields[1],
                 "restore": ["git", "-C", str(tree), "update-index", "--no-skip-worktree", "--", relative],
                 "restore_content": ["git", "-C", str(tree), "restore", "--worktree", "--source=HEAD", "--", relative]}
@@ -800,6 +833,9 @@ class StorageCleanup:
     def retire(self, paths=None):
         self.remote_cache.clear()  # saved receipts alone are not current remote evidence
         self.git_verified.clear()
+        self.git_fetched = False
+        self.git_indexes.clear()
+        self.git_heads.clear()
         selected = set(map(str, paths)) if paths is not None else None
         deleted = held = 0
         rows = self.db.execute("SELECT path FROM files WHERE status='authorized' ORDER BY publication_commit,publication_path,path")
@@ -817,7 +853,7 @@ class StorageCleanup:
                 if checksum != receipt["sha256"] or not self._identity_matches(receipt["identity"], before):
                     raise PreservationError("File changed after its preservation receipt")
                 self._destination(receipt["destination"], before["size_bytes"], checksum)
-                tracked = self._tracked(path)
+                tracked = self._tracked(path, verified=receipt["git_worktree"])
                 if tracked != receipt["git_worktree"]:
                     raise PreservationError("Git index or worktree identity changed after preservation")
                 if tracked:
