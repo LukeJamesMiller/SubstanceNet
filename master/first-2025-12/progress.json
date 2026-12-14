@@ -5,16 +5,16 @@
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
-  "step": 2,
-  "activity": "Validated exact 2019 Census geography workbook conversion, cell lineage and restart reuse",
+  "step": 3,
+  "activity": "Preserve explicit zero-field population records as null physical fields, rerun native conversion",
   "remaining": "Implement remaining native readers and deterministic production batches; reconcile coverage, package originals and validate the release.",
-  "issue": "Historical executable aggregate recipe remains unlocated; the frozen receipt records the transformation, and the production trace retains the gap.",
-  "updated_utc": "2026-12-14T23:15:21.931519+00:00",
-  "model_calls": 175,
+  "issue": "TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.",
+  "updated_utc": "2026-12-14T23:21:06.878075+00:00",
+  "model_calls": 233,
   "spending": {
-    "run_usd": 1.2596085,
-    "project_usd": 1.2596085,
-    "remaining_usd": 28.7403915,
+    "run_usd": 1.6349073,
+    "project_usd": 1.6349073,
+    "remaining_usd": 28.365092699999998,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,33 +33,134 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7686320128,
-    "disk_free_bytes": 195833004032,
-    "process_tree_rss_bytes": 74649600,
-    "throttling_reason": null,
+    "available_bytes": 7590711296,
+    "cgroup_cpu_max": null,
+    "cgroup_memory_max": null,
+    "disk_free_bytes": 194967019520,
+    "process_tree_rss_bytes": 208961536,
+    "worker_peak_rss_bytes": 136286208,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "e5f840c0e607eb68d84597c356d0ebf7e47b7160",
-    "time": "2026-12-14T23:15:17.028205+00:00"
+    "commit": "4f2ae54d99fceecc0396db0c7a8ed5b1cc3163c0",
+    "time": "2026-12-14T23:20:20.159663+00:00"
   },
   "counts": {
-    "bytes_read": null,
-    "bytes_written": null,
+    "bytes_written": 39575900,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 1,
-    "raw_objects_packaged": 0,
-    "raw_objects_total": null,
+    "converted_tables": 134,
     "reader_work_remaining": null,
-    "records_written": 18968,
-    "reused_parquet_tables": 0,
-    "selected_sources": 55,
+    "records_written": 2803829,
     "usable_structured_tables": null
   },
-  "workers": [],
-  "issues": [],
-  "publication_preparation": "Not assembled"
+  "workers": [
+    {
+      "activity": "Restore and convert",
+      "rss_bytes": 136286208,
+      "source_row": 2,
+      "state": "running",
+      "task_id": "row-02-table-7ad10edfbba0e2e415e31408"
+    }
+  ],
+  "issues": [
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 7792: invalid continuation byte",
+      "task_id": "row-02-table-0895235e400a8123655ccd91"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "task_id": "row-02-table-0f691391fa7f00452421d32e"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 5762: invalid continuation byte",
+      "task_id": "row-02-table-12fcb6701a3a9a7512e80854"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "task_id": "row-02-table-137b450650076f5e6762e2ef"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 794: invalid continuation byte",
+      "task_id": "row-02-table-1527ca8ff17d5ca6c14e2b27"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 6599: invalid continuation byte",
+      "task_id": "row-02-table-1f814fd339ec939df8033234"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 2074: invalid continuation byte",
+      "task_id": "row-02-table-39f39b2c66a939c5415a1ea3"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 4625: invalid continuation byte",
+      "task_id": "row-02-table-3a9d47bc801f61e24a3c16f4"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 727: invalid continuation byte",
+      "task_id": "row-02-table-477208f83fa0a674c69c7171"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 2170: invalid continuation byte",
+      "task_id": "row-02-table-48fd0c6a43ad328df9f04149"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 977: invalid continuation byte",
+      "task_id": "row-02-table-4bf04180eabc2297d517737a"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 6703: invalid continuation byte",
+      "task_id": "row-02-table-538ab6a3a99d7275a83cdd51"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "task_id": "row-02-table-56fcfb584aa4f7104938bf27"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 1073: invalid continuation byte",
+      "task_id": "row-02-table-59e42cbbbc026b07655cd393"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 7313: invalid continuation byte",
+      "task_id": "row-02-table-6046a1efa5890a770615886e"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 7990: invalid continuation byte",
+      "task_id": "row-02-table-64ca8be0becc69bf0eb77a04"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 263: invalid continuation byte",
+      "task_id": "row-02-table-65f5bcfe17823e200042e05d"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "No matching acquired whole-file artifact with frozen SHA-256",
+      "task_id": "row-02-table-66b473cee7510d92c0142078"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "'utf-8' codec can't decode byte 0xf1 in position 7333: invalid continuation byte",
+      "task_id": "row-02-table-6fdf5277936fbb98c1013097"
+    }
+  ],
+  "publication_preparation": "Private batch; package not assembled"
 }
