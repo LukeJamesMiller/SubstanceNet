@@ -1,8 +1,8 @@
 # Droplet storage cleanup
 
-Updated UTC: 2026-12-14T02:39:54.822933+00:00
+Updated UTC: 2026-12-14T02:42:07.277732+00:00
 
-State: **running**.
+State: **blocked**.
 
 | Work | Files | Bytes |
 |---|---:|---:|
@@ -11,7 +11,7 @@ State: **running**.
 | Newly saved off-host | 14 | 20,964,431,287 |
 | Local copies deleted | 113,298 | 102,961,810,243 |
 | Remaining work | 65,800 | 138,667,199,148 |
-| Held | 0 | 0 |
+| Held | 58 | 15,164,580 |
 
 Allocated bytes unlinked (actual free-space change is in status.json): **100048850944**.
 
@@ -19,4 +19,33 @@ Protected operational directories, required code/control documents, and filesyst
 
 ## Current blockers
 
-None.
+- {'path': '/mnt/substancenet_data/hrsa-sites/gap-years/private_quarantine/sites-20220429160614.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/cdx-legacy-path.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/datalumos-collection.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/datalumos-datacite.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/datalumos-project.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/datalumos-terms.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/doi-datalumos.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/doi-harvard.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/harvard-api.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/harvard-license.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/harvard-original-head.original-receipt.json', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/ia-help-rights.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/ia-legacy-site.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/ia-router.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/ia-static-terms.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/ia-terms.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/icpsr-terms-current.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/robots-doi-canonical.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/wayback-help.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-13e1a2679525/private_quarantine/wayback-terms.body', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-1ey21vz0/official-site-map.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-80zvnhve/product-search.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-8o_oywh4/archive-search.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-bon9nkyb/official-search.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-e52pdw07/portal-related-resources.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-htuxbmsl/portal-faq.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-jzr4vcfs/health-sites-dashboard.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-mb3t5xok/health-sites-explorer.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-oevelhkd/product-filter.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
+- {'path': '/mnt/substancenet_data/production-jobs/e9ec1268e482f85d/20261209T232920Z-5be5a609/20261209T232920Z-5be5a609-a887f2e7fc56/private_quarantine/substancenet-row28-quarantine-pnz07epc/sites-by-state-report.original', 'reason': 'Private quarantine originals: no verified approved private preservation destination; retain locally.'}
