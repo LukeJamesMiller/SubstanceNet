@@ -74,3 +74,25 @@ Drive preservation uses exact file metadata, size, and a matching available chec
 The existing published restoration and disposition shards remain the audit base. New immutable restoration shards and disposition changes are published incrementally with a small current report. The ledger confirms the exact new shard bytes in the published Git commit before authorizing local deletion. Existing durable pre-unlink intents and batched retirement remain in effect.
 
 Progress is written to `STORAGE_CLEANUP_PROGRESS.md`, the storage section of `STATUS.md`, and `storage/cleanup/44f47fb56c17eb047092/`. `AUDIT.json` identifies the retained audit base and ordered deltas. Final completion requires resolved file dispositions and confirmed audit publication; unresolved originals remain held with recorded reasons.
+
+## Live Git authentication repair
+
+If uploads are active but publication reports `could not read Username for 'https://github.com': terminal prompts disabled`, keep the cleanup running. The authentication helper must receive a repository path in Git's credential prompt. A setting scoped to one exact push URL can miss an equivalent fetch/push spelling, including a different case or `.git` suffix.
+
+Apply this repository-local setting in a second SSH terminal:
+
+```bash
+git -C ~/SubstanceNet config --local credential.https://github.com.useHttpPath true
+```
+
+The existing helper still releases a credential only for the expected canonical repository. The running publisher reads Git configuration for each attempt, so this repair does not require a worker restart. The corrected helper source is [substancenet_census_auth.py](substancenet_census_auth.py) in this cleanup update. It uses temporary GitHub host settings for prompt paths and credential-helper bypass; repository identity validation remains in the askpass response guard. The sealed v12 package and its manifest are unchanged. Publishing this source does not replace an already imported function in the running process; use the live repository setting for the current run.
+
+Credential availability is a separate requirement. The running controller records only available credential names and control errors in the private state's `census/controls-requested.json`. If no supported GitHub credential is available, the installed live-control command accepts the existing token through a hidden prompt:
+
+```bash
+~/substancenet-runtime/.venv/bin/python \
+  ~/substancenet-runtime/substancenet_census_control.py \
+  --repo ~/SubstanceNet credentials SUBSTANCENET_RELEASE_TOKEN
+```
+
+Use the existing GitHub credential. Do not supply a Google OAuth token or include any token in a command argument, chat message, or report. Saved credential changes are loaded by the controller's next control poll. Pending receipt publication retries after a short delay; originals remain intact until publication is confirmed.
