@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T21:35:30.199143+00:00",
+  "updated_utc": "2026-12-14T21:36:10.196344+00:00",
   "state": "running",
   "complete": false,
   "inventory_complete": true,
   "counts": {
-    "files_total": 179255,
-    "bytes_total": 241635411563,
-    "remote_verified_files": 179255,
-    "remote_verified_bytes": 241635411563,
+    "files_total": 179256,
+    "bytes_total": 241635449632,
+    "remote_verified_files": 179252,
+    "remote_verified_bytes": 241635423567,
     "newly_saved_files": 64565,
     "newly_saved_bytes": 152683039623,
-    "deleted_files": 179095,
-    "deleted_bytes": 241628833382,
-    "remaining_files": 1,
-    "remaining_bytes": 148511,
+    "deleted_files": 179096,
+    "deleted_bytes": 241628981893,
+    "remaining_files": 4,
+    "remaining_bytes": 26065,
     "blocked_files": 0,
     "blocked_bytes": 0,
-    "retained_required_files": 159,
-    "retained_required_bytes": 6429670
+    "retained_required_files": 156,
+    "retained_required_bytes": 6441674
   },
-  "inventoried_allocated_bytes": 238888710144,
-  "reclaimed_allocated_bytes": 238882037760,
+  "inventoried_allocated_bytes": 238888734720,
+  "reclaimed_allocated_bytes": 238882189312,
   "filesystems_before": [
     {
       "device": 2048,
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 201834688512,
+      "free_bytes": 201834844160,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 109551833088,
+      "free_bytes": 109551906816,
       "total_bytes": 165295407104
     }
   ],
@@ -54,12 +54,12 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 188565004288
+      "free_bytes_change": 188565159936
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 46172852224
+      "free_bytes_change": 46172925952
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
