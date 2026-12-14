@@ -160,8 +160,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("artifact.sha256 must be an actual 64-character SHA-256; object_id is not a digest")
 
     reader = normalized.get("reader")
-    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "json_object", "json_array", "xlsx", "parquet"}:
-        raise MasterDataError("reader.format must be csv, tsv, fixed_width, json_object, json_array, xlsx, or parquet; other reader families remain pending")
+    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "json_object", "json_array", "jsonl", "xlsx", "parquet"}:
+        raise MasterDataError("reader.format must be csv, tsv, fixed_width, json_object, json_array, jsonl, xlsx, or parquet; other reader families remain pending")
     reader.setdefault("batch_rows", 32768)
     reader.setdefault("batch_bytes", 8 * 1024 * 1024)
     for key in ("batch_rows", "batch_bytes"):
@@ -189,7 +189,7 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("skipinitialspace would discard published field whitespace; use a qualified format adapter")
         if reader["max_field_characters"] <= 0:
             raise MasterDataError("reader.max_field_characters must be positive")
-    elif reader["format"] in {"json_object", "json_array"}:
+    elif reader["format"] in {"json_object", "json_array", "jsonl"}:
         _require_text(reader, "encoding")
         if "zip_member" in reader:
             _require_text(reader, "zip_member")
@@ -482,6 +482,14 @@ def _json_object_records(text, names, limit, *, array=False):
         raise MasterDataError("Unexpected material after the JSON root")
 
 
+def _json_line_records(text, names, limit):
+    """Read one bounded JSON object per physical line; reject blank lines."""
+    while line := text.readline(limit + 1):
+        if len(line) > limit:
+            raise MasterDataError("JSON line exceeds the configured reader bound")
+        yield from _json_object_records(io.StringIO(line), names, limit)
+
+
 def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, Any]:
     arrow, _, parquet = _arrow()
     reader = descriptor["reader"]
@@ -517,11 +525,12 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
         with _open_text_payload(descriptor, digest_state) as raw:
             decoded = gzip.GzipFile(fileobj=raw) if reader.get("input_compression") == "gzip" else raw
             with io.TextIOWrapper(decoded, encoding=reader["encoding"], newline="") as text:
-                records = (_fixed_width_records(text, reader["character_widths"])
+                records = (_json_line_records(text, native_names, reader["max_document_characters"])
+                           if reader["format"] == "jsonl" else _fixed_width_records(text, reader["character_widths"])
                            if reader["format"] == "fixed_width" else
                            _json_object_records(text, native_names, reader["max_document_characters"],
                                                 array=reader["format"] == "json_array")
-                           if reader["format"] in {"json_object", "json_array"} else csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
+                           if reader["format"] in {"json_object", "json_array", "jsonl"} else csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
                                      escapechar=reader["escapechar"], doublequote=reader["doublequote"], strict=True))
                 with parquet.ParquetWriter(output_path, schema, compression=reader["compression"],
                                            use_dictionary=True, version="2.6") as writer:
@@ -554,7 +563,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
     for field in fields:
         field["physical_column"] = field["master_column"]
         field["arrow_type"] = "large_string"
-        field["representation"] = ("exact_decoded_json_value_lexeme" if reader["format"] in {"json_object", "json_array"}
+        field["representation"] = ("exact_decoded_json_value_lexeme" if reader["format"] in {"json_object", "json_array", "jsonl"}
                                    else "decoded_published_lexical_token")
     return {"input_sha256": input_sha256, "row_count": row_count,
             "physical_schema_sha256": hashlib.sha256(schema.serialize().to_pybytes()).hexdigest(),
@@ -686,6 +695,7 @@ def _record_locator_convention(reader):
     return {"xlsx": "one_based_worksheet_row_coordinate", "fixed_width": "one_based_original_text_line",
             "json_object": "one_based_root_json_object",
             "json_array": "one_based_root_json_array_element",
+            "jsonl": "one_based_original_text_line",
             "parquet": "one_based_original_parquet_record_ordinal"}.get(
                 reader["format"], "one_based_logical_source_record_including_header")
 
@@ -701,7 +711,7 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     elif reader["format"] == "fixed_width":
         context = {key: reader[key] for key in ("encoding", "character_widths", "zip_member") if key in reader}
         first_ordinal = 1
-    elif reader["format"] in {"json_object", "json_array"}:
+    elif reader["format"] in {"json_object", "json_array", "jsonl"}:
         context = {key: reader[key] for key in ("encoding", "zip_member") if key in reader}
         first_ordinal = 1
     elif reader["format"] == "xlsx":
