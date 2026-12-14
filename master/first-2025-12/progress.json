@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated four additional Eviction Lab CSV tables (37,292 rows) with strict native header and row-width checks.",
-  "remaining": "Reconcile four conflicting schema occurrences and five request selectors in row 45; continue independent reader families and release assembly.",
-  "issue": "Row 45 is Eviction Lab, not wastewater. The strict retry did not resolve four header mismatches or five non-whole-file selectors.",
-  "updated_utc": "2026-12-14T23:35:58.234930+00:00",
-  "model_calls": 368,
+  "activity": "Extended the native worksheet batch beyond geography; 53 tables validated across the attempted families.",
+  "remaining": "Resolve 23 workbook failures, process row 58 and remaining layouts, then reconcile coverage and assemble the release.",
+  "issue": "Workbook failures remain in rows 27, 40, 42 and 55; see source-specific XLSX job journals.",
+  "updated_utc": "2026-12-14T23:38:28.627968+00:00",
+  "model_calls": 381,
   "spending": {
-    "run_usd": 2.4845402,
-    "project_usd": 2.4845402,
-    "remaining_usd": 27.5154598,
+    "run_usd": 2.5557127,
+    "project_usd": 2.5557127,
+    "remaining_usd": 27.4442873,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,76 +33,30 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7640215552,
+    "available_bytes": 7639089152,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 190655369216,
-    "process_tree_rss_bytes": 71778304,
-    "worker_peak_rss_bytes": 93818880,
+    "disk_free_bytes": 190515081216,
+    "process_tree_rss_bytes": 71798784,
+    "worker_peak_rss_bytes": 114683904,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "5d126fe56be9456b6c1aa76eaa33a959caea2312",
-    "time": "2026-12-14T23:35:56.130298+00:00"
+    "commit": "815a47799867ea009f3b6427795a88e6dd028b5f",
+    "time": "2026-12-14T23:38:26.005846+00:00"
   },
   "counts": {
-    "bytes_written": 232360,
+    "bytes_written": 910597,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 4,
+    "converted_tables": 15,
     "reader_work_remaining": null,
-    "records_written": 37292,
+    "records_written": 4414,
     "usable_structured_tables": null
   },
   "workers": [],
-  "issues": [
-    {
-      "disposition": "repair_pending",
-      "message": "CSV header does not match the explicit native field names/positions",
-      "task_id": "row-45-table-09f2dff519bee9a28e5eef9f-151ec3d92d9733d7f6417161"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV selector is not the whole asset",
-      "task_id": "row-45-table-1917b23ada13b42842436b20"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV header does not match the explicit native field names/positions",
-      "task_id": "row-45-table-95edbac983292223c3ff31e3-52fe9c6b3ca7c8fa1bea48af"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV selector is not the whole asset",
-      "task_id": "row-45-table-97051fe18dbf1df1f78418e4"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV selector is not the whole asset",
-      "task_id": "row-45-table-a0b49a9e5a8c3c0e9c4af588"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV selector is not the whole asset",
-      "task_id": "row-45-table-a57eaae4fb1538b804684a99"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV header does not match the explicit native field names/positions",
-      "task_id": "row-45-table-abe4a3299866f68cbc362f50-b64318cfea4a0f698f194c48"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV selector is not the whole asset",
-      "task_id": "row-45-table-b9b65fbf2f1f991d41d68bae"
-    },
-    {
-      "disposition": "repair_pending",
-      "message": "CSV header does not match the explicit native field names/positions",
-      "task_id": "row-45-table-ccbb88b10f94015c03072006-52fe9c6b3ca7c8fa1bea48af"
-    }
-  ],
+  "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
