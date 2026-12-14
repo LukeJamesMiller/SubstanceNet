@@ -160,6 +160,9 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     raise ValueError('Source selector is not a scoped source artifact path')
                 if not asset.get('acquired') or asset.get('format') != fmt or not digest:
                     raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
+                if source_row not in (1, 2, 12, 48) and asset.get('role') != 'original':
+                    record(task, 'held', message='Requires source role or derivation reconciliation')
+                    continue
                 if fmt != 'xlsx' and table['name'] != asset['path']:
                     raise ValueError('CSV selector is not the whole asset')
                 try:
@@ -183,7 +186,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                               for pos, name in enumerate(prefix, 1)] + fields
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
-                if source_row in (12, 48):
+                if source_row not in (1, 2):
                     reader.update(encoding=table['sampling']['encoding'],
                                   delimiter=table['sampling']['delimiter'])
                 if source_row == 2 and (private_occurrence or task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
@@ -231,7 +234,7 @@ if __name__ == '__main__':
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument("--crosswalk-only", action="store_true")
     parser.add_argument("--workbook-only", action="store_true")
-    parser.add_argument("--source-row", type=int, choices=(1, 2, 12, 48), default=1)
+    parser.add_argument("--source-row", type=int, default=1)
     parser.add_argument("--retry-failed", action="store_true",
                         help="Select only previously failed jobs; counts describe this invocation")
     args = parser.parse_args()
