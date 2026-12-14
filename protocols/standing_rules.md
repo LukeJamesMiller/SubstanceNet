@@ -4,7 +4,7 @@ These rules govern current work. [OVERRIDES.md](../OVERRIDES.md) contains the ow
 
 ## 1. Current phase and authority
 
-The `first-2025-12` collection is closed. Complete its native-data census, then proceed to the authorized dataset class work. Do not restart access testing, finished collection, manual handoffs, or historical recovery tasks merely because old records describe them.
+The `first-2025-12` collection, native-data census, and storage cleanup are complete. Build the authorized Parquet master interface under [MASTER.md](../MASTER.md) and the [complete master contract](parquet_master_handoff.md). Do not restart access testing, finished collection, census, cleanup, manual handoffs, or historical recovery tasks merely because old records describe them.
 
 The owner decides scientific construction. The agent decides implementation methods and routine technical repairs. A change to a source, observation, geographic or temporal attribution, missing/suppressed-value treatment, normalization, graph edge, or scientific default requires an existing ruling or an explicit parameter. Do not silently make such choices to remove a blocker.
 
@@ -47,3 +47,4 @@ Preserve local edits and published history. Commit completed work to `main` with
 Use conventional Python, descriptive names, bounded operations, and clear error messages. Preserve the public interfaces used by installed launchers and collectors. Record actual working dependencies and reader commands in `RUNTIME_NOTES.md`.
 
 Write short declarative sentences. Give counts when established. Distinguish local completion, verified publication, scientific limitations, and unresolved technical errors. Keep the README aligned with the current phase.
+

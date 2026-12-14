@@ -1,21 +1,25 @@
 # SubstanceNet
 
-SubstanceNet is a county-level research dataset on substance use in the United States. The `first-2025-12` **collection is closed**. Its 55 selected sources have 15 Complete, 39 Complete with limitations, and one Excluded from first version disposition. These are collection dispositions, not claims that every requested historical observation exists.
+SubstanceNet preserves a closed collection of public data for later explicit scientific dataset construction.
 
-The **native-data census is complete**. Its [report](census/first-2025-12/REPORT.md) describes sizes, native structures, coverage, and retained limitations. The current task is **preservation and cleanup of project data on the Droplet**: save local-only material, verify durable copies, publish restoration mappings, and remove redundant local data. The dataset class and base configuration are not yet implemented.
+## Current work: Parquet master interface
 
-**Start here:** [current status](STATUS.md) · [storage cleanup instructions](STORAGE_CLEANUP.md) · [agent directions](AGENTS.md) · [owner instructions](OVERRIDES.md).
+The `first-2025-12` collection, native-data census, and off-host preservation/cleanup are complete. The next stage builds source-native Parquet tables, an indexed provenance companion, a read-only interface, and a linked package containing the originals and conversion code.
 
-| Location | Purpose |
-|---|---|
-| [Collection closeout](collection_records/execution/collection-closeout.json) and [source progress](collection_records/PROGRESS.md) | Closed source dispositions and documented limitations. |
-| `census/first-2025-12/` | Census progress, report, manifest, and machine-readable catalogs after publication. |
-| [Specification](protocols/dataset_specification.md#3-fixed-source-list) | Selected sources and scientific construction requirements. Current owner instructions govern superseded workflow requirements. |
-| [Access inventory](access_test/SUMMARY.md) | Historical routes, terms, and access evidence for 61 candidates. |
-| [Collectors](collectors/), [snapshots](snapshots/), and [manual evidence](manual/) | Existing programs, retained data manifests, and supplied originals. Approved large assets may be stored in Releases. |
-| [Questions and rulings](QUESTIONS.md) | Current owner decision queue and links to all settled rulings. |
-| [Runtime notes](RUNTIME_NOTES.md) and [current update](runtime_updates/census_20261212/) | Installed entry point, environment requirements, and census installer. |
-| [Run reports](results/) and [history](docs/history/) | Execution evidence and archived controls. |
+**Implementation is prepared; production conversion starts with the master launcher.** The census catalog is not the master dataset. Coverage and completion will be reported from actual conversion receipts.
 
-The four `SubstanceNet_*Update*.zip` / `SubstanceNet_Deferred_Source_Recovery.zip` files at the repository root are historical packages retained at their original paths. They are not the census installer. `snapshots/check-2025-12/` is historical verification evidence, not a required new collection.
+- [Launch, resume, status, budgets, and stage work order](MASTER.md)
+- [Current status](STATUS.md)
+- [Complete representation, provenance, and release contract](protocols/parquet_master_handoff.md)
+- [Closed census manifest](census/first-2025-12/MANIFEST.json)
+- [Final cleanup restoration index](storage/cleanup/44f47fb56c17eb047092/AUDIT.json)
+- [Scientific requirements and source list](protocols/dataset_specification.md)
+- [Standing rules](protocols/standing_rules.md) and [owner rulings](QUESTIONS.md)
+
+The master preserves native grains, editions, values, time/geography definitions, missingness and uncertainty. The later `SubstanceNet` dataset class chooses scientific parameters explicitly. Standard Parquet access does not require PyTorch.
+
+Current code: `substancenet_master.py` coordinates the stage; `substancenet_master_catalog.py` reads frozen inventories and restores exact inputs; `substancenet_master_data.py` provides initial conversion and provenance access. Additional native reader families are implementation work during the stage.
+
+The owner authorized a new master spending epoch starting at zero, with a **$200 project cap** and **$30 per run**. Previous accounting remains preserved. [Historical controls](docs/history/pre-master-20261214/README.md) document the preceding stages.
+
 

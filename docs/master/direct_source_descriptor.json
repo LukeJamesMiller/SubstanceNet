@@ -1,0 +1,242 @@
+{
+  "artifact": {
+    "artifact_id": "row-01-asset-48c27b621293c0a094c46d8d",
+    "identity_basis": "git_blob_verified_then_sha256",
+    "location": {
+      "blob": "bc721174f3c07282d690e3cd4a9ddfc073c2c161",
+      "commit": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
+      "path": "snapshots/first-2025-12/row_01/national_county2020.txt",
+      "repository": "LukeJamesMiller/SubstanceNet"
+    },
+    "sha256": "9f6e5f6eb6ac2f5e9a36d5fd01dec77991bddc75118f748a069441a4782970d6",
+    "size": 126639
+  },
+  "fields": [
+    {
+      "arrow_type": "large_string",
+      "data_type": "string (native spelling retained)",
+      "description": null,
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-e62fae9d1daf95eab89a961a",
+      "master_column": "STATE",
+      "name": "STATE",
+      "native_name": "STATE",
+      "native_position": 1,
+      "physical_column": "STATE",
+      "position": 0,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": null,
+      "census_native_position": 0,
+      "census_position_convention": "zero_based"
+    },
+    {
+      "arrow_type": "large_string",
+      "data_type": "string (native spelling retained)",
+      "description": "State FIPS Code / ANSI INCITS 38 Code",
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/geography-changes-variables.json",
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-9f2f629561551bea6916db31",
+      "master_column": "STATEFP",
+      "name": "STATEFP",
+      "native_name": "STATEFP",
+      "native_position": 2,
+      "physical_column": "STATEFP",
+      "position": 1,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": "text",
+      "census_native_position": 1,
+      "census_position_convention": "zero_based"
+    },
+    {
+      "arrow_type": "large_string",
+      "data_type": "string (native spelling retained)",
+      "description": null,
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-0212c4e2dcfee6bfc7a5253b",
+      "master_column": "COUNTYFP",
+      "name": "COUNTYFP",
+      "native_name": "COUNTYFP",
+      "native_position": 3,
+      "physical_column": "COUNTYFP",
+      "position": 2,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": null,
+      "census_native_position": 2,
+      "census_position_convention": "zero_based"
+    },
+    {
+      "arrow_type": "large_string",
+      "data_type": "string (native spelling retained)",
+      "description": null,
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-5b3f878bf4f20c9667524827",
+      "master_column": "COUNTYNS",
+      "name": "COUNTYNS",
+      "native_name": "COUNTYNS",
+      "native_position": 4,
+      "physical_column": "COUNTYNS",
+      "position": 3,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": null,
+      "census_native_position": 3,
+      "census_position_convention": "zero_based"
+    },
+    {
+      "arrow_type": "large_string",
+      "data_type": "string (native spelling retained)",
+      "description": null,
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-5651a644a887bad8101c29fa",
+      "master_column": "COUNTYNAME",
+      "name": "COUNTYNAME",
+      "native_name": "COUNTYNAME",
+      "native_position": 5,
+      "physical_column": "COUNTYNAME",
+      "position": 4,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": null,
+      "census_native_position": 4,
+      "census_position_convention": "zero_based"
+    },
+    {
+      "arrow_type": "large_string",
+      "data_type": "string (native spelling retained)",
+      "description": null,
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-cac0d908e317ea608b6384d9",
+      "master_column": "CLASSFP",
+      "name": "CLASSFP",
+      "native_name": "CLASSFP",
+      "native_position": 6,
+      "physical_column": "CLASSFP",
+      "position": 5,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": null,
+      "census_native_position": 5,
+      "census_position_convention": "zero_based"
+    },
+    {
+      "arrow_type": "large_string",
+      "data_type": "string (native spelling retained)",
+      "description": null,
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-d73c757dad1d6125943e5cfb",
+      "master_column": "FUNCSTAT",
+      "name": "FUNCSTAT",
+      "native_name": "FUNCSTAT",
+      "native_position": 7,
+      "physical_column": "FUNCSTAT",
+      "position": 6,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": null,
+      "census_native_position": 6,
+      "census_position_convention": "zero_based"
+    }
+  ],
+  "lineage": {
+    "level": "direct_record_field"
+  },
+  "master_table_id": "master-table-v1-1d0fdbacf57a24d0d5f728eb892dcc05",
+  "metadata": {
+    "coverage": {
+      "coverage_end": "2020",
+      "coverage_start": "2020",
+      "native_geography": "county",
+      "native_time_step": "decennial vintage"
+    },
+    "evidence_status": "real_frozen_source_implementation_slice_only",
+    "geographic_vintage": null
+  },
+  "native_table": {
+    "kind": "whole_file",
+    "table_id": "row-01-table-06a190431f4878d40e76ef4d"
+  },
+  "reader": {
+    "batch_bytes": 8388608,
+    "batch_rows": 32768,
+    "compression": "zstd",
+    "delimiter": "|",
+    "doublequote": true,
+    "encoding": "utf-8-sig",
+    "escapechar": null,
+    "format": "csv",
+    "header_records": 1,
+    "max_field_characters": 16777216,
+    "quotechar": "\"",
+    "skipinitialspace": false
+  },
+  "schema_id": "row-01-schema-365383d7f9b994ab92bd2d3e",
+  "source_occurrence_id": "row-01-asset-48c27b621293c0a094c46d8d",
+  "source_row": 1,
+  "table_id": "row-01-table-06a190431f4878d40e76ef4d"
+}

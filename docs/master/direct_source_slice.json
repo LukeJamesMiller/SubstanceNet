@@ -1,0 +1,93 @@
+{
+  "scope": "One real frozen-source implementation slice; not production master coverage or release packaging",
+  "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
+  "source_row": 1,
+  "table_id": "row-01-table-06a190431f4878d40e76ef4d",
+  "row_count": 3235,
+  "field_count": 7,
+  "input_sha256": "9f6e5f6eb6ac2f5e9a36d5fd01dec77991bddc75118f748a069441a4782970d6",
+  "output_sha256": "b39f3a591f0652fadfe21d582b41630afa2fd52436e5a7b7ae72162ada4dfd45",
+  "output_bytes": 45944,
+  "pyarrow_version": "20.0.0",
+  "first_record_statefp": "01",
+  "first_record_countyfp": "001",
+  "trace": {
+    "master_record_id": "snmr-v1:fedef657d627c56560849be6530151a8ff17a2c92bbf06d22fd9e498b598d0aa:2",
+    "master_table_id": "master-table-v1-1d0fdbacf57a24d0d5f728eb892dcc05",
+    "field": {
+      "arrow_type": "large_string",
+      "catalog_native_position": 2,
+      "catalog_position_basis": "zero_based",
+      "data_type": "string (native spelling retained)",
+      "description": null,
+      "duplicate_name": false,
+      "evidence": [
+        "snapshots/first-2025-12/row_01/national_county2020.txt"
+      ],
+      "field_id": "row-01-field-0212c4e2dcfee6bfc7a5253b",
+      "master_column": "COUNTYFP",
+      "name": "COUNTYFP",
+      "native_name": "COUNTYFP",
+      "native_position": 3,
+      "physical_column": "COUNTYFP",
+      "position": 2,
+      "representation": "decoded_published_lexical_token",
+      "role": "unspecified",
+      "row": 1,
+      "schema_ids": [
+        "row-01-schema-365383d7f9b994ab92bd2d3e"
+      ],
+      "source_row": 1,
+      "special_values": {},
+      "unit": null
+    },
+    "source_row": 1,
+    "source_occurrence_id": "row-01-asset-48c27b621293c0a094c46d8d",
+    "lineage_level": "direct_record_field",
+    "lineage_gaps": [],
+    "artifact": {
+      "artifact_id": "row-01-asset-48c27b621293c0a094c46d8d",
+      "identity_basis": "git_blob_verified_then_sha256",
+      "location": {
+        "blob": "bc721174f3c07282d690e3cd4a9ddfc073c2c161",
+        "commit": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
+        "path": "snapshots/first-2025-12/row_01/national_county2020.txt",
+        "repository": "LukeJamesMiller/SubstanceNet"
+      },
+      "sha256": "9f6e5f6eb6ac2f5e9a36d5fd01dec77991bddc75118f748a069441a4782970d6",
+      "size": 126639
+    },
+    "native_selector": {
+      "convention": "one_based_logical_source_record_including_header",
+      "native_record_ordinal": 2,
+      "native_field_position": 3,
+      "native_field_name": "COUNTYFP",
+      "native_table": {
+        "kind": "whole_file",
+        "table_id": "row-01-table-06a190431f4878d40e76ef4d"
+      },
+      "reader": {
+        "batch_bytes": 8388608,
+        "batch_rows": 32768,
+        "compression": "zstd",
+        "delimiter": "|",
+        "doublequote": true,
+        "encoding": "utf-8-sig",
+        "escapechar": null,
+        "format": "csv",
+        "header_records": 1,
+        "max_field_characters": 16777216,
+        "quotechar": "\"",
+        "skipinitialspace": false
+      }
+    },
+    "package_mapping_gaps": [
+      "package_id",
+      "member_path"
+    ]
+  },
+  "package_mapping_gaps": [
+    "package_id",
+    "member_path"
+  ]
+}

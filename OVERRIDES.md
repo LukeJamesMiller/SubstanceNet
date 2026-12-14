@@ -8,7 +8,17 @@
 
 ## Instructions
 
-### Current task: finish verified backup and deletion (December 14, 2026)
+### Current task: build the Parquet master interface (December 14, 2026)
+
+The owner directs construction of the master interface and authorizes GitHub access. Follow [MASTER.md](MASTER.md) and the complete [master handoff](protocols/parquet_master_handoff.md). Collection, census, and cleanup are complete. Use evidence revision `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3` and its final restoration audit. Do not restart completed tasks.
+
+Include all usable structured collected data. Implement missing readers and document concrete exceptions. Preserve source-native tables and scientific distinctions. Provide direct record/field provenance and exact input-table/transformation provenance for existing aggregates. Prepare one linked release collection containing originals, Parquet, provenance and code. Later dataset builders make scientific choices explicitly.
+
+The owner separately directs: **start spending over, with a $200 project limit and $30 per run**. Create the stable `parquet-master-v1` accounting epoch starting at zero. Preserve all earlier ledgers unchanged. The $200 limit applies across every master run; `--new-run` must not reset it. The $30 run allowance is retained when resuming an existing run. Do not copy the cleanup's one-time budget increment or its historical accumulated spending into this epoch. [master_controls.json](master_controls.json) records these controls.
+
+Methods, routine repairs, task/status updates and repository publication are delegated. Use paid reasoning for engineering problems and deterministic concurrent batches for successful work. Keep shell/GitHub heartbeats and focused validation. A complete launcher or catalog is not a completed master. Public deposition remains a later separately recorded action once the package is concrete and reviewable.
+
+### Historical task: finish verified backup and deletion (completed)
 
 The owner directs: check whether each remaining file is appropriately backed up; upload any missing backup; delete the verified local copy. Continue the same storage task `44f47fb56c17eb047092`, using its existing SQLite ledger, private Drive credentials, archive jobs, published receipts, and cumulative spending records. The last confirmed audit had 115 held files totaling 464,922,513 bytes: 32 census catalog files, 82 historical repair-workspace files, and one historical handoff. Their common hold was the old gate refusing changed tracked contents. The release-staging root also needs an accurate symlink disposition.
 
@@ -69,4 +79,5 @@ Keep bulk processing on the production volume and large data in approved permane
 ### Historical instructions
 
 The [pre-census control archive](docs/history/pre-census-20261212/README.md) preserves the earlier instructions and questions. Completed access, collection, manual-handoff, one-time recovery, and old launcher tasks there are historical, not the current queue. Their substantive rulings continue as stated above. This consolidation supersedes conflicting routine workflow and validation requirements in earlier documents.
+
 

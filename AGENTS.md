@@ -1,15 +1,20 @@
 # SubstanceNet agent directions
 
-The current task is preservation and cleanup of project data on the Droplet. The census of the closed `first-2025-12` collection is complete.
+The current task is the Parquet master interface for the closed `first-2025-12` collection. Collection, census, and storage cleanup are complete.
 
-1. Read [current owner instructions](OVERRIDES.md), [the storage task](STORAGE_CLEANUP.md), [standing rules](protocols/standing_rules.md), and [status](STATUS.md).
-2. Execute the storage-cleanup mode of the existing task runner. Inventory actual local project files, verify already-saved copies, preserve local-only data, and remove exact redundant local copies through the preservation gate. The owner has authorized that conditional cleanup.
-3. Use the finished [census manifest](census/first-2025-12/MANIFEST.json), source manifests, object/location/disposition catalogs, and production receipts as evidence. Historical proposal flags do not override the current cleanup authorization.
-4. Use the repaired deterministic Drive worker for the remaining backup checks, missing uploads, receipt publication, and deletion. Use focused agent diagnosis and repair when a concrete failure needs reasoning. Routine engineering decisions do not require another owner approval. Never restart the completed collection or census.
-5. Maintain terminal and GitHub reporting of the current operation, files and bytes relative to the whole task, newly saved and removed data, actual freed space, issues, spending, and confirmed publication. Unresolved unique data prevents a complete result.
-6. Preserve original content through verified durable storage, restore mappings, private evidence, local edits, history, runtime controls, and the cumulative spending ledger. Keep credentials out of files and reports. Do not delete Git internals or live runtime state.
-7. Treat `docs/history/`, old installers, and the completed census launch instructions as history for this task. Dataset construction and the earlier four-source comparison are outside this storage task.
+1. Read [MASTER.md](MASTER.md), [current owner instructions](OVERRIDES.md), [the complete master contract](protocols/parquet_master_handoff.md), [standing rules](protocols/standing_rules.md), and [status](STATUS.md).
+2. Run `substancenet_master.py` for this stage. Use its independent task journal and new master spending epoch. The owner authorized starting spending at zero, with a $200 master-project cap and $30 per run. Preserve earlier spending records. A new run never resets the master project's total.
+3. Freeze inputs at evidence revision `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`. Read only catalog shards named in the active census manifest. Reconstruct fragmented records. Use the final cleanup audit to resolve exact preserved bytes; old local paths may have been intentionally removed.
+4. Build native Parquet table families, indexed provenance, a read-only interface, and an upload-ready collection linking original snapshots, data, metadata, and code. Implement missing readers for all usable structured inputs. An unfinished reader remains work pending.
+5. Preserve source values, lexical identifiers, duplicate occurrences, statuses, uncertainty, units, time and geography distinctions. Keep direct record/field locators. Existing aggregates require exact input files/tables and their recorded operation, not enormous raw-row contribution lists.
+6. Leave scientific choices explicit for later builders. Do not silently create a common county/month panel, impute, normalize, allocate, select sources, collapse editions, substitute observations, or reinterpret native geography.
+7. Use deterministic coherent batches with measured memory, CPU and disk admission. Reuse restored archives, valid hashes, compatible outputs and existing Parquet. Use model reasoning for reader implementation and concrete repairs. Do not require model calls between successful batches.
+8. Keep terminal and GitHub reports synchronized from the stage journal. Show converted tables, adopted Parquet, reader work remaining, concrete exceptions, packaged originals, active work, admission, spending and publication status. Unknown totals stay unknown.
+9. Verify representative reader and provenance cases, count records during conversion, and check metadata references. Do not repeat whole-source scans, original reconstruction, whole-build comparisons, or historical comparisons without a concrete defect requiring them.
+10. Commit completed code, instructions and reports to `main`; preserve local edits and history. Bulk work stays on the production volume. Preserve private evidence and source conditions. Never include credentials or unrelated cleanup bundles in the public package.
+11. Finish only when actual data, provenance, coverage, validation and package evidence agree. Preparing this launcher is not completion of the master. Public deposit follows separate review of the concrete release; do not invent an approval gate for authorized development.
 
-Methods and routine fixes are delegated. Existing scientific rulings remain binding. A new owner question is needed only for a concrete missing decision or private storage access that existing instructions do not cover.
+Earlier controls are retained in [the pre-master archive](docs/history/pre-master-20261214/README.md). Do not restart completed collection, census, or cleanup tasks.
+
 
 

@@ -1,0 +1,989 @@
+#!/usr/bin/env python3
+"""Run the authorized native Parquet master stage using the installed runtime.
+
+The completed census and cleanup retain their own state. Master conversion uses
+one durable task journal and a separately authorized spending epoch. Successful
+deterministic batches do not require a model call between files.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+import fcntl
+import hashlib
+import importlib
+import inspect
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import sqlite3
+import stat
+import subprocess
+import sys
+import threading
+import time
+import uuid
+
+import substancenet_census_closeout as existing_runner
+
+
+VERSION = "2026-12-14-parquet-master-1"
+INPUT_REVISION = "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3"
+BUDGET_EPOCH = "parquet-master-v1"
+MASTER_RUN_ID = re.compile(r"\d{8}T\d{6}Z-parquet-master-[0-9a-f]{8}\Z")
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+STAGES = {
+    1: "Freeze input and release contracts",
+    2: "Map readers and repair concrete gaps",
+    3: "Convert native data in bounded batches",
+    4: "Reconcile coverage and provenance",
+    5: "Assemble linked snapshot/master/code packages",
+    6: "Validate the upload-ready release",
+}
+CHECKS = (
+    "inventory", "parsing", "values", "counts", "identity", "references",
+    "direct_lineage", "aggregate_lineage", "time_geography", "reuse",
+    "restart", "package", "access",
+)
+atomic_json = existing_runner.atomic_json
+read_json = existing_runner.read_json
+now = existing_runner.now
+
+
+RULES = """Execute the authorized SubstanceNet native Parquet master work now.
+MASTER.md and protocols/parquet_master_handoff.md are the current task authority.
+Read the handoff in bounded sections once when needed, then keep the concrete
+implementation plan in the durable work journal; do not repeatedly print it.
+The collection, census, and storage cleanup are complete. Retained instructions
+about finishing those earlier tasks are historical; do not restart those tasks.
+This process owns the same repository supervisor lock under its real master
+identity. Use the exact pinned census catalogs, fragment conventions, cleanup
+restoration receipts, source rulings and acquired observations. Do not collect
+new observations or substitute a newer source edition.
+
+Read the supplied working catalog/data modules before extending them. Reuse
+native readers and recorded aggregate code where correct. Complete every usable
+structured table, including missing reader families. A reader not implemented is
+work remaining, not a final exception. Keep lexical values, duplicate occurrences,
+native grains, suppression, qualifications, time/geography distinctions, and
+field/record provenance. Existing aggregates require exact input tables and the
+recorded transformation, not enormous raw-row contribution lists.
+
+The owner delegates routine code repairs, deterministic execution, commits and
+GitHub reporting. Scientific choices remain explicit; no new normalization,
+source precedence, imputation, spatial attribution or temporal aggregation.
+Public repository code/progress publication is authorized. A public data deposit
+is a separate action after the concrete upload-ready release exists.
+
+Use run_shell for substantial deterministic batches with their own durable job
+journal and an atomic progress.json at the supplied path. Routine parsing,
+restoration, hashing, bookkeeping and packaging require no paid decision per
+file. Independent source-family batches continue when one source fails. Measure
+RAM, process-tree RSS, cgroup CPU and disk headroom. Bound thread counts per
+worker; do not start competing supervisors. Reuse matching completed fingerprints.
+
+Use paid reasoning to implement readers and resolve concrete exceptions. A
+successful batch does not need model polling. The current master budget is a
+separate owner-authorized epoch: $30 per run and $200 cumulative across master
+runs unless an explicit later owner control changes those amounts. Historical
+census/cleanup charges remain in their original ledger; do not delete any ledger,
+alter pending charges, create another accounting epoch, or launch a new run to
+evade the active cap. Installed model selection and other owner limits remain.
+
+Use publish_files for explicit-path commits through the existing size/credential
+guards. Never force-push, reset owner edits, or disable scanners. Credentials stay
+in the established environment/private configuration and must not enter outputs.
+Keep the supplied task/control files intact; record actual work and questions.
+One-pass conversion diagnostics, cheap inventory/reference checks, and focused
+reader/lineage/restart cases are sufficient. No whole-corpus reconstruction,
+duplicate builds, repeated unchanged hashing, or historical-version comparisons.
+
+Report six stages using update_progress. Actual counts and worker/resource
+details come from the deterministic progress file, not estimates presented as
+facts. Finish only after the real release manifests, complete dispositions,
+provenance, code, packages, coverage and validation evidence pass the deterministic
+completion gate. A scaffold, a catalog, or a launch script is not a completed
+master. If a question is necessary, continue independent work before pausing.
+"""
+
+
+def argument_parser():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path.home() / "SubstanceNet")
+    parser.add_argument("--runtime", type=Path, default=Path.home() / "substancenet-runtime")
+    parser.add_argument("--production-root", type=Path, default=Path("/mnt/substancenet_data"))
+    parser.add_argument("--snapshot", default="first-2025-12")
+    parser.add_argument("--input-revision", default=INPUT_REVISION)
+    parser.add_argument("--budget-usd", type=float, help="Optional lower allowance for this run; cannot exceed fetched owner master controls (initially $30).")
+    parser.add_argument("--project-budget-usd", type=float, help="Optional lower cap for the existing master epoch; cannot exceed fetched owner controls (initially $200). Never resets spending.")
+    parser.add_argument("--max-model-calls", type=int, help="Optional explicit call limit; otherwise retain existing controls.")
+    parser.add_argument("--minutes", type=float, default=0, help="Optional elapsed-time cutoff; 0 means no cutoff.")
+    parser.add_argument("--new-run", action="store_true", help="Intentionally start a new run allowance while retaining all work and cumulative master spending. Ordinary relaunch resumes the same run.")
+    parser.add_argument("--status", action="store_true")
+    parser.add_argument("--json", action="store_true", help="Machine-readable status or check output.")
+    parser.add_argument("--stop", action="store_true")
+    parser.add_argument("--check", action="store_true", help="Check imports, contracts, controls and credential availability without model calls or publication.")
+    parser.set_defaults(task_mode="parquet-master", expected_task_id=None,
+                        additional_model_budget_usd=None, instructions=None)
+    return parser
+
+
+def master_task_key(snapshot, input_revision):
+    document = {"snapshot": snapshot, "input_revision": input_revision, "stage_contract": 1}
+    return hashlib.sha256(json.dumps(document, sort_keys=True).encode()).hexdigest()[:20]
+
+
+def verify_master_lock(state_directory, run_id, supervisor_lock):
+    """Verify a real master process and its owning shared lock descriptor."""
+    if not isinstance(run_id, str) or not MASTER_RUN_ID.fullmatch(run_id):
+        raise ValueError("Master accounting requires an identified parquet-master run.")
+    directory = Path(state_directory).resolve()
+    path = directory / "supervisor.lock"
+    descriptor = supervisor_lock.fileno()
+    opened, current = os.fstat(descriptor), path.stat()
+    if (path.is_symlink() or not stat.S_ISREG(opened.st_mode)
+            or (opened.st_dev, opened.st_ino) != (current.st_dev, current.st_ino)):
+        raise ValueError("The supplied descriptor is not the shared supervisor lock.")
+    with path.open("rb") as independent:
+        try:
+            fcntl.flock(independent, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            pass
+        else:
+            fcntl.flock(independent, fcntl.LOCK_UN)
+            raise ValueError("The shared supervisor lock is not held.")
+    fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    active_path = directory / "execution" / "active.json"
+    if active_path.is_symlink() or not active_path.is_file():
+        raise ValueError("The master active record is missing or unsafe.")
+    active = read_json(active_path)
+    if (active.get("run_id") != run_id or active.get("pid") != os.getpid()
+            or active.get("phase") != "parquet_master"):
+        raise ValueError("The active master identity does not match this process.")
+    started = datetime.fromisoformat(str(active.get("started_utc", "")).replace("Z", "+00:00"))
+    if started.tzinfo is None:
+        raise ValueError("The active master timestamp must include its timezone.")
+    return active
+
+
+def open_master_ledger(budget_module, state_directory, repository_identity, run_id,
+                       run_budget_usd, project_budget_usd, *, supervisor_lock):
+    """Open the authorized new epoch without touching the historical ledger."""
+    verify_master_lock(state_directory, run_id, supervisor_lock)
+    path = Path(state_directory) / "parquet-master" / "accounting" / BUDGET_EPOCH / "spending.sqlite3"
+    if any(item.is_symlink() for item in (path, path.parent, path.parent.parent, path.parent.parent.parent)):
+        raise ValueError("The master spending ledger must be an ordinary private file.")
+    if "reservation_usd" not in inspect.signature(budget_module.BudgetLedger.start_request).parameters:
+        raise RuntimeError("The installed budget ledger lacks request reservations; restore the already published reservation-capable runtime before paid work.")
+    return budget_module.BudgetLedger(path, repository_identity, run_id, run_budget_usd, project_budget_usd)
+
+
+def release_file(release_directory, relative):
+    if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
+        raise ValueError("Release references must be nonempty relative paths.")
+    root = Path(release_directory).resolve()
+    candidate = root / relative
+    if ".." in Path(relative).parts or not candidate.resolve().is_relative_to(root):
+        raise ValueError("A release reference escapes the release directory: " + relative)
+    current = candidate
+    while current != root:
+        if current.is_symlink():
+            raise ValueError("Release files must be portable ordinary files: " + relative)
+        current = current.parent
+    if not candidate.is_file():
+        raise ValueError("A required release file is missing: " + relative)
+    return candidate
+
+
+def _nonnegative_count(mapping, name):
+    value = mapping.get(name)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError("A verified nonnegative count is required for " + name)
+    return value
+
+
+def _parquet_envelope(path):
+    """Reject absent/truncated/non-Parquet placeholders with bounded reads."""
+    size = path.stat().st_size
+    if size < 12:
+        raise ValueError("A declared Parquet file is truncated: " + str(path))
+    with path.open("rb") as stream:
+        initial = stream.read(4)
+        stream.seek(-8, os.SEEK_END)
+        footer = stream.read(8)
+    footer_size = int.from_bytes(footer[:4], "little")
+    if initial != b"PAR1" or footer[-4:] != b"PAR1" or footer_size <= 0 or footer_size > size - 12:
+        raise ValueError("A declared Parquet file has no valid file envelope: " + str(path))
+
+
+def verify_release(release_directory, *, snapshot, input_revision, census_counts):
+    """Check completion metadata and physical membership without rehashing payloads."""
+    root = Path(release_directory).resolve()
+    parent_path = release_file(root, "release_manifest.json")
+    parent = read_json(parent_path)
+    if parent.get("state") not in {"complete", "complete_with_limitations"}:
+        raise ValueError("The release is not committed as complete or complete_with_limitations.")
+    for name in ("release_collection_id", "snapshot_id", "master_build_id", "provenance_schema_version"):
+        if not isinstance(parent.get(name), str) or not parent[name].strip():
+            raise ValueError("The release identity is missing: " + name)
+    if parent["snapshot_id"] != snapshot or parent.get("input_revision") != input_revision:
+        raise ValueError("The release does not identify this exact pinned collection input.")
+    components = parent.get("components")
+    if not isinstance(components, dict):
+        raise ValueError("The release needs an explicit component manifest mapping.")
+    checked_files, component_hashes = {}, {}
+    for name in ("snapshot", "master", "provenance", "code"):
+        descriptor = components.get(name)
+        if not isinstance(descriptor, dict) or not SHA256.fullmatch(str(descriptor.get("sha256", ""))):
+            raise ValueError("A pinned component manifest is missing: " + name)
+        path = release_file(root, descriptor.get("path"))
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != descriptor["sha256"]:
+            raise ValueError("The component manifest hash differs: " + name)
+        component = json.loads(data)
+        if component.get("snapshot_id") != snapshot:
+            raise ValueError("The component snapshot identity differs: " + name)
+        if name in {"master", "provenance"} and component.get("master_build_id") != parent["master_build_id"]:
+            raise ValueError("The component master build identity differs: " + name)
+        if name == "provenance" and component.get("provenance_schema_version") != parent["provenance_schema_version"]:
+            raise ValueError("The provenance schema identity differs.")
+        members = component.get("files")
+        if not isinstance(members, list) or not members:
+            raise ValueError("The component has no explicit committed file list: " + name)
+        if name == "master" and not any(isinstance(member, dict) and str(member.get("path", "")).endswith(".parquet") for member in members):
+            raise ValueError("The master component has no committed Parquet data files.")
+        for member in members:
+            if not isinstance(member, dict) or not SHA256.fullmatch(str(member.get("sha256", ""))):
+                raise ValueError("A component member lacks its recorded output hash: " + name)
+            member_path = release_file(root, member.get("path"))
+            size = _nonnegative_count(member, "size_bytes")
+            if member_path.stat().st_size != size:
+                raise ValueError("A release member size differs: " + member["path"])
+            if member_path.suffix == ".parquet" and member["path"] not in checked_files:
+                _parquet_envelope(member_path)
+            identity = (size, member["sha256"])
+            if member["path"] in checked_files and checked_files[member["path"]] != identity:
+                raise ValueError("Conflicting component membership: " + member["path"])
+            checked_files[member["path"]] = identity
+        component_hashes[name] = {"path": descriptor["path"], "sha256": digest}
+    coverage = read_json(release_file(root, "reports/coverage.json"))
+    counts = coverage.get("counts", coverage)
+    if not isinstance(counts, dict):
+        raise ValueError("The coverage summary is malformed.")
+    expected_counts = {
+        "selected_sources": census_counts["selected_sources_total"],
+        "catalog_assets_expected": census_counts["asset_records"],
+        "catalog_tables_expected": census_counts["tables"],
+        "catalog_fields_expected": census_counts["schema_field_entries"],
+    }
+    for name, expected in expected_counts.items():
+        if _nonnegative_count(counts, name) != expected:
+            raise ValueError("Coverage differs from the pinned active census at " + name)
+    for kind in ("assets", "tables", "fields"):
+        if _nonnegative_count(counts, "catalog_" + kind + "_accounted") != counts["catalog_" + kind + "_expected"]:
+            raise ValueError("Active catalog dispositions remain incomplete for " + kind)
+    for name in ("reader_work_remaining", "unaccounted_artifacts", "unaccounted_tables",
+                 "unaccounted_fields", "unresolved_references"):
+        if _nonnegative_count(counts, name) != 0:
+            raise ValueError("Master work remains: " + name)
+    converted = _nonnegative_count(counts, "converted_tables")
+    reused = _nonnegative_count(counts, "reused_parquet_tables")
+    exceptions = _nonnegative_count(counts, "concrete_conversion_exceptions")
+    if converted + reused <= 0 or _nonnegative_count(counts, "usable_structured_tables") != converted + reused + exceptions:
+        raise ValueError("Usable structured table coverage does not reconcile.")
+    validation = read_json(release_file(root, "reports/validation.json"))
+    if validation.get("state") not in {"passed", "passed_with_limitations"} or validation.get("master_build_id") != parent["master_build_id"]:
+        raise ValueError("Validation does not identify a passing result for this master build.")
+    checks = validation.get("checks", {})
+    for name in CHECKS:
+        check = checks.get(name, {})
+        if check.get("state") not in {"passed", "passed_with_limitations"}:
+            raise ValueError("Required validation is not complete: " + name)
+        evidence = check.get("evidence")
+        if not isinstance(evidence, list) or not evidence:
+            raise ValueError("Validation needs actual evidence files: " + name)
+        for relative in evidence:
+            if release_file(root, relative).stat().st_size == 0:
+                raise ValueError("Validation evidence is empty: " + relative)
+    concrete = validation.get("exceptions", [])
+    if not isinstance(concrete, list) or exceptions and (not concrete or any(
+            not isinstance(item, dict) or not str(item.get("reason", "")).strip() for item in concrete)):
+        raise ValueError("Conversion exceptions need concrete scope/reason records.")
+    limited = exceptions > 0 or validation["state"] == "passed_with_limitations" or any(
+        value.get("state") == "passed_with_limitations" for value in checks.values() if isinstance(value, dict))
+    if limited and parent["state"] != "complete_with_limitations":
+        raise ValueError("The release must report its concrete limitations.")
+    for relative in ("reports/coverage.parquet", "reports/VALIDATION.md"):
+        report = release_file(root, relative)
+        if report.stat().st_size == 0:
+            raise ValueError("A required report is empty: " + relative)
+        if report.suffix == ".parquet":
+            _parquet_envelope(report)
+    return {"state": parent["state"], "release_collection_id": parent["release_collection_id"],
+            "snapshot_id": snapshot, "master_build_id": parent["master_build_id"],
+            "provenance_schema_version": parent["provenance_schema_version"],
+            "release_manifest_sha256": hashlib.sha256(parent_path.read_bytes()).hexdigest(),
+            "components": component_hashes, "counts": counts,
+            "physical_files": len(checked_files), "physical_bytes": sum(value[0] for value in checked_files.values()),
+            "checks_performed": ["component manifest hashes", "explicit member existence, sizes and Parquet file envelopes",
+                                 "pinned census coverage reconciliation", "validation receipt references"],
+            "payload_hash_policy": "Recorded conversion/packaging hashes retained; payloads were not rehashed by this gate.",
+            "deposit_state": "upload_ready_not_published", "verified_utc": now()}
+
+
+class MasterTaskRunner(existing_runner.TaskRunner):
+    def __init__(self, args, runtime_namespace):
+        super().__init__(args, runtime_namespace)
+        self.phase = self.role = "parquet_master"
+        self.label = "MASTER"
+        self.task_key = master_task_key(args.snapshot, args.input_revision)
+        self.task_directory = self.directory / self.task_key
+        self.receipt_path = self.task_directory / "task.json"
+        self.work_directory = args.production_root.expanduser().resolve() / "parquet-master" / self.task_key
+        self.release_directory = self.work_directory / "release"
+        self.engine_progress_path = self.work_directory / "progress.json"
+        self.epoch_directory = self.directory / "accounting" / BUDGET_EPOCH
+        self.stage_budget_controls = {}
+        self.last_publication = 0.0
+        self._publishing = False
+        self.tools = [dict(tool) for tool in existing_runner.TOOLS]
+        for tool in self.tools:
+            tool["description"] = tool["description"].replace("closeout", "master-stage")
+            if tool["name"] == "update_progress":
+                tool["parameters"] = json.loads(json.dumps(tool["parameters"]))
+                tool["parameters"]["properties"]["step"]["maximum"] = 6
+            elif tool["name"] == "finish":
+                tool["description"] = "Verify the actual upload-ready release, full coverage and evidence files, publish its completion report, and exit. A scaffold cannot pass."
+        self.tools += [
+            existing_runner.function_tool("ask_question", "Record only a concrete missing scientific decision, missing access, or release metadata question; continue independent work.",
+                {"key": {"type": "string"}, "title": {"type": "string"}, "detail": {"type": "string"},
+                 "decision_kind": {"type": "string", "enum": ["scientific_choice", "missing_access", "release_metadata"]},
+                 "options": {"type": "array", "items": {"type": "string"}}}),
+            existing_runner.function_tool("wait_for_owner", "Pause only after deterministic progress proves no independently runnable tasks remain and a concrete owner question is open.",
+                {"question_id": {"type": "string"}, "reason": {"type": "string"}}),
+        ]
+
+    def _git_json(self, revision, path):
+        result = subprocess.run(["git", "-C", str(self.repository), "show", revision + ":" + path],
+                                capture_output=True, check=True, timeout=30)
+        return json.loads(result.stdout)
+
+    def _acquire_lock(self):
+        self.state_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.lock = (self.state_directory / "supervisor.lock").open("a")
+        try:
+            fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            self.lock.close()
+            self.lock = None
+            raise RuntimeError("Another SubstanceNet process holds the shared supervisor lock; no master work was started.")
+
+    def _load_controls(self, fetch):
+        applied = read_json(self.state_directory / "census" / "controls-applied.json")
+        self.controls = self.runtime.controls.CensusControls(self.repository, self.state_directory,
+            defaults=applied.get("settings", {}), logger=self.log)
+        return self.refresh_controls(fetch=fetch)
+
+    def refresh_controls(self, fetch=False):
+        result = self.controls.poll(fetch=fetch)
+        settings = dict(result["settings"])
+        # Read the fetched owner's master controls, never mutable task output or
+        # the old cleanup's one-time budget increase.
+        controls = self._git_json("origin/main", "master_controls.json")
+        if controls.get("version") != 1 or controls.get("budget_epoch") != BUDGET_EPOCH:
+            raise ValueError("The fetched master controls do not identify the authorized spending epoch.")
+        if controls.get("action") not in {"run", "pause", "stop"}:
+            raise ValueError("The fetched master action must be run, pause or stop.")
+        settings["action"] = controls["action"]
+        for name in ("budget_usd", "project_budget_usd"):
+            value = controls.get(name)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                raise ValueError("The master budget control must be positive and finite: " + name)
+            settings[name] = float(value)
+        previous_stage_controls = self.stage_budget_controls
+        for name in list(self.cli_settings):
+            if name in {"budget_usd", "project_budget_usd"}:
+                if previous_stage_controls and controls.get(name) != previous_stage_controls.get(name):
+                    self.cli_settings.pop(name)
+            elif self.previous_control_settings and settings.get(name) != self.previous_control_settings.get(name):
+                self.cli_settings.pop(name)
+        self.previous_control_settings = dict(settings)
+        self.stage_budget_controls = dict(controls)
+        for name in ("budget_usd", "project_budget_usd"):
+            if name in self.cli_settings and self.cli_settings[name] > controls[name]:
+                raise ValueError("The requested " + name + " exceeds fetched owner master controls; the cap was not increased.")
+        settings.update(self.cli_settings)
+        self.settings = settings
+        if self.ledger is not None:
+            self.ledger.run_budget_usd = float(settings["budget_usd"])
+            self.ledger.project_budget_usd = float(settings["project_budget_usd"])
+        self.data["settings"] = {name: settings.get(name) for name in (
+            "action", "budget_usd", "project_budget_usd", "max_model_calls", "reasoning_effort",
+            "repair_request_seconds", "repair_max_output_tokens", "repair_max_input_bytes",
+            "max_workers", "shell_seconds", "github_seconds")}
+        self.data["budget_epoch"] = BUDGET_EPOCH
+        self.data["owner_controls_revision"] = result["revision"]
+        self.data["owner_controls_errors"] = result.get("errors", [])
+        self.last_controls = time.monotonic()
+        if result["changed"] and hasattr(self, "messages"):
+            self.pending_owner_update = (result["planning_instructions"] +
+                "\nCurrent master-stage budget controls supersede historical budget text:\n" + json.dumps(controls))
+        return result
+
+    def _load_contracts(self):
+        task_path = self.repository / "MASTER.md"
+        handoff_path = self.repository / "protocols" / "parquet_master_handoff.md"
+        text = task_path.read_text()
+        handoff = handoff_path.read_bytes()
+        if self.runtime.controls.safe_text(text) != text or self.runtime.controls.safe_text(handoff.decode()) != handoff.decode():
+            raise ValueError("The master task documents contain a credential value.")
+        self.handoff_sha256 = hashlib.sha256(handoff).hexdigest()
+        text += ("\n\nThe complete binding handoff is available at " + str(handoff_path) +
+                 ". Read relevant sections through tools and retain decisions in the stage journal. " +
+                 "It is omitted from repeated API context to avoid paying to retransmit the full document. " +
+                 "Handoff SHA-256: " + self.handoff_sha256 + ".\n")
+        census = self._git_json(self.args.input_revision, "census/" + self.args.snapshot + "/MANIFEST.json")
+        if census.get("snapshot") != self.args.snapshot or not census.get("executable_work_complete"):
+            raise ValueError("The pinned census does not identify the completed requested collection.")
+        self.original_snapshot = census
+        self.source_run_id = census["run_id"]
+        self.expected_counts = census["counts"]
+        return text
+
+    def check(self):
+        self._acquire_lock()
+        self._load_controls(fetch=False)
+        self._load_contracts()
+        for name in ("substancenet_master_catalog", "substancenet_master_data"):
+            importlib.import_module(name)
+        if not os.environ.get("OPENAI_API_KEY"):
+            raise RuntimeError("OPENAI_API_KEY is unavailable; supply it through the existing private runtime credential interface.")
+        with self.runtime.auth.census_git_authentication(self.repository, self.state_directory) as authentication:
+            authentication_route = {key: value for key, value in authentication.items()
+                                    if key in {"method", "source", "credential_source", "authentication_verified"}}
+        result = {"state": "checked", "budget_epoch": BUDGET_EPOCH,
+                  "run_limit_usd": self.settings["budget_usd"], "project_limit_usd": self.settings["project_budget_usd"],
+                  "model": existing_runner.MODEL, "snapshot": self.args.snapshot,
+                  "input_revision": self.args.input_revision, "authentication_route": authentication_route,
+                  "model_calls": 0, "publication_performed": False,
+                  "message": "Imports, task contracts, pinned census and credential availability checked; network access was not asserted."}
+        print(json.dumps(result, indent=2) if self.args.json else result["message"] +
+              f" Master epoch: $0 new usage in check; limits ${self.settings['budget_usd']:g}/run and ${self.settings['project_budget_usd']:g}/project.", flush=True)
+        return 0
+
+    def initialize(self):
+        self._acquire_lock()
+        prior = read_json(self.receipt_path)
+        if prior.get("cli_settings") and not self.args.new_run:
+            self.cli_settings = {**prior["cli_settings"], **self.cli_settings}
+        controls = self._load_controls(fetch=True)
+        task = self._load_contracts()
+        self.task_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.work_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.epoch_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        epoch_path = self.epoch_directory / "EPOCH.json"
+        epoch = read_json(epoch_path)
+        if epoch and (epoch.get("budget_epoch") != BUDGET_EPOCH or epoch.get("repository_identity") != self.identity):
+            raise ValueError("Existing master spending epoch identity differs; it was not replaced.")
+        if not epoch:
+            atomic_json(epoch_path, {"version": 1, "budget_epoch": BUDGET_EPOCH,
+                "repository_identity": self.identity, "created_utc": now(),
+                "authority": "Owner authorized new master-stage spending: $200 project, $30 per run.",
+                "initial_run_budget_usd": self.stage_budget_controls["budget_usd"],
+                "initial_project_budget_usd": self.stage_budget_controls["project_budget_usd"],
+                "historical_ledger": str(self.state_directory / "spending.sqlite3"),
+                "historical_ledger_action": "preserved unchanged; not charged to this new epoch"})
+        old_run = prior.get("run_id")
+        self.run_id = old_run if old_run and not self.args.new_run else (
+            time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-parquet-master-" + uuid.uuid4().hex[:8])
+        self.event_path = self.task_directory / "events.jsonl"
+        self.journal_path = self.task_directory / "conversation.json"
+        self.data = {**prior, "version": VERSION, "run_id": self.run_id, "task_key": self.task_key,
+            "task_mode": "parquet-master", "source_run_id": self.source_run_id,
+            "snapshot": self.args.snapshot, "input_revision": self.args.input_revision,
+            "task_directory": str(self.task_directory), "work_directory": str(self.work_directory),
+            "release_directory": str(self.release_directory), "budget_epoch": BUDGET_EPOCH,
+            "started_utc": prior.get("started_utc", now()), "launch_utc": now(),
+            "state": "running", "step": prior.get("step", 1),
+            "activity": "Loading the Parquet master journal and exact input contracts",
+            "remaining": prior.get("remaining", "Readers, native conversion, provenance and upload-ready packages"),
+            "model_calls": prior.get("model_calls", 0) if self.run_id == old_run else 0,
+            "cli_settings": dict(self.cli_settings), "issue": ""}
+        self.stop_path.unlink(missing_ok=True)
+        atomic_json(self.state_directory / "execution" / "active.json", {
+            "run_id": self.run_id, "pid": os.getpid(), "phase": self.phase,
+            "source_run_id": self.source_run_id, "started_utc": now(), "budget_epoch": BUDGET_EPOCH})
+        self.ledger = open_master_ledger(self.runtime.budget, self.state_directory, self.identity,
+            self.run_id, self.settings["budget_usd"], self.settings["project_budget_usd"], supervisor_lock=self.lock)
+        self.publisher = self.runtime.publication.CensusPublication(self.repository, self.state_directory,
+            self.log, self.args.snapshot, enabled=True, publish_every=1, stop_event=self.stop_event)
+        self.publisher.owner_controls = self.controls
+        context = {"repository": str(self.repository), "runtime": str(self.runtime_directory),
+            "python": sys.executable, "parquet_python": str(Path.home() / "substancenet-parquet/bin/python"),
+            "private_work": str(self.work_directory), "state_directory": str(self.state_directory),
+            "progress_file": str(self.engine_progress_path), "release_directory": str(self.release_directory),
+            "task_key": self.task_key, "run_id": self.run_id, "source_run_id": self.source_run_id,
+            "input_revision": self.args.input_revision, "expected_census_counts": self.expected_counts,
+            "handoff_path": str(self.repository / "protocols/parquet_master_handoff.md"),
+            "handoff_sha256": self.handoff_sha256,
+            "budget_epoch": BUDGET_EPOCH, "budget_ledger": str(self.ledger.path),
+            "budget_limits": {"run": self.settings["budget_usd"], "project": self.settings["project_budget_usd"]},
+            "stages": STAGES,
+            "catalog_module": "substancenet_master_catalog.py",
+            "data_module": "substancenet_master_data.py",
+            "completion_verifier": "substancenet_master.verify_release",
+            "retained_progress": {key: prior.get(key) for key in ("step", "activity", "remaining", "issue")}}
+        self.base_messages = [{"role": "developer", "content": RULES},
+            {"role": "user", "content": "CURRENT MASTER TASK:\n" + task +
+             "\n\nRetained owner controls/rulings (earlier task prose is historical):\n" + controls["planning_instructions"] +
+             "\n\nCurrent explicit master budget controls:\n" + json.dumps(self.stage_budget_controls) +
+             "\n\nExecution context:\n" + json.dumps(context)}]
+        journal = read_json(self.journal_path)
+        previous_messages = journal.get("messages", [])
+        self.messages = list(self.base_messages) + previous_messages[journal.get("base_message_count", 2):]
+        self.pending_tools = journal.get("pending_tools", [])
+        self.pending_owner_update = None
+        self.previously_completed = prior.get("state") in {"complete", "complete_with_limitations"} and bool(prior.get("verification"))
+        self.refresh_controls(fetch=False)
+        self.save_journal()
+        self.save()
+        self.heartbeat(force=True)
+        self.publish_progress(required=False)
+
+    def save(self):
+        if not hasattr(self, "receipt_path") or not self.data.get("run_id"):
+            return
+        self.data["cli_settings"] = dict(self.cli_settings)
+        super().save()
+        atomic_json(self.task_directory / "runs" / (self.data["run_id"] + ".json"), self.data)
+
+    def save_journal(self):
+        atomic_json(self.journal_path, {"messages": self.messages, "pending_tools": self.pending_tools,
+                                       "base_message_count": len(self.base_messages), "version": VERSION})
+
+    def _read_engine_progress(self):
+        try:
+            if self.engine_progress_path.is_file():
+                if self.engine_progress_path.stat().st_size > 2 * 1024 * 1024:
+                    raise ValueError("The engine progress summary exceeds 2 MiB; keep detailed tables in the job journal.")
+                value = read_json(self.engine_progress_path)
+                if not isinstance(value, dict):
+                    raise ValueError("The engine progress summary must be an object.")
+                safe = self.runtime.controls.safe_text(json.dumps(value, ensure_ascii=False))
+                self.data["engine"] = json.loads(safe)
+                self.data.pop("progress_read_issue", None)
+        except (OSError, ValueError) as error:
+            self.data["progress_read_issue"] = self.runtime.controls.safe_text(str(error))
+        return self.data.get("engine", {})
+
+    def _sample_resources(self):
+        from substancenet_storage_finish import memory_limits, process_tree_rss
+        sample = memory_limits()
+        sample["process_tree_rss_bytes"] = process_tree_rss(os.getpid())
+        sample["disk_free_bytes"] = shutil.disk_usage(self.work_directory).free
+        return sample
+
+    def heartbeat(self, force=False):
+        if not hasattr(self, "settings") or not self.data.get("run_id"):
+            return
+        if not force and time.monotonic() - self.last_heartbeat < float(self.settings.get("shell_seconds", 30)):
+            return
+        self.last_heartbeat = time.monotonic()
+        progress = self._read_engine_progress()
+        engine_stage = progress.get("stage")
+        if type(engine_stage) is int and engine_stage in STAGES:
+            self.data["step"] = engine_stage
+        self.data["resources"] = {**progress.get("resources", {}), **self._sample_resources()}
+        self.save()
+        counts = progress.get("counts", {})
+        spending = self.data.get("spending", {})
+        workers = progress.get("workers", [])
+        active_workers = [item for item in workers if isinstance(item, dict) and item.get("state") == "running"]
+        operation = progress.get("activity") or self.data.get("activity", "")
+        resources = self.data["resources"]
+        print(f"MASTER {self.data.get('state', 'running')} | stage {self.data.get('step', 1)}/6 | {operation}\n"
+              f"Tables: {counts.get('converted_tables', 'unknown')} converted; {counts.get('reused_parquet_tables', 'unknown')} reused; "
+              f"{counts.get('reader_work_remaining', 'unknown')} reader work remaining; {counts.get('concrete_conversion_exceptions', 'unknown')} concrete exceptions\n"
+              f"Originals packaged: {counts.get('raw_objects_packaged', 'unknown')} / {counts.get('raw_objects_total', 'unknown')}; "
+              f"active workers: {len(active_workers)}; available RAM {resources['available_bytes'] / 2**30:.2f} GiB; "
+              f"process tree {resources['process_tree_rss_bytes'] / 2**30:.2f} GiB; disk free {resources['disk_free_bytes'] / 2**30:.2f} GiB\n"
+              f"Master epoch {BUDGET_EPOCH}: run ${spending.get('run_usd', 0):.4f}/${self.settings['budget_usd']:g}; "
+              f"project ${spending.get('project_usd', 0):.4f}/${self.settings['project_budget_usd']:g}; "
+              f"reserved ${spending.get('project_reserved_usd', 0):.4f}; model calls {self.data.get('model_calls', 0)}\n"
+              f"Issue: {self.data.get('issue') or self.data.get('progress_read_issue') or 'none'}; "
+              f"GitHub: {self.data.get('publication', {}).get('state', 'not yet confirmed')}", flush=True)
+        if resources.get("throttling_reason"):
+            print("Admission: " + str(resources["throttling_reason"]), flush=True)
+        for worker in active_workers[:8]:
+            print("Active: " + str(worker.get("task_id", "")) + " | source " + str(worker.get("source_row", "unknown")) +
+                  " | " + str(worker.get("activity", "")), flush=True)
+        if (self.publisher is not None and not self._publishing and self.current_command is not None
+                and time.monotonic() - self.last_publication >= float(self.settings.get("github_seconds", 300))):
+            self.publish_progress(required=False)
+
+    def tick(self, allow_pause=False):
+        if time.monotonic() - self.last_controls >= float(self.settings.get("controls_seconds", 15)):
+            self.refresh_controls(fetch=False)
+        if self.stop_path.exists() or self.settings.get("action") == "stop":
+            self.stop_event.set()
+        if self.args.minutes and time.monotonic() - self.started >= self.args.minutes * 60:
+            self.stop_event.set()
+        self.heartbeat()
+        if self.stop_event.is_set():
+            raise InterruptedError("Master stop received; completed conversion work, journal and spending are retained.")
+        while allow_pause and self.settings.get("action") == "pause":
+            self.data.update(state="paused_by_owner", activity="Waiting for the current owner run control")
+            time.sleep(.5)
+            self.tick(allow_pause=False)
+
+    def _write_progress(self):
+        progress = self._read_engine_progress()
+        counts = progress.get("counts", {})
+        record = {name: self.data.get(name) for name in (
+            "version", "run_id", "task_key", "snapshot", "input_revision", "state", "step", "activity", "remaining",
+            "issue", "updated_utc", "model_calls", "spending", "settings", "budget_epoch", "resources", "publication")}
+        record.update(counts=counts, workers=progress.get("workers", []), issues=progress.get("issues", []),
+                      publication_preparation=progress.get("publication_preparation", "not yet assembled"))
+        prefix = "master/" + self.args.snapshot
+        output = self.repository / prefix
+        output.mkdir(parents=True, exist_ok=True)
+        atomic_json(output / "progress.json", record)
+        spending = self.data.get("spending", {})
+        table = "\n".join("| " + name.replace("_", " ") + " | " + str(value if value is not None else "unknown") + " |"
+                          for name, value in counts.items()) or "| Work totals | unknown until active catalog planning |"
+        text = ("# SubstanceNet Parquet master progress\n\n" +
+            f"Updated UTC: {now()}\n\nState: **{self.data['state']}**. Stage **{self.data.get('step', 1)}/6**.\n\n" +
+            f"Run: `{self.run_id}`. Input revision: `{self.args.input_revision}`.\n\n" +
+            f"Current operation: {progress.get('activity') or self.data.get('activity', '')}\n\n" +
+            f"Remaining: {self.data.get('remaining', '')}\n\nIssue: {self.data.get('issue') or 'None'}\n\n" +
+            "| Measure | Count |\n|---|---:|\n" + table + "\n\n" +
+            f"Master spending epoch: `{BUDGET_EPOCH}`. Run ${spending.get('run_usd', 0):.4f} / ${self.settings['budget_usd']:g}; " +
+            f"project ${spending.get('project_usd', 0):.4f} / ${self.settings['project_budget_usd']:g}; " +
+            f"pending reservations ${spending.get('project_reserved_usd', 0):.4f}.\n\n" +
+            "Historical collection/census/cleanup spending is preserved in its original ledger.\n\n" +
+            f"[Machine-readable progress]({prefix}/progress.json). Public data deposit is a separate action.\n")
+        (self.repository / "MASTER_PROGRESS.md").write_text(text)
+        start, end = "<!-- substancenet-master:start -->", "<!-- substancenet-master:end -->"
+        block = (start + "\n## Parquet master\n\n" + f"State: **{self.data['state']}**. " +
+                 (progress.get("activity") or self.data.get("activity", "")) +
+                 "\n\n[Current operation, coverage, resources and master-stage spending](MASTER_PROGRESS.md)\n" + end)
+        status_path = self.repository / "STATUS.md"
+        original = status_path.read_text() if status_path.exists() else "# SubstanceNet status\n"
+        if start in original and end in original:
+            original = original[:original.index(start)] + block + original[original.index(end) + len(end):]
+        else:
+            original += "\n\n" + block + "\n"
+        status_path.write_text(original)
+        return [prefix + "/progress.json", "MASTER_PROGRESS.md", "STATUS.md"]
+
+    def publish_progress(self, required=False):
+        if self._publishing:
+            return {"state": "in_progress"}
+        self._publishing = True
+        self.last_publication = time.monotonic()
+        try:
+            result = self.publish_files(self._write_progress(), "Report Parquet master progress")
+            if required and result.get("state") != "published":
+                raise RuntimeError("Master progress publication is pending: " + str(result.get("reason", result)))
+            return result
+        except Exception as error:
+            self.data["reporting_issue"] = self.runtime.controls.safe_text(str(error))
+            self.log("master_publication_pending", reason=self.data["reporting_issue"])
+            if required:
+                raise
+            return {"state": "local_only", "reason": self.data["reporting_issue"]}
+        finally:
+            self._publishing = False
+
+    def update_progress(self, step, activity, remaining, issue):
+        if type(step) is not int or step not in STAGES:
+            raise ValueError("Master stage must be an integer from 1 through 6.")
+        self.data.update(step=step, activity=activity, remaining=remaining, issue=issue, state="running")
+        self.heartbeat(force=True)
+        return self.publish_progress(required=False)
+
+    def publish_files(self, paths, message):
+        protected = {self.repository / name for name in (
+            "master_controls.json", "MASTER.md", "AGENTS.md", "OVERRIDES.md",
+            "protocols/parquet_master_handoff.md", "protocols/standing_rules.md",
+            "protocols/dataset_specification.md")}
+        for name in paths:
+            candidate = Path(name)
+            candidate = candidate.resolve() if candidate.is_absolute() else (self.repository / candidate).resolve()
+            if candidate in protected:
+                raise ValueError("Owner controls and binding task documents are not model-generated publication paths; preserve the fetched owner version: " + str(name))
+        return super().publish_files(paths, message)
+
+    def run_shell(self, command, description, timeout_seconds=None):
+        if not command.strip() or self.runtime.controls.safe_text(command) != command:
+            raise ValueError("Use a nonempty command without credential values.")
+        if re.search(r"\bgit\s+(?:-C\s+\S+\s+)?push\b", command):
+            raise ValueError("Use publish_files so existing publication guards run.")
+        if re.search(r"\b(?:substancenet_execution_census|substancenet_supervisor|substancenet_run|substancenet_storage_finish|substancenet_census_closeout)\.py\b", command) and not re.search(r"--(?:status|help)\b", command):
+            raise ValueError("Master work must not restart a completed collection, census or cleanup supervisor.")
+        if re.search(r"\bsubstancenet_master\.py\b", command) and not re.search(r"--(?:status|help|check)\b", command):
+            raise ValueError("Use deterministic conversion workers; do not launch a competing master supervisor.")
+        if timeout_seconds is not None and (not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
+            raise ValueError("A command timeout must be positive or null.")
+        self.data.update(activity=description, state="running")
+        self.heartbeat(force=True)
+        path = self.task_directory / ("shell-" + uuid.uuid4().hex[:12] + ".log")
+        environment = dict(os.environ)
+        release_credential = next((environment.get(name) for name in (
+            "SUBSTANCENET_RELEASE_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "GITHUB_API_TOKEN") if environment.get(name)), None)
+        for name in list(environment):
+            if re.search(r"KEY|TOKEN|PASSWORD|SECRET|CREDENTIAL", name, re.I) or name in {"GIT_ASKPASS", "SSH_ASKPASS"}:
+                environment.pop(name, None)
+        if release_credential:
+            environment["SUBSTANCENET_RELEASE_TOKEN"] = release_credential
+        environment.update(PYTHONDONTWRITEBYTECODE="1", GIT_TERMINAL_PROMPT="0",
+            PYTHONPATH=os.pathsep.join([str(self.repository), str(self.work_directory), str(self.runtime_directory), environment.get("PYTHONPATH", "")]),
+            SUBSTANCENET_MASTER_WORKSPACE=str(self.work_directory),
+            SUBSTANCENET_MASTER_PROGRESS=str(self.engine_progress_path),
+            SUBSTANCENET_MASTER_RELEASE=str(self.release_directory))
+        for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "ARROW_NUM_THREADS"):
+            environment[name] = "1"
+        started = time.monotonic()
+        with path.open("w+b") as stream:
+            os.chmod(path, 0o600)
+            process = subprocess.Popen(["bash", "-c", command], cwd=self.repository, env=environment,
+                stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+            self.current_command = process
+            try:
+                while process.poll() is None:
+                    self.tick()
+                    if timeout_seconds is not None and time.monotonic() - started > timeout_seconds:
+                        raise TimeoutError("The selected command timeout elapsed; existing outputs and journal are retained.")
+                    time.sleep(.25)
+            finally:
+                if process.poll() is None:
+                    os.killpg(process.pid, signal.SIGTERM)
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(process.pid, signal.SIGKILL)
+                        process.wait()
+                self.current_command = None
+            stream.seek(0, os.SEEK_END)
+            total = stream.tell()
+            stream.seek(max(0, total - 16000))
+            output = self.runtime.controls.safe_text(stream.read().decode("utf-8", "replace"))
+        self._read_engine_progress()
+        if process.returncode == 0:
+            self.data["operation_generation"] = int(self.data.get("operation_generation", 0)) + 1
+        return {"exit_code": process.returncode, "output": output, "log": str(path), "output_bytes": total,
+                "seconds": round(time.monotonic() - started, 3), "tail_only": total > 16000}
+
+    def write_file(self, path, content):
+        candidate = Path(path).expanduser()
+        candidate = (self.repository / candidate).resolve() if not candidate.is_absolute() else candidate.resolve()
+        if candidate in {self.repository / "MASTER.md", self.repository / "master_controls.json",
+                         self.repository / "protocols" / "parquet_master_handoff.md"}:
+            raise ValueError("Preserve the current owner task and budget controls; implement code and record evidence separately.")
+        changed = not candidate.is_file() or candidate.read_text() != content
+        result = super().write_file(path, content)
+        if changed:
+            self.data["operation_generation"] = int(self.data.get("operation_generation", 0)) + 1
+        return result
+
+    def operation_evidence(self):
+        files = [self.repository / name for name in (
+            "substancenet_master.py", "substancenet_master_catalog.py", "substancenet_master_data.py",
+            "MASTER.md", "master_controls.json")]
+        files += [self.engine_progress_path, self.release_directory / "release_manifest.json"]
+        # Failed-command retries compare cheap task/code metadata, never a
+        # recursive source scan or historical dataset versions.
+        state = []
+        for path in files:
+            if path.is_file():
+                item = path.stat()
+                state.append((str(path), item.st_size, item.st_mtime_ns))
+        return hashlib.sha256(json.dumps([state, self.data.get("settings", {}),
+            self.data.get("operation_generation", 0), getattr(self.controls, "revision", None)], sort_keys=True).encode()).hexdigest()
+
+    def ask_question(self, key, title, detail, options, decision_kind):
+        if decision_kind not in {"scientific_choice", "missing_access", "release_metadata"}:
+            raise ValueError("Routine implementation failures are technical work, not owner decisions.")
+        identifier = self.controls.question("parquet-master:" + decision_kind + ":" + key, title, detail, options=options)
+        path = self.repository / "QUESTIONS.md"
+        path.write_text(self.controls.render_questions(path.read_text() if path.exists() else "# Questions\n"))
+        return {"question_id": identifier, **self.publish_files(["QUESTIONS.md"], "Report concrete Parquet master question")}
+
+    def wait_for_owner(self, question_id, reason):
+        progress = self._read_engine_progress()
+        counts = progress.get("counts", {})
+        held = progress.get("held_tasks", [])
+        if type(counts.get("runnable_tasks")) is not int or counts["runnable_tasks"] != 0 or not held:
+            raise ValueError("Waiting requires deterministic evidence that independent runnable work is exhausted and concrete held tasks remain.")
+        questions = read_json(self.state_directory / "census" / "questions.json").get("questions", {})
+        question = next((item for item in questions.values() if item.get("id") == question_id), None)
+        if not question or question.get("resolution") or not str(question.get("key", "")).startswith("parquet-master:"):
+            raise ValueError("The requested master question is not open.")
+        if not reason.strip():
+            raise ValueError("Describe the concrete missing decision or access.")
+        self.data.update(state="waiting_for_owner", activity="Awaiting " + question_id, issue=reason,
+                         waiting_question=question_id, remaining=f"{len(held)} held tasks")
+        self.publish_progress(required=True)
+        self.exit_requested = True
+        self.save()
+        return {"state": "waiting_for_owner", "question_id": question_id, "reason": reason}
+
+    def finish(self, summary):
+        self.tick()
+        evidence = verify_release(self.release_directory, snapshot=self.args.snapshot,
+                                  input_revision=self.args.input_revision, census_counts=self.expected_counts)
+        self.data.update(state=evidence["state"], step=6, activity=summary, remaining="Public deposit is separate; implementation package is upload-ready.",
+                         issue="", verification=evidence, deposit_state="upload_ready_not_published")
+        relative = "master/" + self.args.snapshot + "/COMPLETION.json"
+        atomic_json(self.repository / relative, {**evidence, "run_id": self.run_id,
+            "budget_epoch": BUDGET_EPOCH, "spending": self.ledger.totals(),
+            "release_directory": str(self.release_directory)})
+        result_relative = "results/" + self.run_id + ".md"
+        result_path = self.repository / result_relative
+        result_path.parent.mkdir(parents=True, exist_ok=True)
+        result_path.write_text("# Parquet master build\n\n" + summary + "\n\n" +
+            f"State: `{evidence['state']}`. Master: `{evidence['master_build_id']}`. Release: `{evidence['release_collection_id']}`.\n\n" +
+            f"Packaged files: {evidence['physical_files']}; bytes: {evidence['physical_bytes']}.\n\n" +
+            "The linked package is upload-ready. No public data deposit was performed by this runner.\n\n" +
+            f"[Completion evidence](../{relative})\n")
+        publication = self.publish_files(self._write_progress() + [relative, result_relative], "Complete native Parquet master implementation")
+        if publication.get("state") != "published":
+            self.data["state"] = "awaiting_publication"
+            self.save()
+            raise RuntimeError("The master package is ready, but completion report publication remains pending.")
+        self.data["publication"] = publication
+        self.completed = True
+        self.controls.acknowledge_instruction_review(self.controls.planning_revision, "in_effect",
+            "Native Parquet master package passed the completion gate; implementation report published. Public data deposit remains separate.",
+            worker_revision=VERSION)
+        self.save()
+        self.heartbeat(force=True)
+        return evidence
+
+    def run(self):
+        if self.args.check:
+            return self.check()
+        self.initialize()
+        if self.previously_completed:
+            evidence = verify_release(self.release_directory, snapshot=self.args.snapshot,
+                                      input_revision=self.args.input_revision, census_counts=self.expected_counts)
+            self.data.update(state=evidence["state"], verification=evidence,
+                             activity="This master task is already complete; the existing release is retained.")
+            self.completed = True
+            self.save()
+            self.heartbeat(force=True)
+            return 0
+        while not self.completed and not self.exit_requested:
+            if self.pending_tools:
+                self.execute_pending()
+            if not self.completed and not self.exit_requested:
+                self.request()
+        return 3 if self.exit_requested else 0
+
+
+def read_epoch_totals(path, run_id, run_limit, project_limit):
+    """Read current spending without creating a database or changing requests."""
+    path = Path(path)
+    if not path.is_file() or path.is_symlink():
+        return None
+    with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as connection:
+        row = connection.execute("""SELECT
+            COALESCE(SUM(charge_usd), 0),
+            COALESCE(SUM(CASE WHEN run_id=? THEN charge_usd ELSE 0 END), 0),
+            COALESCE(SUM(CASE WHEN state='pending' THEN reservation_usd ELSE 0 END), 0),
+            COALESCE(SUM(CASE WHEN run_id=? AND state='pending' THEN reservation_usd ELSE 0 END), 0)
+            FROM requests""", (run_id, run_id)).fetchone()
+    project, run, project_reserved, run_reserved = map(float, row)
+    return {"project_usd": project, "run_usd": run, "project_reserved_usd": project_reserved,
+            "run_reserved_usd": run_reserved,
+            "remaining_usd": min(run_limit - run - run_reserved, project_limit - project - project_reserved)}
+
+
+def print_status(runner, as_json=False):
+    saved = read_json(runner.receipt_path)
+    if not saved:
+        print(json.dumps({"state": "not_started", "budget_epoch": BUDGET_EPOCH}) if as_json else
+              "MASTER not started | No execution is recorded for this snapshot/input revision.")
+        return
+    spending, settings = saved.get("spending", {}), saved.get("settings", {})
+    try:
+        current = read_epoch_totals(runner.epoch_directory / "spending.sqlite3", saved["run_id"],
+                                   settings.get("budget_usd", 30), settings.get("project_budget_usd", 200))
+        if current is not None:
+            spending = saved["spending"] = current
+    except (OSError, ValueError, sqlite3.Error) as error:
+        saved["spending_read_issue"] = type(error).__name__ + ": " + str(error)
+    if as_json:
+        print(json.dumps(saved, indent=2))
+        return
+    progress = saved.get("engine", {})
+    print(f"MASTER {saved.get('state', 'unknown')} | stage {saved.get('step', 1)}/6\n"
+          f"Updated UTC: {saved.get('updated_utc', 'unknown')}\n"
+          f"Current: {progress.get('activity') or saved.get('activity', '')}\n"
+          f"Counts: {json.dumps(progress.get('counts', {}), sort_keys=True)}\n"
+          f"Remaining: {saved.get('remaining', '')}\n"
+          f"Issue: {saved.get('issue') or 'none'}\n"
+          f"Master epoch {BUDGET_EPOCH}: run ${spending.get('run_usd', 0):.4f}/${settings.get('budget_usd', 30):g}; "
+          f"project ${spending.get('project_usd', 0):.4f}/${settings.get('project_budget_usd', 200):g}; "
+          f"pending reservations ${spending.get('project_reserved_usd', 0):.4f}\n"
+          f"GitHub: {saved.get('publication', {}).get('state', 'not yet confirmed')}")
+
+
+def main(argv=None):
+    parser = argument_parser()
+    args = parser.parse_args(argv)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.snapshot):
+        parser.error("--snapshot must be a single safe collection identifier.")
+    if not re.fullmatch(r"[0-9a-f]{40}", args.input_revision):
+        parser.error("--input-revision must be an exact 40-character commit SHA.")
+    for name in ("budget_usd", "project_budget_usd", "max_model_calls", "minutes"):
+        value = getattr(args, name)
+        if value is not None and (not math.isfinite(value) or value < 0 or name in {"budget_usd", "project_budget_usd"} and value == 0):
+            parser.error(name.replace("_", "-") + " must be finite and nonnegative; monetary caps must be positive.")
+    if sum(bool(value) for value in (args.status, args.stop, args.check)) > 1 or args.new_run and (args.status or args.stop or args.check):
+        parser.error("Use one of --status, --stop, --check or a run invocation.")
+    runtime = existing_runner.load_runtime(args.runtime)
+    runner = MasterTaskRunner(args, runtime)
+    if args.status:
+        print_status(runner, args.json)
+        return 0
+    if args.stop:
+        atomic_json(runner.stop_path, {"requested_utc": now()})
+        print("MASTER stop requested; completed outputs, journal and spending are retained.")
+        return 0
+    prior_signals = {}
+    def stop(signum, frame):
+        runner.stop_event.set()
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        prior_signals[signum] = signal.signal(signum, stop)
+    try:
+        return runner.run()
+    except (KeyboardInterrupt, InterruptedError) as error:
+        runner.data.update(state="stopped", issue=runtime.controls.safe_text(str(error)))
+        runner.save()
+        if runner.publisher is not None:
+            runner.publish_progress(required=False)
+        print("MASTER stopped | " + runner.data["issue"], flush=True)
+        return 130
+    except Exception as error:
+        budget = isinstance(error, runtime.budget.BudgetExceeded)
+        runner.data.update(state="blocked_budget" if budget else "failed",
+                           issue=runtime.controls.safe_text(type(error).__name__ + ": " + str(error)))
+        runner.save()
+        if runner.publisher is not None:
+            runner.publish_progress(required=False)
+        print("MASTER " + runner.data["state"] + " | " + runner.data["issue"], flush=True)
+        return 2
+    finally:
+        runner.close()
+        for signum, handler in prior_signals.items():
+            signal.signal(signum, handler)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
