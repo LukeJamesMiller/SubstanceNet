@@ -7,8 +7,26 @@ import sqlite3
 from pathlib import Path
 
 from substancenet_master_catalog import (ExactArtifactResolver, GitMetadataStore,
-                                         RestorationIndex, VerifiedFileCache)
+                                         RestorationIndex, SourceReferenceError, VerifiedFileCache)
 from substancenet_master_data import _write_json, build_table
+
+
+def restore_population_split(resolver, source, digest, size):
+    """Resolve an ordered transport receipt from the frozen source tree."""
+    path = Path(source)
+    store = resolver.store
+    receipt = store.json(source + '.sidecar.json')
+    if (receipt.get('sha256'), receipt.get('file_bytes'), receipt.get('file_name')) != (digest, size, path.name):
+        raise SourceReferenceError('Pinned split sidecar identifies different logical bytes')
+    parts = []
+    for ordinal, part in enumerate(receipt['ordered_parts'], 1):
+        name = part['file_name']
+        if name != f'{path.name}.part{ordinal:03d}':
+            raise SourceReferenceError('Unexpected split part name or order')
+        parts.append(dict(kind='git', commit=store.revision, path=str(path.with_name(name)),
+                          size_bytes=part['file_bytes'], sha256=part['sha256']))
+    return resolver.restore(dict(sha256=digest, size_bytes=size,
+                                 destination=dict(kind='github_split', parts=parts)))
 
 
 def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False):
@@ -84,7 +102,12 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     raise ValueError('Source selector is not a scoped source artifact path')
                 if fmt != 'xlsx' and table['name'] != asset['path']:
                     raise ValueError('CSV selector is not the whole asset')
-                path = resolver.resolve(path=source, sha256=asset['sha256'], size_bytes=asset['size_bytes'])
+                try:
+                    path = resolver.resolve(path=source, sha256=asset['sha256'], size_bytes=asset['size_bytes'])
+                except SourceReferenceError as error:
+                    if source_row != 2 or not str(error).startswith('No cleanup preservation receipt'):
+                        raise
+                    path = restore_population_split(resolver, source, asset['sha256'], asset['size_bytes'])
                 fields = [dict(f, native_name=f['name'], native_position=f['position'] + 1,
                                census_native_position=f['position'], census_position_convention='zero_based')
                           for f in schema['fields']]
