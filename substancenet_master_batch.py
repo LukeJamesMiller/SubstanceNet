@@ -11,7 +11,7 @@ from substancenet_master_catalog import (ExactArtifactResolver, GitMetadataStore
 from substancenet_master_data import _write_json, build_table
 
 
-def run(repo, work, crosswalk_only=False):
+def run(repo, work, crosswalk_only=False, workbook_only=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
     index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -55,6 +55,8 @@ def run(repo, work, crosswalk_only=False):
             table = json.loads(payload)
             fmt = table.get('format')
             if table["table_id"] != "row-01-table-2d8adfbb77fcedb73b000bde" and crosswalk_only:
+                continue
+            if workbook_only and fmt != 'xlsx':
                 continue
             if fmt not in {'csv.gz', 'xlsx'} or not table.get('schema_complete'):
                 continue
@@ -108,5 +110,6 @@ if __name__ == '__main__':
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument("--crosswalk-only", action="store_true")
+    parser.add_argument("--workbook-only", action="store_true")
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only)
+    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only)
