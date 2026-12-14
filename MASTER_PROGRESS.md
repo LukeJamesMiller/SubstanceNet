@@ -1,22 +1,32 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-14T23:00:36.606831+00:00
+Updated UTC: 2026-12-14T23:04:27.360354+00:00
 
-State: **running**. Stage **1/6**.
+State: **running**. Stage **2/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Loading the Parquet master journal and exact input contracts
+Current operation: Direct production slice validated
 
-Remaining: Readers, native conversion, provenance and upload-ready packages
+Remaining: Validate a production aggregate, implement remaining reader families, convert and reconcile full coverage, and assemble and validate release packages.
 
-Issue: None
+Issue: No upload-ready release exists yet; the direct slice is local implementation evidence only.
 
 | Measure | Count |
 |---|---:|
-| Work totals | unknown until active catalog planning |
+| bytes read | unknown |
+| bytes written | unknown |
+| concrete conversion exceptions | 0 |
+| converted tables | 1 |
+| raw objects packaged | 0 |
+| raw objects total | unknown |
+| reader work remaining | unknown |
+| records written | 18968 |
+| reused parquet tables | 0 |
+| selected sources | 55 |
+| usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $0.0000 / $30; project $0.0000 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $0.1504 / $30; project $0.1504 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 

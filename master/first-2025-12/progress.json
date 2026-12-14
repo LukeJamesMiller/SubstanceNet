@@ -5,16 +5,16 @@
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
-  "step": 1,
-  "activity": "Loading the Parquet master journal and exact input contracts",
-  "remaining": "Readers, native conversion, provenance and upload-ready packages",
-  "issue": "",
-  "updated_utc": "2026-12-14T23:00:36.596059+00:00",
-  "model_calls": 0,
+  "step": 2,
+  "activity": "Indexed frozen catalogs and validated the 18,968-row county adjacency Parquet slice, preserving leading zeros and tracing a field to its native record and position.",
+  "remaining": "Validate a production aggregate, implement remaining reader families, convert and reconcile full coverage, and assemble and validate release packages.",
+  "issue": "No upload-ready release exists yet; the direct slice is local implementation evidence only.",
+  "updated_utc": "2026-12-14T23:04:27.352632+00:00",
+  "model_calls": 18,
   "spending": {
-    "run_usd": 0.0,
-    "project_usd": 0.0,
-    "remaining_usd": 30.0,
+    "run_usd": 0.1504043,
+    "project_usd": 0.1504043,
+    "remaining_usd": 29.8495957,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,16 +33,33 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7714283520,
+    "available_bytes": 7703437312,
+    "disk_free_bytes": 195842519040,
+    "process_tree_rss_bytes": 74092544,
+    "throttling_reason": null,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
-    "headroom_bytes": 832693452,
-    "process_tree_rss_bytes": 37715968,
-    "disk_free_bytes": 201834831872
+    "headroom_bytes": 832693452
   },
-  "publication": null,
-  "counts": {},
+  "publication": {
+    "state": "published",
+    "commit": "5ac3aef85a6ac026527503dd45bad9cc1ff2308a",
+    "time": "2026-12-14T23:00:38.642913+00:00"
+  },
+  "counts": {
+    "bytes_read": null,
+    "bytes_written": null,
+    "concrete_conversion_exceptions": 0,
+    "converted_tables": 1,
+    "raw_objects_packaged": 0,
+    "raw_objects_total": null,
+    "reader_work_remaining": null,
+    "records_written": 18968,
+    "reused_parquet_tables": 0,
+    "selected_sources": 55,
+    "usable_structured_tables": null
+  },
   "workers": [],
   "issues": [],
-  "publication_preparation": "not yet assembled"
+  "publication_preparation": "Not assembled"
 }
