@@ -18,6 +18,7 @@ import subprocess
 import tarfile
 import urllib.parse
 import urllib.request
+import uuid
 import zipfile
 
 REPOSITORY = "LukeJamesMiller/SubstanceNet"
@@ -33,6 +34,11 @@ Python:
   gate.inventory()  # stat-only discovery; no census/profiling or payload download
   gate.prepare(path, destination, newly_saved=False)
   gate.prepare_archive(archive_path, destination, [{"path": local, "member": member}], newly_saved=True)
+  with gate.batch_preparation():  # one durable preparation transaction per useful batch
+      gate.prepare(path, destination)
+  # A trusted streaming builder can register members without reading them again:
+  gate.prepare_built_archive(archive_proof, [{"path": local, "member": member,
+                              "sha256": digest, "identity": identity_before_copy}])
   gate.export_report(repository / 'storage' / 'cleanup' / task_key)
   # publish returned publication_paths with the agent's publish_files tool
   gate.confirm_publication(published_commit)
@@ -106,6 +112,10 @@ def private_name(path):
             or bool(re.search(r"(?:^|[._-])(secret|credentials|password|token|stderr|stdout)(?:[._-]|$)", name)))
 
 
+def private_material(path):
+    return private_name(path) or "private_quarantine" in {part.lower() for part in Path(path).parts}
+
+
 class PreservationError(RuntimeError):
     pass
 
@@ -172,7 +182,34 @@ class StorageCleanup:
         CREATE TABLE IF NOT EXISTS scan_errors(path TEXT PRIMARY KEY,reason TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS exclusions(path TEXT PRIMARY KEY,reason TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS link_changes(before_identity TEXT PRIMARY KEY,after_identity TEXT NOT NULL,receipt_id TEXT NOT NULL);
-
+        CREATE INDEX IF NOT EXISTS unpublished_file_receipts ON files(receipt_id)
+          WHERE receipt IS NOT NULL AND publication_commit IS NULL;
+        CREATE TABLE IF NOT EXISTS disposition_dirty(path TEXT PRIMARY KEY);
+        CREATE TABLE IF NOT EXISTS publication_shards(
+          sequence INTEGER PRIMARY KEY AUTOINCREMENT,path TEXT UNIQUE NOT NULL,kind TEXT NOT NULL,
+          sha256 TEXT NOT NULL,size_bytes INTEGER NOT NULL,record_count INTEGER NOT NULL,
+          created_utc TEXT NOT NULL,publication_commit TEXT);
+        CREATE TABLE IF NOT EXISTS publication_receipts(
+          receipt_id TEXT PRIMARY KEY,shard_path TEXT NOT NULL,receipt_sha256 TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS publication_receipt_shard ON publication_receipts(shard_path);
+        CREATE INDEX IF NOT EXISTS unpublished_shards ON publication_shards(sequence)
+          WHERE publication_commit IS NULL;
+        CREATE TABLE IF NOT EXISTS confirmed_receipts(
+          receipt_id TEXT NOT NULL,publication_commit TEXT NOT NULL,publication_path TEXT NOT NULL,
+          receipt_sha256 TEXT NOT NULL,
+          PRIMARY KEY(receipt_id,publication_commit,publication_path));
+        CREATE TRIGGER IF NOT EXISTS files_disposition_insert AFTER INSERT ON files BEGIN
+          INSERT OR IGNORE INTO disposition_dirty(path) VALUES(NEW.path);
+        END;
+        CREATE TRIGGER IF NOT EXISTS files_disposition_update
+          AFTER UPDATE OF status,size,sha256,reason,receipt_id,publication_commit,publication_path,deleted_utc,reclaimed_bytes ON files
+          WHEN OLD.status IS NOT NEW.status OR OLD.size IS NOT NEW.size OR OLD.sha256 IS NOT NEW.sha256
+            OR OLD.reason IS NOT NEW.reason OR OLD.receipt_id IS NOT NEW.receipt_id
+            OR OLD.publication_commit IS NOT NEW.publication_commit OR OLD.publication_path IS NOT NEW.publication_path
+            OR OLD.deleted_utc IS NOT NEW.deleted_utc OR OLD.reclaimed_bytes IS NOT NEW.reclaimed_bytes
+        BEGIN
+          INSERT OR IGNORE INTO disposition_dirty(path) VALUES(NEW.path);
+        END;
         """)
         self.client = remote_client or RemoteClient()
         self.remote_cache = {}
@@ -182,13 +219,45 @@ class StorageCleanup:
         self.git_heads = {}
         self.git_fetched = False
         self.receipt_cache = None
+        self._preparation_depth = 0
+        self.drive_transfer = None
         self._setdefault("created_utc", now())
         self._setdefault("inventory_complete", False)
         self._setdefault("filesystems_before", self._filesystems())
         self.db.commit()
 
     def close(self):
+        reader = getattr(self, "_blob_reader", None)
+        if reader is not None:
+            reader.stdin.close()
+            reader.stdout.close()
+            try:
+                reader.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                reader.kill()
+                reader.wait()
         self.db.close()
+
+    def _commit_preparation(self):
+        if self._preparation_depth == 0:
+            self.db.commit()
+
+    @contextmanager
+    def batch_preparation(self):
+        """Commit a preparation batch together; never batch across an unlink gate."""
+        name = "cleanup_preparation_" + str(self._preparation_depth)
+        self.db.execute("SAVEPOINT " + name)
+        self._preparation_depth += 1
+        try:
+            yield self
+        except BaseException:
+            self.db.execute("ROLLBACK TO SAVEPOINT " + name)
+            self.db.execute("RELEASE SAVEPOINT " + name)
+            raise
+        else:
+            self.db.execute("RELEASE SAVEPOINT " + name)
+        finally:
+            self._preparation_depth -= 1
 
     def _set(self, key, value):
         self.db.execute("INSERT OR REPLACE INTO meta VALUES (?,?)", (key, canonical(value)))
@@ -337,14 +406,15 @@ class StorageCleanup:
             raise PreservationError("File changed after inventory; refresh inventory before preserving it")
         key = canonical(stable_identity(before))
         if row["sha256"] and row["hash_identity"] and self._identity_matches(json.loads(row["hash_identity"]), before):
-            self.db.execute("UPDATE files SET identity=?,hash_identity=? WHERE path=?", (canonical(before), key, str(path)))
-            self.db.commit()
+            if row["identity"] != canonical(before) or row["hash_identity"] != key:
+                self.db.execute("UPDATE files SET identity=?,hash_identity=? WHERE path=?", (canonical(before), key, str(path)))
+                self._commit_preparation()
             return row["sha256"], before
         # Reuse a current hash of the same physical inode, not a filename or size match.
         other = self.db.execute("SELECT sha256 FROM files WHERE device=? AND inode=? AND hash_identity=? AND sha256 IS NOT NULL LIMIT 1", (before["device"], before["inode"], key)).fetchone()
         if other:
             self.db.execute("UPDATE files SET identity=?,sha256=?,hash_identity=? WHERE path=?", (canonical(before), other[0], key, str(path)))
-            self.db.commit()
+            self._commit_preparation()
             return other[0], before
         checksum = hashlib.sha256()
         with Path(path).open("rb") as stream:
@@ -354,7 +424,7 @@ class StorageCleanup:
             raise PreservationError("File changed while hashing")
         value = checksum.hexdigest()
         self.db.execute("UPDATE files SET sha256=?,hash_identity=? WHERE path=?", (value, key, str(path)))
-        self.db.commit()
+        self._commit_preparation()
         return value, before
 
     def _stream_digest(self, url, expected_size):
@@ -490,12 +560,28 @@ class StorageCleanup:
                 raise PreservationError("Invalid Drive file identity")
             key = (kind, file_id, size, checksum)
             if key not in self.remote_cache:
-                url = "https://drive.usercontent.google.com/download?export=download&id=" + file_id + "&confirm=t"
-                if self._stream_digest(url, size) != checksum:
-                    raise PreservationError("Drive file SHA-256 differs from local content")
-                self.remote_cache[key] = {"kind": kind, "file_id": file_id, "url": url, "size_bytes": size,
-                                          "sha256": checksum, "verified_utc": now()}
-            return self.remote_cache[key]
+                if self.drive_transfer is not None:
+                    try:
+                        verified = self.drive_transfer.verify_file(file_id, size, checksum, md5=proof.get("md5"))
+                    except (RuntimeError, OSError, ValueError) as error:
+                        raise PreservationError(str(error)) from error
+                    if verified.get("kind") != "drive" or str(verified.get("file_id")) != file_id:
+                        raise PreservationError("Drive verification returned a different object identity")
+                    if verified.get("size_bytes") != size or verified.get("sha256") != checksum:
+                        raise PreservationError("Drive checksum metadata does not match the required content")
+                    self.remote_cache[key] = verified
+                else:
+                    # Backwards-compatible fallback for an older standalone launcher.
+                    # The authenticated continuation injects DriveTransfer and never uses it.
+                    url = "https://drive.usercontent.google.com/download?export=download&id=" + file_id + "&confirm=t"
+                    if self._stream_digest(url, size) != checksum:
+                        raise PreservationError("Drive file SHA-256 differs from local content")
+                    self.remote_cache[key] = {"kind": kind, "file_id": file_id, "url": url, "size_bytes": size,
+                                              "sha256": checksum, "verified_utc": now()}
+            verified = self.remote_cache[key]
+            if proof.get("private") is True and verified.get("private") is not True:
+                raise PreservationError("The private Drive preservation object has broad or unverified access")
+            return verified
         if kind == "git":
             commit = str(proof["commit"])
             relative = safe_relative(proof["path"])
@@ -600,9 +686,10 @@ class StorageCleanup:
         receipt["receipt_id"] = digest_bytes(canonical(receipt).encode())
         if stable_identity(identity(path)) != stable_identity(before):
             raise PreservationError("Local file changed while its preservation proof was prepared")
-        self.db.execute("UPDATE files SET status='preserved',receipt_id=?,receipt=?,reason=NULL,publication_commit=NULL,publication_path=NULL,newly_saved=? WHERE path=?",
-                        (receipt["receipt_id"], canonical(receipt), int(newly_saved), str(path)))
-        self.db.commit()
+        self.db.execute("UPDATE files SET status='preserved',receipt_id=?,receipt=?,reason=NULL,publication_commit=NULL,publication_path=NULL,newly_saved=?,sha256=?,hash_identity=?,identity=? WHERE path=?",
+                        (receipt["receipt_id"], canonical(receipt), int(newly_saved), checksum,
+                         canonical(stable_identity(before)), canonical(before), str(path)))
+        self._commit_preparation()
         return receipt
 
     def prepare(self, path, destination, newly_saved=False):
@@ -611,7 +698,58 @@ class StorageCleanup:
             raise PreservationError("Private-looking files must not enter public preservation archives")
         checksum, before = self._hash(path)
         proof = self._destination(destination, before["size_bytes"], checksum, path, preparing=True)
+        if private_material(path) and proof.get("kind") == "drive" and self.drive_transfer is not None and proof.get("private") is not True:
+            raise PreservationError("Private material requires a verified private Drive destination")
         return self._save_prepared(path, proof, checksum, before, newly_saved)
+
+    def prepare_built_archive(self, archive_proof, members, newly_saved=True):
+        """Register a trusted streaming builder's exact member hashes and identities.
+
+        The caller computes each digest while copying that file into this archive,
+        checks its identity after copying, and verifies the resulting archive's hash
+        at the durable destination. This method does not reread or extract content.
+        """
+        checksum = str(archive_proof.get("sha256", ""))
+        size = archive_proof.get("size_bytes")
+        if not re.fullmatch(r"[0-9a-f]{64}", checksum) or not isinstance(size, int) or isinstance(size, bool) or size < 0:
+            raise PreservationError("The built archive needs an exact size and SHA-256")
+        if archive_proof.get("kind") not in {"drive", "github_release", "github_split"}:
+            raise PreservationError("The built archive must use a supported durable storage destination")
+        remote = self._destination(archive_proof, size, checksum)
+        receipt_ids = []
+        seen_members, seen_paths = set(), set()
+        with self.batch_preparation():
+            for item in members:
+                path = self._safe_path(item["path"])
+                member = safe_relative(item["member"])
+                if member in seen_members or str(path) in seen_paths:
+                    raise PreservationError("The built archive contains a duplicate member or source path")
+                seen_members.add(member)
+                seen_paths.add(str(path))
+                member_sha = str(item.get("sha256", ""))
+                before = item["identity"]
+                if not re.fullmatch(r"[0-9a-f]{64}", member_sha) or not stat.S_ISREG(before["mode"]):
+                    raise PreservationError("A built archive member needs a regular-file identity and SHA-256")
+                if "size_bytes" in item and item["size_bytes"] != before["size_bytes"]:
+                    raise PreservationError("The built archive member size differs from its source identity")
+                row = self._row(path)
+                if not self._identity_matches(json.loads(row["identity"]), before):
+                    raise PreservationError("The built archive source differs from the current inventory")
+                current = identity(path)
+                if not self._identity_matches(before, current):
+                    raise PreservationError("A source changed after it was copied into the archive")
+                if row["sha256"] and row["hash_identity"] and self._identity_matches(json.loads(row["hash_identity"]), before) and row["sha256"] != member_sha:
+                    raise PreservationError("The streaming builder's member hash contradicts its valid recorded hash")
+                if (private_material(path) or private_material(member)) and remote.get("private") is not True:
+                    raise PreservationError("A private archive member requires a verified private destination")
+                proof = {"kind": "archive_member", "archive": remote, "member": member,
+                         "member_sha256": member_sha, "member_size_bytes": before["size_bytes"],
+                         "membership_verified": True, "membership_method": "sha256-during-streaming-build"}
+                receipt = self._save_prepared(path, proof, member_sha, current, newly_saved)
+                receipt_ids.append(receipt["receipt_id"])
+            if not receipt_ids:
+                raise PreservationError("No built archive members were supplied")
+        return {"members_prepared": len(receipt_ids), "receipt_ids": receipt_ids}
 
     def prepare_archive(self, archive_path, destination, members, newly_saved=False):
         archive_path = Path(archive_path).expanduser().resolve()
@@ -684,7 +822,7 @@ class StorageCleanup:
             row = self._row(path)
             if row["status"] != "deleted":
                 self.db.execute("UPDATE files SET status='held',reason=? WHERE path=?", (str(reason), row["path"]))
-        self.db.commit()
+        self._commit_preparation()
         return self.summarize()
 
     def retain_required(self, paths, reason):
@@ -713,18 +851,123 @@ class StorageCleanup:
                 commit = self._git("rev-parse", "refs/remotes/origin/main").stdout.decode().strip()
                 self.prepare(path, {"kind": "git", "commit": commit, "path": relative})
             self.db.execute("UPDATE files SET status='retained_required',reason=? WHERE path=?", (reason, str(path)))
-        self.db.commit()
+        self._commit_preparation()
         return self.summarize()
 
+    @staticmethod
+    def _write_report_bytes(path, content, *, immutable=False):
+        path = Path(path)
+        if immutable and path.exists():
+            raise PreservationError("An immutable audit shard already exists")
+        temporary = path.with_name(path.name + ".tmp-" + uuid.uuid4().hex)
+        try:
+            with temporary.open("xb") as stream:
+                stream.write(content)
+                stream.flush()
+                os.fsync(stream.fileno())
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+    def _initialize_audit_base(self, output):
+        if self._get("incremental_audit_base") is not None:
+            return
+        relative = output.relative_to(self.repository).as_posix()
+        result = self._git("rev-parse", "refs/remotes/origin/main", check=False)
+        commit = result.stdout.decode().strip() if result.returncode == 0 else None
+        names = []
+        if commit and re.fullmatch(r"[0-9a-f]{40,64}", commit):
+            tree = self._git("ls-tree", "-r", "--name-only", commit, "--", relative, check=False)
+            if tree.returncode == 0:
+                names = tree.stdout.decode().splitlines()
+        else:
+            commit = None
+        restoration = [name for name in names if re.fullmatch(r"RESTORATION-\d{5}\.jsonl", Path(name).name)]
+        dispositions = [name for name in names if re.fullmatch(r"DISPOSITIONS-\d{5}\.jsonl", Path(name).name)]
+        self._set("incremental_audit_base", {
+            "commit": commit, "restoration_paths": restoration, "disposition_paths": dispositions,
+            "recorded_utc": now(),
+            "meaning": "Retained published audit; later disposition records replace earlier records for the same path."})
+        if not dispositions:
+            # A new task needs one starting disposition snapshot. An existing task
+            # keeps its published base instead of writing that snapshot again.
+            self.db.execute("INSERT OR IGNORE INTO disposition_dirty(path) SELECT path FROM files")
+
+    def _emit_audit_shard(self, output, kind, entries):
+        if not entries:
+            return
+        prefix = "RESTORATION-DELTA" if kind == "restoration" else "DISPOSITION-CHANGES"
+        relative = (output / (prefix + "-" + uuid.uuid4().hex + ".jsonl")).relative_to(self.repository).as_posix()
+        body = b"".join((record + "\n").encode() for _, record in entries)
+        if len(body) > SHARD_BYTES:
+            raise PreservationError("A generated audit shard exceeds the configured shard size")
+        self._write_report_bytes(self.repository / relative, body, immutable=True)
+        self.db.execute("INSERT INTO publication_shards(path,kind,sha256,size_bytes,record_count,created_utc) VALUES (?,?,?,?,?,?)",
+                        (relative, kind, digest_bytes(body), len(body), len(entries), now()))
+        if kind == "restoration":
+            self.db.executemany("INSERT INTO publication_receipts(receipt_id,shard_path,receipt_sha256) VALUES (?,?,?)",
+                                ((identifier, relative, digest_bytes(record.encode())) for identifier, record in entries))
+        else:
+            self.db.executemany("DELETE FROM disposition_dirty WHERE path=?", ((identifier,) for identifier, _ in entries))
+
+    def _export_new_receipts(self, output):
+        entries, size, after = [], 0, ""
+        while True:
+            rows = self.db.execute(
+                "SELECT f.receipt_id,f.receipt FROM files f INDEXED BY unpublished_file_receipts "
+                "WHERE f.receipt_id>? AND f.receipt IS NOT NULL AND f.publication_commit IS NULL "
+                "AND NOT EXISTS(SELECT 1 FROM publication_receipts p WHERE p.receipt_id=f.receipt_id) "
+                "ORDER BY f.receipt_id LIMIT 2048", (after,)).fetchall()
+            if not rows:
+                break
+            for row in rows:
+                record = row["receipt"]
+                length = len(record.encode()) + 1
+                if length > SHARD_BYTES:
+                    raise PreservationError("A preservation receipt exceeds the audit shard size")
+                if entries and size + length > SHARD_BYTES:
+                    self._emit_audit_shard(output, "restoration", entries)
+                    entries, size = [], 0
+                entries.append((row["receipt_id"], record))
+                size += length
+                after = row["receipt_id"]
+        self._emit_audit_shard(output, "restoration", entries)
+
+    def _export_disposition_changes(self, output):
+        entries, size, after = [], 0, ""
+        while True:
+            rows = self.db.execute(
+                "SELECT f.path,f.status,f.size,f.sha256,f.reason,f.receipt_id,f.publication_commit,"
+                "f.publication_path,f.deleted_utc,f.reclaimed_bytes FROM disposition_dirty d "
+                "CROSS JOIN files f ON f.path=d.path WHERE d.path>? ORDER BY d.path LIMIT 2048", (after,)).fetchall()
+            if not rows:
+                break
+            for row in rows:
+                record = canonical(dict(row))
+                length = len(record.encode()) + 1
+                if length > SHARD_BYTES:
+                    raise PreservationError("A disposition record exceeds the audit shard size")
+                if entries and size + length > SHARD_BYTES:
+                    self._emit_audit_shard(output, "disposition", entries)
+                    entries, size = [], 0
+                entries.append((row["path"], record))
+                size += length
+                after = row["path"]
+        self._emit_audit_shard(output, "disposition", entries)
+
     def export_report(self, repository_output_directory):
+        if self._preparation_depth:
+            raise PreservationError("Finish the preparation transaction before exporting restoration records")
         output = Path(repository_output_directory).expanduser()
         if not output.is_absolute():
             output = self.repository / output
         output = output.resolve()
         if not output.is_relative_to(self.repository) or output == self.repository or ".git" in output.parts:
             raise PreservationError("Report directory must be within the repository")
+        previous_output = self._get("report_directory")
+        if previous_output and Path(previous_output) != output:
+            raise PreservationError("Keep the existing report directory to preserve the incremental audit")
         output.mkdir(parents=True, exist_ok=True)
-        # Generated reporting is an operational output, not another cleanup target.
         if str(output) not in self.config.get("protected_paths", []):
             self.config.setdefault("protected_paths", []).append(str(output))
             temporary = self.config_path.with_suffix(".tmp")
@@ -732,97 +975,104 @@ class StorageCleanup:
             temporary.replace(self.config_path)
             self.protected.append(output)
         self._set("report_directory", str(output))
-        summary = self.summarize()
-        paths = []
-        shard = None
-        size = number = 0
-        try:
-            for row in self.db.execute("SELECT receipt FROM files WHERE receipt IS NOT NULL ORDER BY rowid"):
-                line = (row[0] + "\n").encode()
-                if shard is None or size + len(line) > SHARD_BYTES:
-                    if shard:
-                        shard.close()
-                    number += 1
-                    filename = output / f"RESTORATION-{number:05d}.jsonl"
-                    shard = filename.open("wb")
-                    paths.append(str(filename.relative_to(self.repository)))
-                    size = 0
-                shard.write(line)
-                size += len(line)
-        finally:
-            if shard:
-                shard.close()
-        audit = None
-        audit_size = audit_number = 0
-        try:
-            for row in self.db.execute("SELECT path,status,size,sha256,reason,receipt_id,publication_commit,deleted_utc,reclaimed_bytes FROM files ORDER BY path"):
-                line = (canonical(dict(row)) + "\n").encode()
-                if audit is None or audit_size + len(line) > SHARD_BYTES:
-                    if audit:
-                        audit.close()
-                    audit_number += 1
-                    audit_path = output / f"DISPOSITIONS-{audit_number:05d}.jsonl"
-                    audit = audit_path.open("wb")
-                    paths.append(str(audit_path.relative_to(self.repository)))
-                    audit_size = 0
-                audit.write(line)
-                audit_size += len(line)
-        finally:
-            if audit:
-                audit.close()
-        status = output / "status.json"
-        status.write_text(json.dumps(summary, indent=2) + "\n")
-        paths.append(str(status.relative_to(self.repository)))
-        counts = summary["counts"]
-        report = output / "REPORT.md"
-        report.write_text("# Droplet storage cleanup\n\nUpdated UTC: " + now() + "\n\nState: **" + summary["state"] + "**.\n\n"
-                          + "| Work | Files | Bytes |\n|---|---:|---:|\n"
-                          + "\n".join(f"| {label} | {counts[a]:,} | {counts[b]:,} |" for label, a, b in [
-                              ("Inventoried", "files_total", "bytes_total"), ("Verified off-host", "remote_verified_files", "remote_verified_bytes"),
-                              ("Newly saved off-host", "newly_saved_files", "newly_saved_bytes"), ("Local copies deleted", "deleted_files", "deleted_bytes"),
-                              ("Remaining work", "remaining_files", "remaining_bytes"), ("Held", "blocked_files", "blocked_bytes")])
-                          + "\n\nAllocated bytes unlinked (actual free-space change is in status.json): **" + str(summary["reclaimed_allocated_bytes"]) + "**.\n\n"
-                          + "Protected operational directories, required code/control documents, and filesystem recovery entries are retained. "
-                          + "Every deleted file has an off-host verification and a restoration receipt published before deletion. "
-                          + "Logical file bytes and allocated filesystem bytes are separate; hard-linked copies do not each release disk blocks.\n\n"
-                          + "## Current blockers\n\n" + ("\n".join("- " + str(b) for b in summary["blockers"]) or "None.") + "\n")
-        paths.append(str(report.relative_to(self.repository)))
+        self._initialize_audit_base(output)
         self.db.commit()
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            self._export_new_receipts(output)
+            self._export_disposition_changes(output)
+            audit = {"format": "published-base-and-ordered-deltas-v1", "base": self._get("incremental_audit_base"),
+                     "shards": [dict(row) for row in self.db.execute(
+                         "SELECT sequence,path,kind,sha256,size_bytes,record_count FROM publication_shards ORDER BY sequence")],
+                     "restore": "Read base restoration records and restoration deltas; receipts retain exact source and destination identities.",
+                     "dispositions": "Read the base dispositions at its recorded commit, then apply disposition shards in sequence order by path."}
+            self._write_report_bytes(output / "AUDIT.json", (json.dumps(audit, indent=2) + "\n").encode())
+            summary = self.summarize()
+            self._write_report_bytes(output / "status.json", (json.dumps(summary, indent=2) + "\n").encode())
+            counts = summary["counts"]
+            report = ("# Droplet storage cleanup\n\nUpdated UTC: " + now() + "\n\nState: **" + summary["state"] + "**.\n\n"
+                      + "| Work | Files | Bytes |\n|---|---:|---:|\n"
+                      + "\n".join(f"| {label} | {counts[a]:,} | {counts[b]:,} |" for label, a, b in [
+                          ("Inventoried", "files_total", "bytes_total"), ("Verified off-host", "remote_verified_files", "remote_verified_bytes"),
+                          ("Newly saved off-host", "newly_saved_files", "newly_saved_bytes"), ("Local copies deleted", "deleted_files", "deleted_bytes"),
+                          ("Remaining work", "remaining_files", "remaining_bytes"), ("Held", "blocked_files", "blocked_bytes")])
+                      + "\n\nAllocated bytes unlinked (actual free-space change is in status.json): **" + str(summary["reclaimed_allocated_bytes"]) + "**.\n\n"
+                      + "Protected operational directories, required code/control documents, and filesystem recovery entries are retained. "
+                      + "Every deleted file has an off-host verification and a restoration receipt published before deletion. "
+                      + "Logical file bytes and allocated filesystem bytes are separate; hard-linked copies do not each release disk blocks.\n\n"
+                      + "## Audit format\n\n[AUDIT.json](AUDIT.json) identifies the retained published base and ordered immutable delta shards. "
+                      + "Restoration deltas add receipts. Disposition changes replace the previous record for each path. "
+                      + "Unchanged historical shards are not rewritten for progress updates.\n\n"
+                      + "## Current blockers\n\n" + ("\n".join("- " + str(b) for b in summary["blockers"]) or "None.") + "\n")
+            self._write_report_bytes(output / "REPORT.md", report.encode())
+            directory_fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+            paths = [row[0] for row in self.db.execute("SELECT path FROM publication_shards WHERE publication_commit IS NULL ORDER BY sequence")]
+            paths.extend(str((output / name).relative_to(self.repository)) for name in ("AUDIT.json", "status.json", "REPORT.md"))
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
         return {"publication_paths": paths, "summary": summary}
 
     def confirm_publication(self, commit):
+        if self._preparation_depth:
+            raise PreservationError("Finish preparation before confirming publication")
         self._published_commit(commit)
-        directory = Path(self._get("report_directory", ""))
-        if not directory.is_relative_to(self.repository):
-            raise PreservationError("Export a restoration report before confirming publication")
-        relative = directory.relative_to(self.repository).as_posix()
-        names = self._git("ls-tree", "-r", "--name-only", commit, "--", relative).stdout.decode().splitlines()
+        pending = self.db.execute("SELECT * FROM publication_shards WHERE publication_commit IS NULL ORDER BY sequence").fetchall()
         confirmed = 0
-        for name in names:
-            if not re.fullmatch(r"RESTORATION-\d{5}\.jsonl", Path(name).name):
-                continue
-            process = subprocess.Popen(["git", "-C", str(self.repository), "show", f"{commit}:{name}"], stdout=subprocess.PIPE)
-            for raw in process.stdout:
-                receipt = json.loads(raw)
-                identifier = receipt.get("receipt_id")
-                row = self.db.execute("SELECT receipt,status FROM files WHERE receipt_id=?", (identifier,)).fetchone()
-                if row and canonical(receipt) == row["receipt"] and row["status"] in {"preserved", "authorized"}:
-                    self.db.execute("UPDATE files SET status='authorized',publication_commit=?,publication_path=? WHERE receipt_id=?", (commit, name, identifier))
-                    confirmed += 1
-            process.stdout.close()
-            if process.wait():
-                raise PreservationError("Published restoration shard could not be read")
-        self.db.commit()
+        with self.batch_preparation():
+            for shard in pending:
+                body = self._git("show", commit + ":" + shard["path"]).stdout
+                if len(body) != shard["size_bytes"] or digest_bytes(body) != shard["sha256"]:
+                    raise PreservationError("A published audit shard differs from its exported content: " + shard["path"])
+                if shard["kind"] == "restoration":
+                    for raw in body.splitlines():
+                        receipt = json.loads(raw)
+                        identifier = receipt["receipt_id"]
+                        encoded = canonical(receipt)
+                        expected = self.db.execute("SELECT receipt_sha256 FROM publication_receipts WHERE receipt_id=? AND shard_path=?",
+                                                   (identifier, shard["path"])).fetchone()
+                        if expected is None or expected[0] != digest_bytes(encoded.encode()):
+                            raise PreservationError("A restoration receipt differs from its exported ledger record")
+                        self.db.execute("INSERT OR REPLACE INTO confirmed_receipts VALUES (?,?,?,?)",
+                                        (identifier, commit, shard["path"], expected[0]))
+                        row = self.db.execute("SELECT receipt,status FROM files WHERE receipt_id=?", (identifier,)).fetchone()
+                        if row is None:
+                            continue  # superseded receipt remains part of the immutable audit
+                        if row["receipt"] != encoded:
+                            raise PreservationError("A current ledger receipt differs from the exact published receipt")
+                        if row["status"] in {"preserved", "authorized"}:
+                            self.db.execute("UPDATE files SET status='authorized',publication_commit=?,publication_path=? WHERE receipt_id=?",
+                                            (commit, shard["path"], identifier))
+                            confirmed += 1
+                        elif row["status"] in {"retained_required", "held"}:
+                            self.db.execute("UPDATE files SET publication_commit=?,publication_path=? WHERE receipt_id=?",
+                                            (commit, shard["path"], identifier))
+                self.db.execute("UPDATE publication_shards SET publication_commit=? WHERE sequence=?", (commit, shard["sequence"]))
         return {"authorized_files": confirmed, "commit": commit}
 
     def _published_receipt(self, row):
         self._published_commit(row["publication_commit"])
+        expected = digest_bytes(row["receipt"].encode())
+        recorded = self.db.execute(
+            "SELECT receipt_sha256 FROM confirmed_receipts WHERE receipt_id=? AND publication_commit=? AND publication_path=?",
+            (row["receipt_id"], row["publication_commit"], row["publication_path"])).fetchone()
+        if recorded is not None:
+            if recorded[0] != expected:
+                raise PreservationError("The current receipt differs from its confirmed published content")
+            return
         key = (row["publication_commit"], row["publication_path"])
         if self.receipt_cache is None or self.receipt_cache[0] != key:
             body = self._git("show", key[0] + ":" + key[1]).stdout
-            values = {r["receipt_id"]: digest_bytes(canonical(r).encode()) for r in map(json.loads, body.splitlines())}
+            values = {receipt["receipt_id"]: digest_bytes(canonical(receipt).encode()) for receipt in map(json.loads, body.splitlines())}
             self.receipt_cache = key, values
-        if self.receipt_cache[1].get(row["receipt_id"]) != digest_bytes(row["receipt"].encode()):
+            self.db.executemany("INSERT OR REPLACE INTO confirmed_receipts VALUES (?,?,?,?)",
+                                ((identifier, key[0], key[1], checksum) for identifier, checksum in values.items()))
+        if self.receipt_cache[1].get(row["receipt_id"]) != expected:
             raise PreservationError("Exact restoration receipt is not in its published commit")
 
     def _unlink_verified(self, path, expected):
@@ -849,9 +1099,11 @@ class StorageCleanup:
             os.close(directory)
 
     def retire(self, paths=None):
-        self.remote_cache.clear()  # saved receipts alone are not current remote evidence
-        self.git_verified.clear()
-        self.git_fetched = False
+        if self._preparation_depth:
+            raise PreservationError("Commit the preparation batch before deleting files")
+        self.remote_cache.clear()  # one current metadata check per durable object
+        if self.drive_transfer is not None:
+            self.drive_transfer.begin_verification_epoch()
         self.git_indexes.clear()
         self.git_heads.clear()
         selected = set(map(str, paths)) if paths is not None else None
@@ -1027,3 +1279,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
