@@ -1,10 +1,10 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T03:08:26.198374+00:00
+Updated UTC: 2026-12-14T03:17:19.187000+00:00
 
 State: **running**. Step **4/5**.
 
-Current operation: Match remaining candidates against confirmed remote Git blobs
+Current operation: Identify remaining verification batches and inspect retirement gate
 
 Remaining: 179,248 files inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes). 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink). 64,551 remain outside 150 required files.
 
