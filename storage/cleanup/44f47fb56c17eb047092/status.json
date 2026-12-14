@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T20:35:36.763767+00:00",
+  "updated_utc": "2026-12-14T20:36:44.508517+00:00",
   "state": "blocked",
   "complete": false,
   "inventory_complete": true,
   "counts": {
     "files_total": 179248,
     "bytes_total": 241634966068,
-    "remote_verified_files": 148136,
-    "remote_verified_bytes": 241152675283,
-    "newly_saved_files": 33452,
-    "newly_saved_bytes": 152200600327,
+    "remote_verified_files": 160488,
+    "remote_verified_bytes": 241165266533,
+    "newly_saved_files": 45804,
+    "newly_saved_bytes": 152213191577,
     "deleted_files": 114547,
     "deleted_bytes": 109910541933,
     "remaining_files": 64551,
     "remaining_bytes": 131718467458,
-    "blocked_files": 132,
-    "blocked_bytes": 464928514,
+    "blocked_files": 128,
+    "blocked_bytes": 464924601,
     "retained_required_files": 150,
     "retained_required_bytes": 5956677
   },
@@ -40,13 +40,13 @@
     {
       "path": "/mnt/substancenet_data",
       "device": 2048,
-      "free_bytes": 62810349568,
+      "free_bytes": 62745317376,
       "total_bytes": 212858806272
     },
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 110608273408,
+      "free_bytes": 110500376576,
       "total_bytes": 165295407104
     }
   ],
@@ -54,12 +54,12 @@
     {
       "device": 2048,
       "path": "/mnt/substancenet_data",
-      "free_bytes_change": 49540665344
+      "free_bytes_change": 49475633152
     },
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 47229292544
+      "free_bytes_change": 47121395712
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
