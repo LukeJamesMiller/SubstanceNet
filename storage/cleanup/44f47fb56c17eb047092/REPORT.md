@@ -1,14 +1,14 @@
 # Droplet storage cleanup
 
-Updated UTC: 2026-12-14T20:23:13.723170+00:00
+Updated UTC: 2026-12-14T20:24:17.284868+00:00
 
 State: **blocked**.
 
 | Work | Files | Bytes |
 |---|---:|---:|
 | Inventoried | 179,248 | 241,634,966,068 |
-| Verified off-host | 114,697 | 109,916,498,610 |
-| Newly saved off-host | 14 | 20,964,431,287 |
+| Verified off-host | 114,698 | 112,338,913,970 |
+| Newly saved off-host | 15 | 23,386,846,647 |
 | Local copies deleted | 114,547 | 109,910,541,933 |
 | Remaining work | 64,551 | 131,718,467,458 |
 | Held | 58 | 15,164,580 |
