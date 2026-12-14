@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-14T21:34:57.365250+00:00",
-  "state": "blocked",
+  "updated_utc": "2026-12-14T21:35:11.710037+00:00",
+  "state": "running",
   "complete": false,
   "inventory_complete": true,
   "counts": {
     "files_total": 179255,
     "bytes_total": 241635411563,
-    "remote_verified_files": 179139,
-    "remote_verified_bytes": 241170340539,
-    "newly_saved_files": 64449,
-    "newly_saved_bytes": 152217968599,
+    "remote_verified_files": 179254,
+    "remote_verified_bytes": 241635263052,
+    "newly_saved_files": 64564,
+    "newly_saved_bytes": 152682891112,
     "deleted_files": 178980,
     "deleted_bytes": 241163910869,
     "remaining_files": 116,
     "remaining_bytes": 465071024,
-    "blocked_files": 115,
-    "blocked_bytes": 464922513,
+    "blocked_files": 0,
+    "blocked_bytes": 0,
     "retained_required_files": 159,
     "retained_required_bytes": 6429670
   },
@@ -46,7 +46,7 @@
     {
       "path": "/home/substancenet/SubstanceNet",
       "device": 64769,
-      "free_bytes": 109092638720,
+      "free_bytes": 109091864576,
       "total_bytes": 165295407104
     }
   ],
@@ -59,139 +59,12 @@
     {
       "device": 64769,
       "path": "/home/substancenet/SubstanceNet",
-      "free_bytes_change": 45713657856
+      "free_bytes_change": 45712883712
     }
   ],
   "reclaimed_allocated_bytes_basis": "Allocated blocks at final unlink; actual filesystem free-space change is reported separately and may include other activity",
-  "blockers": [
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00010.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00011.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00012.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00013.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00014.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00015.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00016.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00017.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00018.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00019.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00020.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00021.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00022.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00023.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00024.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00025.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00026.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00027.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00028.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00029.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/assets-00030.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/contributions-00001.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/dispositions-00001.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/dispositions-00002.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/dispositions-00003.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/issues-00001.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/locations-00001.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/locations-00002.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/measurements-00001.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    },
-    {
-      "path": "/home/substancenet/SubstanceNet/census/first-2025-12/catalog/objects-00001.jsonl",
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it"
-    }
-  ],
-  "held_reason_summary": [
-    {
-      "reason": "PreservationError: Tracked path has uncommitted changes; do not retire it",
-      "files": 115,
-      "bytes": 464922513
-    }
-  ],
+  "blockers": [],
+  "held_reason_summary": [],
   "excluded_paths": [
     {
       "path": "/home/substancenet/SubstanceNet/.git",
