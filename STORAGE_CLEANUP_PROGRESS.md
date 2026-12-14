@@ -1,14 +1,14 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T03:51:39.310235+00:00
+Updated UTC: 2026-12-14T03:55:57.077540+00:00
 
-State: **running**. Step **4/5**.
+State: **blocked**. Step **4/5**.
 
-Current operation: Match remaining files against confirmed Git blobs without publishing payloads
+Current operation: BudgetExceeded: Request reservation $0.665470 exceeds the remaining allowance $0.649313.
 
 Remaining: 179,248 inventoried (241,634,966,068 logical bytes); 114,697 recorded verified, including 14 newly saved (20,964,431,287 bytes); 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink); 150 required retained. 64,551 remain (131,718,467,458 bytes).
 
-Issue: 58 private quarantine files (15,164,580 bytes) held without a verified approved private destination. Independent work remains: 64,493 pending, dominated by completed census SQLite catalogs and associated WAL files; no public upload of those files has been authorized by this checkpoint.
+Issue: BudgetExceeded: Request reservation $0.665470 exceeds the remaining allowance $0.649313.
 
 Inventoried: 179248 files; 241634966068 bytes  
 Remote verified: 114697 files; 109916498610 bytes  
