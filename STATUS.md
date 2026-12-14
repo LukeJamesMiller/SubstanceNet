@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Rechecked remaining Git and GitHub Release candidates; no additional matches. Isolated the largest unmatched group in historical census workspace catalogs and journal files.
+State: **running**. Published and confirmed restoration checkpoint 46da6cf5e5b10fb2d1df482d9017c5fdec6364d5; retired 1,248 verified files (1,176,912 logical bytes) in 4.93 seconds using the existing batched helper.
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->

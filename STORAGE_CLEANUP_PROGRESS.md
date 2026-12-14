@@ -1,20 +1,20 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T02:53:34.524088+00:00
+Updated UTC: 2026-12-14T02:56:34.160937+00:00
 
-State: **running**. Step **3/5**.
+State: **running**. Step **4/5**.
 
-Current operation: Rechecked remaining Git and GitHub Release candidates; no additional matches. Isolated the largest unmatched group in historical census workspace catalogs and journal files.
+Current operation: Published and confirmed restoration checkpoint 46da6cf5e5b10fb2d1df482d9017c5fdec6364d5; retired 1,248 verified files (1,176,912 logical bytes) in 4.93 seconds using the existing batched helper.
 
-Remaining: 65,799 files (131,719,644,370 logical bytes) remain outside the 150 required local files. The ledger records 113,299 retirements (109,909,365,021 logical bytes) and 14 newly saved files (20,964,431,287 bytes).
+Remaining: 179,248 files inventoried (241,634,966,068 logical bytes); 114,697 verified offsite (109,916,498,610 bytes), including 14 newly saved (20,964,431,287 bytes). 114,547 retired (109,910,541,933 logical bytes; 107,001,946,112 allocated bytes at final unlink). 64,551 remain outside 150 required files.
 
-Issue: 58 held files (15,164,580 bytes) lack a verified private destination. A further 65,741 files still need classification or preservation; the bulk workspace files are not presumed safe for public upload.
+Issue: 58 files (15,164,580 bytes) held for private storage; 64,493 other remaining files need reconciliation, including 124.61 GB pending in the production census workspace.
 
 Inventoried: 179248 files; 241634966068 bytes  
-Remote verified: 113449 files; 109915321698 bytes  
+Remote verified: 114697 files; 109916498610 bytes  
 Newly saved: 14 files; 20964431287 bytes  
-Deleted: 113299 files; 109909365021 bytes  
-Remaining: 65799 files; 131719644370 bytes  
+Deleted: 114547 files; 109910541933 bytes  
+Remaining: 64551 files; 131718467458 bytes  
 Blocked: 58 files; 15164580 bytes
 
 [Storage audit](storage/cleanup/44f47fb56c17eb047092/)
