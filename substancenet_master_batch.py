@@ -67,7 +67,7 @@ def geography_derivative(catalog, layout, task, name):
     return fields, dict(level='input_tables_and_transformation', transformation=transform)
 
 
-def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False):
+def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
     index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -124,6 +124,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
             raise ValueError(f'Expected one {kind} record for {identity}; got {len(matches)}')
         return json.loads(matches[0][0])
 
+    attempted = 0
     try:
         for payload, in catalog.execute("SELECT payload FROM records WHERE catalog='tables' AND source_row=? ORDER BY ordinal", (source_row,)):
             table = json.loads(payload)
@@ -137,6 +138,9 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
             task = table['table_id']
             if retry_failed and latest.get(task, {}).get('state') != 'failed':
                 continue
+            if limit is not None and attempted >= limit:
+                break
+            attempted += 1
             record(task, 'planned')
             record(task, 'running')
             progress(task)
@@ -188,6 +192,9 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                               for pos, name in enumerate(prefix, 1)] + fields
                 reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                           dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
+                if fmt == 'xlsx' and table['name'] == asset['path']:
+                    from substancenet_master_xlsx import sole_worksheet_name
+                    reader['sheet'] = sole_worksheet_name(path)
                 if fmt != 'xlsx' and source_row not in (1, 2):
                     sampling = table.get('sampling') or {}
                     if source_row in (7, 32) and sampling.get('encoding'):
@@ -221,7 +228,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
                     source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
-                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=table['name']),
+                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else table['name']),
                     lineage=lineage, metadata=dict(census_table=table))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
@@ -250,8 +257,9 @@ if __name__ == '__main__':
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument("--crosswalk-only", action="store_true")
     parser.add_argument("--workbook-only", action="store_true")
+    parser.add_argument("--limit", type=int)
     parser.add_argument("--source-row", type=int, default=1)
     parser.add_argument("--retry-failed", action="store_true",
                         help="Select only previously failed jobs; counts describe this invocation")
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed)
+    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit)

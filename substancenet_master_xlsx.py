@@ -40,6 +40,18 @@ def _worksheet_member(z, name):
     return member
 
 
+def sole_worksheet_name(path):
+    """Resolve an artifact-level selector only for an unambiguous worksheet."""
+    with ZipFile(path) as z:
+        workbook = ET.fromstring(z.read('xl/workbook.xml'))
+        sheets = workbook.findall(NS + 'sheets/' + NS + 'sheet')
+        if len(sheets) != 1:
+            raise ValueError('Artifact-level workbook selector requires exactly one sheet')
+        name = sheets[0].attrib['name']
+        _worksheet_member(z, name)
+        return name
+
+
 def worksheet_member(path, name):
     with ZipFile(path) as z:
         return _worksheet_member(z, name)
