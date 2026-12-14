@@ -46,7 +46,7 @@ Run cost $10.6166; model calls 2083. GitHub published; last confirmed 2026-12-13
 <!-- substancenet-storage:start -->
 ## Storage cleanup
 
-State: **running**. Checked current GitHub Release digests for 5,129 size-matched pending files; none matched. Checked the 2015 ACS split Release route; the attempted tag returned 404.
+State: **running**. Resume approved ACS uploads with recovered transfer code and prepare locally verified restoration receipts
 
 [Current operation, byte totals and storage audit](STORAGE_CLEANUP_PROGRESS.md)
 <!-- substancenet-storage:end -->

@@ -1,10 +1,10 @@
 # SubstanceNet storage cleanup
 
-Updated UTC: 2026-12-14T02:12:20.643876+00:00
+Updated UTC: 2026-12-14T02:17:42.143500+00:00
 
 State: **running**. Step **2/5**.
 
-Current operation: Checked current GitHub Release digests for 5,129 size-matched pending files; none matched. Checked the 2015 ACS split Release route; the attempted tag returned 404.
+Current operation: Resume approved ACS uploads with recovered transfer code and prepare locally verified restoration receipts
 
 Remaining: 179,248 inventoried (241,634,963,126 logical bytes); 71,643 verified offsite; 71,492 retired (77,895,528,867 logical bytes); 151 retained for operations; 107,605 pending (163,733,373,050 logical bytes); zero newly saved or formally blocked.
 
