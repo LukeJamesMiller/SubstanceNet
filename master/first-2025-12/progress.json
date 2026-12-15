@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Checked bounded restart for the QCEW and FBI archive selectors. Neither invocation started a worker or validated a new table. The batch journal reports 59,925 validated conversions, 197 held entries, and 49 failed entries across tracked batches; these are not release coverage counts.",
-  "remaining": "Reconcile the interrupted archive entries against dispatch eligibility, investigate holds and failures, convert outstanding native tables, and assemble and validate the linked release.",
-  "issue": "Both pending-only invocations returned drained without processing any work. This does not establish that the interrupted selectors were recovered or that either archive family is complete.",
-  "updated_utc": "2026-12-15T08:51:40.335974+00:00",
-  "model_calls": 634,
+  "activity": "Validated 617 additional frozen row-09 WONDER tables across two runs; published the TSV reader repair. The notes boundary is recorded and notes remain in the exact original.",
+  "remaining": "Reconcile outstanding tables against frozen catalogs, resolve failed and held jobs, complete remaining readers, and assemble and validate the linked release.",
+  "issue": "The batch journal records 53 failed and 197 held tables. These are not final exceptions; release coverage is not yet reconciled.",
+  "updated_utc": "2026-12-15T08:54:12.978576+00:00",
+  "model_calls": 664,
   "spending": {
-    "run_usd": 4.121424,
-    "project_usd": 4.121424,
-    "remaining_usd": 25.878576,
+    "run_usd": 4.3419331,
+    "project_usd": 4.3419331,
+    "remaining_usd": 25.6580669,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -35,55 +35,60 @@
   "resources": {
     "action": "run",
     "active_workers": 0,
-    "admitted_workers": 2,
-    "available_bytes": 7671222272,
+    "admitted_workers": 4,
+    "available_bytes": 7648043008,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7321296896,
+    "cgroup_memory_current_bytes": 7307329536,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 0,
+    "completed_groups": 605,
     "configured_workers": 8,
-    "disk_free_bytes": 146775040000,
+    "disk_free_bytes": 146235346944,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 0,
+    "disk_reserved_bytes": 536870912,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7580942336,
+    "host_available_bytes": 7427530752,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 0,
+    "memory_reserved_bytes": 1216925696,
     "parallel_capable": true,
-    "peak_active_workers": 0,
+    "peak_active_workers": 4,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 72826880,
-    "queued_chunks": 0,
-    "requested_workers": 2,
+    "process_tree_rss_bytes": 72847360,
+    "queued_chunks": 15,
+    "requested_workers": 4,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 0,
+    "submitted_groups": 605,
     "throttling_reason": null,
-    "worker_rss_bytes": {},
-    "workers_spawned": 0,
+    "worker_rss_bytes": {
+      "1854243": 100003840,
+      "1854245": 98238464,
+      "1854247": 97382400,
+      "1854249": 98062336
+    },
+    "workers_spawned": 4,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "ae6f70291592c1c0163f68c99ad9dc6ed480d986",
-    "time": "2026-12-15T08:47:36.724662+00:00"
+    "commit": "486342378eb5f443122081cde0ccd8bc0fbecfef",
+    "time": "2026-12-15T08:54:10.362693+00:00"
   },
   "counts": {
-    "bytes_written": 20437739135,
+    "bytes_written": 20478893451,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 59925,
-    "failed_tables": 49,
+    "converted_tables": 60542,
+    "failed_tables": 53,
     "held_tables": 197,
-    "known_batch_tables": 60171,
+    "known_batch_tables": 60792,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 1232944446,
+    "records_written": 1236602384,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -91,6 +96,34 @@
   },
   "workers": [],
   "issues": [
+    {
+      "disposition": "repair_pending",
+      "family": "row-09-csv",
+      "message": "MasterDataError: Native logical record 6286 has 1 fields; expected 10. No row was dropped.",
+      "state": "failed",
+      "task_id": "row-09-table-91d788c535acf75713675093"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-09-csv",
+      "message": "MasterDataError: Native logical record 6286 has 1 fields; expected 10. No row was dropped.",
+      "state": "failed",
+      "task_id": "row-09-table-094f64dc89c3a91469244e59"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-09-csv",
+      "message": "MasterDataError: Native logical record 3144 has 1 fields; expected 11. No row was dropped.",
+      "state": "failed",
+      "task_id": "row-09-table-fc79298e4e7b26911f52ae9a"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-09-csv",
+      "message": "MasterDataError: Native logical record 3144 has 1 fields; expected 11. No row was dropped.",
+      "state": "failed",
+      "task_id": "row-09-table-2d305b72f30b321e7ac3ed9c"
+    },
     {
       "disposition": "held",
       "family": "row-46-zip-csv",
@@ -272,34 +305,6 @@
       "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
       "state": "held",
       "task_id": "row-46-table-b04c5ccdd891911fe7230a51"
-    },
-    {
-      "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
-      "state": "held",
-      "task_id": "row-46-table-af8a818b7a6cf1f133222cd7"
-    },
-    {
-      "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
-      "state": "held",
-      "task_id": "row-46-table-ad37ec986c2a1c59871ed0e1"
-    },
-    {
-      "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
-      "state": "held",
-      "task_id": "row-46-table-4967b7df94a0b7f832f72e7f"
-    },
-    {
-      "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
-      "state": "held",
-      "task_id": "row-46-table-40ee78e1f11618f57de2e4e1"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
