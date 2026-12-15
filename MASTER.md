@@ -4,7 +4,7 @@
 
 [AGENTS.md](AGENTS.md) is the concise operating contract. [OVERRIDES.md](OVERRIDES.md#current-owner-directions) records current owner directions. [The scientific handoff](protocols/parquet_master_handoff.md) retains the representation, lineage and release requirements. This reference describes the current implementation; it does not prescribe a new fixed sequence of model actions.
 
-The master already has substantial conversion output. The published production checkpoint at **2026-12-15 09:36:18 America/Chicago (15:36:18 UTC)** is `blocked_budget`. It records $29.3381814 charged to the existing run and master project, $0.6618186 remaining in the run, and no outstanding reservations. Reworking the code does not advance or reset that checkpoint. [Current overview](STATUS.md) · [Detailed report](MASTER_PROGRESS.md) · [Recorded state](master/first-2025-12/progress.json)
+The master already has substantial conversion output. Read the [current overview](STATUS.md), [detailed report](MASTER_PROGRESS.md) and [recorded state](master/first-2025-12/progress.json) for its latest production checkpoint and spending. Updating code does not itself advance production work or reset accounting.
 
 | Identity | Existing value |
 |---|---|
@@ -14,7 +14,7 @@ The master already has substantial conversion output. The published production c
 | Task key | `517bfebe48b5ebafe1c6` |
 | Runtime/repository identity | `e9ec1268e482f85d` |
 | Accounting epoch | `parquet-master-v1` |
-| Limits | $30 per run; $200 cumulative across master runs |
+| Limits | Set through owner commands or the current settings table; charges and reservations remain in the existing epoch |
 
 Collection, census and storage cleanup are complete. The master, whole-inventory coverage and linked release package remain unfinished.
 
@@ -99,6 +99,7 @@ Resolve current paths from the private `parquet-master/latest.json` and task rec
 |---|---|
 | Private master accounting database | Charged spending and unsettled reservations |
 | Conversation, plan and saved tool receipts | Established findings; retrieve rather than repeat inspections |
+| Private `context-exchange-<sha256>.json` archives | Exact oversized completed exchanges; the compacted journal retains bounded readable references without replaying work |
 | `repair-agents/tasks.json` and per-task results | Returned engineering work and outstanding application |
 | `parallel_batches.sqlite3` | Original conversion jobs, attempts, failures and holds |
 | `catalog.sqlite3` | Manifest-aware frozen inventory |

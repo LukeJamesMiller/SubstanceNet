@@ -6,7 +6,7 @@ SubstanceNet preserves a closed collection of public data for later explicit sci
 
 The `first-2025-12` collection, native-data census and storage cleanup are complete. The active deliverable is a source-native Parquet interface with indexed provenance, read-only access and one linked, upload-ready collection of originals, master, provenance and code.
 
-**Substantial conversion output exists. The latest published production checkpoint is stopped on the current run budget; the master and release package remain unfinished.** [STATUS.md](STATUS.md) gives the observation time, active-work evidence, remaining work and spending. Published status does not by itself establish that a process is running on the droplet.
+**Substantial conversion output exists; the master and release package remain unfinished.** [STATUS.md](STATUS.md) gives the latest recorded state, observation time, active-work evidence, remaining work and spending. Published status does not by itself establish that a process is running on the droplet.
 
 ## Project interfaces
 

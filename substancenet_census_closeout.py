@@ -1008,6 +1008,7 @@ class TaskRunner:
             prior = read_json(receipt_path)
             if prior.get("state") == "completed":
                 result = prior["result"]
+                self.observe_completed_tool_receipt(prior, receipt_path, replayed=True)
             elif prior.get("state") == "started":
                 # A crash may have occurred after a command changed files. Give
                 # the agent the operation and require reconciliation, not replay.
@@ -1022,6 +1023,7 @@ class TaskRunner:
                         "It was not executed again, and further model calls have stopped. Last result: " + failed.get("message", "unknown") +
                         ". The task journal is retained; correct the recorded cause before resuming.")
                 atomic_json(receipt_path, {"state": "started", "call": call, "time": now()})
+                caught_exception = False
                 try:
                     arguments = json.loads(call["arguments"])
                     if call["name"] not in {tool["name"] for tool in self.tools}:
@@ -1030,10 +1032,13 @@ class TaskRunner:
                 except (InterruptedError, KeyboardInterrupt):
                     raise
                 except Exception as error:
+                    caught_exception = True
                     result = {"state": "error", "error": self.runtime.controls.safe_text(f"{type(error).__name__}: {error}")}
-                    self.data["issue"] = result["error"]
-                    self.log("tool_failed", message=result["error"], tool=call["name"])
-                atomic_json(receipt_path, {"state": "completed", "call": call, "result": result, "time": now()})
+                receipt = {"state": "completed", "call": call, "result": result, "time": now()}
+                if caught_exception:
+                    receipt["caught_exception"] = True
+                atomic_json(receipt_path, receipt)
+                self.observe_completed_tool_receipt(receipt, receipt_path)
                 unsuccessful = (result.get("state") in {"error", "pending", "blocked"}
                                 or isinstance(result.get("exit_code"), int) and result["exit_code"] != 0)
                 if unsuccessful:
@@ -1047,6 +1052,107 @@ class TaskRunner:
             self.pending_tools.pop(0)
             self.save_journal()
             self.save()
+
+    @staticmethod
+    def tool_issue_scope(call):
+        """Match a repair review by its task; all other calls by exact operation."""
+        arguments_text = call.get("arguments", "")
+        operation_key = hashlib.sha256((call.get("name", "") + "\0" + arguments_text).encode()).hexdigest()
+        try:
+            arguments = json.loads(arguments_text)
+        except (TypeError, ValueError):
+            arguments = None
+        if (call.get("name") == "resolve_repair" and isinstance(arguments, dict)
+                and isinstance(arguments.get("task_id"), str) and arguments["task_id"].strip()):
+            scope = {"kind": "repair_task", "task_id": arguments["task_id"]}
+        else:
+            scope = {"kind": "operation", "operation_key": operation_key}
+        return scope, arguments, operation_key
+
+    @staticmethod
+    def tool_result_recovers_issue(call, result, arguments):
+        """A successful invocation can resolve its API error, not a source hold."""
+        if not isinstance(result, dict) or result.get("error") or result.get("success") is False or result.get("ok") is False:
+            return False
+        if "exit_code" in result and (type(result["exit_code"]) is not int or result["exit_code"] != 0):
+            return False
+        if call.get("name") == "resolve_repair":
+            # A deliberately blocked review is a valid API outcome. The
+            # original repair remains blocked in its own state and receipts.
+            return (isinstance(arguments, dict)
+                    and arguments.get("disposition") in {"accepted", "resolved", "dismissed", "blocked"}
+                    and result.get("state") == arguments["disposition"]
+                    and result.get("task_id") == arguments.get("task_id"))
+        state = result.get("state")
+        return state is None or state in {
+            "accepted", "resolved", "dismissed", "complete", "complete_with_limitations",
+            "completed", "published", "checked", "validated", "passed", "passed_with_limitations",
+            "written", "recorded", "applied", "updated", "available", "reused", "associated",
+            "adopted", "ready", "success", "succeeded", "ok", "done",
+        }
+
+    @staticmethod
+    def tool_receipt_not_older(receipt_time, error_time):
+        """An earlier replay cannot resolve or replace a later tool error."""
+        from datetime import datetime
+        try:
+            receipt_stamp = datetime.fromisoformat(str(receipt_time).replace("Z", "+00:00"))
+            error_stamp = datetime.fromisoformat(str(error_time).replace("Z", "+00:00"))
+            return receipt_stamp.tzinfo is not None and error_stamp.tzinfo is not None and receipt_stamp >= error_stamp
+        except (TypeError, ValueError):
+            return False
+
+    def observe_completed_tool_receipt(self, receipt, receipt_path, *, replayed=False):
+        """Update the current tool issue from durable evidence without replaying work.
+
+The canonical error receipt and event log remain after recovery. A successful
+different task/tool, or a newer independent issue, cannot clear this error.
+"""
+        if receipt.get("state") != "completed":
+            return
+        call, result = receipt.get("call"), receipt.get("result")
+        if not isinstance(call, dict) or not isinstance(result, dict) or not isinstance(call.get("arguments"), str):
+            return
+        scope, arguments, operation_key = self.tool_issue_scope(call)
+        message = result.get("error")
+        old_exception = (replayed and result.get("state") == "error" and message
+                         and self.data.get("issue") == message)
+        if receipt.get("caught_exception") or old_exception:
+            if not isinstance(message, str) or not message:
+                return
+            active = self.data.get("active_tool_error", {})
+            if not isinstance(active, dict):
+                active = {}
+            if replayed:
+                if self.data.get("issue") not in {None, "", message}:
+                    return
+                if (active and active.get("call_id") != call.get("call_id")
+                        and not self.tool_receipt_not_older(receipt.get("time"), active.get("time"))):
+                    return
+            error = {"call_id": call.get("call_id"), "name": call.get("name"),
+                     "scope": scope, "operation_key": operation_key,
+                     "message": message, "time": receipt.get("time"), "receipt": Path(receipt_path).name}
+            self.data["issue"] = message
+            self.data["active_tool_error"] = error
+            if active != error:
+                self.log("tool_failure_restored" if replayed else "tool_failed",
+                         message=message, tool=call.get("name"), call_id=call.get("call_id"),
+                         scope=scope, receipt=error["receipt"])
+            return
+        active = self.data.get("active_tool_error")
+        if (not isinstance(active, dict) or active.get("name") != call.get("name")
+                or active.get("scope") != scope or self.data.get("issue") != active.get("message")
+                or not self.tool_result_recovers_issue(call, result, arguments)):
+            return
+        if replayed and not self.tool_receipt_not_older(receipt.get("time"), active.get("time")):
+            return
+        self.data["issue"] = ""
+        self.data.pop("active_tool_error", None)
+        self.data.pop("issue_since_utc", None)
+        self.log("tool_issue_resolved", tool=call.get("name"), scope=scope,
+                 error_call_id=active.get("call_id"), recovery_call_id=call.get("call_id"),
+                 error_receipt=active.get("receipt"), recovery_receipt=Path(receipt_path).name,
+                 recovery_state=result.get("state"), replayed=replayed)
 
     def operation_evidence(self):
         """Cheap change identity for this closeout, without scanning source data."""

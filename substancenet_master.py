@@ -37,7 +37,7 @@ from substancenet_master_reporting import (
 from substancenet_master_controls import CONTROL_FIELDS, parse_markdown_controls, resolve_controls
 
 
-VERSION = "2026-12-15-parquet-master-6"
+VERSION = "2026-12-15-parquet-master-7"
 INPUT_REVISION = "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3"
 BUDGET_EPOCH = "parquet-master-v1"
 DEFAULT_WORKER_CEILING = 8
@@ -423,7 +423,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.tools += [
             existing_runner.function_tool("search_work_history", "Recall saved tool findings and check results before repeating source inspection. Returns execution evidence, not a claim of scientific completion.",
                 {"query": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 6}}),
-            existing_runner.function_tool("read_work_result", "Read a bounded part of an existing tool receipt by call_id or receipt reference. Reuse the result without rerunning the command.",
+            existing_runner.function_tool("read_work_result", "Read a bounded part of an existing tool receipt by call_id, or a saved context-exchange archive by its reference. Reuse the evidence without rerunning the command.",
                 {"reference": {"type": "string"}, "start_byte": {"type": "integer", "minimum": 0},
                  "max_bytes": {"type": "integer", "minimum": 1, "maximum": 12000}}),
             existing_runner.function_tool("restart_runtime", "Activate a published supervisor/tool repair through an orderly same-run restart. Settles billed requests, preserves journals and budgets, then uses the existing update helper.",
@@ -467,7 +467,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             existing_runner.function_tool("adopt_retained_output", "Associate an existing validated output with its canonical original job using exact retained identity and READY evidence. Retains private/release limitations and immutable output identities; does not reconvert or hash payloads.",
                 {"family": {"type": "string"}, "task_id": {"type": "string"},
                  "output_root": {"type": "string"}, "manifest": {"type": "string"}}),
-            existing_runner.function_tool("resolve_repair", "Record a proposal review. resolved requires observed outcomes for the original jobs; accepted records code acceptance without claiming table completion.",
+            existing_runner.function_tool("resolve_repair", "Record a proposal review. For accepted, blocked or dismissed, pass original_outcomes=null. Use resolved with verified original-job identities only after those jobs are complete. Code acceptance alone does not resolve production tasks.",
                 {"task_id": {"type": "string"},
                  "disposition": {"type": "string", "enum": ["accepted", "resolved", "blocked", "dismissed"]},
                  "note": {"type": "string"}, "original_outcomes": {"type": ["array", "null"], "items": {
@@ -780,6 +780,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             self.data["issue_since_utc"] = prior.get("issue_since_utc", prior.get("updated_utc", now()))
         else:
             self.data.pop("issue_since_utc", None)
+            self.data.pop("active_tool_error", None)
         self.stop_path.unlink(missing_ok=True)
         atomic_json(self.state_directory / "execution" / "active.json", {
             "run_id": self.run_id, "pid": os.getpid(), "phase": self.phase,
@@ -984,6 +985,25 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         return {"state": "restart_requested", "run_id": self.run_id,
                 "spending_action": "Preserve this run, its remaining allowance and the existing project ledger"}
 
+    def _persist_context_exchange(self, exchange):
+        """Keep an exact completed exchange before replacing its API context."""
+        document = {"version": 1, "kind": "completed_context_exchange", "messages": exchange}
+        payload = (json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+        digest = hashlib.sha256(payload).hexdigest()
+        path = self.task_directory / ("context-exchange-" + digest + ".json")
+        if path.is_symlink() or path.exists() and not path.is_file():
+            raise ValueError("The context archive must be an ordinary private file.")
+        if path.exists():
+            if path.read_bytes() != payload:
+                raise ValueError("The existing context archive differs from its content identity; it was preserved.")
+        else:
+            atomic_json(path, document)
+        reference = {"reference": str(path), "sha256": digest, "size_bytes": len(payload)}
+        self.data["context_archive"] = {**reference, "archived_utc": now(),
+                                        "reason": "Newest completed exchange exceeded the context allowance"}
+        self.log("context_exchange_archived", **reference)
+        return reference
+
     def compact_messages(self):
         from substancenet_master_memory import compact_master_messages
         context = {key: self.data.get(key) for key in (
@@ -994,9 +1014,16 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             context["recent_execution_evidence"] = self.action_history.recent_summary(limit=4)
             context["recall"] = "Use search_work_history and read_work_result to recover prior findings without rerunning inspection or verification."
         before = len(self.messages)
+        original = self.messages
         self.messages = compact_master_messages(self.base_messages, self.messages, context,
-            int(self.settings.get("repair_max_input_bytes", 120000)))
-        if len(self.messages) < before:
+            int(self.settings.get("repair_max_input_bytes", 120000)),
+            persist_exchange=self._persist_context_exchange)
+        if self.messages != original and hasattr(self, "journal_path"):
+            # Persist recovery before the next reservation/API request. A
+            # restart must not reconstruct the same oversized input again.
+            self.save_journal()
+            self.save()
+        if self.messages != original:
             self.log("context_compacted", retained_items=len(self.messages), previous_items=before,
                      work_memory_retained=bool(self.data.get("work_memory")),
                      action_recall_available=self.action_history is not None)

@@ -21,6 +21,7 @@ MAX_READ_BYTES = 12000
 MAX_INDEX_TEXT_BYTES = 65536
 MAX_RECEIPT_INDEX_BYTES = 2 * 1024 * 1024
 _OMISSION = "\n[Excerpt shortened; read the saved receipt for the exact result.]\n"
+_CONTEXT_ARCHIVE = re.compile(r"context-exchange-[0-9a-f]{64}\.json\Z")
 
 
 class ActionHistoryError(ValueError):
@@ -90,8 +91,9 @@ class ActionHistory:
             path = self.directory / path
         path = path.resolve()
         if (not any(path.is_relative_to(root) for root in self.receipt_roots)
-                or not re.fullmatch(r"tool-[A-Za-z0-9_-]+\.json", path.name)):
-            raise ActionHistoryError("Expected an existing tool receipt within a registered task directory")
+                or not (re.fullmatch(r"tool-[A-Za-z0-9_-]+\.json", path.name)
+                        or _CONTEXT_ARCHIVE.fullmatch(path.name))):
+            raise ActionHistoryError("Expected an existing tool receipt or context archive within a registered task directory")
         return path
 
     def import_recent_receipts(self, taskdir, limit=MAX_INITIAL_RECEIPTS):
@@ -227,7 +229,7 @@ class ActionHistory:
             raise ActionHistoryError("Receipt name is ambiguous; use its call_id or complete reference")
         if rows:
             return rows[0]["call_id"], self._receipt_path(rows[0]["receipt_path"])
-        if reference.startswith("tool-") or "/" in reference or "\\" in reference:
+        if reference.startswith(("tool-", "context-exchange-")) or "/" in reference or "\\" in reference:
             path = self._receipt_path(reference)
             if path.is_file():
                 return None, path
@@ -270,8 +272,9 @@ class ActionHistory:
             if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
                 raise ActionHistoryError("Receipt changed during reading; retry the read without rerunning the action")
             next_byte = actual_start + consumed
-            return {"evidence_kind": "tool_execution_receipt", "call_id": call_id,
-                    "receipt_reference": str(path), "content_kind": "saved_receipt_json",
+            context_archive = bool(_CONTEXT_ARCHIVE.fullmatch(path.name))
+            return {"evidence_kind": "completed_context_exchange" if context_archive else "tool_execution_receipt", "call_id": call_id,
+                    "receipt_reference": str(path), "content_kind": "saved_context_exchange_json" if context_archive else "saved_receipt_json",
                     "content": content, "requested_start_byte": start_byte,
                     "start_byte": actual_start, "next_byte": next_byte,
                     "total_bytes": before.st_size, "has_more": next_byte < before.st_size}
