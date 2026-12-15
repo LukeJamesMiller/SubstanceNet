@@ -13,9 +13,36 @@ import importlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
+
+
+GENERATED_REPORT_PATHS = (
+    "MASTER_PROGRESS.md",
+    "STATUS.md",
+    "master/first-2025-12/progress.json",
+)
+
+
+def safe_git_error(stderr, environment=None):
+    """Keep bounded merge diagnostics without credentials or remote URLs."""
+    text = str(stderr or "")
+    for name, value in sorted((environment or os.environ).items(), key=lambda item: -len(str(item[1]))):
+        if value and re.search(r"KEY|TOKEN|PASSWORD|SECRET|CREDENTIAL|AUTHORIZATION|ASKPASS", name, re.I):
+            text = text.replace(str(value), "[redacted]")
+    text = re.sub(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s<>'\"]+", "[remote URL redacted]", text)
+    text = re.sub(r"(?:[\w.+-]+@)?[A-Za-z0-9.-]+\.[A-Za-z]{2,}:[^\s<>'\"]+",
+                  "[remote URL redacted]", text)
+    text = re.sub(r"(?im)\b(authorization|password|token|secret|credential)\s*[:=][^\r\n]*",
+                  r"\1: [redacted]", text)
+    text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", text)
+    lines = text.strip().splitlines()
+    bounded = "\n".join(lines[:24])
+    if len(lines) > 24 or len(bounded) > 4000:
+        return bounded[:4000] + "\n[additional Git diagnostics omitted]"
+    return bounded
 
 
 def run_git(repository, *arguments, environment=None):
@@ -24,11 +51,40 @@ def run_git(repository, *arguments, environment=None):
         env=environment, text=True, capture_output=True, timeout=180,
     )
     if result.returncode:
-        raise RuntimeError(
+        message = (
             f"Git {arguments[0]} failed (exit {result.returncode}). "
             "Existing edits and history were preserved. Inspect git status before retrying."
         )
+        if arguments[0] == "merge":
+            detail = safe_git_error(result.stderr, environment)
+            if detail:
+                message += "\n" + detail
+        raise RuntimeError(message)
     return result.stdout.strip()
+
+
+def preserve_generated_reports(repository, environment=None):
+    """Stash only the three generated reports; retain the stash for recovery."""
+    tracked = run_git(repository, "diff", "--name-only", "--", *GENERATED_REPORT_PATHS,
+                      environment=environment).splitlines()
+    untracked = run_git(repository, "ls-files", "--others", "--exclude-standard", "--",
+                        *GENERATED_REPORT_PATHS, environment=environment).splitlines()
+    changed = set(tracked) | set(untracked)
+    paths = [path for path in GENERATED_REPORT_PATHS if path in changed]
+    if not paths:
+        return None
+    previous = run_git(repository, "stash", "list", "--format=%H", "--max-count=1",
+                       environment=environment)
+    name = "substancenet-master-restart-reports-" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    run_git(repository, "stash", "push", "--include-untracked", "--message", name, "--", *paths,
+            environment=environment)
+    saved = run_git(repository, "rev-parse", "refs/stash", environment=environment)
+    if saved == previous:
+        raise RuntimeError("Generated report preservation did not create a new stash; checkout update stopped.")
+    print(f"Saved generated report edits in stash@{{0}} ({saved}): {name}\n"
+          f"Preserved paths: {', '.join(paths)}\n"
+          "The report stash remains available for recovery; it is not applied automatically.", flush=True)
+    return {"commit": saved, "name": name, "paths": paths}
 
 
 def read_json(path):
@@ -91,7 +147,7 @@ def acquire_after_stop(repository, runtime, state_directory, python, wait_second
         raise
 
 
-def update_checkout(repository, state_directory, authentication):
+def update_checkout(repository, state_directory, authentication, *, allow_paused=False):
     """Fast-forward only; preserve unrelated dirty files and any divergence."""
     if run_git(repository, "branch", "--show-current") != "main":
         raise RuntimeError("The existing checkout must be on main; its branch was not changed.")
@@ -102,9 +158,10 @@ def update_checkout(repository, state_directory, authentication):
     environment = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     with authentication(repository, state_directory, environment=environment):
         run_git(repository, "fetch", "origin", "main", environment=environment)
+        preserve_generated_reports(repository, environment=environment)
         run_git(repository, "merge", "--ff-only", "--no-autostash", "origin/main", environment=environment)
     controls = read_json(repository / "master_controls.json")
-    if controls.get("action") != "run":
+    if controls.get("action") != "run" and not (allow_paused and controls.get("action") == "pause"):
         raise RuntimeError("Current owner controls do not request run; the updated checkout was left stopped.")
     if controls.get("budget_epoch") != "parquet-master-v1":
         raise RuntimeError("The master accounting epoch changed unexpectedly; no run was started.")
@@ -117,6 +174,7 @@ def main(argv=None):
     parser.add_argument("--runtime", type=Path, default=Path.home() / "substancenet-runtime")
     parser.add_argument("--wait-seconds", type=float, default=180)
     parser.add_argument("--workers", type=int, help="Optional desired workers within the existing configured ceiling.")
+    parser.add_argument("--allow-paused", action="store_true", help="Permit loading the updated supervisor under an existing pause control. Model work remains paused until the control requests run.")
     arguments = parser.parse_args(argv)
     if not 0 < arguments.wait_seconds <= 900:
         parser.error("--wait-seconds must be greater than zero and at most 900.")
@@ -132,8 +190,11 @@ def main(argv=None):
     lock = acquire_after_stop(repository, runtime, state_directory, sys.executable, arguments.wait_seconds)
     try:
         task_arguments = resume_task_arguments(state_directory)
-        commit = update_checkout(repository, state_directory, authentication)
-        print(f"Updated to {commit[:12]}. Resuming the existing master run and its remaining allowance.", flush=True)
+        commit = update_checkout(repository, state_directory, authentication, allow_paused=arguments.allow_paused)
+        action = read_json(repository / "master_controls.json").get("action")
+        print(f"Updated to {commit[:12]}. " + (
+            "Loading the existing master under the current pause; no new model work is admitted."
+            if action == "pause" else "Resuming the existing master run and its remaining allowance."), flush=True)
         command = [sys.executable, str(repository / "substancenet_master.py"),
                    "--repo", str(repository), "--runtime", str(runtime), *task_arguments]
         if arguments.workers is not None:

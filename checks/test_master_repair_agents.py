@@ -2,11 +2,13 @@
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import tempfile
 import threading
 import time
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from substancenet_master_repairs import RepairAgentPool
 
@@ -277,6 +279,68 @@ class RepairAgentTests(unittest.TestCase):
             pool._query_sqlite("work", "catalog.sqlite3", "ATTACH DATABASE ':memory:' AS extra", [], 1)
         with sqlite3.connect(database_path) as database:
             self.assertEqual(database.execute("SELECT COUNT(*) FROM rows").fetchone()[0], 3)
+
+    def test_large_catalog_cells_allow_small_selectors_and_bounded_replies(self):
+        pool = self.pool()
+        database_path = self.runner.work_directory / "large-catalog.sqlite3"
+        payload = json.dumps({"selector": "snapshots/cms/manifest.json", "members": "x" * 250000})
+        with sqlite3.connect(database_path) as database:
+            database.execute("CREATE TABLE records (identity TEXT, payload TEXT)")
+            database.execute("INSERT INTO records VALUES (?, ?)", ("table-29", payload))
+        result = pool._query_sqlite("work", "large-catalog.sqlite3",
+            "SELECT json_extract(payload,'$.selector'), substr(payload,1,80) FROM records WHERE identity=?", ["table-29"], 1)
+        self.assertEqual(result["rows"], [["snapshots/cms/manifest.json", payload[:80]]])
+        self.assertFalse(result["truncated"])
+        full = pool._query_sqlite("work", "large-catalog.sqlite3",
+            "SELECT payload FROM records WHERE identity=?", ["table-29"], 1)
+        self.assertEqual(len(full["rows"]), 1)
+        self.assertTrue(full["truncated"])
+        self.assertEqual(full["clipped_fields"][0]["original_bytes"], len(payload.encode()))
+        self.assertTrue(payload.startswith(full["rows"][0][0]))
+        self.assertLessEqual(len(json.dumps(full, ensure_ascii=False).encode()), 24000)
+
+    def test_frozen_metadata_reads_local_pinned_object_after_worktree_removal(self):
+        pool = self.pool()
+        pool.start_task("frozen-manifest", "Inspect the preserved manifest", "Use frozen evidence")
+        task = pool.tasks["frozen-manifest"]
+        manifest = self.runner.repository / "snapshots/cms/manifest.json"
+        manifest.parent.mkdir(parents=True)
+        content = json.dumps({"original_artifact": "a.csv", "selector": "source/path"})
+        manifest.write_text(content)
+        command = ["git", "-C", str(self.runner.repository)]
+        subprocess.run(command + ["init", "-q"], check=True, capture_output=True)
+        subprocess.run(command + ["add", "snapshots/cms/manifest.json"], check=True, capture_output=True)
+        subprocess.run(command + ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                                  "commit", "-qm", "Frozen fixture"], check=True, capture_output=True)
+        revision = subprocess.run(command + ["rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        self.runner.args.input_revision = revision
+        manifest.unlink()
+        with self.assertRaises(FileNotFoundError):
+            pool._read_text(task, "repository", "snapshots/cms/manifest.json", 0, 16)
+        result = pool._read_frozen_text(task, "snapshots/cms/manifest.json", 5, 16)
+        self.assertEqual(result["text"], content[5:21])
+        self.assertEqual(result["input_revision"], revision)
+        self.assertEqual(task["observed_files"]["frozen:snapshots/cms/manifest.json"]["input_revision"], revision)
+        self.assertTrue(result["more"])
+        self.assertFalse(manifest.exists())
+        for name in ("../manifest.json", "credentials.json", ".env", "snapshots/token.txt"):
+            with self.assertRaises(ValueError):
+                pool._read_frozen_text(task, name, 0, 16)
+        self.runner.args.input_revision = "main"
+        with self.assertRaises(ValueError):
+            pool._read_frozen_text(task, "snapshots/cms/manifest.json", 0, 16)
+
+    def test_oversized_frozen_metadata_is_reported_before_payload_read(self):
+        pool = self.pool()
+        pool.start_task("large-manifest", "Inspect a manifest", "Use indexed metadata when large")
+        self.runner.args.input_revision = "1" * 40
+        with patch("substancenet_master_repairs.subprocess.run", return_value=SimpleNamespace(
+                returncode=0, stdout=str(8 * 2**20 + 1).encode())) as git_read:
+            with self.assertRaisesRegex(ValueError, "8 MiB"):
+                pool._read_frozen_text(pool.tasks["large-manifest"], "snapshots/cms/manifest.json", 0, 100)
+        self.assertEqual(git_read.call_count, 1)
+        self.assertIn("protocol.allow=never", git_read.call_args.args[0])
+        self.assertEqual(git_read.call_args.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
 
 
 if __name__ == "__main__":

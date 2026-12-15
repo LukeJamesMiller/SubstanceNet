@@ -7,6 +7,7 @@ This formatter never scans data, infers coverage from output-file counts, or
 turns a saved worker count into a claim about the current process state.
 """
 from datetime import datetime, timezone
+import re
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
@@ -22,6 +23,12 @@ STAGE_NAMES = {
 
 def _mapping(value):
     return value if isinstance(value, dict) else {}
+
+
+def _source_label(text, names):
+    match = re.search(r"row-(\d+)(?:-[a-z-]+)?", str(text))
+    name = names.get(str(int(match.group(1)))) if match else None
+    return str(text).replace(match.group(0), name + " (" + match.group(0) + ")", 1) if name and name not in str(text) else str(text)
 
 
 def _count(value):
@@ -93,6 +100,7 @@ def status_summary(record, expected_census_counts=None, *, now=None):
     an optional aware datetime for deterministic rendering of checkpoint age.
     """
     record = _mapping(record)
+    source_names = _mapping(record.get("source_names"))
     engine = _mapping(record.get("engine"))
     counts = _mapping(record.get("counts", engine.get("counts")))
     resources = _mapping(record.get("resources"))
@@ -173,12 +181,16 @@ def status_summary(record, expected_census_counts=None, *, now=None):
     for task in repair.get("tasks", []) or []:
         if isinstance(task, dict) and task.get("state") in {"running", "starting"}:
             tasks.append("Repair: " + str(task.get("task_id", "unnamed task")) +
-                         " — " + str(task.get("activity") or task.get("description") or "running"))
+                         " — " + _source_label(task.get("activity") or task.get("description") or "running", source_names))
+    blocked_repairs = [
+        _source_label(task.get("activity") or task.get("task_id") or "Repair", source_names) + ": " +
+        str(task.get("reason") or "Reason not reported")
+        for task in repair.get("tasks", []) or [] if isinstance(task, dict) and task.get("state") == "blocked"][:3]
     blockers = []
     for issue in record.get("issues", engine.get("issues", [])) or []:
         if not isinstance(issue, dict) or not issue.get("message"):
             continue
-        text = str(issue.get("family") or issue.get("task_id") or "Task") + ": " + str(issue["message"])
+        text = _source_label(issue.get("family") or issue.get("task_id") or "Task", source_names) + ": " + str(issue["message"])
         if text not in blockers:
             blockers.append(text)
         if len(blockers) == 3:
@@ -195,7 +207,7 @@ def status_summary(record, expected_census_counts=None, *, now=None):
             "issue": str(record.get("issue") or record.get("progress_read_issue") or "None reported"),
             "publication": str(_mapping(record.get("publication")).get("state", "not yet confirmed")),
             "package": str(record.get("publication_preparation", engine.get("publication_preparation")) or "Not reported"),
-            "tasks": tasks, "blockers": blockers}
+            "tasks": tasks, "blockers": blockers, "blocked_repairs": blocked_repairs}
 
 
 def render_terminal(record, expected_census_counts=None, *, now=None):
@@ -210,6 +222,7 @@ def render_terminal(record, expected_census_counts=None, *, now=None):
     if summary["originals"]:
         lines.insert(9, "Packaging: " + summary["originals"])
     lines.extend(summary["tasks"])
+    lines.extend("Coordinator repair action: " + value for value in summary["blocked_repairs"])
     lines.extend("Reported blocker (sample): " + value for value in summary["blockers"])
     return "\n".join(lines)
 
@@ -238,6 +251,9 @@ def render_markdown(record, expected_census_counts=None, *, now=None):
     if summary["blockers"]:
         text += "\n## Reported blockers\n\nSample from the published issue list; not a full classification.\n\n"
         text += "\n".join("- " + value for value in summary["blockers"]) + "\n"
+    if summary["blocked_repairs"]:
+        text += "\n## Repair tasks requiring coordinator action\n\n"
+        text += "\n".join("- " + value for value in summary["blocked_repairs"]) + "\n"
     text += f"\nGitHub publication: **{summary['publication']}**. Package: {summary['package']}.\n"
     if record.get("run_id"):
         text += f"\nRun: `{record['run_id']}`. Input revision: `{record.get('input_revision', 'unknown')}`.\n"

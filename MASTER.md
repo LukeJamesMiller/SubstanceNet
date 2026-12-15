@@ -47,7 +47,11 @@ The supervisor also manages up to three concurrent repair agents. They diagnose 
 
 Use `record_plan` to retain concrete findings, interface names, evidence paths and next executable actions. Context compaction retains this plan and multiple complete recent tool exchanges. Batch related inspections; do not repeatedly locate the same adoption or provenance interfaces.
 
-The stage-specific `action` in `master_controls.json` is `run`. It supersedes a stop/pause left by completed census or cleanup work. Current master controls may be changed to `pause` or `stop` through the established owner workflow.
+Tool receipts are also indexed for recall. `search_work_history` locates prior findings and execution results; `read_work_result` reads the retained receipt without repeating its command. This index is operational memory, not a new source-data census or scientific validation claim. The supervisor can activate a published, verified runtime repair with `restart_runtime`; it settles active requests and uses the same-run update helper after releasing the shared lock.
+
+The supervisor has full authorized shell and repository access. Resolve child-tool limitations through scoped evidence extraction or a helper repair. Generic implementation guards are not additional owner policy. In particular, exact artifact identity and native layout are required before decoding; unresolved upstream classification or lineage may be preserved explicitly in private staging. Final release must still satisfy the promised provenance. Do not silently label such staging output as fully validated publisher-original data.
+
+The current stage-specific `action` in `master_controls.json` governs this run. It supersedes a stop/pause left by completed census or cleanup work. Preserve an active master maintenance pause while loading an update; the resume helper's `--allow-paused` option permits loading without authorizing model work.
 
 ### Status, stop and local check
 

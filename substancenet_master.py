@@ -8,11 +8,13 @@ deterministic batches do not require a model call between files.
 from __future__ import annotations
 
 import argparse
+import csv
 from datetime import datetime
 import fcntl
 import hashlib
 import importlib
 import inspect
+import io
 import json
 import math
 import os
@@ -32,7 +34,7 @@ import substancenet_census_closeout as existing_runner
 from substancenet_master_reporting import render_markdown, render_status_block, render_terminal
 
 
-VERSION = "2026-12-15-parquet-master-3"
+VERSION = "2026-12-15-parquet-master-4"
 INPUT_REVISION = "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3"
 BUDGET_EPOCH = "parquet-master-v1"
 DEFAULT_WORKER_CEILING = 8
@@ -115,10 +117,18 @@ capacity is not a reason to serialize independent engineering work.
 
 Preserve concrete findings with record_plan before changing family or filling
 the context. Record exact interfaces, resolved questions, evidence paths and
-the next executable action. Batch related inspections into one shell request;
-after at most three consecutive inspection requests, implement or execute the
-identified change, delegate its specific blocker, or record the missing fact.
-Do not repeatedly rediscover the same interfaces or reread completed contracts.
+the next executable action. Saved tool results are automatically indexed. Use
+search_work_history and read_work_result before repeating an inspection or check
+whose finding has left the transcript. Batch related inspections and use their
+results to implement, execute or delegate a concrete change. Do not repeatedly
+rediscover the same interfaces or reread completed contracts.
+
+This supervisor has full authorized shell and repository access. A child-tool
+failure is an engineering problem to resolve, not evidence that source data is
+unavailable. Supply a scoped extraction or repair the tool, then continue from
+the saved finding. After publishing a verified runtime correction, restart_runtime
+activates it through an orderly same-run restart. No owner command is required
+for an ordinary runtime repair; budgets and completed work remain unchanged.
 
 Reuse the frozen census, preservation receipts, validated conversion receipts
 and existing lineage evidence. Reconciliation is a metadata join and gap list,
@@ -452,8 +462,11 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.last_publication = 0.0
         self._publishing = False
         self.repair_pool = None
+        self.action_history = None
         self._servicing_repairs = False
         self._last_repair_discovery = 0.0
+        self.runtime_restart_requested = False
+        self.runtime_correction_publication = None
         self.tools = [dict(tool) for tool in existing_runner.TOOLS]
         for tool in self.tools:
             tool["description"] = tool["description"].replace("closeout", "master-stage")
@@ -468,6 +481,13 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             elif tool["name"] == "finish":
                 tool["description"] = "Verify the actual upload-ready release, full coverage and evidence files, publish its completion report, and exit. A scaffold cannot pass."
         self.tools += [
+            existing_runner.function_tool("search_work_history", "Recall saved tool findings and check results before repeating source inspection. Returns execution evidence, not a claim of scientific completion.",
+                {"query": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 6}}),
+            existing_runner.function_tool("read_work_result", "Read a bounded part of an existing tool receipt by call_id or receipt reference. Reuse the result without rerunning the command.",
+                {"reference": {"type": "string"}, "start_byte": {"type": "integer", "minimum": 0},
+                 "max_bytes": {"type": "integer", "minimum": 1, "maximum": 12000}}),
+            existing_runner.function_tool("restart_runtime", "Activate a published supervisor/tool repair through an orderly same-run restart. Settles billed requests, preserves journals and budgets, then uses the existing update helper.",
+                {"reason": {"type": "string"}}),
             existing_runner.function_tool("record_plan", "Persist established findings and the next executable actions across context compaction. Record concise exact interfaces and evidence; do not repeat settled inspection.",
                 {"objective": {"type": "string"},
                  "decisions": {"type": "array", "items": {"type": "string"}},
@@ -589,7 +609,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         if (getattr(self, "parallel_controls_path", None) is not None and self.work_directory.is_dir()
                 and not getattr(self.args, "check", False)):
             self._write_parallel_controls()
-        if result["changed"] and hasattr(self, "messages"):
+        if (result["changed"] or controls != previous_stage_controls) and hasattr(self, "messages"):
             self.pending_owner_update = (result["planning_instructions"] +
                 "\nCurrent master-stage budget controls supersede historical budget text:\n" + json.dumps(controls))
         return result
@@ -648,6 +668,11 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.original_snapshot = census
         self.source_run_id = census["run_id"]
         self.expected_counts = census["counts"]
+        source_summary = subprocess.run(["git", "-C", str(self.repository), "show",
+            self.args.input_revision + ":census/" + self.args.snapshot + "/SOURCE_SUMMARY.csv"],
+            capture_output=True, text=True, check=True, timeout=30).stdout
+        self.source_names = {str(int(row["row"])): row["source"]
+                             for row in csv.DictReader(io.StringIO(source_summary))}
         return text
 
     def check(self):
@@ -712,7 +737,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "remaining": prior.get("remaining", "Readers, native conversion, provenance and upload-ready packages"),
             "model_calls": prior.get("model_calls", 0) if self.run_id == old_run else 0,
             "cli_settings": dict(self.cli_settings), "issue": "",
-            "expected_census_counts": self.expected_counts}
+            "expected_census_counts": self.expected_counts, "source_names": self.source_names}
         self.stop_path.unlink(missing_ok=True)
         atomic_json(self.state_directory / "execution" / "active.json", {
             "run_id": self.run_id, "pid": os.getpid(), "phase": self.phase,
@@ -756,6 +781,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.pending_tools = journal.get("pending_tools", [])
         self.pending_owner_update = None
         self.previously_completed = prior.get("state") in {"complete", "complete_with_limitations"} and bool(prior.get("verification"))
+        from substancenet_master_history import ActionHistory
+        self.action_history = ActionHistory(self.task_directory)
+        self.action_history.import_recent_receipts(self.task_directory, limit=150)
         if not self.previously_completed:
             from substancenet_master_repairs import RepairAgentPool
             self.repair_pool = RepairAgentPool(self, model=existing_runner.MODEL)
@@ -790,17 +818,64 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.save()
         return {"state": "recorded", "next_actions": next_actions}
 
+    def search_work_history(self, query, limit):
+        if self.action_history is None:
+            raise ValueError("The saved action index is unavailable.")
+        return {"evidence_kind": "saved_tool_results", "results": self.action_history.search(query, limit)}
+
+    def read_work_result(self, reference, start_byte, max_bytes):
+        if self.action_history is None:
+            raise ValueError("The saved action index is unavailable.")
+        return self.action_history.read(reference, start_byte, max_bytes)
+
+    def execute_pending(self):
+        identifiers = [call["call_id"] for call in self.pending_tools]
+        try:
+            return super().execute_pending()
+        finally:
+            if self.action_history is not None:
+                for identifier in identifiers:
+                    receipt = self.task_directory / ("tool-" + hashlib.sha256(identifier.encode()).hexdigest()[:24] + ".json")
+                    if receipt.is_file():
+                        try:
+                            self.action_history.record(receipt)
+                        except (OSError, ValueError, sqlite3.Error) as error:
+                            # The tool's canonical receipt already governs
+                            # replay. A recall-index error cannot undo it.
+                            self.data["history_index_issue"] = self.runtime.controls.safe_text(str(error))
+
+    def restart_runtime(self, reason):
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("Identify the concrete runtime defect and the published correction.")
+        if not self.runtime_correction_publication:
+            raise ValueError("Publish the concrete runtime correction through publish_files before requesting its activation.")
+        if self.current_command is not None:
+            raise ValueError("Let the current deterministic command finish before restarting its supervisor.")
+        self.runtime_restart_requested = True
+        self.exit_requested = True
+        self.data.update(state="restarting", activity="Activating published runtime repair",
+                         restart_reason=self.runtime.controls.safe_text(reason),
+                         restart_publication=self.runtime_correction_publication)
+        self.save()
+        return {"state": "restart_requested", "run_id": self.run_id,
+                "spending_action": "Preserve this run, its remaining allowance and the existing project ledger"}
+
     def compact_messages(self):
         from substancenet_master_memory import compact_master_messages
         context = {key: self.data.get(key) for key in (
             "step", "activity", "remaining", "issue", "work_memory", "repair_agents")}
         context["full_operation_history"] = str(self.event_path)
         context["repair_results_directory"] = str(self.task_directory / "repair-agents")
+        if self.action_history is not None:
+            context["recent_execution_evidence"] = self.action_history.recent_summary(limit=4)
+            context["recall"] = "Use search_work_history and read_work_result to recover prior findings without rerunning inspection or verification."
         before = len(self.messages)
         self.messages = compact_master_messages(self.base_messages, self.messages, context,
             int(self.settings.get("repair_max_input_bytes", 120000)))
         if len(self.messages) < before:
-            self.log("context_compacted", message="Retained the concrete work plan, repair assignments and complete recent tool exchanges; older operation evidence remains in the private journal.")
+            self.log("context_compacted", retained_items=len(self.messages), previous_items=before,
+                     work_memory_retained=bool(self.data.get("work_memory")),
+                     action_recall_available=self.action_history is not None)
 
     def delegate_repairs(self, tasks):
         if self.repair_pool is None or not isinstance(tasks, list) or not 1 <= len(tasks) <= 3:
@@ -858,6 +933,12 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                                        "message": issue.get("message", ""), "count_scope": "published sample"})
         return candidates
 
+    def _source_label(self, family):
+        match = re.search(r"row-(\d+)", family)
+        source = str(int(match.group(1))) if match else {"geography": "1", "population": "2", "lehd": "56"}.get(family)
+        name = getattr(self, "source_names", {}).get(source)
+        return name + " (" + family + ")" if name else family
+
     def _service_repair_agents(self, discover=True):
         pool = self.repair_pool
         if pool is None or self._servicing_repairs:
@@ -877,14 +958,30 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                 for candidate in self._repair_candidates():
                     key = json.dumps([candidate["family"], candidate["state"], candidate.get("message")])
                     identifier = "auto-" + hashlib.sha256(key.encode()).hexdigest()[:20]
-                    if identifier in pool.tasks:
-                        continue
+                    previous = pool.tasks.get(identifier)
+                    if previous is not None:
+                        if (previous.get("state") != "blocked" or not previous.get("result")
+                                or previous.get("request_id") or previous.get("capabilities_version", 1) >= 2):
+                            continue
+                        # One new attempt after the observed evidence-tool
+                        # defect was fixed. Keep its old result and charges.
+                        identifier += "-evidence-v2"
+                        if identifier in pool.tasks:
+                            continue
+                        candidate = {**candidate, "previous_findings": {
+                            field: str(previous["result"].get(field, ""))[:2500]
+                            for field in ("summary", "diagnosis", "next_action")}}
                     pool.start_task(identifier,
-                        "Resolve " + candidate["family"] + " " + candidate["state"] + " jobs",
+                        "Resolve " + self._source_label(candidate["family"]) + " " + candidate["state"] + " jobs",
                         "Diagnose this existing family failure from its journal and bounded catalog evidence. "
                         "Inspect substancenet_master_batch.py, the affected reader and recorded preservation/lineage receipts. "
                         "Return a minimal patch or the exact existing helper and scoped retry. Do not relax identity guards, "
                         "repeat completed verification or reconstruct the census. The parent coordinates shared writes. "
+                        "Use read_frozen_text for source manifests absent from the checkout: "
+                        "snapshots/first-2025-12/row_NN/manifest.json at the assigned input revision. "
+                        "The catalog reader now supports large stored records; project the precise identity/path/receipt fields. "
+                        "Continue from previous_findings when supplied. A limitation of a child tool is a runtime repair "
+                        "for the supervisor, not proof that the source is unavailable. "
                         "Journal: work/parallel_batches.sqlite3; catalog: work/inputs/catalog.sqlite3.",
                         evidence=candidate)
                     unresolved += 1
@@ -916,6 +1013,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             self.save()
             if settling and self.publisher is not None:
                 self.publish_progress(required=False)
+        if self.action_history is not None:
+            self.action_history.close()
+            self.action_history = None
         super().close()
 
     def _read_engine_progress(self):
@@ -1010,7 +1110,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         record = {name: self.data.get(name) for name in (
             "version", "run_id", "task_key", "snapshot", "input_revision", "state", "step", "activity", "remaining",
             "issue", "updated_utc", "model_calls", "spending", "settings", "budget_epoch", "resources", "publication",
-            "repair_agents", "expected_census_counts", "current_operation_id", "current_operation_bulk",
+            "repair_agents", "expected_census_counts", "source_names", "current_operation_id", "current_operation_bulk",
             "current_operation_finished_utc")}
         record["resources"] = {**(record.get("resources") or {}), **self._worker_capacity(progress)}
         current_bulk = (self.current_command is not None and self.data.get("current_operation_bulk")
@@ -1071,12 +1171,27 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "master_controls.json", "MASTER.md", "AGENTS.md", "OVERRIDES.md",
             "protocols/parquet_master_handoff.md", "protocols/standing_rules.md",
             "protocols/dataset_specification.md")}
+        runtime_paths = []
         for name in paths:
             candidate = Path(name)
             candidate = candidate.resolve() if candidate.is_absolute() else (self.repository / candidate).resolve()
             if candidate in protected:
                 raise ValueError("Owner controls and binding task documents are not model-generated publication paths; preserve the fetched owner version: " + str(name))
-        return super().publish_files(paths, message)
+            if (candidate.parent == self.repository and candidate.suffix == ".py"
+                    and (candidate.name.startswith("substancenet_master")
+                         or candidate.name == "substancenet_census_closeout.py")):
+                runtime_paths.append(candidate.name)
+        publication = super().publish_files(paths, message)
+        if runtime_paths and publication.get("state") == "published":
+            # Progress publication cannot authorize a runtime activation. This
+            # record is deliberately process-local: resuming an old journal
+            # must not turn an earlier code publication into a restart loop.
+            self.runtime_correction_publication = {
+                "state": "published", "commit": publication.get("commit"),
+                "paths": sorted(set(runtime_paths)), "time": now()}
+            self.data["runtime_correction_publication"] = self.runtime_correction_publication
+            self.save()
+        return publication
 
     def run_shell(self, command, description, timeout_seconds=None, bulk_conversion=None):
         if not command.strip() or self.runtime.controls.safe_text(command) != command:
@@ -1097,7 +1212,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         operation_id = uuid.uuid4().hex
         self.data.update(activity=description, state="running", current_operation_id=operation_id,
                          current_operation_bulk=bulk_conversion)
-        self.heartbeat(force=True)
+        self.log("operation_started", message=description, operation_id=operation_id)
+        self.heartbeat()
         path = self.task_directory / ("shell-" + uuid.uuid4().hex[:12] + ".log")
         environment = dict(os.environ)
         release_credential = next((environment.get(name) for name in (
@@ -1337,7 +1453,7 @@ def main(argv=None):
     for signum in (signal.SIGINT, signal.SIGTERM):
         prior_signals[signum] = signal.signal(signum, stop)
     try:
-        return runner.run()
+        result = runner.run()
     except (KeyboardInterrupt, InterruptedError) as error:
         runner.data.update(state="stopped", issue=runtime.controls.safe_text(str(error)))
         runner.save()
@@ -1358,6 +1474,15 @@ def main(argv=None):
         runner.close()
         for signum, handler in prior_signals.items():
             signal.signal(signum, handler)
+    if runner.runtime_restart_requested:
+        # The tool receipt and conversation have been saved, in-flight bills
+        # settled, and the shared lock closed before replacing this process.
+        # The helper resumes the saved task; never propagate --new-run or a
+        # command-line budget override into this activation.
+        command = [sys.executable, str(runner.repository / "substancenet_master_resume_parallel.py"),
+                   "--repo", str(runner.repository), "--runtime", str(runner.runtime_directory)]
+        os.execv(sys.executable, command)
+    return result
 
 
 if __name__ == "__main__":

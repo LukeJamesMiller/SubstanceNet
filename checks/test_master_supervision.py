@@ -5,6 +5,7 @@ credentials, API clients, paid calls, or helper initialization are needed.
 """
 from contextlib import redirect_stdout
 from io import StringIO
+import hashlib
 import json
 from pathlib import Path
 import sqlite3
@@ -17,6 +18,8 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from substancenet_master import MasterTaskRunner
+from substancenet_master_history import ActionHistory
+from substancenet_master_memory import CONTEXT_PREFIX, encoded_message_bytes
 from substancenet_master_reporting import render_terminal
 
 
@@ -145,6 +148,56 @@ class MasterSupervisionTests(unittest.TestCase):
         self.assertIn("stage 4/6", output.getvalue())
         self.assertIn("Current: Building FBI provenance indexes", output.getvalue())
         self.assertNotIn("Old batch drained", output.getvalue())
+
+    def test_tool_receipt_is_indexed_even_when_pending_execution_is_interrupted(self):
+        self.runner.task_directory = self.root
+        history = ActionHistory(self.root)
+        self.addCleanup(history.close)
+        self.runner.action_history = history
+        identifier = "completed-before-stop"
+        self.runner.pending_tools = [{"call_id": identifier}]
+        receipt = self.root / ("tool-" + hashlib.sha256(identifier.encode()).hexdigest()[:24] + ".json")
+        document = {"state": "completed", "time": "2026-12-15T15:00:00Z",
+                    "call": {"call_id": identifier, "name": "run_shell",
+                             "arguments": json.dumps({"description": "Inspect saved LEHD receipt"})},
+                    "result": {"exit_code": 0, "output": "LEHD parts verified: 5199"}}
+
+        def persist_then_interrupt(runner):
+            receipt.write_text(json.dumps(document))
+            raise InterruptedError("Stop after saved action")
+
+        with patch("substancenet_master.existing_runner.TaskRunner.execute_pending", autospec=True,
+                   side_effect=persist_then_interrupt), self.assertRaisesRegex(InterruptedError, "Stop after saved action"):
+            self.runner.execute_pending()
+        results = history.search("LEHD", limit=2)
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["command_exit_code"], 0)
+        self.assertEqual(json.loads(receipt.read_text()), document)
+
+    def test_compaction_retains_recent_action_evidence_in_protected_working_context(self):
+        self.runner.task_directory = self.root
+        self.runner.event_path = self.root / "events.jsonl"
+        self.runner.base_messages = [{"role": "developer", "content": "Preserve the existing spending ledger"},
+                                     {"role": "user", "content": "Complete the master"}]
+        self.runner.messages = self.runner.base_messages + [
+            {"type": "function_call", "call_id": "inspection", "name": "run_shell", "arguments": "{}"},
+            {"type": "function_call_output", "call_id": "inspection",
+             "output": json.dumps({"exit_code": 0, "output": "Repeated diagnostic text\n" * 1000})}]
+        evidence = [{"evidence_kind": "tool_execution_receipt", "call_id": "completed-action",
+                     "result_excerpt": "5199 existing parts verified", "receipt_reference": "tool-saved.json"}]
+        self.runner.action_history = SimpleNamespace(recent_summary=Mock(return_value=evidence))
+        self.runner.data["work_memory"] = {"objective": "Integrate saved results", "next_actions": ["Read the saved receipt"]}
+        self.runner.settings["repair_max_input_bytes"] = 3000
+        self.runner.log = Mock()
+        self.runner.compact_messages()
+        self.assertEqual(self.runner.messages[:2], self.runner.base_messages)
+        snapshot = next(item["content"] for item in self.runner.messages
+                        if isinstance(item.get("content"), str) and item["content"].startswith(CONTEXT_PREFIX))
+        context = json.loads(snapshot[len(CONTEXT_PREFIX):])
+        self.assertEqual(context["recent_execution_evidence"], evidence)
+        self.assertEqual(context["work_memory"], self.runner.data["work_memory"])
+        self.assertIn("read_work_result", context["recall"])
+        self.assertLessEqual(encoded_message_bytes(self.runner.messages), 3000)
 
 
 if __name__ == "__main__":
