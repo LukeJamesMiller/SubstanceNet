@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T10:39:00.621485+00:00
+Updated UTC: 2026-12-15T10:39:41.255098+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-02-gzip batch drained
 
-Remaining: Bind new receipts to frozen table identities; continue native readers and conversions, then reconcile, package and validate the release.
+Remaining: Resolve 28,576 table dispositions and reconcile 17,688 schema-reference candidates, then package originals and validate the linked release.
 
-Issue: The reconciliation command exceeded its tool timeout before emitting a summary. The conversion receipts are retained; the 76 candidates are not yet counted as release coverage.
+Issue: Selected builds are not release coverage; no upload-ready release has passed the completion gate.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: The reconciliation command exceeded its tool timeout before emitting a su
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $9.3618 / $30; project $9.3618 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $9.4288 / $30; project $9.4288 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
