@@ -3,6 +3,8 @@ import argparse
 import json
 from functools import lru_cache
 import os
+import re
+import zipfile
 import sys
 import time
 import sqlite3
@@ -60,6 +62,48 @@ def restore_qcew_original(resolver, manifest, source, digest, size):
         raise SourceReferenceError('No exact frozen QCEW external original receipt')
     return resolver.restore(dict(sha256=digest, size_bytes=size,
                                  destination=dict(kind='drive', file_id=entry.get('drive_file_id'))))
+
+
+HIGHWAY_MANIFEST = 'snapshots/first-2025-12/row_59/manifest.json'
+
+
+def highway_derivative(catalog, store, task, asset, path):
+    """Bind the historical unpivot to exact ArcGIS feature-response members."""
+    name = asset['path']
+    edition = name.removeprefix('native-').split('-')[0]
+    manifest = store.json(HIGHWAY_MANIFEST)['files']
+    if manifest[name] != asset['sha256']:
+        raise ValueError('Highway derivative is not the pinned distribution')
+    with zipfile.ZipFile(path) as archive:
+        hashes = json.loads(archive.read('input-hashes.json'))
+    pages = sorted(n for n in manifest if re.fullmatch(re.escape(edition) + r'-[0-9]+\.zip', n))
+    start = pages.index(name.removeprefix('native-'))
+    ordered = pages[start:start+50]
+    if start % 50 or set(hashes) != set(ordered):
+        raise ValueError('Highway input receipt does not match the recorded page partition')
+    inputs = []
+    for page in ordered:
+        digest = hashes[page]['archive_sha256']
+        reference = str(Path(HIGHWAY_MANIFEST).with_name(page))
+        rows = catalog.execute("""SELECT payload FROM records WHERE catalog='assets' AND source_row=59
+            AND json_extract(payload,'$.evidence_reference')=? AND json_extract(payload,'$.sha256')=?""",
+            (reference, digest)).fetchall()
+        if digest != manifest[page] or len(rows) != 1:
+            raise ValueError(f'No unique pinned highway page: {page}')
+        original = json.loads(rows[0][0])
+        response = original['metadata']['original_response']
+        if (response['member'], response['sha256']) != ('features.json', hashes[page]['feature_response_sha256']):
+            raise ValueError(f'Highway feature-response receipt mismatch: {page}')
+        inputs.append(dict(artifact_id=original['asset_id'], sha256=digest, member='features.json',
+                           member_sha256=response['sha256'], native_table_selector='$.features'))
+    return dict(level='input_tables_and_transformation', transformation=dict(
+        transformation_id=task + '-historical-unpivot-v1',
+        code_commit='5704d900b7d695101900d7551682197bc8d51fdb',
+        code_path='collectors/derive_highway_segments.py', grouping_keys=[], inputs=inputs,
+        operation='Historical ArcGIS feature unpivot: emit attributes in source order then geometry per feature; no aggregation.',
+        configuration=dict(edition=edition, page_order='ascending page filename',
+            input_receipt_member='input-hashes.json', coordinate_system='WKID 4326',
+            qualification='Edition-date strings are inherited; no county assignment. YEAR remains a separate native attribute.')))
 
 
 GEOGRAPHY_CODE = '1c61e41433379132e35f1d7050e132b60235fd87'
@@ -238,7 +282,10 @@ class BatchWorkerContext:
         if not asset.get('acquired') or asset.get('format') != fmt or not digest:
             raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
         dispensing_map = source_row == 14 and asset['path'] == 'county-map-2019-2024.csv'
-        if not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
+        highway = (source_row == 59 and zip_csv_only and
+                   table.get('archive_member') == 'native-segments.csv' and
+                   re.fullmatch(r'native-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+\.zip', asset['path']))
+        if not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
             raise HeldTable('Requires source role or derivation reconciliation')
         profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
         if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only:
@@ -322,6 +369,8 @@ class BatchWorkerContext:
         if hints.get('preserve_empty_records'):
             reader['preserve_empty_records'] = True
         lineage = dict(level='direct_record_field')
+        if highway:
+            lineage = highway_derivative(catalog, store, task, asset, path)
         if dispensing_map:
             lineage = dispensing_map_derivative(catalog, store, task, source)
         schema_id = table['schema_id']
