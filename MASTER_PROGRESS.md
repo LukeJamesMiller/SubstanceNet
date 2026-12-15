@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T10:45:00.095354+00:00
+Updated UTC: 2026-12-15T10:50:06.977045+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,22 +14,22 @@ Issue: Selected builds are not release coverage; no upload-ready release has pas
 
 | Measure | Count |
 |---|---:|
-| bytes written | 29334752887 |
+| bytes written | 30187701894 |
 | concrete conversion exceptions | 0 |
-| converted tables | 74569 |
+| converted tables | 74658 |
 | failed tables | 150 |
 | held tables | 696 |
-| known batch tables | 75419 |
+| known batch tables | 75508 |
 | output written tables | 0 |
 | pending batch tables | 0 |
 | reader work remaining | unknown |
-| records written | 1810270413 |
+| records written | 1962141955 |
 | reused parquet tables | 0 |
 | running tables | 4 |
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $9.4605 / $30; project $9.4605 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $9.4664 / $30; project $9.4664 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
