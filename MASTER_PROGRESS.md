@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Recorded state: **running**. Stage: **Convert native tables**.
+Recorded state: **failed**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Current work at checkpoint:** Permit strict guarded CSV defaults only for the scoped private gzip trials
+**Current work at checkpoint:** Check live master checkpoint and release artifacts
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
@@ -36,11 +36,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 11:56:02 CST (2026-12-15 17:56:02 UTC) to 2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC).
+**Interval:** 2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC) to 2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC).
 
-0 original tasks resolved; 0 existing outputs adopted
+1 original tasks resolved; 1 existing outputs adopted
 
-**Last recorded advancement:** unknown.
+**Last recorded advancement:** 2026-12-15 11:59:05 CST (2026-12-15 17:59:05 UTC); 24s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -51,17 +51,17 @@ Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.jso
 | Measure | Status |
 |---|---|
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 25 blocked task records. Repair agents are investigating engineering blockers |
+| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 26 blocked task records. Repair agents are investigating engineering blockers |
 
 Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
 
-- Repair: auto-4b02c76ad2b6305cb5d7-capability-3 — Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs
+- Repair: readonly-access — Implement and test read-only SubstanceNet access
 
 ## Blockers and owner action
 
-**Current blocker:** ValueError: Supply original outcomes with resolved; accepted/blocked/dismissed do not claim task completion.
+**Current blocker:** CompactionBudgetError: The newest complete exchange cannot fit with the binding instructions and current work memory. Its reasoning, arguments, or non-text result are indivisible; use a durable artifact reference for oversized results or explicitly raise repair_max_input_bytes. No API request was made.
 
-Recorded since 2026-12-15 11:58:17 CST (2026-12-15 17:58:17 UTC); unchanged for 28s at this checkpoint.
+Recorded since 2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC); unchanged for 0s at this checkpoint.
 
 **Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
@@ -77,8 +77,8 @@ Applied at 2026-12-15 11:58:31 CST (2026-12-15 17:58:31 UTC). Local owner settin
 
 ### Returned engineering results
 
-- Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Repair result is ready for supervisor application/review
-- Resolve BEA county personal income (row-36-gzip) held jobs: Repair result is ready for supervisor application/review
+- Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs: Repair result is ready for supervisor application/review
+- Resolve ACS 5-year county tables (row-47-gzip) held jobs: Repair result is ready for supervisor application/review
 
 ### Blocked engineering task records
 
@@ -109,6 +109,7 @@ Attempts can overlap; these are not independently established source exclusions.
 - Identify package integration action: Capacity is not an approved exact member plan; no private cleanup archive promoted.
 - Identify public table integration action: Retain private bindings without public promotion; FBI DDL index is a separate catalog-only subset and does not establish original availability.
 - Design ASR fixed-width adapter: Routing alone cannot establish width- and edition-specific field spans; no decoder integrated or original job retried.
+- Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Reviewed exact HUD selector and private staging proposal. No upstream derivation established; creating a separate pilot would not close the canonical hold. Defer patch and preserve selector evidence.
 
 ### Reported conversion failures and holds
 
@@ -129,9 +130,9 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 ## Original task outcomes
 
-83,261 physically complete / 84,299 known original task IDs; 0 adopted outputs included in the completed count. 223 failed, 815 held, 0 pending
+83,262 physically complete / 84,299 known original task IDs; 1 adopted outputs included in the completed count. 223 failed, 814 held, 0 pending
 
-**Measured at:** 2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC).
+**Measured at:** 2026-12-15 11:59:08 CST (2026-12-15 17:59:08 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -139,16 +140,16 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 | Measure | Status |
 |---|---|
-| Tracked batch jobs | 83,350 / 84,389 (98.8%) validated; 83,350 converted, 0 reused in batch journals |
+| Tracked batch jobs | 83,351 / 84,390 (98.8%) validated; 83,351 converted, 0 reused in batch journals |
 | Batch remaining | 1,039 need attention: 223 failed, 816 held; 0 pending, 0 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
-| Batch outputs | 5,443,087,198 records; 56.38 GiB in batch outputs |
+| Batch outputs | 5,443,096,030 records; 56.38 GiB in batch outputs |
 
 Batch totals describe journal jobs, including private pilots; they do not establish unique source-table coverage. Their percentage is not final-product completion. Physical conversion, provenance completeness, canonical coverage and public release disposition remain separate.
 
 ## Budget and publication
 
-Run $33.03 / $60.00; $25.77 available this run; reserved $1.20. Project $33.03 / $200.00; $165.77 remaining after reservations; reserved $1.20.
+Run $34.14 / $60.00; $25.32 available this run; reserved $0.54. Project $34.14 / $200.00; $165.32 remaining after reservations; reserved $0.54.
 
 GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 

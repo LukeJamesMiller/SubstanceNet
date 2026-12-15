@@ -4,19 +4,19 @@
   "task_key": "517bfebe48b5ebafe1c6",
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "running",
+  "state": "failed",
   "step": 3,
-  "activity": "Permit strict guarded CSV defaults only for the scoped private gzip trials",
+  "activity": "Check live master checkpoint and release artifacts",
   "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
-  "issue": "ValueError: Supply original outcomes with resolved; accepted/blocked/dismissed do not claim task completion.",
-  "updated_utc": "2026-12-15T17:58:46.197908+00:00",
-  "model_calls": 2528,
+  "issue": "CompactionBudgetError: The newest complete exchange cannot fit with the binding instructions and current work memory. Its reasoning, arguments, or non-text result are indivisible; use a durable artifact reference for oversized results or explicitly raise repair_max_input_bytes. No API request was made.",
+  "updated_utc": "2026-12-15T17:59:29.404042+00:00",
+  "model_calls": 2562,
   "spending": {
-    "run_usd": 33.0344331,
-    "project_usd": 33.0344331,
-    "remaining_usd": 25.7680619,
-    "run_reserved_usd": 1.197505,
-    "project_reserved_usd": 1.197505
+    "run_usd": 34.1395232,
+    "project_usd": 34.1395232,
+    "remaining_usd": 25.3182668,
+    "run_reserved_usd": 0.54221,
+    "project_reserved_usd": 0.54221
   },
   "settings": {
     "action": "run",
@@ -37,17 +37,17 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7584555008,
+    "available_bytes": 7572099072,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 6099582976,
+    "cgroup_memory_current_bytes": 5939654656,
     "cgroup_memory_limit_bytes": null,
     "completed_groups": 1,
     "configured_workers": 8,
-    "disk_free_bytes": 11149987840,
+    "disk_free_bytes": 11149754368,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 539639755,
+    "disk_reserved_bytes": 536928570,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7605161984,
+    "host_available_bytes": 7592185856,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
@@ -56,7 +56,7 @@
     "parallel_capable": true,
     "peak_active_workers": 1,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 138199040,
+    "process_tree_rss_bytes": 159543296,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
@@ -71,8 +71,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "f0cfcb7734ea58187e65c1bd979e97d58e3d96f8",
-    "time": "2026-12-15T17:56:04.996789+00:00"
+    "commit": "62fd19f949e57c74090c845a887b132df93f2b2e",
+    "time": "2026-12-15T17:58:48.584913+00:00"
   },
   "repair_agents": {
     "active": 1,
@@ -82,7 +82,7 @@
     "ceiling": 3,
     "queued": 0,
     "ready": 2,
-    "blocked": 25,
+    "blocked": 26,
     "tasks": [
       {
         "task_id": "auto-dbc2a22b5fcbd4df0dfc",
@@ -312,27 +312,36 @@
       {
         "task_id": "auto-e0174fc05e434c3ce2a7-capability-3",
         "activity": "Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs",
-        "state": "ready",
-        "reason": "Repair result is ready for supervisor application/review",
+        "state": "blocked",
+        "reason": "Reviewed exact HUD selector and private staging proposal. No upstream derivation established; creating a separate pilot would not close the canonical hold. Defer patch and preserve selector evidence.",
         "model_calls": 18,
         "follows_task_id": null,
-        "original_outcomes": null
-      },
-      {
-        "task_id": "auto-146708a32e6d8ec39183-capability-3",
-        "activity": "Resolve BEA county personal income (row-36-gzip) held jobs",
-        "state": "ready",
-        "reason": "Repair result is ready for supervisor application/review",
-        "model_calls": 31,
-        "follows_task_id": null,
-        "original_outcomes": null
+        "original_outcomes": []
       },
       {
         "task_id": "auto-4b02c76ad2b6305cb5d7-capability-3",
         "activity": "Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 17,
+        "follows_task_id": null,
+        "original_outcomes": null
+      },
+      {
+        "task_id": "auto-0f50d7e2191617b7628a-capability-3",
+        "activity": "Resolve ACS 5-year county tables (row-47-gzip) held jobs",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 7,
+        "follows_task_id": null,
+        "original_outcomes": null
+      },
+      {
+        "task_id": "readonly-access",
+        "activity": "Implement and test read-only SubstanceNet access",
         "state": "running",
         "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 10,
+        "model_calls": 7,
         "follows_task_id": null,
         "original_outcomes": null
       }
@@ -422,23 +431,23 @@
     "59": "FHWA National Highway System",
     "61": "NOAA county climate series (nClimDiv)"
   },
-  "current_operation_id": "aed294a9ca664433ac088c0b8b87ea89",
-  "current_operation_bulk": true,
-  "current_operation_finished_utc": "2026-12-15T17:58:45.162394+00:00",
+  "current_operation_id": "9cfb4e1cf48e4a9d9c2c59f1a12d6b46",
+  "current_operation_bulk": false,
+  "current_operation_finished_utc": "2026-12-15T17:59:29.273131+00:00",
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T17:56:02.854176+00:00",
-    "until_utc": "2026-12-15T17:58:46.256638+00:00",
-    "original_tasks_resolved": 0,
-    "outputs_adopted": 0,
+    "since_utc": "2026-12-15T17:58:46.256638+00:00",
+    "until_utc": "2026-12-15T17:59:29.451201+00:00",
+    "original_tasks_resolved": 1,
+    "outputs_adopted": 1,
     "milestones_completed": [],
     "intermediate_progress": [],
     "evidence_paths": [
       "master/first-2025-12/progress.json"
     ],
     "basis": "Set differences of canonical original task IDs in retained job metadata; private pilot families excluded.",
-    "last_advancement_utc": null
+    "last_advancement_utc": "2026-12-15T17:59:05.386333+00:00"
   },
   "owner_action": null,
   "owner_inputs": {
@@ -453,20 +462,20 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": "2026-12-15T17:58:17.707421+00:00",
+  "issue_since_utc": "2026-12-15T17:59:29.404023+00:00",
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
-    "physically_complete_original_tables": 83261,
+    "physically_complete_original_tables": 83262,
     "failed_original_tables": 223,
-    "held_original_tables": 815,
+    "held_original_tables": 814,
     "pending_original_tables": 0,
-    "adopted_original_tables": 0,
-    "as_of": "2026-12-15T17:58:46.131650+00:00",
+    "adopted_original_tables": 1,
+    "as_of": "2026-12-15T17:59:08.682649+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
-  "last_advancement_utc": null,
+  "last_advancement_utc": "2026-12-15T17:59:05.386333+00:00",
   "master_owner_controls": {
     "controls": {
       "version": 1,
@@ -524,16 +533,16 @@
   "owner_control_interface_version": 1,
   "owner_controls_revision": "2fadd81231e90f1e7ecbd1111b18cfd1f45756a0eef2fe9cf8eff6168876d2e6",
   "counts": {
-    "bytes_written": 60539620706,
+    "bytes_written": 60539658425,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 83350,
+    "converted_tables": 83351,
     "failed_tables": 223,
     "held_tables": 816,
-    "known_batch_tables": 84389,
+    "known_batch_tables": 84390,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 5443087198,
+    "records_written": 5443096030,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -752,6 +761,6 @@
       "task_id": "row-29-table-e12a8873a543c19dcf768c5d"
     }
   ],
-  "engine_last_activity": "Frozen Census row-05-gzip-private-unresolved batch drained",
+  "engine_last_activity": "Frozen Census row-36-gzip-private-unresolved batch drained",
   "publication_preparation": "Private batch; package not assembled"
 }
