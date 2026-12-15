@@ -9,7 +9,7 @@
   "activity": "Drain both archive queues without a command cutoff, reusing validated receipts",
   "remaining": "Resume the two interrupted selectors and drain pending work; reconcile held inputs, complete remaining native readers, and assemble and validate the release.",
   "issue": "Two bounded commands reached their time limits. Each archive journal has one interrupted running receipt; FBI also has 17 held selectors. None count as validated.",
-  "updated_utc": "2026-12-15T08:12:25.363293+00:00",
+  "updated_utc": "2026-12-15T08:17:26.425511+00:00",
   "model_calls": 621,
   "spending": {
     "run_usd": 3.9864851,
@@ -33,36 +33,36 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7461867520,
+    "available_bytes": 7520784384,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 158811967488,
-    "process_tree_rss_bytes": 264986624,
-    "worker_peak_rss_bytes": 247226368,
+    "disk_free_bytes": 158695686144,
+    "process_tree_rss_bytes": 263782400,
+    "worker_peak_rss_bytes": 248709120,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "be961daaf255eb06376c11f5357d8eec060885dd",
-    "time": "2026-12-15T08:07:26.455921+00:00"
+    "commit": "6de13eb33de3801f137757b6692a35598d05e700",
+    "time": "2026-12-15T08:12:27.508107+00:00"
   },
   "counts": {
-    "bytes_written": 4708828288,
+    "bytes_written": 4743190490,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 34937,
+    "converted_tables": 35180,
     "reader_work_remaining": null,
-    "records_written": 114047928,
+    "records_written": 114848128,
     "usable_structured_tables": null
   },
   "workers": [
     {
       "activity": "Restore and convert",
-      "rss_bytes": 247226368,
+      "rss_bytes": 248709120,
       "source_row": 35,
       "state": "running",
-      "task_id": "row-35-table-f95659f98340dcf777186a35"
+      "task_id": "row-35-table-fb01274294cf0d991f6ee076"
     }
   ],
   "issues": [],
