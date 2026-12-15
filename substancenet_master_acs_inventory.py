@@ -1,4 +1,4 @@
-"""Bind frozen ACS 2012–2016 county extracts to sequence receipts (not coverage)."""
+"""Bind frozen ACS county extracts to recorded sequence or publication receipts."""
 import argparse
 import json
 import os
@@ -12,7 +12,12 @@ from collections import Counter
 from substancenet_master_catalog import EVIDENCE_REVISION
 
 
-def inventory(work):
+def published_selector(path):
+    match = re.fullmatch(r'2020-2024/(B[A-Z0-9]+|C[A-Z0-9]+)/county\.parquet', path)
+    return match.group(1) if match else None
+
+
+def inventory(work, published=False):
     counts = Counter()
     db = sqlite3.connect((work / 'inputs/catalog.sqlite3').resolve().as_uri() + '?mode=ro', uri=True)
     rows = db.execute("""SELECT t.payload,a.payload FROM records t JOIN records a
@@ -27,10 +32,15 @@ def inventory(work):
                 table, asset = json.loads(t), json.loads(a)
                 path = asset.get('path', '')
                 match = re.fullmatch(r'2012-2016/([a-z]{2})/([0-9]{4})/([em])\.csv\.gz', path)
-                if not match or table.get('name') != path or not asset.get('acquired'):
+                published_table = published_selector(path) if published else None
+                if not (published_table if published else match) or table.get('name') != path or not asset.get('acquired'):
                     continue
-                jurisdiction, sequence, kind = match.groups()
-                receipt_path = f'snapshots/first-2025-12/row_47/2012-2016/{jurisdiction}/{sequence}/receipt.json'
+                if published:
+                    receipt_path = f'snapshots/first-2025-12/row_47/2020-2024/{published_table}/receipt.json'
+                    kind = 'county.parquet'
+                else:
+                    jurisdiction, sequence, kind = match.groups()
+                    receipt_path = f'snapshots/first-2025-12/row_47/2012-2016/{jurisdiction}/{sequence}/receipt.json'
                 if previous != receipt_path:
                     git.stdin.write(f'{EVIDENCE_REVISION}:{receipt_path}\n'.encode())
                     git.stdin.flush()
@@ -41,20 +51,26 @@ def inventory(work):
                     if git.stdout.read(1) != b'\n':
                         raise ValueError('Invalid Git batch frame')
                     previous = receipt_path
-                member = receipt['members'][kind]
-                state = 'receipt_bound' if (
-                    receipt['jurisdiction'], receipt['sequence'], member['sha256'],
-                    member['bytes'], member['county_rows']
-                ) == (jurisdiction, sequence, asset.get('sha256'), asset['size_bytes'], table.get('row_count')) else 'receipt_mismatch'
+                if published:
+                    member = receipt['outputs'][kind]
+                    equal = (receipt['table_id'], member['sha256'], member['bytes'], member['rows'], receipt['county_rows']) == (
+                        published_table, asset.get('sha256'), asset['size_bytes'], table.get('row_count'), table.get('row_count'))
+                    state = 'receipt_bound' if equal else 'receipt_mismatch'
+                else:
+                    member = receipt['members'][kind]
+                    state = 'receipt_bound' if (
+                        receipt['jurisdiction'], receipt['sequence'], member['sha256'],
+                        member['bytes'], member['county_rows']
+                    ) == (jurisdiction, sequence, asset.get('sha256'), asset['size_bytes'], table.get('row_count')) else 'receipt_mismatch'
                 counts[state] += 1
-                out.write(json.dumps(dict(state=state, table_id=table['table_id'], asset_id=asset['asset_id'],
+                out.write(json.dumps(dict(state=state, table_id=table['table_id'], asset_id=asset['asset_id'], schema_id=table['schema_id'],
                                           receipt_path=receipt_path, revision=EVIDENCE_REVISION,
                                           member_key=kind, receipt=receipt)) + '\n')
             git.stdin.close()
             if git.wait():
                 raise RuntimeError('Git receipt reader failed')
             out.flush()
-            os.replace(pending, work / 'acs-2016-bindings.jsonl')
+            os.replace(pending, work / ('acs-2024-bindings.jsonl' if published else 'acs-2016-bindings.jsonl'))
         finally:
             if git.poll() is None:
                 git.terminate()
@@ -66,4 +82,6 @@ def inventory(work):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('work', type=Path)
-    print(json.dumps(inventory(parser.parse_args().work)))
+    parser.add_argument('--published-2024', action='store_true')
+    args = parser.parse_args()
+    print(json.dumps(inventory(args.work, args.published_2024)))
