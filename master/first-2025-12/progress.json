@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Convert two bounded archive partitions against pinned members",
-  "remaining": "Continue native conversions, verify archive/schema dispositions and aggregate inputs, reconcile coverage, assemble packages, and validate release.",
-  "issue": "The catalog labels 17,688 FBI SQL selectors DDL-only; that scope requires confirmation against the archived members before final disposition.",
-  "updated_utc": "2026-12-15T00:37:11.296776+00:00",
-  "model_calls": 591,
+  "activity": "Validated 600 additional QCEW and 595 additional FBI archive CSV tables against frozen members.",
+  "remaining": "Convert remaining native tables, reconcile failed selectors and lineage, then assemble and validate the linked release.",
+  "issue": "Five FBI jobs in this partition failed source-path scoping. They remain pending repair, not permanent exceptions.",
+  "updated_utc": "2026-12-15T00:37:27.538975+00:00",
+  "model_calls": 593,
   "spending": {
-    "run_usd": 3.8346076,
-    "project_usd": 3.8346076,
-    "remaining_usd": 26.1653924,
+    "run_usd": 3.842708,
+    "project_usd": 3.842708,
+    "remaining_usd": 26.157291999999998,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,38 +33,30 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7569854464,
+    "available_bytes": 7655911424,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 174252740608,
-    "process_tree_rss_bytes": 194547712,
-    "worker_peak_rss_bytes": 127950848,
+    "disk_free_bytes": 174124630016,
+    "process_tree_rss_bytes": 72335360,
+    "worker_peak_rss_bytes": 129830912,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "578136f9c4c01cf8be0ad1b0b5586c3ef772134f",
-    "time": "2026-12-15T00:32:07.614452+00:00"
+    "commit": "5aadebbf1c54e4330e07ee22313391ca0ec49af1",
+    "time": "2026-12-15T00:37:13.599629+00:00"
   },
   "counts": {
-    "bytes_written": 360727141,
+    "bytes_written": 393825472,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 528,
+    "converted_tables": 595,
     "reader_work_remaining": null,
-    "records_written": 27201898,
+    "records_written": 29530990,
     "usable_structured_tables": null
   },
-  "workers": [
-    {
-      "activity": "Restore and convert",
-      "rss_bytes": 127950848,
-      "source_row": 46,
-      "state": "running",
-      "task_id": "row-46-table-0baab5fbcbbc61d8964dcb80"
-    }
-  ],
+  "workers": [],
   "issues": [
     {
       "disposition": "repair_pending",
@@ -85,6 +77,11 @@
       "disposition": "repair_pending",
       "message": "Source selector is not a scoped source artifact path",
       "task_id": "row-46-table-08d26e3b16f88808c22f7d1d"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "Source selector is not a scoped source artifact path",
+      "task_id": "row-46-table-0c73e09e1ae7682fbc19e5b3"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
