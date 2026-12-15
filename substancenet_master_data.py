@@ -204,6 +204,10 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("Select exactly one archive member convention")
         if reader.get("input_compression") not in {None, "gzip"} or reader.get("header_records", 0) != 0:
             raise MasterDataError("Invalid JSON object input layout")
+        path = reader.get("json_path")
+        if path is not None and (reader["format"] == "jsonl" or not isinstance(path, list)
+                                 or not path or any(not isinstance(key, str) for key in path)):
+            raise MasterDataError("json_path requires a nonempty list of object property names")
         reader["header_records"] = 0
         reader.setdefault("compression", "zstd")
         reader.setdefault("max_field_characters", 16 * 1024 * 1024)
@@ -451,7 +455,7 @@ def _fixed_width_records(text, widths):
         yield values
 
 
-def _json_object_records(text, names, limit, *, array=False):
+def _json_object_records(text, names, limit, *, array=False, path=()):
     """Project exact value lexemes from a bounded root object or array of objects."""
     document = text.read(limit + 1)
     if len(document) > limit:
@@ -468,7 +472,7 @@ def _json_object_records(text, names, limit, *, array=False):
         if not document.startswith(token, index):
             raise MasterDataError(f"Expected JSON token {token!r} at character {index}")
         return whitespace(index + len(token))
-    def record(index):
+    def properties(index):
         index = consume(index, "{")
         values = {}
         if not document.startswith("}", index):
@@ -485,9 +489,17 @@ def _json_object_records(text, names, limit, *, array=False):
                 if document.startswith("}", index):
                     break
                 index = consume(index, ",")
+        return consume(index, "}"), values
+    for key in path:
+        end, values = properties(0)
+        if end != len(document) or key not in values:
+            raise MasterDataError(f"Invalid JSON object or missing path property {key!r}")
+        document = values[key]
+    def record(index):
+        end, values = properties(index)
         if len(names) != len(values) or set(names) != values.keys():
             raise MasterDataError("JSON properties do not match the explicit native field mapping")
-        return consume(index, "}"), [values[name] for name in names]
+        return end, [values[name] for name in names]
     if array:
         index = consume(0, "[")
         if not document.startswith("]", index):
@@ -552,7 +564,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                            if reader["format"] == "jsonl" else _fixed_width_records(text, reader["character_widths"])
                            if reader["format"] == "fixed_width" else
                            _json_object_records(text, native_names, reader["max_document_characters"],
-                                                array=reader["format"] == "json_array")
+                                                array=reader["format"] == "json_array", path=reader.get("json_path", ()))
                            if reader["format"] in {"json_object", "json_array", "jsonl"} else csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
                                      escapechar=reader["escapechar"], doublequote=reader["doublequote"], strict=True))
                 with parquet.ParquetWriter(output_path, schema, compression=reader["compression"],
@@ -738,7 +750,7 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
         context = {key: reader[key] for key in ("encoding", "character_widths", "zip_member", "tar_member") if key in reader}
         first_ordinal = 1
     elif reader["format"] in {"json_object", "json_array", "jsonl"}:
-        context = {key: reader[key] for key in ("encoding", "zip_member", "tar_member") if key in reader}
+        context = {key: reader[key] for key in ("encoding", "zip_member", "tar_member", "json_path") if key in reader}
         first_ordinal = 1
     elif reader["format"] == "xlsx":
         context = {"sheet": reader["sheet"]}
