@@ -124,7 +124,7 @@ def dispensing_map_derivative(catalog, store, task, source):
                            'Opioid Dispensing Rate (per 100 persons)'], unavailable_token='Data unavailable')))
 
 
-def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False, json_only=False):
+def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False, json_only=False, gzip_only=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
     index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -136,6 +136,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         family = f'row-{source_row:02d}-xlsx'
     if json_only:
         family = f'row-{source_row:02d}-json'
+    if gzip_only:
+        family = f'row-{source_row:02d}-gzip'
     journal = work / f'{family}-jobs.jsonl'
     latest = {}
     latin1_tasks = set()
@@ -148,7 +150,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     latin1_tasks.add(event['task_id'])
                 if 'has 0 fields; expected' in event.get('message', '') or event.get('preserve_empty_records'):
                     empty_record_tasks.add(event['task_id'])
-                if event["state"] in {"failed", "validated"}:
+                if event["state"] in {"failed", "validated", "held"}:
                     latest[event["task_id"]] = event
     layouts = (GitMetadataStore(repo, cache, revision='92e2758a1d402022440d8b0efa69c7801fc4a27d')
                .json(GEOGRAPHY_LAYOUT, sha256=GEOGRAPHY_LAYOUT_SHA)) if source_row == 1 else {}
@@ -192,6 +194,9 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 continue
             if json_only:
                 if source_row != 14 or fmt != 'json' or table.get('json_container') not in ('data', 'filters'):
+                    continue
+            elif gzip_only:
+                if fmt != 'csv.gz':
                     continue
             elif workbook_only and fmt != 'xlsx':
                 continue
@@ -279,7 +284,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                                       'latin-1 (reversible fallback; publisher encoding unverified)' else encoding,
                                       delimiter=sampling.get('delimiter', ','),
                                       encoding_evidence=encoding)
-                    elif source_row in (18, 29, 45) and not sampling and fmt == 'csv':
+                    elif not sampling and (gzip_only or (source_row in (18, 29, 45) and fmt == 'csv')):
                         # Retained metadata lacks a sampling receipt. Try strict
                         # UTF-8 comma-separated parsing; the core verifies the
                         # exact native header and every logical record width.
@@ -359,5 +364,6 @@ if __name__ == '__main__':
     parser.add_argument("--retry-failed", action="store_true",
                         help="Select only previously failed jobs; counts describe this invocation")
     parser.add_argument("--json-only", action="store_true")
+    parser.add_argument("--gzip-only", action="store_true")
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only, args.json_only)
+    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only)
