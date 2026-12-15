@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stop the active master safely, update its checkout, and resume the same run.
+"""Update the master safely, optionally resuming the same run.
 
 This bootstrap uses only the existing runtime and standard library. It may be
 executed from ``git show origin/main:substancenet_master_resume_parallel.py``
@@ -147,7 +147,7 @@ def acquire_after_stop(repository, runtime, state_directory, python, wait_second
         raise
 
 
-def update_checkout(repository, state_directory, authentication, *, allow_paused=False):
+def update_checkout(repository, state_directory, authentication, *, allow_paused=False, update_only=False):
     """Fast-forward only; preserve unrelated dirty files and any divergence."""
     if run_git(repository, "branch", "--show-current") != "main":
         raise RuntimeError("The existing checkout must be on main; its branch was not changed.")
@@ -161,7 +161,9 @@ def update_checkout(repository, state_directory, authentication, *, allow_paused
         preserve_generated_reports(repository, environment=environment)
         run_git(repository, "merge", "--ff-only", "--no-autostash", "origin/main", environment=environment)
     controls = read_json(repository / "master_controls.json")
-    if controls.get("action") != "run" and not (allow_paused and controls.get("action") == "pause"):
+    if controls.get("action") not in {"run", "pause", "stop"}:
+        raise RuntimeError("The updated master controls contain an invalid action; no run was started.")
+    if not update_only and controls.get("action") != "run" and not (allow_paused and controls.get("action") == "pause"):
         raise RuntimeError("Current owner controls do not request run; the updated checkout was left stopped.")
     if controls.get("budget_epoch") != "parquet-master-v1":
         raise RuntimeError("The master accounting epoch changed unexpectedly; no run was started.")
@@ -175,6 +177,7 @@ def main(argv=None):
     parser.add_argument("--wait-seconds", type=float, default=180)
     parser.add_argument("--workers", type=int, help="Optional desired workers within the existing configured ceiling.")
     parser.add_argument("--allow-paused", action="store_true", help="Permit loading the updated supervisor under an existing pause control. Model work remains paused until the control requests run.")
+    parser.add_argument("--update-only", action="store_true", help="Install the update and leave the master stopped. No supervisor launch, paid request or new run allowance.")
     arguments = parser.parse_args(argv)
     if not 0 < arguments.wait_seconds <= 900:
         parser.error("--wait-seconds must be greater than zero and at most 900.")
@@ -190,7 +193,11 @@ def main(argv=None):
     lock = acquire_after_stop(repository, runtime, state_directory, sys.executable, arguments.wait_seconds)
     try:
         task_arguments = resume_task_arguments(state_directory)
-        commit = update_checkout(repository, state_directory, authentication, allow_paused=arguments.allow_paused)
+        commit = update_checkout(repository, state_directory, authentication,
+                                 allow_paused=arguments.allow_paused, update_only=arguments.update_only)
+        if arguments.update_only:
+            print(f"Updated to {commit[:12]}. Master left stopped; existing work, run and spending ledger retained.", flush=True)
+            return 0
         action = read_json(repository / "master_controls.json").get("action")
         print(f"Updated to {commit[:12]}. " + (
             "Loading the existing master under the current pause; no new model work is admitted."

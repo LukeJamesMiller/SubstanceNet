@@ -1,24 +1,38 @@
-# SubstanceNet agent directions
+# SubstanceNet agent contract
 
-The current task is the Parquet master interface for the closed `first-2025-12` collection. Collection, census, and storage cleanup are complete.
+## Objective
 
-1. Read [MASTER.md](MASTER.md), [current owner instructions](OVERRIDES.md), [the complete master contract](protocols/parquet_master_handoff.md), [standing rules](protocols/standing_rules.md), and [status](STATUS.md).
-2. Run `substancenet_master.py` for this stage. Use its independent task journal and new master spending epoch. The owner authorized starting spending at zero, with a $200 master-project cap and $30 per run. Preserve earlier spending records. A new run never resets the master project's total.
-3. Freeze inputs at evidence revision `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`. Read only catalog shards named in the active census manifest. Reconstruct fragmented records. Use the final cleanup audit to resolve exact preserved bytes; old local paths may have been intentionally removed.
-4. Build native Parquet table families, indexed provenance, a read-only interface, and an upload-ready collection linking original snapshots, data, metadata, and code. Implement missing readers for all usable structured inputs. An unfinished reader remains work pending.
-5. Preserve source values, lexical identifiers, duplicate occurrences, statuses, uncertainty, units, time and geography distinctions. Keep direct record/field locators. Existing aggregates require exact input files/tables and their recorded operation, not enormous raw-row contribution lists.
-6. Leave scientific choices explicit for later builders. Do not silently create a common county/month panel, impute, normalize, allocate, select sources, collapse editions, substitute observations, or reinterpret native geography.
-7. Use deterministic coherent batches with measured memory, CPU and disk admission. Reuse restored archives, valid hashes, compatible outputs and existing Parquet. Use model reasoning for reader implementation and concrete repairs. Do not require model calls between successful batches.
-   The owner explicitly reaffirmed parallel execution and agent management of workers. Use the implemented process pool for substantial conversions. Select desired concurrency within the existing configured ceiling; workers may outnumber CPU cores. A serial loop with a reported `max_workers` setting does not satisfy this instruction. Preserve one coordinator for journals, provenance and manifest publication, and report the measured reason for reduced admission.
-   The owner further requires independent repair agents when conversion workers cannot run. Use the master's repair-agent pool for source selectors, readers, lineage and other concrete blockers. Up to three repair agents share the same run ledger while the coordinator integrates results. Report conversion processes and repair agents separately. Keep a durable concrete plan with `record_plan`; batch related reads and proceed to implementation instead of repeatedly locating the same interfaces.
-8. Keep terminal and GitHub reports synchronized from the stage journal. Show completed/total tracked conversion jobs, failed and held jobs, the frozen inventory total, and whether whole-master coverage is reconciled. Show active conversion workers and repair agents, their assignments, admission or idle reasons, spending and publication status. Distinguish batch totals, catalog identities, Parquet partitions and files. Unknown totals stay unknown.
-9. Verify representative reader and provenance cases, count records during conversion, and check metadata references. Do not repeat whole-source scans, original reconstruction, whole-build comparisons, or historical comparisons without a concrete defect requiring them.
-   Reuse the completed census, restoration records, verified conversion receipts and already established lineage. Reconciliation joins these records and resolves actual gaps; it does not recreate their evidence. Refresh only changed output roots. Record the defect and affected scope before broadening a check.
-10. Commit completed code, instructions and reports to `main`; preserve local edits and history. Bulk work stays on the production volume. Preserve private evidence and source conditions. Never include credentials or unrelated cleanup bundles in the public package.
-11. Finish only when actual data, provenance, coverage, validation and package evidence agree. Preparing this launcher is not completion of the master. Public deposit follows separate review of the concrete release; do not invent an approval gate for authorized development.
+Finish the frozen `first-2025-12` collection as a usable source-native Parquet interface: all usable structured data, indexed provenance, a read-only access layer, and one linked, upload-ready collection containing originals, master, provenance and conversion/access code. Preserve source distinctions for later explicit scientific choices. Collection, census and storage cleanup are complete.
 
-Earlier controls are retained in [the pre-master archive](docs/history/pre-master-20261214/README.md). Do not restart completed collection, census, or cleanup tasks.
+## Authority
 
+This is the current agent contract. [OVERRIDES.md](OVERRIDES.md#current-owner-directions) records applicable owner directions and their application; [QUESTIONS.md](QUESTIONS.md#open-questions) records decisions and answers. A later applicable owner instruction supersedes older procedure. [The scientific contract](protocols/parquet_master_handoff.md) and [source specification](protocols/dataset_specification.md) retain substantive data requirements and source rulings. [MASTER.md](MASTER.md) describes current components and operations. Historical launch recipes are reference material.
 
+Read [STATUS.md](STATUS.md) for the current checkpoint. Retrieve detailed contracts, source evidence and saved results when the next action needs them; do not load every historical instruction into each model request.
 
+## Hard constraints
 
+- Preserve the existing `parquet-master-v1` ledger, charges and reservations. Limits remain **$30 per run and $200 across master runs**. The one-time epoch initialization already happened. Resume retains the run allowance; another run cannot silently evade a budget stop. A new paid run requires the owner's applicable authorization.
+- Use frozen input revision `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`. Read manifest-listed catalog shards and reconstruct fragmented logical records. Restore exact retained bytes from existing preservation evidence; do not substitute newer observations.
+- Preserve unique originals, useful outputs, immutable receipts, journals, private evidence and existing table/record/field identities. Movement, adoption or repartitioning must not create new observations.
+- Preserve values, lexical identifiers, duplicate occurrences, native grain, units, suppression, missingness, uncertainty, time windows, geography and edition distinctions. Keep direct record/field locators; existing aggregates require exact input files/tables and the recorded transformation.
+- Keep unknown meaning and provenance gaps explicit. Physical conversion, lineage completeness and release disposition are distinct. Never invent a missing recipe, silently harmonize sources, impute, normalize, allocate or select scientific defaults.
+- Preserve source notices and public/private/reference-only dispositions. Credentials and signed private access URLs stay private. Public deposit follows separate authorization for a concrete package.
+- Retain effective accounting, interruption recovery, resource admission, coordinated shared writes and the supervisor lock. Preserve owner edits, stashes and referenced Git history; no forced history updates or destructive reset.
+- Preserve owner-written questions, answers and directions during report generation and updates. Acknowledging an instruction is distinct from applying it.
+
+## Operating preferences
+
+Choose and revise the plan autonomously. Use deterministic local programs for established conversion, transfer, packaging and bookkeeping. Use model reasoning and appropriately equipped engineering agents for concrete implementation problems. Escalate effort proportionately within approved limits.
+
+Reuse completed census work, retained findings, compatible output receipts and established provenance. Keep independent work parallel under measured memory, disk and I/O admission; CPU count is not a worker-count policy. Continue unrelated work when one source is blocked.
+
+Verify the actual remaining risk. Avoid repeated inspection, whole-corpus rescans, redundant hashing and tests that restate implementation. Routine repairs, repository synchronization, code/report publication and reversible engineering choices are delegated. Ask only for missing information or a substantive decision outside existing authority.
+
+## Completion and reporting
+
+Completion requires agreement among usable outputs, provenance, canonical coverage, access behavior and the linked package. A missing reader remains work. A returned repair report or successful pilot does not resolve the original task without recorded retry/adoption evidence or a supported disposition.
+
+[STATUS.md](STATUS.md) leads with the final product, a defensible overall estimate and its basis, actual workers and recent advancement, blockers, owner action, spending and an absolute observation time. If the estimate is unavailable, state the specific missing evidence and known milestones. Link detailed counts and receipts; do not present batch attempts, pilots or a stage ordinal as overall completion.
+
+Record durable findings and the next useful action. Keep accounting and completed work intact through interruptions. Historical controls are indexed in [docs/history](docs/history/README.md).

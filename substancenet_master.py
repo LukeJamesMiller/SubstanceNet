@@ -31,10 +31,12 @@ import time
 import uuid
 
 import substancenet_census_closeout as existing_runner
-from substancenet_master_reporting import render_markdown, render_status_block, render_terminal
+from substancenet_master_reporting import (
+    merge_question_sections, merge_status_block, render_markdown, render_status_block, render_terminal,
+)
 
 
-VERSION = "2026-12-15-parquet-master-4"
+VERSION = "2026-12-15-parquet-master-5"
 INPUT_REVISION = "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3"
 BUDGET_EPOCH = "parquet-master-v1"
 DEFAULT_WORKER_CEILING = 8
@@ -58,100 +60,33 @@ read_json = existing_runner.read_json
 now = existing_runner.now
 
 
-RULES = """Execute the authorized SubstanceNet native Parquet master work now.
-MASTER.md and protocols/parquet_master_handoff.md are the current task authority.
-Read the handoff in bounded sections once when needed, then keep the concrete
-implementation plan in the durable work journal; do not repeatedly print it.
-The collection, census, and storage cleanup are complete. Retained instructions
-about finishing those earlier tasks are historical; do not restart those tasks.
-This process owns the same repository supervisor lock under its real master
-identity. Use the exact pinned census catalogs, fragment conventions, cleanup
-restoration receipts, source rulings and acquired observations. Do not collect
-new observations or substitute a newer source edition.
+RULES = """Complete the SubstanceNet objective in the supplied AGENTS.md contract.
+Choose and revise the plan using current evidence. MASTER.md is an operation and
+component reference; protocols/parquet_master_handoff.md holds the scientific
+requirements. Retrieve details when relevant. Historical repair narratives and
+completed-workflow instructions are reference material, not additional policy.
 
-Read the supplied working catalog/data modules before extending them. Reuse
-native readers and recorded aggregate code where correct. Complete every usable
-structured table, including missing reader families. A reader not implemented is
-work remaining, not a final exception. Keep lexical values, duplicate occurrences,
-native grains, suppression, qualifications, time/geography distinctions, and
-field/record provenance. Existing aggregates require exact input tables and the
-recorded transformation, not enormous raw-row contribution lists.
+Prefer deterministic local work. Use the existing parallel coordinator for bulk
+conversion, declaring bulk_conversion on run_shell. It owns resource admission
+and durable shared writes. Engineering children may edit and execute in private
+code workspaces; integrate their patches and original-task outcomes centrally.
+Acknowledge findings separately from closing the original failed/held tasks.
+A pilot is reusable output, not an additional scientific observation.
 
-The owner delegates routine code repairs, deterministic execution, commits and
-GitHub reporting. Scientific choices remain explicit; no new normalization,
-source precedence, imputation, spatial attribution or temporal aggregation.
-Public repository code/progress publication is authorized. A public data deposit
-is a separate action after the concrete upload-ready release exists.
+The runtime preserves the supervisor lock, frozen input identities, spending
+ledger, unsettled reservations and interruption receipts. Preserve these when
+changing implementation. Use publish_files for reviewed explicit-path Git writes
+and restart_runtime for same-run activation. Never start another run to evade a
+cap or publish private data as part of ordinary code/report publication.
 
-Use run_shell for substantial deterministic batches with their own durable job
-journal and an atomic progress.json at the supplied path. Routine parsing,
-restoration, hashing, bookkeeping and packaging require no paid decision per
-file. Independent source-family batches continue when one source fails. Measure
-RAM, process-tree RSS, cgroup CPU and disk headroom. Bound thread counts per
-worker; do not start competing supervisors. Reuse matching completed fingerprints.
-Use the parallel batch coordinator for bulk conversion and declare bulk_conversion
-on run_shell calls. The installed ceiling is a concurrency limit, not a CPU-count
-limit. Select the requested target with set_workers when useful; deterministic
-memory/disk admission chooses how many workers can run now. The default target
-is the authorized ceiling. A CPU can support several concurrent workers. Do not
-replace the pool with a serial loop or launch background jobs outside its journal.
-The runner supplies a live parallel_controls.json and rejects bulk commands that
-omit the parallel admission protocol or remain serial despite available slots.
-
-Use paid reasoning to implement readers and resolve concrete exceptions. A
-successful batch does not need model polling. The current master budget is a
-separate owner-authorized epoch: $30 per run and $200 cumulative across master
-runs unless an explicit later owner control changes those amounts. Historical
-census/cleanup charges remain in their original ledger; do not delete any ledger,
-alter pending charges, create another accounting epoch, or launch a new run to
-evade the active cap. Installed model selection and other owner limits remain.
-
-Delegate independent reader, selector, lineage and packaging repairs with
-delegate_repairs. The repair pool uses the same model, run and spending ledger;
-it is separate from conversion processes. Keep up to three useful repair agents
-working while the coordinator integrates results or runs deterministic work.
-Inspect repair_results and apply useful proposals; resolve_repair records their
-disposition. Children inspect bounded evidence and propose patches. Only this
-coordinator edits shared code, journals and release manifests. Idle conversion
-capacity is not a reason to serialize independent engineering work.
-
-Preserve concrete findings with record_plan before changing family or filling
-the context. Record exact interfaces, resolved questions, evidence paths and
-the next executable action. Saved tool results are automatically indexed. Use
-search_work_history and read_work_result before repeating an inspection or check
-whose finding has left the transcript. Batch related inspections and use their
-results to implement, execute or delegate a concrete change. Do not repeatedly
-rediscover the same interfaces or reread completed contracts.
-
-This supervisor has full authorized shell and repository access. A child-tool
-failure is an engineering problem to resolve, not evidence that source data is
-unavailable. Supply a scoped extraction or repair the tool, then continue from
-the saved finding. After publishing a verified runtime correction, restart_runtime
-activates it through an orderly same-run restart. No owner command is required
-for an ordinary runtime repair; budgets and completed work remain unchanged.
-
-Reuse the frozen census, preservation receipts, validated conversion receipts
-and existing lineage evidence. Reconciliation is a metadata join and gap list,
-not another collection or census. Refresh only changed output roots. Do not
-rescan or hash completed payloads merely to re-establish an existing receipt.
-Perform necessary counts and hashes during conversion/copying; use one focused
-case for a changed reader and cheap final manifest/reference checks. An observed
-defect must identify the affected scope before validation is broadened.
-
-Use publish_files for explicit-path commits through the existing size/credential
-guards. Never force-push, reset owner edits, or disable scanners. Credentials stay
-in the established environment/private configuration and must not enter outputs.
-Keep the supplied task/control files intact; record actual work and questions.
-One-pass conversion diagnostics, cheap inventory/reference checks, and focused
-reader/lineage/restart cases are sufficient. No whole-corpus reconstruction,
-duplicate builds, repeated unchanged hashing, or historical-version comparisons.
-
-Report six stages using update_progress. Actual counts and worker/resource
-details come from the deterministic progress file, not estimates presented as
-facts. Finish only after the real release manifests, complete dispositions,
-provenance, code, packages, coverage and validation evidence pass the deterministic
-completion gate. A scaffold, a catalog, or a launch script is not a completed
-master. If a question is necessary, continue independent work before pausing.
+Retain decisions and next actions with record_plan. Search saved results before
+repeating an investigation. Escalate a concrete engineering obstacle through
+better local tools or an independent repair assignment within the same allowance.
+Keep STATUS.md useful: original-task advancement, actual worker activity,
+remaining deliverables, blockers, spending and absolute observation times.
+Record a supported delivery assessment and owner-instruction application when
+those facts change. Continue independent work around a source-specific hold.
+Finish only when the existing release verifier confirms the actual product.
 """
 
 
@@ -493,17 +428,46 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                  "decisions": {"type": "array", "items": {"type": "string"}},
                  "next_actions": {"type": "array", "items": {"type": "string"}},
                  "evidence_paths": {"type": "array", "items": {"type": "string"}}}),
+            existing_runner.function_tool("record_delivery_assessment", "Record an evidence-based estimate toward the whole final product, its remaining milestones and next deliverable. Use null bounds when the retained evidence cannot yet support an estimate.",
+                {"milestones": {"type": "array", "items": {"type": "object", "properties": {
+                    "id": {"type": "string", "enum": ["native_outputs", "coverage_provenance", "access_interface", "linked_package"]},
+                    "state": {"type": "string", "enum": ["pending", "in_progress", "blocked", "complete"]},
+                    "detail": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}},
+                    "required": ["id", "state", "detail", "evidence_paths"], "additionalProperties": False}},
+                 "lower_percent": {"type": ["number", "null"]}, "upper_percent": {"type": ["number", "null"]},
+                 "basis": {"type": "string"}, "assumptions": {"type": "array", "items": {"type": "string"}},
+                 "evidence_paths": {"type": "array", "items": {"type": "string"}}, "next_milestone": {"type": "string"}}),
+            existing_runner.function_tool("acknowledge_owner_instructions", "Record review or actual application of the current owner directions. Reading and applying are different states; identify the instruction IDs and retained implementation evidence.",
+                {"revision": {"type": "string"}, "instruction_ids": {"type": "array", "items": {"type": "string"}},
+                 "state": {"type": "string", "enum": ["reviewed", "applied", "blocked"]},
+                 "note": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}}),
             existing_runner.function_tool("delegate_repairs", "Start independent bounded repair agents without waiting for them. They share the current run budget and return proposed patches; the coordinator integrates results.",
                 {"tasks": {"type": "array", "minItems": 1, "maxItems": 3,
                     "items": {"type": "object", "properties": {
                         "task_id": {"type": "string"}, "activity": {"type": "string"},
-                        "instructions": {"type": "string"}, "evidence": {"type": "string"}},
-                        "required": ["task_id", "activity", "instructions", "evidence"], "additionalProperties": False}}}),
-            existing_runner.function_tool("repair_results", "Read completed repair proposals and current assignments without blocking. Continue useful work while other agents run.", {}),
-            existing_runner.function_tool("resolve_repair", "Record how a repair proposal was integrated, resolved, concretely blocked or dismissed.",
+                        "instructions": {"type": "string"}, "evidence": {"type": "string"},
+                        "max_calls": {"type": ["integer", "null"], "minimum": 1},
+                        "original_jobs": {"type": ["array", "null"], "items": {"type": "object",
+                            "properties": {"family": {"type": "string"}, "task_id": {"type": "string"}},
+                            "required": ["family", "task_id"], "additionalProperties": False}}},
+                        "required": ["task_id", "activity", "instructions", "evidence", "max_calls", "original_jobs"], "additionalProperties": False}}}),
+            existing_runner.function_tool("repair_results", "Retrieve repair findings, including reviewed/blocked results. An optional task ID selects its full result; otherwise return a compact index of all retained findings.",
+                {"task_id": {"type": ["string", "null"]}}),
+            existing_runner.function_tool("followup_repair", "Continue a retained repair after a concrete change in evidence, code or capability, preserving the earlier result and charges.",
+                {"task_id": {"type": "string"}, "instructions": {"type": "string"}, "change": {"type": "string"},
+                 "max_calls": {"type": ["integer", "null"], "minimum": 1},
+                 "original_jobs": {"type": ["array", "null"], "items": {"type": "object",
+                     "properties": {"family": {"type": "string"}, "task_id": {"type": "string"}},
+                     "required": ["family", "task_id"], "additionalProperties": False}}}),
+            existing_runner.function_tool("adopt_retained_output", "Associate an existing validated output with its canonical original job using exact retained identity and READY evidence. Retains private/release limitations and immutable output identities; does not reconvert or hash payloads.",
+                {"family": {"type": "string"}, "task_id": {"type": "string"},
+                 "output_root": {"type": "string"}, "manifest": {"type": "string"}}),
+            existing_runner.function_tool("resolve_repair", "Record a proposal review. resolved requires observed outcomes for the original jobs; accepted records code acceptance without claiming table completion.",
                 {"task_id": {"type": "string"},
                  "disposition": {"type": "string", "enum": ["accepted", "resolved", "blocked", "dismissed"]},
-                 "note": {"type": "string"}}),
+                 "note": {"type": "string"}, "original_outcomes": {"type": ["array", "null"], "items": {
+                     "type": "object", "properties": {"family": {"type": "string"}, "task_id": {"type": "string"}},
+                     "required": ["family", "task_id"], "additionalProperties": False}}}),
             existing_runner.function_tool("set_workers", "Select the desired parallel conversion worker count within the owner ceiling. The coordinator still applies measured memory/disk admission; CPU count is not a cap.",
                 {"workers": {"type": "integer", "minimum": 1}, "reason": {"type": "string"}}),
             existing_runner.function_tool("ask_question", "Record only a concrete missing scientific decision, missing access, or release metadata question; continue independent work.",
@@ -605,6 +569,17 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.data["budget_epoch"] = BUDGET_EPOCH
         self.data["owner_controls_revision"] = result["revision"]
         self.data["owner_controls_errors"] = result.get("errors", [])
+        planning_revision = result.get("planning_revision", result["revision"])
+        received = self.data.get("owner_inputs", {})
+        if received.get("revision") != planning_revision:
+            self.data["owner_inputs"] = {
+                "revision": planning_revision, "received_utc": now(),
+                "settings_state": "applied", "instructions_state": "received",
+                "note": "Runtime settings applied; prose directions await a scoped application receipt.",
+                "evidence_paths": ["master_controls.json", "OVERRIDES.md", "QUESTIONS.md"]}
+        if ((result["changed"] or controls != previous_stage_controls)
+                and hasattr(self.controls, "acknowledge_applied")):
+            self.controls.acknowledge_applied(result["revision"], settings=dict(settings))
         self.last_controls = time.monotonic()
         if (getattr(self, "parallel_controls_path", None) is not None and self.work_directory.is_dir()
                 and not getattr(self.args, "check", False)):
@@ -651,16 +626,16 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                 "SUBSTANCENET_MASTER_OPERATION_ID": operation_id}
 
     def _load_contracts(self):
-        task_path = self.repository / "MASTER.md"
+        task_path = self.repository / "AGENTS.md"
         handoff_path = self.repository / "protocols" / "parquet_master_handoff.md"
         text = task_path.read_text()
         handoff = handoff_path.read_bytes()
         if self.runtime.controls.safe_text(text) != text or self.runtime.controls.safe_text(handoff.decode()) != handoff.decode():
             raise ValueError("The master task documents contain a credential value.")
         self.handoff_sha256 = hashlib.sha256(handoff).hexdigest()
-        text += ("\n\nThe complete binding handoff is available at " + str(handoff_path) +
-                 ". Read relevant sections through tools and retain decisions in the stage journal. " +
-                 "It is omitted from repeated API context to avoid paying to retransmit the full document. " +
+        text += ("\n\nOperation/component reference: " + str(self.repository / "MASTER.md") +
+                 ". Scientific reference: " + str(handoff_path) +
+                 ". Retrieve relevant sections and retain decisions in the stage journal. " +
                  "Handoff SHA-256: " + self.handoff_sha256 + ".\n")
         census = self._git_json(self.args.input_revision, "census/" + self.args.snapshot + "/MANIFEST.json")
         if census.get("snapshot") != self.args.snapshot or not census.get("executable_work_complete"):
@@ -724,6 +699,20 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         old_run = prior.get("run_id")
         self.run_id = old_run if old_run and not self.args.new_run else (
             time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-parquet-master-" + uuid.uuid4().hex[:8])
+        previous_limits = prior.get("settings", {})
+        self.retained_budget_stop = (prior.get("state") == "blocked_budget" and self.run_id == old_run
+            and all(float(self.settings[name]) <= float(previous_limits.get(name, self.settings[name]))
+                    for name in ("budget_usd", "project_budget_usd")))
+        launch_state = ("blocked_budget" if self.retained_budget_stop else
+                        "paused_by_owner" if self.settings.get("action") == "pause" else
+                        "stopped" if self.settings.get("action") == "stop" else "running")
+        launch_activity = ("The existing run remains at its recorded budget stop" if self.retained_budget_stop else
+                           "Waiting for the current owner run control" if launch_state == "paused_by_owner" else
+                           "Stopped by the current owner run control" if launch_state == "stopped" else
+                           "Loading retained work and the current objective")
+        owner_inputs = self.data.get("owner_inputs", {})
+        if prior.get("owner_inputs", {}).get("revision") == owner_inputs.get("revision"):
+            owner_inputs = prior["owner_inputs"]
         self.event_path = self.task_directory / "events.jsonl"
         self.journal_path = self.task_directory / "conversation.json"
         self.data = {**prior, "version": VERSION, "run_id": self.run_id, "task_key": self.task_key,
@@ -732,12 +721,17 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "task_directory": str(self.task_directory), "work_directory": str(self.work_directory),
             "release_directory": str(self.release_directory), "budget_epoch": BUDGET_EPOCH,
             "started_utc": prior.get("started_utc", now()), "launch_utc": now(),
-            "state": "running", "step": prior.get("step", 1),
-            "activity": "Loading the Parquet master journal and exact input contracts",
+            "state": launch_state, "step": prior.get("step", 1),
+            "activity": launch_activity,
             "remaining": prior.get("remaining", "Readers, native conversion, provenance and upload-ready packages"),
             "model_calls": prior.get("model_calls", 0) if self.run_id == old_run else 0,
-            "cli_settings": dict(self.cli_settings), "issue": "",
+            "cli_settings": dict(self.cli_settings), "issue": prior.get("issue", "") if self.retained_budget_stop else "",
+            "owner_inputs": owner_inputs,
             "expected_census_counts": self.expected_counts, "source_names": self.source_names}
+        if self.data["issue"]:
+            self.data["issue_since_utc"] = prior.get("issue_since_utc", prior.get("updated_utc", now()))
+        else:
+            self.data.pop("issue_since_utc", None)
         self.stop_path.unlink(missing_ok=True)
         atomic_json(self.state_directory / "execution" / "active.json", {
             "run_id": self.run_id, "pid": os.getpid(), "phase": self.phase,
@@ -797,6 +791,15 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         if not hasattr(self, "receipt_path") or not self.data.get("run_id"):
             return
         self.data["cli_settings"] = dict(self.cli_settings)
+        issue = self.data.get("issue", "")
+        if issue and self.data.get("observed_issue") != issue:
+            if self.data.get("observed_issue"):
+                self.data["issue_since_utc"] = now()
+            else:
+                self.data.setdefault("issue_since_utc", now())
+        elif not issue:
+            self.data.pop("issue_since_utc", None)
+        self.data["observed_issue"] = issue
         super().save()
         atomic_json(self.task_directory / "runs" / (self.data["run_id"] + ".json"), self.data)
 
@@ -817,6 +820,79 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.data["work_memory"] = {**memory, "updated_utc": now()}
         self.save()
         return {"state": "recorded", "next_actions": next_actions}
+
+    def _public_evidence_paths(self, paths):
+        if not isinstance(paths, list) or not all(isinstance(value, str) and value for value in paths):
+            raise ValueError("Evidence paths must be repository-relative file references.")
+        for value in paths:
+            relative = Path(value)
+            target = (self.repository / relative).resolve()
+            if (relative.is_absolute() or not target.is_relative_to(self.repository.resolve())
+                    or not target.is_file() or self.runtime.controls.safe_text(value) != value):
+                raise ValueError("Evidence must name an existing repository file without credentials: " + value)
+        return list(dict.fromkeys(paths))
+
+    def record_delivery_assessment(self, milestones, lower_percent, upper_percent,
+                                   basis, assumptions, evidence_paths, next_milestone):
+        expected = {"native_outputs", "coverage_provenance", "access_interface", "linked_package"}
+        if (not isinstance(milestones, list) or len(milestones) != 4
+                or any(not isinstance(item, dict) for item in milestones)
+                or {item.get("id") for item in milestones} != expected):
+            raise ValueError("Assess native outputs, coverage/provenance, access and the linked package separately.")
+        for item in milestones:
+            if item.get("state") not in {"pending", "in_progress", "blocked", "complete"} or not str(item.get("detail", "")).strip():
+                raise ValueError("Each milestone needs its actual state and a concrete explanation.")
+            item["evidence_paths"] = self._public_evidence_paths(item.get("evidence_paths", []))
+            if item["state"] == "complete" and not item["evidence_paths"]:
+                raise ValueError("A completed milestone needs recorded evidence.")
+        evidence = self._public_evidence_paths(evidence_paths)
+        if not isinstance(basis, str) or not basis.strip() or not isinstance(next_milestone, str) or not next_milestone.strip():
+            raise ValueError("Explain the estimate or missing evidence and name the next deliverable.")
+        if not isinstance(assumptions, list) or not all(isinstance(item, str) for item in assumptions):
+            raise ValueError("List the estimate's assumptions and uncertainty.")
+        if lower_percent is not None or upper_percent is not None:
+            if (any(isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+                    for value in (lower_percent, upper_percent))
+                    or not 0 <= lower_percent <= upper_percent <= 100 or not evidence):
+                raise ValueError("A whole-product range needs valid bounds, a basis and retained evidence.")
+            if lower_percent == 100 and not self.data.get("verification"):
+                raise ValueError("Only the verified release can be reported as fully complete.")
+        assessment = {"scope": "final_product", "lower_percent": lower_percent,
+                      "upper_percent": upper_percent, "basis": basis, "assumptions": assumptions,
+                      "evidence_paths": evidence, "updated_utc": now()}
+        if lower_percent is None:
+            assessment["unavailable_reason"] = basis
+        safe = json.dumps({"milestones": milestones, "assessment": assessment, "next": next_milestone})
+        if len(safe.encode()) > 16000 or self.runtime.controls.safe_text(safe) != safe:
+            raise ValueError("Keep the assessment concise and free of credentials.")
+        self.data.update(milestones=milestones, progress_estimate=assessment, next_milestone=next_milestone)
+        self.log("delivery_assessment", assessment=assessment, milestones=milestones)
+        self.save()
+        return {"state": "recorded", "progress_estimate": assessment, "next_milestone": next_milestone}
+
+    def acknowledge_owner_instructions(self, revision, instruction_ids, state, note, evidence_paths):
+        current = getattr(self.controls, "planning_revision", None)
+        if revision != current:
+            raise ValueError("Owner directions changed; review the current revision before acknowledging it.")
+        if (state not in {"reviewed", "applied", "blocked"} or not isinstance(instruction_ids, list)
+                or not instruction_ids or not all(isinstance(item, str) and item.strip() for item in instruction_ids)
+                or not isinstance(note, str) or not note.strip()):
+            raise ValueError("Name the reviewed instruction IDs, outcome and concrete explanation.")
+        evidence = self._public_evidence_paths(evidence_paths)
+        if state == "applied" and not evidence:
+            raise ValueError("Application needs an implementation or outcome reference; reading alone is review.")
+        receipt = {**self.data.get("owner_inputs", {}), "revision": revision,
+                   "instructions_state": state, "instruction_ids": instruction_ids,
+                   "note": note, "evidence_paths": evidence, "reviewed_utc": now()}
+        encoded = json.dumps(receipt)
+        if self.runtime.controls.safe_text(encoded) != encoded:
+            raise ValueError("Instruction receipts must not contain credentials.")
+        self.controls.acknowledge_instruction_review(revision, state,
+            ", ".join(instruction_ids) + ": " + note, worker_revision=VERSION)
+        self.data["owner_inputs"] = receipt
+        self.log("owner_instruction_outcome", receipt=receipt)
+        self.save()
+        return receipt
 
     def search_work_history(self, query, limit):
         if self.action_history is None:
@@ -885,53 +961,113 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.save()
         return {"assignments": result, "repair_agents": self.data["repair_agents"]}
 
-    def repair_results(self):
+    def repair_results(self, task_id=None):
         self._service_repair_agents(discover=False)
-        return {"repair_agents": self.data.get("repair_agents", {}),
-                "results": self.repair_pool.results(consume=False) if self.repair_pool else []}
+        results = self.repair_pool.results(consume=False, include_reviewed=True) if self.repair_pool else []
+        if task_id is not None:
+            results = [item for item in results if item.get("task_id") == task_id]
+            if not results:
+                raise ValueError("No saved result exists for this repair task.")
+        else:
+            results = [{key: item.get(key) for key in ("task_id", "summary", "next_action", "result_path",
+                        "patch_path", "supervisor_disposition", "supervisor_note", "original_outcomes")}
+                       for item in results]
+        return {"repair_agents": self.data.get("repair_agents", {}), "results": results}
 
-    def resolve_repair(self, task_id, disposition, note):
+    def followup_repair(self, task_id, instructions, change, max_calls=None, original_jobs=None):
         if self.repair_pool is None:
             raise ValueError("The repair pool is unavailable.")
-        result = self.repair_pool.acknowledge(task_id, disposition, note)
-        self.data["repair_agents"] = self.repair_pool.snapshot()
+        result = self.repair_pool.followup(task_id, instructions, change, max_calls=max_calls, original_jobs=original_jobs)
+        self._service_repair_agents(discover=False)
         self.save()
         return result
 
+    def adopt_retained_output(self, family, task_id, output_root, manifest):
+        from substancenet_master_reconcile import associate_existing_output
+        result = associate_existing_output(self.work_directory, family=family, task_id=task_id,
+                                           output_root=output_root, manifest=manifest)
+        self._capture_original_advancement()
+        self.save()
+        return result
+
+    def resolve_repair(self, task_id, disposition, note, original_outcomes=None):
+        if self.repair_pool is None:
+            raise ValueError("The repair pool is unavailable.")
+        result = self.repair_pool.acknowledge(task_id, disposition, note, original_outcomes=original_outcomes)
+        self.data["repair_agents"] = self.repair_pool.snapshot()
+        if disposition == "resolved":
+            self._capture_original_advancement()
+        self.save()
+        return result
+
+    @staticmethod
+    def _failure_signature(message):
+        message = str(message or "Unclassified failure")
+        # Different byte offsets are one reader defect; preserve source paths,
+        # selectors and error classes so unrelated defects remain separate.
+        return re.sub(r"\bposition \d+", "position <offset>", message)
+
     def _repair_candidates(self):
-        """Read the small failure journal, never rescan converted payloads."""
-        candidates = []
+        """Group the retained failure journal, without inspecting source payloads."""
+        groups = {}
         path = self.work_directory / "parallel_batches.sqlite3"
         if path.is_file():
             database = None
             try:
                 database = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=.2)
-                deadline = time.monotonic() + .5
+                deadline = time.monotonic() + 5
                 database.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
-                groups = database.execute("""SELECT family, state, count(*), min(task_id)
-                    FROM jobs WHERE state IN ('failed','held') GROUP BY family,state
-                    ORDER BY count(*) DESC LIMIT 12""").fetchall()
-                for family, state, count, sample in groups:
-                    payload = database.execute("SELECT payload FROM jobs WHERE family=? AND task_id=?",
-                                               (family, sample)).fetchone()
-                    event = json.loads(payload[0]) if payload else {}
-                    candidates.append({"family": family, "state": state, "tables": count,
-                                       "sample_task_id": sample, "message": event.get("message", "")})
+                rows = database.execute("""SELECT family,state,task_id,json_extract(payload,'$.message')
+                    FROM jobs WHERE state IN ('failed','held')
+                    AND family NOT LIKE '%-private-pilot' ORDER BY family,state,task_id""")
+                for family, state, task_id, message in rows:
+                    signature = self._failure_signature(message)
+                    key = (family, state, signature)
+                    group = groups.setdefault(key, {"family": family, "state": state, "tables": 0,
+                        "sample_task_id": task_id, "message": message or "", "failure_signature": signature,
+                        "original_jobs": []})
+                    group["tables"] += 1
+                    if len(group["original_jobs"]) < 5:
+                        group["original_jobs"].append({"family": family, "task_id": task_id})
             except (OSError, ValueError, sqlite3.Error) as error:
                 self.data["repair_discovery_issue"] = self.runtime.controls.safe_text(str(error))
+                for group in groups.values():
+                    group["count_scope"] = "partial journal read; group size is a lower bound"
             finally:
                 if database is not None:
                     database.close()
-        if not candidates:
-            seen = set()
-            for issue in self.data.get("engine", {}).get("issues", [])[:30]:
-                key = (issue.get("family"), issue.get("state"), issue.get("message"))
-                if key not in seen and issue.get("state") in {"failed", "held"}:
-                    seen.add(key)
-                    candidates.append({"family": issue.get("family", "unclassified"),
-                                       "state": issue["state"], "sample_task_id": issue.get("task_id"),
-                                       "message": issue.get("message", ""), "count_scope": "published sample"})
-        return candidates
+        if not groups:
+            for issue in self.data.get("engine", {}).get("issues", []):
+                if issue.get("state") not in {"failed", "held"}:
+                    continue
+                family = issue.get("family", "unclassified")
+                signature = self._failure_signature(issue.get("message"))
+                key = (family, issue["state"], signature)
+                groups.setdefault(key, {"family": family, "state": issue["state"],
+                    "sample_task_id": issue.get("task_id"), "message": issue.get("message", ""),
+                    "failure_signature": signature, "count_scope": "published sample"})
+        # Eligibility is checked by the dispatcher BEFORE its admission limit.
+        # Large previously attempted groups cannot hide a smaller new defect.
+        return sorted(groups.values(), key=lambda item: (-item.get("tables", 0), item["family"], item["state"], item["failure_signature"]))
+
+    def _previous_repair_attempt(self, pool, candidate, identifier):
+        matches = []
+        for task in pool.tasks.values():
+            assignment = task.get("assignment", {})
+            if not assignment and len(task.get("messages", [])) > 1:
+                try:
+                    assignment = json.loads(task["messages"][1]["content"])
+                except (KeyError, TypeError, ValueError):
+                    assignment = {}
+            evidence = assignment.get("evidence")
+            while isinstance(evidence, dict) and isinstance(evidence.get("original_evidence"), dict):
+                evidence = evidence["original_evidence"]
+            same = (isinstance(evidence, dict) and evidence.get("family") == candidate["family"]
+                    and evidence.get("state") == candidate["state"]
+                    and self._failure_signature(evidence.get("message")) == candidate["failure_signature"])
+            if same or task.get("task_id", "").startswith(identifier):
+                matches.append(task)
+        return max(matches, key=lambda item: item.get("created_utc", "")) if matches else None
 
     def _source_label(self, family):
         match = re.search(r"row-(\d+)", family)
@@ -947,6 +1083,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         try:
             admit = (not self.stop_event.is_set() and not self.stop_path.exists()
                      and self.settings.get("action") == "run"
+                     and self.data.get("state") not in {"blocked_budget", "stopped", "waiting_for_owner", "paused_by_owner"}
                      and not self.completed and not self.exit_requested)
             pool.tick(admit=admit)
             snapshot = pool.snapshot()
@@ -956,32 +1093,27 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                     and time.monotonic() - self._last_repair_discovery >= 30):
                 self._last_repair_discovery = time.monotonic()
                 for candidate in self._repair_candidates():
-                    key = json.dumps([candidate["family"], candidate["state"], candidate.get("message")])
+                    key = json.dumps([candidate["family"], candidate["state"], candidate["failure_signature"]])
                     identifier = "auto-" + hashlib.sha256(key.encode()).hexdigest()[:20]
-                    previous = pool.tasks.get(identifier)
+                    previous = self._previous_repair_attempt(pool, candidate, identifier)
                     if previous is not None:
                         if (previous.get("state") != "blocked" or not previous.get("result")
-                                or previous.get("request_id") or previous.get("capabilities_version", 1) >= 2):
+                                or previous.get("request_id") or previous.get("capabilities_version", 1) >= 3):
                             continue
-                        # One new attempt after the observed evidence-tool
-                        # defect was fixed. Keep its old result and charges.
-                        identifier += "-evidence-v2"
+                        identifier += "-capability-3"
                         if identifier in pool.tasks:
                             continue
-                        candidate = {**candidate, "previous_findings": {
-                            field: str(previous["result"].get(field, ""))[:2500]
-                            for field in ("summary", "diagnosis", "next_action")}}
+                        candidate = {**candidate, "previous_task_id": previous["task_id"],
+                            "previous_result": str(self.task_directory / "repair-agents" / previous["task_id"] / "result.json"),
+                            "previous_findings": {field: str(previous["result"].get(field, ""))[:2500]
+                                for field in ("summary", "diagnosis", "next_action")}}
                     pool.start_task(identifier,
                         "Resolve " + self._source_label(candidate["family"]) + " " + candidate["state"] + " jobs",
-                        "Diagnose this existing family failure from its journal and bounded catalog evidence. "
-                        "Inspect substancenet_master_batch.py, the affected reader and recorded preservation/lineage receipts. "
-                        "Return a minimal patch or the exact existing helper and scoped retry. Do not relax identity guards, "
-                        "repeat completed verification or reconstruct the census. The parent coordinates shared writes. "
-                        "Use read_frozen_text for source manifests absent from the checkout: "
-                        "snapshots/first-2025-12/row_NN/manifest.json at the assigned input revision. "
-                        "The catalog reader now supports large stored records; project the precise identity/path/receipt fields. "
-                        "Continue from previous_findings when supplied. A limitation of a child tool is a runtime repair "
-                        "for the supervisor, not proof that the source is unavailable. "
+                        "Resolve the assigned original-job defect using retained findings and exact frozen evidence. "
+                        "Use the private engineering workspace to implement and run a focused check when code is needed. "
+                        "Return the patch, check evidence and a scoped original-job retry/adoption action. "
+                        "The supervisor owns production writes and integration. Preserve identities, source meaning, "
+                        "private dispositions and existing receipts. Retrieve prior findings before further investigation. "
                         "Journal: work/parallel_batches.sqlite3; catalog: work/inputs/catalog.sqlite3.",
                         evidence=candidate)
                     unresolved += 1
@@ -1040,6 +1172,83 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         sample["disk_free_bytes"] = shutil.disk_usage(self.work_directory).free
         return sample
 
+    def _capture_original_advancement(self):
+        """Compare original task identities in the retained metadata journal.
+
+        The private checkpoint retains sets, so a pilot, repeated retry or
+        idempotent adoption cannot create an additional completion event.
+        """
+        from substancenet_master_outcomes import original_task_counts
+        database = self.work_directory / "parallel_batches.sqlite3"
+        if not database.is_file():
+            return
+        try:
+            metadata = []
+            for path in (database, database.with_name(database.name + "-wal")):
+                if path.exists():
+                    info = path.stat()
+                    metadata.append((path.name, info.st_size, info.st_mtime_ns))
+            current = getattr(self, "_current_original_outcomes", None)
+            if current is None or metadata != getattr(self, "_original_journal_metadata", None):
+                current = original_task_counts(self.work_directory, include_identities=True)
+                self._current_original_outcomes = current
+                self._original_journal_metadata = metadata
+            if current.get("known_original_tables") is None:
+                return
+            checkpoint_path = self.task_directory / "original-outcomes-checkpoint.json"
+            if not hasattr(self, "_original_outcome_checkpoint"):
+                baseline = read_json(checkpoint_path)
+                if not baseline:
+                    baseline = {**current, "observed_utc": now(), "milestones_complete": []}
+                    atomic_json(checkpoint_path, baseline)
+                self._original_outcome_checkpoint = baseline
+            baseline = self._original_outcome_checkpoint
+            completed = set(current["completed_original_task_ids"])
+            adopted = set(current["adopted_original_task_ids"])
+            newly_complete = completed - set(baseline.get("completed_original_task_ids", []))
+            newly_adopted = adopted - set(baseline.get("adopted_original_task_ids", []))
+            withdrawn = set(baseline.get("completed_original_task_ids", [])) - completed
+            milestone_ids = [item["id"] for item in self.data.get("milestones", [])
+                             if isinstance(item, dict) and item.get("state") == "complete"]
+            new_milestones = sorted(set(milestone_ids) - set(baseline.get("milestones_complete", [])))
+            observed = now()
+            details = []
+            if withdrawn:
+                details.append(f"{len(withdrawn)} previously complete original tasks now require attention.")
+            prior_observed = getattr(self, "_last_observed_original_progress", (
+                set(baseline.get("completed_original_task_ids", [])),
+                set(baseline.get("adopted_original_task_ids", [])),
+                set(baseline.get("milestones_complete", []))))
+            if (completed - prior_observed[0] or adopted - prior_observed[1]
+                    or set(milestone_ids) - prior_observed[2]):
+                self.data["last_advancement_utc"] = observed
+            self._last_observed_original_progress = (completed, adopted, set(milestone_ids))
+            self.data["original_task_counts"] = {key: value for key, value in current.items()
+                                                 if not key.endswith("_task_ids")}
+            self.data["advancement"] = {
+                "since_utc": baseline["observed_utc"], "until_utc": observed,
+                "original_tasks_resolved": len(newly_complete), "outputs_adopted": len(newly_adopted),
+                "milestones_completed": new_milestones, "intermediate_progress": details,
+                "evidence_paths": ["master/" + self.args.snapshot + "/progress.json"],
+                "basis": "Set differences of canonical original task IDs in retained job metadata; private pilot families excluded.",
+                "last_advancement_utc": self.data.get("last_advancement_utc")}
+            self.data.pop("original_outcome_tracking_issue", None)
+        except (OSError, ValueError, KeyError, sqlite3.Error) as error:
+            # A reporting failure cannot invalidate conversion or manufacture a
+            # fresh measurement. Keep the last successful interval and explain.
+            self.data["original_outcome_tracking_issue"] = self.runtime.controls.safe_text(str(error))
+
+    def _checkpoint_original_advancement(self):
+        current = getattr(self, "_current_original_outcomes", None)
+        interval = self.data.get("advancement", {})
+        if current is None or not interval.get("until_utc") or self.data.get("original_outcome_tracking_issue"):
+            return
+        checkpoint = {**current, "observed_utc": interval["until_utc"],
+                      "milestones_complete": [item["id"] for item in self.data.get("milestones", [])
+                          if isinstance(item, dict) and item.get("state") == "complete"]}
+        atomic_json(self.task_directory / "original-outcomes-checkpoint.json", checkpoint)
+        self._original_outcome_checkpoint = checkpoint
+
     def _worker_capacity(self, progress):
         resources = progress.get("resources", {})
         current_id = self.data.get("current_operation_id")
@@ -1081,9 +1290,10 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         if current_bulk and type(engine_stage) is int and engine_stage in STAGES:
             self.data["step"] = engine_stage
         self.data["resources"] = {**progress.get("resources", {}), **self._sample_resources(), **self._worker_capacity(progress)}
+        self._capture_original_advancement()
         self.save()
         print(render_terminal(self.data, self.expected_counts), flush=True)
-        if (self.publisher is not None and not self._publishing and self.current_command is not None
+        if (self.publisher is not None and not self._publishing
                 and time.monotonic() - self.last_publication >= float(self.settings.get("github_seconds", 300))):
             self.publish_progress(required=False)
 
@@ -1097,6 +1307,12 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             self.stop_event.set()
         if self.args.minutes and time.monotonic() - self.started >= self.args.minutes * 60:
             self.stop_event.set()
+        if self.settings.get("action") == "pause" and self.data.get("state") != "blocked_budget":
+            if self.data.get("state") != "paused_by_owner":
+                self.data["activity_before_pause"] = self.data.get("activity")
+            self.data.update(state="paused_by_owner", activity="Waiting for the current owner run control")
+        elif self.data.get("state") == "paused_by_owner" and self.settings.get("action") == "run":
+            self.data.update(state="running", activity=self.data.pop("activity_before_pause", None) or "Resuming retained work")
         self.heartbeat()
         if self.stop_event.is_set():
             raise InterruptedError("Master stop received; completed conversion work, journal and spending are retained.")
@@ -1107,11 +1323,14 @@ class MasterTaskRunner(existing_runner.TaskRunner):
 
     def _write_progress(self):
         progress = self._read_engine_progress()
+        self._capture_original_advancement()
         record = {name: self.data.get(name) for name in (
             "version", "run_id", "task_key", "snapshot", "input_revision", "state", "step", "activity", "remaining",
             "issue", "updated_utc", "model_calls", "spending", "settings", "budget_epoch", "resources", "publication",
             "repair_agents", "expected_census_counts", "source_names", "current_operation_id", "current_operation_bulk",
-            "current_operation_finished_utc")}
+            "current_operation_finished_utc", "progress_estimate", "milestones", "advancement",
+            "owner_action", "owner_inputs", "next_milestone", "issue_since_utc", "family_outcomes",
+            "original_task_counts", "original_outcome_tracking_issue", "last_advancement_utc")}
         record["resources"] = {**(record.get("resources") or {}), **self._worker_capacity(progress)}
         current_bulk = (self.current_command is not None and self.data.get("current_operation_bulk")
                         and progress.get("operation_id") == self.data.get("current_operation_id"))
@@ -1129,15 +1348,10 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         output.mkdir(parents=True, exist_ok=True)
         atomic_json(output / "progress.json", record)
         (self.repository / "MASTER_PROGRESS.md").write_text(render_markdown(record, self.expected_counts))
-        start, end = "<!-- substancenet-master:start -->", "<!-- substancenet-master:end -->"
         block = render_status_block(record, self.expected_counts)
         status_path = self.repository / "STATUS.md"
         original = status_path.read_text() if status_path.exists() else "# SubstanceNet status\n"
-        if start in original and end in original:
-            original = original[:original.index(start)] + block + original[original.index(end) + len(end):]
-        else:
-            original += "\n\n" + block + "\n"
-        status_path.write_text(original)
+        status_path.write_text(merge_status_block(original, block))
         return [prefix + "/progress.json", "MASTER_PROGRESS.md", "STATUS.md"]
 
     def publish_progress(self, required=False):
@@ -1147,6 +1361,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.last_publication = time.monotonic()
         try:
             result = self.publish_files(self._write_progress(), "Report Parquet master progress")
+            if result.get("state") == "published":
+                self._checkpoint_original_advancement()
             if required and result.get("state") != "published":
                 raise RuntimeError("Master progress publication is pending: " + str(result.get("reason", result)))
             return result
@@ -1310,8 +1526,21 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             raise ValueError("Routine implementation failures are technical work, not owner decisions.")
         identifier = self.controls.question("parquet-master:" + decision_kind + ":" + key, title, detail, options=options)
         path = self.repository / "QUESTIONS.md"
-        path.write_text(self.controls.render_questions(path.read_text() if path.exists() else "# Questions\n"))
+        original = path.read_text() if path.exists() else "# Questions\n"
+        path.write_text(merge_question_sections(original, self.controls.render_questions(original)))
         return {"question_id": identifier, **self.publish_files(["QUESTIONS.md"], "Report concrete Parquet master question")}
+
+    def resolve_question(self, identifier, resolution):
+        self.controls.poll(fetch=False)
+        questions = read_json(self.state_directory / "census/questions.json").get("questions", {})
+        key = next((key for key, item in questions.items() if item.get("id") == identifier), None)
+        if key is None:
+            raise ValueError("The requested question is absent from the current local question catalog.")
+        self.controls.resolve_question(key, resolution)
+        path = self.repository / "QUESTIONS.md"
+        original = path.read_text()
+        path.write_text(merge_question_sections(original, self.controls.render_questions(original), identifier, resolution))
+        return {"resolved": identifier, "publication_required": "QUESTIONS.md"}
 
     def wait_for_owner(self, question_id, reason):
         progress = self._read_engine_progress()
@@ -1368,6 +1597,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         if self.args.check:
             return self.check()
         self.initialize()
+        if self.retained_budget_stop:
+            return 2
         if self.previously_completed:
             evidence = verify_release(self.release_directory, snapshot=self.args.snapshot,
                                       input_revision=self.args.input_revision, census_counts=self.expected_counts)

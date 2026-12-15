@@ -207,7 +207,9 @@ class RepairAgentTests(unittest.TestCase):
         restarted = RepairAgentPool(self.runner, model="installed-model")
         self.pools.append(restarted)
         self.assertEqual(len(restarted.results()), 1)
-        restarted.acknowledge("ready", "resolved", "Applied and checked the affected reader")
+        with self.assertRaisesRegex(ValueError, "original-job outcomes"):
+            restarted.acknowledge("ready", "resolved", "Applied and checked the affected reader")
+        restarted.acknowledge("ready", "accepted", "Accepted the checked code; original retry remains pending")
         restarted.tick()
         self.assertEqual(len(self.runner.ledger.calls), 1)
         self.assertEqual(restarted.snapshot()["ready"], 0)
@@ -224,16 +226,112 @@ class RepairAgentTests(unittest.TestCase):
                 output=[{"type": "function_call", "name": "read_text", "call_id": "read-" + str(len(calls)),
                          "arguments": json.dumps({"root": "repository", "path": "reader.py", "start_byte": 0, "max_bytes": 100})}])
         pool = self.pool(handler)
-        pool.start_task("bounded", "Fix a reader", "Use the observed source selector")
+        pool.start_task("bounded", "Fix a reader", "Use the observed source selector", max_calls=12)
         self.wait_until(lambda: pool.snapshot()["ready"] == 1, pool.tick)
         self.assertEqual(len(self.runner.client.requests), 12)
         final = self.runner.client.arguments[-1]
         self.assertEqual(final["tool_choice"], {"type": "function", "name": "report_result"})
         self.assertEqual([tool["name"] for tool in final["tools"]], ["report_result"])
-        self.assertTrue(any("completed eight model calls" in str(item) for item in self.runner.client.arguments[8]["input"]))
+        self.assertFalse(any("completed eight model calls" in str(item) for item in self.runner.client.arguments[8]["input"]))
         self.assertTrue(any("source selector code" in str(item) for item in self.runner.client.arguments[1]["input"]))
         pool.tick()
         self.assertEqual(len(self.runner.client.requests), 12)
+
+    def test_engineering_tasks_have_no_automatic_attempt_cap(self):
+        pool = self.pool()
+        pool.start_task("engineering", "Implement a reader", "Edit and execute the needed check")
+        task = pool.tasks["engineering"]
+        self.assertIsNone(task['max_calls'])
+        task['model_calls'] = 12
+        pool.tick()
+        self.wait_until(lambda: pool.snapshot()['ready'] == 1, lambda: pool.tick(admit=False))
+        self.assertEqual(len(self.runner.ledger.calls), 1)
+        self.assertNotIn('tool_choice', self.runner.client.arguments[-1])
+
+    def test_workspace_edit_execute_export_preserves_production_and_hides_credentials(self):
+        pool = self.pool()
+        source = self.runner.repository / 'reader.py'
+        source.write_text('VALUE = "old"\n')
+        pool.start_task('workspace', 'Repair a parser', 'Produce a checked patch')
+        task = pool.tasks['workspace']
+        pool._prepare_workspace(task, ['reader.py'])
+        pool._write_workspace_file(task, 'reader.py', 'VALUE = "new"\n')
+        pool._write_workspace_file(task, 'check_reader.py',
+            'import os\nfrom reader import VALUE\nassert VALUE == "new"\n'
+            'assert "OPENAI_API_KEY" not in os.environ\nprint("fixture passed")\n')
+        call = {'name': 'run_workspace_command', 'call_id': 'workspace-check',
+                'arguments': json.dumps({'command': 'python check_reader.py',
+                    'description': 'Check the corrected reader', 'timeout_seconds': 10})}
+        task['pending_tools'] = [call]
+        with patch.dict('os.environ', {'OPENAI_API_KEY': 'synthetic-test-secret'}):
+            pool._tools(task)
+        self.assertEqual(task['state'], 'executing')
+        self.assertEqual(pool.snapshot()['executing_checks'], 1)
+        self.wait_until(lambda: task['state'] == 'queued', lambda: pool.tick(admit=False))
+        self.assertEqual(task['executed_checks'][-1]['exit_code'], 0)
+        self.assertEqual(len(self.runner.ledger.calls), 0)
+        pool._result(task, {'outcome': 'patch_ready', 'summary': 'Reader fix with actual check',
+                            'diagnosis': 'Fixture reproduces the defect', 'patch': '',
+                            'next_action': 'Supervisor applies and retries the original', 'evidence': []})
+        result = pool.results()[0]
+        self.assertTrue(result['verified_by_child'])
+        self.assertIn('-VALUE = "old"', result['patch'])
+        self.assertIn('+VALUE = "new"', result['patch'])
+        self.assertEqual(source.read_text(), 'VALUE = "old"\n')
+        self.assertFalse((self.runner.repository / 'check_reader.py').exists())
+        checked = subprocess.run(['git', 'apply', '--check', result['patch_path']], cwd=self.runner.repository,
+                                  capture_output=True, text=True)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+
+    def test_workspace_paths_cannot_replace_shared_controls_or_escape(self):
+        pool = self.pool()
+        pool.start_task('paths', 'Edit a reader', 'Use private files')
+        task = pool.tasks['paths']
+        for relative in ('../reader.py', 'master_controls.json', 'snapshots/data.csv', '.env', '/tmp/reader.py'):
+            with self.assertRaises(ValueError):
+                pool._write_workspace_file(task, relative, 'fixture')
+        (pool._workspace(task) / 'escape').symlink_to(self.runner.repository, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            pool._write_workspace_file(task, 'escape/reader.py', 'fixture')
+
+    def test_reviewed_findings_remain_retrievable_and_followup_keeps_charges(self):
+        pool = self.pool()
+        pool.start_task('blocked-source', 'Repair source', 'Inspect exact preserved evidence',
+                        evidence={'family': 'row-29-csv', 'sample_task_id': 'original'})
+        task = pool.tasks['blocked-source']
+        pool._result(task, {'outcome': 'blocked', 'summary': 'Missing scoped input', 'diagnosis': 'Path is known',
+                            'patch': '', 'next_action': 'Use newly supplied receipt', 'evidence': ['work:receipt.json']})
+        pool.acknowledge('blocked-source', 'blocked', 'Receipt not yet established')
+        self.assertEqual(pool.results(), [])
+        self.assertEqual(pool.results(include_reviewed=True)[0]['summary'], 'Missing scoped input')
+        before = self.runner.data['model_calls']
+        followup = pool.followup('blocked-source', 'Apply the exact recovered receipt', 'New preservation receipt supplied')
+        self.assertEqual(pool.tasks[followup['task_id']]['follows_task_id'], 'blocked-source')
+        self.assertEqual(self.runner.data['model_calls'], before)
+        self.assertEqual(pool.tasks['blocked-source']['result']['summary'], 'Missing scoped input')
+        self.assertEqual(pool.tasks[followup['task_id']]['assignment']['evidence']['original_evidence']['sample_task_id'], 'original')
+
+    def test_resolved_repairs_cannot_claim_unrelated_or_partial_original_scope(self):
+        pool = self.pool()
+        jobs = [{'family': 'row-29-csv', 'task_id': 'original-a'},
+                {'family': 'row-29-csv', 'task_id': 'original-b'}]
+        pool.start_task('scoped', 'Repair two original tasks', 'Use their exact receipts', original_jobs=jobs)
+        task = pool.tasks['scoped']
+        with patch('substancenet_master_reconcile.verify_original_outcomes', return_value=jobs) as verifier:
+            with self.assertRaisesRegex(ValueError, 'exactly the original jobs'):
+                pool.acknowledge('scoped', 'resolved', 'An unrelated job works',
+                    original_outcomes=[{'family': 'row-46-zip-csv', 'task_id': 'prior-success'}])
+            with self.assertRaisesRegex(ValueError, 'exactly the original jobs'):
+                pool.acknowledge('scoped', 'resolved', 'Only one original finished', original_outcomes=jobs[:1])
+            self.assertEqual(verifier.call_count, 0)
+            pool.acknowledge('scoped', 'resolved', 'Both named original jobs finished', original_outcomes=jobs)
+            verifier.assert_called_once_with(self.runner.work_directory, jobs)
+        self.assertEqual(task['state'], 'resolved')
+        pool.start_task('engineering-only', 'Fix a helper', 'Implement and check the code')
+        with self.assertRaisesRegex(ValueError, 'no declared original-job scope'):
+            pool.acknowledge('engineering-only', 'resolved', 'Unrelated conversion already succeeded', original_outcomes=jobs)
+        next_task = pool.followup('scoped', 'Use the new receipt', 'Concrete input receipt is now available', original_jobs=jobs[:1])
+        self.assertEqual(pool.tasks[next_task['task_id']]['original_jobs'], jobs[:1])
 
     def test_child_compaction_keeps_multiple_complete_recent_exchanges(self):
         pool = self.pool()

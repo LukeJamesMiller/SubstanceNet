@@ -1,43 +1,145 @@
 # SubstanceNet Parquet master progress
 
-State: **blocked_budget**. Stage **3/6: Convert native tables**.
+Recorded state: **blocked_budget**. Stage: **Convert native tables**.
 
-Checkpoint: 2026-12-15 09:36:18 CST (0s ago)
+Checkpoint: **2026-12-15 09:36:18 CST (2026-12-15 15:36:18 UTC)**. This is a saved observation; live process state is unverified.
 
-**Current work:** Identify export interface for integrating classified archive references
+**Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
+
+**Current work at checkpoint:** Identify export interface for integrating classified archive references
+
+**Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
+
+[Dashboard](STATUS.md) · [Open questions](QUESTIONS.md#open-questions) · [Owner directions](OVERRIDES.md#current-owner-directions)
+
+## Overall completion estimate
+
+**Not yet defensibly estimated.** The recorded batch totals do not establish the completed share of the final product.
+
+Missing evidence from retained state:
+
+- canonical table coverage and identity-preserving associations for retained batch/pilot outputs.
+- remaining reader and provenance work.
+- read-only access demonstration.
+- linked package readiness.
+
+The next estimate should use the existing census, conversion receipts, remaining engineering work and release milestones. No new census or payload scan is needed to establish this reporting basis.
+
+## Deliverable milestones
+
+| Component | Recorded state | Evidence |
+|---|---|---|
+| Usable source-native outputs | Batch outputs exist; see the separate coverage record | Not separately recorded |
+| Coverage and provenance | 120,794 frozen catalog entries; whole-master coverage has not been reconciled | Not separately recorded |
+| Read-only access interface | No completed access demonstration recorded | Not separately recorded |
+| Linked release collection | Private batch; package not assembled | Not separately recorded |
+
+## Recent advancement
+
+**Interval:** Not recorded.
+
+No measured advancement interval was retained in this checkpoint.
+
+**Last recorded advancement:** unknown.
+
+Original task resolutions, adopted outputs and completed milestones need a prior checkpoint; batch attempts and heartbeats are not a substitute.
+
+## Worker assignments
+
+| Measure | Status |
+|---|---|
+| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
+| Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 returned for coordinator, 21 blocked task records. Repair results await supervisor application/review |
+
+Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
+
+No active assignments were recorded.
+
+## Blockers and owner action
+
+**Current blocker:** BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819.
+
+Duration not recorded; this checkpoint does not establish when the blocker began.
+
+**Owner action:** The next paid run requires owner initiation after review of the rework. Routine development and deterministic work remain authorized. [Directions](OVERRIDES.md#current-owner-directions).
+
+### Owner instruction receipt
+
+No instruction receipt was recorded in this checkpoint; runtime application is unverified.
+
+### Returned engineering results
+
+- Resolve ACS 5-year county tables (row-47-gzip) held jobs: Repair result is ready for supervisor application/review
+- Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs: Repair result is ready for supervisor application/review
+- Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs: Repair result is ready for supervisor application/review
+- Design ASR fixed-width adapter: Repair result is ready for supervisor application/review
+
+### Blocked engineering task records
+
+Attempts can overlap; these are not independently established source exclusions.
+
+- Resolve ACS county-to-county migration flows (row-58-gzip) held jobs: Kansas extract needs exact frozen manifest lineage; no reader change or retry justified yet.
+- Resolve CMS Provider of Services file (row-29-gzip) failed jobs: Exact scoped selector not established; obtain indexed asset identity before authorizing retry.
+- Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Need digest-qualified frozen CART input and recipe before relaxing role gate; no retry.
+- Resolve BEA county personal income (row-36-gzip) held jobs: Row 36 requires exact MSA layout artifact role and derivation evidence; no CSV retry.
+- Resolve FBI Crime Data Explorer (row-46-zip-csv) held jobs: 88 private legacy-occurrence holds remain; do not substitute snapshot ZIPs or retry without exact occurrence scope and preservation evidence.
+- Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs: Need exact row 34 routing and receipt-backed lineage; no retry.
+- Resolve ACS 5-year county tables (row-47-gzip) held jobs: 2012–2016 geography extract is separate from verified 2024 originals. Keep hold pending exact output and native input binding.
+- Recover exact scoped input selector: Scoped pinned lookup identified asset row-29-asset-a5b1c1820d7cd4d67d266bb3; table evidence names multiple prepared partitions. No exact member selected and no retry performed.
+- Resolve DEA ARCOS retail drug summary reports (row-22-gzip) held jobs: No exact derivation binding; retain source-role hold without retry.
+- Resolve lehd held jobs: No exact surviving manifest established by bounded search; preserve receipts and do not use generic retry or rerun aggregation.
+- Resolve CMS Provider of Services file (row-29-gzip) held jobs: No exact preserved edition manifest binding; retain source-role hold and do not retry.
+- Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs: Private JSONL occurrence requires its exact preservation and partition manifest binding; no snapshot matcher substitution or CSV retry.
+- ACS adoption coordinator: Verified single B01001 adoption already reconciled; size-only preflight does not establish payload identity for other candidates. No bulk promotion.
+- Inventory snapshot package blockers: Scoped origin-receipt lookup did not establish public packaging eligibility; staged bytes not promoted.
+- Resolve CMS Provider of Services file (row-29-gzip) failed jobs: No exact preserved identity for the full private QIES path; no prefix stripping or gzip retry. Separately integrated completed row-29 CSV receipts.
+- Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Frozen inventory identifies retained CART gzip but does not establish its upstream transformation. No publication promotion or family retry.
+- Resolve BEA county personal income (row-36-gzip) held jobs: Parent ZIP evidence does not bind the layout output; no release promotion or retry.
+- Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs: Frozen digest binds the retained county gzip but does not establish its upstream recipe. No release promotion; private pilot not yet executed.
+- Resolve CMS Provider of Services file (row-29-gzip) held jobs: Exact QIES part identity and upstream binding remain unproved; do not use row-18 lineage or retry this selector without an exact receipt.
+- Identify package integration action: Capacity is not an approved exact member plan; no private cleanup archive promoted.
+- Identify public table integration action: Retain private bindings without public promotion; FBI DDL index is a separate catalog-only subset and does not establish original availability.
+
+### Reported conversion failures and holds
+
+Distinct messages in the published issue sample; this is not a complete classification.
+
+- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8d in position 1927: invalid start byte
+- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte
+- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 3136: invalid start byte
+- CMS Provider of Services file (row-29-csv): SourceReferenceError: Pinned Git object is unavailable: 6dd302787fbf6995ac15d32c2b5fc8e37192d8e3:snapshots/first-2025-12/row_29/native-originals/Hospital_and_other.DATA.Q4_2025.csv.sidecar.json; fetch the recorded commit or use its preservation receipt
+- CMS Provider of Services file (row-29-gzip): ValueError: Source selector is not a scoped source artifact path
+- CMS Provider of Services file (row-29-gzip): Requires source role or derivation reconciliation
+
+## Source-family outcomes
+
+A reconciled source-family outcome table was not retained in this checkpoint. The failure sample and engineering task list above are partial evidence; they are not family completion totals.
+
+## Original task outcomes
+
+No original-task measurement was retained in this checkpoint.
+
+**Measured at:** unknown.
+
+**Scope:** Batch totals do not establish canonical original-task outcomes.
+
+## Supporting counts
 
 | Measure | Status |
 |---|---|
 | Tracked batch jobs | 83,350 / 84,388 (98.8%) validated; 83,350 converted, 0 reused in batch journals |
 | Batch remaining | 1,038 need attention: 222 failed, 816 held; 0 pending, 0 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
-| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Repair agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 ready for coordinator, 21 blocked. Repair results await supervisor application/review |
-| Outputs | 5,443,087,198 records; 56.38 GiB in batch outputs |
-| Budget | Run $29.34 / $30.00; $0.66 available this run. Project $29.34 / $200.00; reserved $0.00 |
+| Batch outputs | 5,443,087,198 records; 56.38 GiB in batch outputs |
 
-Batch totals cover the tracked conversion jobs. Separately staged reuse and schema-only references require their own catalog dispositions. The batch percentage is not the whole-master percentage.
+Batch totals describe journal jobs, including private pilots; they do not establish unique source-table coverage. Their percentage is not final-product completion. Physical conversion, provenance completeness, canonical coverage and public release disposition remain separate.
 
-**Next:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
+## Budget and publication
 
-**Issue:** BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819.
+Run $29.34 / $30.00; $0.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00.
 
-## Reported blockers
+GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 
-Sample from the published issue list; not a full classification.
+Run: `20261214T230036Z-parquet-master-125380b1`. Budget epoch: `parquet-master-v1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8d in position 1927: invalid start byte
-- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte
-- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 3136: invalid start byte
-
-## Repair tasks requiring coordinator action
-
-- Resolve ACS county-to-county migration flows (row-58-gzip) held jobs: Kansas extract needs exact frozen manifest lineage; no reader change or retry justified yet.
-- Resolve CMS Provider of Services file (row-29-gzip) failed jobs: Exact scoped selector not established; obtain indexed asset identity before authorizing retry.
-- Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Need digest-qualified frozen CART input and recipe before relaxing role gate; no retry.
-
-GitHub publication: **published**. Package: Private batch; package not assembled.
-
-Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
-
-[Machine-readable progress](master/first-2025-12/progress.json).
+[Machine-readable checkpoint](master/first-2025-12/progress.json).

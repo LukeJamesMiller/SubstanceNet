@@ -1,10 +1,10 @@
 # SubstanceNet dataset specification
 
-> **Current phase — December 12, 2026:** The `first-2025-12` collection is closed under [the saved closeout](../collection_records/execution/collection-closeout.json). Complete its native-data census using [CENSUS.md](../CENSUS.md), then proceed to the authorized dataset class work. [Current owner instructions](../OVERRIDES.md) and [standing rules](standing_rules.md) supersede older access/collection workflow, reconstruction, repeated verification, cross-version comparison, and phase-gate requirements below. The selected-source table, recorded source conditions, and scientific construction requirements remain in force. Historical sections describe provenance and previous requirements; they do not restart completed tasks.
+> **Current phase — December 15, 2026:** Collection, native-data census and storage cleanup for `first-2025-12` are complete. Build the source-native Parquet master interface under [AGENTS.md](../AGENTS.md), [current owner directions](../OVERRIDES.md#current-owner-directions) and the [master scientific contract](parquet_master_handoff.md). Substantial conversion output already exists; [STATUS.md](../STATUS.md) reports current evidence and unfinished work. The source list, source conditions and scientific construction requirements below remain in force. Historical access/collection sequences and earlier validation/phase gates do not restart completed work or override the current contract.
 
-This file says what to build. `protocols/standing_rules.md` says how you work and what you may decide. `protocols/candidate_sources.md` is part of this specification. Do not edit it.
+This file defines scientific source and dataset-construction requirements. The current master preserves native data for later builders; it does not silently apply county attribution, temporal allocation or other future scientific choices. `protocols/candidate_sources.md` remains part of this specification and is unchanged. [Standing rules](standing_rules.md) provide supporting conventions.
 
-Each phase has its own section. Finish a phase before you start the next.
+Historical phase sections below retain the original evidence and requirements. Their procedural sequence is historical where later owner directions supersede it.
 
 ## 1. Scope
 

@@ -2,24 +2,32 @@
 
 SubstanceNet preserves a closed collection of public data for later explicit scientific dataset construction.
 
-## Current work: Parquet master interface
+## Current work
 
-The `first-2025-12` collection, native-data census, and off-host preservation/cleanup are complete. The next stage builds source-native Parquet tables, an indexed provenance companion, a read-only interface, and a linked package containing the originals and conversion code.
+The `first-2025-12` collection, native-data census and storage cleanup are complete. The active deliverable is a source-native Parquet interface with indexed provenance, read-only access and one linked, upload-ready collection of originals, master, provenance and code.
 
-**Implementation is prepared; production conversion starts with the master launcher.** The census catalog is not the master dataset. Coverage and completion will be reported from actual conversion receipts.
+**Substantial conversion output exists. The latest published production checkpoint is stopped on the current run budget; the master and release package remain unfinished.** [STATUS.md](STATUS.md) gives the observation time, active-work evidence, remaining work and spending. Published status does not by itself establish that a process is running on the droplet.
 
-- [Launch, resume, status, budgets, and stage work order](MASTER.md)
-- [Current status](STATUS.md)
-- [Complete representation, provenance, and release contract](protocols/parquet_master_handoff.md)
+## Project interfaces
+
+| Entry | Purpose |
+|---|---|
+| [STATUS.md](STATUS.md) | Overall progress, actual workers, blockers, budget and freshness |
+| [MASTER_PROGRESS.md](MASTER_PROGRESS.md) | Detailed conversion, repair, coverage and package evidence |
+| [QUESTIONS.md](QUESTIONS.md#open-questions) | Owner decisions, answers and recorded application |
+| [OVERRIDES.md](OVERRIDES.md#current-owner-directions) | Current owner directions and acknowledgement/application |
+| [AGENTS.md](AGENTS.md) | Concise objective, constraints, preferences and completion contract |
+| [MASTER.md](MASTER.md) | Current components, runtime operations and evidence locations |
+
+The master preserves native grains, editions, values, time/geography definitions, missingness and uncertainty. Later `SubstanceNet` dataset builders choose scientific parameters explicitly. Standard Parquet access does not require PyTorch.
+
+## Data and reference contracts
+
+- [Representation, provenance and release requirements](protocols/parquet_master_handoff.md)
+- [Scientific requirements and source list](protocols/dataset_specification.md)
 - [Closed census manifest](census/first-2025-12/MANIFEST.json)
 - [Final cleanup restoration index](storage/cleanup/44f47fb56c17eb047092/AUDIT.json)
-- [Scientific requirements and source list](protocols/dataset_specification.md)
-- [Standing rules](protocols/standing_rules.md) and [owner rulings](QUESTIONS.md)
+- [Runtime environments and dependencies](RUNTIME_NOTES.md)
+- [Repository history and superseded workflows](docs/history/README.md)
 
-The master preserves native grains, editions, values, time/geography definitions, missingness and uncertainty. The later `SubstanceNet` dataset class chooses scientific parameters explicitly. Standard Parquet access does not require PyTorch.
-
-Current code: `substancenet_master.py` coordinates the stage; `substancenet_master_catalog.py` reads frozen inventories and restores exact inputs; `substancenet_master_data.py` provides initial conversion and provenance access. Additional native reader families are implementation work during the stage.
-
-The owner authorized a new master spending epoch starting at zero, with a **$200 project cap** and **$30 per run**. Previous accounting remains preserved. [Historical controls](docs/history/pre-master-20261214/README.md) document the preceding stages.
-
-
+The existing master epoch is `parquet-master-v1`, with a **$30 run limit and $200 cumulative project limit**. Its recorded spending continues across updates and runs. The epoch is not initialized again during this rework. [Current controls](master_controls.json) · [Budget direction](OVERRIDES.md#master-budget-and-continuity)

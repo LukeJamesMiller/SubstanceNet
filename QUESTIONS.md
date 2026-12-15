@@ -1,14 +1,21 @@
 # Questions and rulings
 
-## Current decisions
+<a id="current-decisions"></a>
 
-**No open questions.** Q-001 through Q-044 have owner rulings. The closed collection and the current census do not require those permissions to be requested again. The next new question number is **Q-054**.
+## Open questions
 
-Report routine technical failures in `STATUS.md` and the census issue records. Add a question only for a new owner decision that existing instructions and rulings do not cover.
+The [operational question queue](#operational-questions) contains current owner decisions, their answers and application. Add a question only for information or a substantive decision that existing directions do not cover. Routine engineering failures belong in [STATUS.md](STATUS.md) and its linked repair records.
+
+Each new entry identifies the decision needed, affected deliverable/work, work continuing independently, the owner's **Answer:**, and the resulting application or remaining blocker. Keep its stable ID. Continue numbering after the highest issued ID; do not reopen resolved questions on unchanged evidence.
+
+The next paid production run and eventual public deposit follow their applicable authorization. Neither is a blanket blocker on already authorized engineering or deterministic work. [Current directions](OVERRIDES.md#current-owner-directions)
 
 ## Settled rulings
 
-The heading anchors below remain stable for existing specification and source-record links. Each link opens the exact pre-consolidation record, including its conditions and necessary option context. Those rulings remain binding within their original scope. [Local archive](docs/history/pre-census-20261212/QUESTIONS.md).
+Source rulings remain binding within their recorded scope. The original answers, conditions, options and application records are preserved in the [full source-ruling archive](docs/history/pre-census-20261212/QUESTIONS.md). The headings below preserve existing specification/source links. Earlier access and collection procedures remain historical where later instructions supersede them.
+
+<details>
+<summary>Q-001 through Q-044: resolved source rulings and permanent links</summary>
 
 ## Q-001 (ruled)
 
@@ -188,122 +195,110 @@ Ruling: [Exact owner ruling and record](https://github.com/LukeJamesMiller/Subst
 
 Ruling: [Exact owner ruling and record](https://github.com/LukeJamesMiller/SubstanceNet/blob/179d7d4f3a3305654adfe1a3faae507a00f6934f/QUESTIONS.md#q-044-ruled).
 
-<!-- substancenet-census-questions:start -->
-## Live census questions
+</details>
 
-Edit **Answer:** below and commit to GitHub, or use the local `answer` command. The running agent acknowledges new answers in status.
+<!-- substancenet-census-questions:start -->
+<a id="live-census-questions"></a>
+
+## Operational questions
+
+Current open, answered and applied states are shown in each question's **Status:** and **Resolution:** fields. Q-045 through Q-053 are retained as resolved operational history.
+
+Edit **Answer:** on an open question and commit, or use the existing local answer interface. The running system records acknowledgement and resulting application. Resolved records below retain their answers; full historical prompts are linked.
+
+<details>
+<summary>Q-045 through Q-053: resolved operational questions and answers</summary>
 
 ### Q-045 — Census credentials needs attention
 
 **Status:** resolved
 
-OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
-Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
-Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
-
 **Answer:** OPENAI_API_KEY has been populated.**
 
 **Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-045--census-credentials-needs-attention).
 
 ### Q-046 — Census credentials needs attention
 
 **Status:** resolved
 
-OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
-Affected rows: 2, 5, 28, 33, 34, 35, 36, 37, 61
-Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
-
 **Answer:** close this if you have the key**
 
 **Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-046--census-credentials-needs-attention).
 
 ### Q-047 — Census credentials needs attention
 
 **Status:** resolved
 
-OPENAI_API_KEY must contain an OpenAI API key; update the private credential file and the agent will retry.
-Affected rows: 2, 5, 28, 29, 33, 34, 35, 36, 37, 56, 61
-Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
-
 **Answer:** close this if you have the key**
 
 **Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-047--census-credentials-needs-attention).
 
 ### Q-048 — Census repair needs owner input
 
 **Status:** resolved
 
-Stage B correction targets: 0/1 sources complete; 1 actually retried, 0 completed before retry.
-Affected rows: 2, 34, 35, 37, 61
-Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
-
 **Answer:** What is it you need? What is the problem, you have free access to the folder.**
 
 **Resolution:** This was a technical repair outcome. The agent owns its diagnosis and retry; no owner decision is required.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-048--census-repair-needs-owner-input).
 
 ### Q-049 — GitHub publication needs attention
 
 **Status:** resolved
 
-RuntimeError: A new Git file reaches the 100 MiB limit. Use the approved Release storage route.
-Census work and local checkpoints continue. Publication is retried automatically.
-
 **Answer:** 
 
 **Resolution:** GitHub publication is confirmed.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-049--github-publication-needs-attention).
 
 ### Q-050 — Census repair needs owner input
 
 **Status:** resolved
 
-Stage B correction targets: 1/2 sources complete; 2 actually retried, 0 completed before retry.
-Affected rows: 35
-Answer here or change OVERRIDES.md / the local census control command. The running agent will acknowledge and reevaluate the change.
-
 **Answer:** 
 
 **Resolution:** This was a technical repair outcome. The agent owns its diagnosis and retry; no owner decision is required.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-050--census-repair-needs-owner-input).
 
 ### Q-051 — Census analysis needs attention
 
 **Status:** resolved
 
-Representation probe failed: Traceback (most recent call last):
-  File "<string>", line 121, in <module>
-ValueError: Payload header differs from the recorded complete native schema; Representation probe failed: Traceback (most recent call last):
-  File "<string>", line 121, in <module>
-ValueError: Payload header differs from the recorded complete native schema; Representation probe failed: Traceback (most recent call last):
-  File "<string>", line 121, in <module>
-ValueError: Payload header differs from the recorded complete native schema
-
 **Answer:** 
 
 **Resolution:** The historical payload-header failure is superseded by the completed measurement receipts: all 537 group IDs and plan fingerprints match the completed plan, no groups failed or remain pending, and the receipts account for 76,355 prediction records. This does not remove scientific or native-evidence limitations.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-051--census-analysis-needs-attention).
 
 ### Q-052 — Original four-source baseline needs identification
 
 **Status:** resolved
 
-The original four-source baseline is not identified in the available explicit owner instructions or retained specifications. Name the existing four source rows in an answer or baseline_rows setting; existing explicit choices are reused and no new baseline is selected
-
 **Answer:** 
 
 **Resolution:** Not applicable: outside current census scope. The owner clarified this census does not build on the earlier four-source work; no comparison or replacement baseline is required.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-052--original-four-source-baseline-needs-identification).
 
 ### Q-053 — Private storage destination for quarantined originals
 
 **Status:** resolved
 
-The ledger holds 58 private quarantine originals (15,164,580 logical bytes). Existing public Release publication is not authorized for these originals, and no usable private transfer route was found in the current shell. Please identify the approved private folder by stable ID and provision the installed transfer helper with access privately; do not paste credentials. This does not cover the still-unclassified files.
-
-Suggested answers:
-
-- Identify the existing approved private Drive folder and privately provision access
-- Authorize another private destination and privately provision access
-- Keep these originals on the Droplet pending a later destination decision
-
 **Answer:** 
 
 **Resolution:** Owner supplied the Drive destination and completed rclone authentication. The deterministic cleanup worker verified a writable private destination and uses the existing cleanup authorization.
+
+[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-053--private-storage-destination-for-quarantined-originals).
+
+</details>
 
 <!-- substancenet-census-questions:end -->

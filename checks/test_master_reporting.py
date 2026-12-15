@@ -6,7 +6,11 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from substancenet_master_reporting import render_markdown, render_terminal, status_summary
+from substancenet_master_reporting import (
+    QUESTION_END, QUESTION_START, STATUS_END, STATUS_START,
+    merge_question_sections, merge_status_block, render_markdown,
+    render_status_block, render_terminal, status_summary,
+)
 
 
 NOW = datetime(2026, 12, 15, 12, 38, tzinfo=timezone.utc)
@@ -84,6 +88,183 @@ class MasterReportingTests(unittest.TestCase):
         self.assertIn("83,253 / 84,299", summary["batch"])
         self.assertIn("$7.00 available this run", summary["budget"])
         self.assertIn("reserved $3.00", summary["budget"])
+
+    def test_static_dashboard_uses_observation_time_and_omits_batch_percentage(self):
+        record = deepcopy(CHECKPOINT)
+        for renderer in (render_status_block, render_markdown):
+            text = renderer(record, now=NOW)
+            self.assertIn("2026-12-15 06:37:26 CST", text)
+            self.assertIn("2026-12-15 12:37:26 UTC", text)
+            self.assertIn("live process state is unverified", text)
+            self.assertNotIn("ago", text)
+            self.assertNotIn("Age at this read", text)
+        dashboard = render_status_block(record, now=NOW)
+        self.assertIn("Not yet defensibly estimated", dashboard)
+        self.assertNotIn("98.8%", dashboard)
+        self.assertNotIn("83,253", dashboard)
+        self.assertIn("MASTER_PROGRESS.md#overall-completion-estimate", dashboard)
+        self.assertIn("read-only access interface", dashboard)
+
+    def test_estimate_requires_final_product_scope_and_recorded_basis(self):
+        record = deepcopy(CHECKPOINT)
+        record["progress_estimate"] = {"lower_percent": 98.8, "upper_percent": 98.8}
+        self.assertFalse(status_summary(record)["estimate"]["available"])
+        record["progress_estimate"] = {
+            "scope": "final_product", "lower_percent": 60, "upper_percent": 75,
+            "basis": "Native outputs and provenance are ready; access and packaging work remain.",
+            "evidence_paths": ["master/first-2025-12/progress.json"],
+            "assumptions": ["Remaining reader complexity is bounded by the listed repairs."],
+        }
+        self.assertTrue(status_summary(record)["estimate"]["available"])
+        self.assertIn("60–75% estimated", render_status_block(record))
+        self.assertIn("Remaining reader complexity", render_markdown(record))
+        record["progress_estimate"]["upper_percent"] = 101
+        self.assertFalse(status_summary(record)["estimate"]["available"])
+        record["progress_estimate"].update(upper_percent=75, evidence_paths=["https://private.example/file?token=secret"])
+        self.assertFalse(status_summary(record)["estimate"]["available"])
+        self.assertNotIn("token=secret", render_markdown(record))
+
+    def test_advancement_needs_interval_and_does_not_come_from_batch_totals(self):
+        record = deepcopy(CHECKPOINT)
+        record["counts"].update(converted_tables=90000, known_batch_tables=91046)
+        self.assertIn("No measured advancement interval", render_status_block(record))
+        record["advancement"] = {
+            "since_utc": "2026-12-15T12:00:00Z", "until_utc": "2026-12-15T12:37:26Z",
+            "original_tasks_resolved": 1, "outputs_adopted": 1,
+            "milestones_completed": [], "intermediate_progress": ["An indexed provenance shard was committed."],
+            "evidence_paths": ["master/first-2025-12/progress.json"],
+        }
+        text = render_markdown(record)
+        self.assertIn("1 original tasks resolved; 1 existing outputs adopted", text)
+        self.assertIn("2026-12-15 06:00:00 CST", text)
+        self.assertIn("An indexed provenance shard was committed.", text)
+        self.assertNotIn("6,747 original", text)
+
+    def test_owner_status_text_is_preserved_and_ambiguous_markers_do_not_overwrite(self):
+        prefix = "# Status\n\nOwner question: preserve this exactly.\n"
+        suffix = "\nOwner answer: continue with the existing ledger.\n"
+        original = prefix + STATUS_START + "\nold generated text\n" + STATUS_END + suffix
+        block = render_status_block(CHECKPOINT, now=NOW)
+        result = merge_status_block(original, block)
+        self.assertEqual(result, prefix + block + suffix)
+        self.assertEqual(merge_status_block(result, block), result)
+        self.assertEqual(merge_status_block(prefix, block), prefix + "\n\n" + block + "\n")
+        for malformed in (prefix + STATUS_START, original + STATUS_START, STATUS_END + STATUS_START):
+            with self.assertRaises(ValueError):
+                merge_status_block(malformed, block)
+
+    def test_budget_stop_distinguishes_review_from_ongoing_authorized_work(self):
+        record = deepcopy(CHECKPOINT)
+        record.update(state="blocked_budget", issue="Run request reservation exceeded allowance")
+        record["repair_agents"] = {
+            "active": 0, "requested": 3, "ceiling": 3, "ready": 4, "blocked": 21,
+            "tasks": [{"task_id": "fix-source", "state": "ready", "activity": "Reader fix", "reason": "Awaiting integration"}],
+        }
+        text = render_markdown(record, now=NOW)
+        self.assertIn("4 returned for coordinator", text)
+        self.assertIn("Returned engineering results", text)
+        self.assertIn("Routine development and deterministic work remain authorized", text)
+        self.assertIn("Duration not recorded", text)
+        self.assertIn("$187.60 remaining after reservations", text)
+        self.assertIn("Reader fix: Awaiting integration", text)
+
+    def test_blocker_duration_is_measured_to_checkpoint_in_static_report(self):
+        record = deepcopy(CHECKPOINT)
+        record["issue_since_utc"] = "2026-12-15T12:00:00Z"
+        text = render_markdown(record, now=datetime(2027, 1, 1, tzinfo=timezone.utc))
+        self.assertIn("unchanged for 37m 26s at this checkpoint", text)
+        self.assertNotIn("17d", text)
+
+    def test_owner_instruction_receipt_distinguishes_read_from_applied(self):
+        record = deepcopy(CHECKPOINT)
+        record["owner_inputs"] = {
+            "revision": "abc123", "received_utc": "2026-12-15T12:00:00Z",
+            "settings_state": "applied", "instructions_state": "received",
+            "instruction_ids": ["OVR-MASTER-001"],
+        }
+        text = render_markdown(record)
+        self.assertIn("Settings: applied. Instructions: received", text)
+        self.assertIn("Receipt and review alone do not establish applied behavior", text)
+        self.assertIn("OVR-MASTER-001", text)
+
+    def test_question_merge_keeps_local_owner_edits_over_cached_answers(self):
+        before = "# Questions\n\nOwner introduction, kept exactly.\n"
+        after = "\nOwner footer, kept exactly.\n"
+        question = (
+            "### Q-054 — Owner-edited title\n\n**Status:** awaiting owner\n\n"
+            "Owner-edited scope and conditions.\n\n**Answer:** Use the private copy.\n"
+            "Keep the original IDs and the existing ledger.\n\n"
+            "```text\n### Q-099 — Example inside the answer\n**Resolution:** not a runtime field\n```\n\n"
+        )
+        existing = before + QUESTION_START + "\n## Operational questions\n\n" + question + QUESTION_END + after
+        new_question = "### Q-055 — New source question\n\n**Status:** awaiting owner\n\nDetails.\n\n**Answer:** \n\n"
+        cached = question.replace("Owner-edited title", "Old generated title").replace(
+            "Owner-edited scope and conditions.", "Old generated prompt.").replace(
+            "Use the private copy.\nKeep the original IDs and the existing ledger.", "Cached remote answer.")
+        rendered = "WRONG EXTERNAL HEADER\n" + QUESTION_START + "\n## Old generated heading\n\n" + cached + new_question + QUESTION_END + "\nWRONG EXTERNAL FOOTER"
+        merged = merge_question_sections(existing, rendered)
+        self.assertTrue(merged.startswith(before))
+        self.assertTrue(merged.endswith(QUESTION_END + after))
+        self.assertIn(question, merged)
+        self.assertIn(new_question, merged)
+        self.assertNotIn("Cached remote answer", merged)
+        self.assertNotIn("Old generated prompt", merged)
+        self.assertNotIn("WRONG EXTERNAL", merged)
+        resolved = merge_question_sections(merged, rendered, "Q-054", "Applied the recorded owner decision.\nReceipt: retained.")
+        self.assertIn("**Status:** resolved", resolved)
+        self.assertIn("**Resolution:** Applied the recorded owner decision. Receipt: retained.", resolved)
+        self.assertIn(question.split("**Answer:**", 1)[1], resolved)
+        self.assertEqual(resolved.count(new_question), 1)
+        self.assertIn("### Q-099 — Example inside the answer\n**Resolution:** not a runtime field", resolved)
+        self.assertEqual(merge_question_sections(resolved, rendered), resolved)
+
+    def test_question_merge_does_not_reopen_archived_or_remove_local_questions(self):
+        existing = "# Questions\n\n## Q-053 (ruled)\n\nArchived ruling.\n\n" + QUESTION_START + "\n## Operational questions\n\n### Q-054 — Locally added\n\n**Answer:** Preserve this.\n\n" + QUESTION_END
+        rendered = QUESTION_START + "\n### Q-053 — Stale generated question\n\n**Answer:** \n\n### Q-055 — New\n\n**Answer:** \n\n" + QUESTION_END
+        result = merge_question_sections(existing, rendered)
+        self.assertNotIn("Stale generated question", result)
+        self.assertIn("### Q-054 — Locally added", result)
+        self.assertIn("### Q-055 — New", result)
+        with self.assertRaises(ValueError):
+            merge_question_sections(existing, rendered, "Q-053", "Replace the old ruling")
+        with self.assertRaises(ValueError):
+            merge_question_sections(existing + QUESTION_START, rendered)
+
+    def test_original_outcomes_and_retained_measurement_are_not_batch_coverage(self):
+        record = deepcopy(CHECKPOINT)
+        record["original_task_counts"] = {
+            "known_original_tables": 10, "physically_complete_original_tables": 7,
+            "failed_original_tables": 1, "held_original_tables": 2, "pending_original_tables": 0,
+            "adopted_original_tables": 3, "as_of": "2026-12-15T12:30:00Z",
+            "scope": "Distinct original task IDs in the retained journal; pilots excluded. Not whole-master coverage.",
+        }
+        record["last_advancement_utc"] = "2026-12-15T12:25:00Z"
+        text = render_markdown(record, now=datetime(2027, 1, 1, tzinfo=timezone.utc))
+        self.assertIn("7 physically complete / 10 known original task IDs; 3 adopted outputs included", text)
+        self.assertIn("2026-12-15 06:30:00 CST", text)
+        self.assertIn("Last recorded advancement:** 2026-12-15 06:25:00 CST", text)
+        self.assertIn("12m 26s elapsed through this checkpoint", text)
+        self.assertNotIn("70.0%", text)
+        self.assertIn("Not whole-master coverage", text)
+        record["original_outcome_tracking_issue"] = "Journal temporarily unavailable"
+        dashboard = render_status_block(record)
+        detailed = render_markdown(record)
+        self.assertIn("Outcome measurement could not refresh", dashboard)
+        self.assertIn("Journal temporarily unavailable", detailed)
+        self.assertIn("retained measurements; they do not establish current advancement", detailed)
+        self.assertIn("7 physically complete / 10 known original task IDs", detailed)
+
+    def test_new_question_is_appended_outside_preserved_resolved_collapse(self):
+        old = "### Q-053 — Resolved\n\n**Status:** resolved\n\n**Answer:** Owner answer.\n\n**Resolution:** Applied.\n\n"
+        existing = QUESTION_START + "\n## Operational questions\n\n<details>\n<summary>Resolved questions</summary>\n\n" + old + "</details>\n\n" + QUESTION_END
+        new = "### Q-054 — New question\n\n**Status:** awaiting owner\n\n**Answer:** \n\n"
+        rendered = QUESTION_START + "\n" + old + new + QUESTION_END
+        merged = merge_question_sections(existing, rendered)
+        self.assertLess(merged.index("</details>"), merged.index("### Q-054"))
+        self.assertEqual(merged.count("</details>"), 1)
+        resolved = merge_question_sections(merged, rendered, "Q-053", "Updated application receipt.")
+        self.assertEqual(resolved.count("</details>"), 1)
+        self.assertIn("**Answer:** Owner answer.\n\n", resolved)
 
 
 if __name__ == "__main__":

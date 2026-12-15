@@ -1,5 +1,7 @@
 # SubstanceNet — Parquet master, provenance companion, and snapshot release handoff
 
+> **Current operating context — December 15, 2026:** [AGENTS.md](../AGENTS.md) is the concise current contract; [OVERRIDES.md](../OVERRIDES.md#current-owner-directions) records owner directions and the existing budget epoch. This handoff preserves substantive representation, scientific, provenance and release requirements. Its starting-state descriptions and implementation sequence predate the existing conversion output and are historical. The one-time `parquet-master-v1` initialization has already happened; preserve its spending. Use [STATUS.md](../STATUS.md) for the current checkpoint and [MASTER.md](../MASTER.md) for current operations. Retrieve relevant sections as needed rather than adding the full handoff to every model request.
+
 Prepared December 14, 2026. This is the implementation handoff for the next stage. It records the owner’s decisions and the current evidence. The Parquet master and public release described below have not yet been built.
 
 ## 1. Objective and decisions already made

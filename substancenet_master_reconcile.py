@@ -8,6 +8,9 @@ import json
 from pathlib import Path
 import sqlite3
 
+from substancenet_master_outcomes import (associate_existing_output, original_task_counts,
+                                         verify_original_outcomes)
+
 
 EXPANDED_SCHEMA_SUFFIXES = {
     1: {'-historical-unpivot-schema-v1'},
@@ -25,11 +28,23 @@ def matches_schema(desc, table, source, schema):
 
 
 def reconcile(work, roots=()):
-    if any(Path(root).parts != (root,) or root in (".", "..") for root in roots):
-        raise ValueError("Expected immediate output directory names")
-    catalog = sqlite3.connect(f'file:{work}/inputs/catalog.sqlite3?mode=ro', uri=True)
-    known = {row[0]: row[1:] for row in catalog.execute(
-        "SELECT identity, source_row, asset_id, schema_id FROM records WHERE catalog='tables'")}
+    work = Path(work).resolve()
+    selected = set()
+    for root in roots:
+        path = Path(root)
+        if (path.is_absolute() or '..' in path.parts or not path.parts
+                or not (work / path).resolve().is_relative_to(work)):
+            raise ValueError("Output roots must remain inside the established work directory")
+        resolved = (work / path).resolve()
+        if not (resolved / 'tables').is_dir():
+            raise ValueError("Explicit output root has no tables directory: " + root)
+        selected.add(resolved)
+    catalog = sqlite3.connect((work / 'inputs/catalog.sqlite3').as_uri() + '?mode=ro', uri=True)
+    try:
+        known = {row[0]: row[1:] for row in catalog.execute(
+            "SELECT identity, source_row, asset_id, schema_id FROM records WHERE catalog='tables'")}
+    finally:
+        catalog.close()
     if not known:
         raise ValueError('Empty frozen table inventory')
     seen = set()
@@ -41,21 +56,31 @@ def reconcile(work, roots=()):
             stats[record['state']] += 1
             stream.write(json.dumps(record, sort_keys=True) + '\n')
 
-        if roots:
+        if roots and output.exists():
             with output.open(encoding='utf8') as previous:
                 for line in previous:
                     record = json.loads(line)
-                    if record['state'] == 'no_matching_output' or Path(record['manifest']).parts[0] in roots:
+                    if (record['state'] == 'no_matching_output'
+                            or any((work / record['manifest']).resolve().is_relative_to(root) for root in selected)):
                         continue
                     emit(**record)
                     if record['state'] == 'candidate':
                         seen.add(record['table_id'])
-        for root in sorted({work / name for name in roots} if roots else work.iterdir()):
+        if not roots:
+            selected = {path for path in work.iterdir() if path.is_dir() and (path / 'tables').is_dir()}
+            private = work / 'private-staging'
+            if private.is_dir():
+                selected.update(path for path in private.iterdir() if path.is_dir() and (path / 'tables').is_dir())
+        for root in sorted(selected):
+            if not root.resolve().is_relative_to(work):
+                raise ValueError('Output directory symlink escapes the work directory')
             if not root.is_dir() or not (root / 'tables').is_dir():
                 continue
             for manifest in (root / 'tables').glob('*/*/TABLE.json'):
                 info = {'manifest': str(manifest.relative_to(work))}
                 try:
+                    if not manifest.resolve().is_relative_to(root.resolve()):
+                        raise ValueError('Manifest symlink escapes output root')
                     meta = json.loads(manifest.read_text(encoding='utf8'))
                     desc = meta['descriptor']
                     table = info['table_id'] = desc['table_id']
@@ -76,8 +101,14 @@ def reconcile(work, roots=()):
                             raise ValueError('data path escapes output root')
                         if not target.is_file() or target.stat().st_size != item['size']:
                             raise ValueError('missing or truncated data file')
-                    emit(**info, state='candidate', census_schema_id=schema, output_schema_id=desc['schema_id'], disposition=meta['disposition'],
-                         fingerprint=meta['build_fingerprint'], rows=meta['row_count'])
+                    private = (root.is_relative_to(work / 'private-staging')
+                               or desc.get('metadata', {}).get('private_input_review_pending', False))
+                    emit(**info, state='candidate', source_row=source, output_root=str(root.relative_to(work)),
+                         census_schema_id=schema, output_schema_id=desc['schema_id'], disposition=meta['disposition'],
+                         fingerprint=meta['build_fingerprint'], rows=meta['row_count'],
+                         physical_status='retained_output_candidate', provenance_status='not_reconciled',
+                         lineage_gaps=meta.get('lineage_gaps', []),
+                         release_disposition='private' if private else 'pending_package_review', release_ready=False)
                     seen.add(table)
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     emit(**info, state='unresolved_output', reason=str(exc))
@@ -90,6 +121,18 @@ def reconcile(work, roots=()):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('work', type=Path)
-    parser.add_argument('--root', action='append', default=[], help='Refresh only this changed directory against the existing inventory')
+    parser.add_argument('--root', action='append', default=[], help='Refresh a changed work-relative directory, including private-staging/<family>')
+    parser.add_argument('--associate-family', help='Associate one retained output with this existing original job family')
+    parser.add_argument('--task-id')
+    parser.add_argument('--manifest', help='TABLE.json path relative to the single --root')
     args = parser.parse_args()
-    print(json.dumps(reconcile(args.work.resolve(), args.root), sort_keys=True))
+    if args.associate_family:
+        if len(args.root) != 1 or not args.task_id or not args.manifest:
+            parser.error('Association requires one --root, --task-id and --manifest')
+        result = associate_existing_output(args.work, family=args.associate_family, task_id=args.task_id,
+                                           output_root=args.root[0], manifest=args.manifest)
+    else:
+        if args.task_id or args.manifest:
+            parser.error('--task-id and --manifest require --associate-family')
+        result = reconcile(args.work.resolve(), args.root)
+    print(json.dumps(result, sort_keys=True))

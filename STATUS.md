@@ -1,10 +1,36 @@
 # SubstanceNet status
 
-## Current phase: Parquet master interface
+<!-- substancenet-master:start -->
+## Parquet master
+
+**Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
+
+**Recorded state:** blocked_budget. **Stage:** Convert native tables.
+
+**Checkpoint:** 2026-12-15 09:36:18 CST (2026-12-15 15:36:18 UTC). Saved observation; live process state is unverified.
+
+**Work at checkpoint:** Identify export interface for integrating classified archive references
+
+| Measure | Status |
+|---|---|
+| Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
+| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
+| Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 returned for coordinator, 21 blocked task records. Repair results await supervisor application/review |
+| Recent advancement | No measured advancement interval was retained in this checkpoint. [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). |
+| Blocker | BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Owner action | The next paid run requires owner initiation after review of the rework. Routine development and deterministic work remain authorized. [Directions](OVERRIDES.md#current-owner-directions). |
+| Budget | Run $29.34 / $30.00; $0.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00 |
+
+**Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
+
+[Milestones](MASTER_PROGRESS.md#deliverable-milestones) · [Worker assignments](MASTER_PROGRESS.md#worker-assignments) · [Source-family outcomes](MASTER_PROGRESS.md#source-family-outcomes) · [Failures and holds](MASTER_PROGRESS.md#blockers-and-owner-action) · [Supporting counts](MASTER_PROGRESS.md#supporting-counts)
+<!-- substancenet-master:end -->
+
+## Collection context
 
 Build source-native Parquet, indexed provenance and the linked release package from the closed `first-2025-12` collection. Frozen evidence: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`. The collection has 55 selected sources, including 54 data-bearing sources and the documented NPPES exclusion.
 
-The generated checkpoint below provides current work, completed/total jobs and worker counts. A saved checkpoint is not a live process probe. Distinct catalog coverage remains separate from conversion-batch completion.
+The dashboard above reports the saved checkpoint. Detailed batch counts, canonical coverage, provenance, access and package readiness are separate measures.
 
 [Launch and monitoring](MASTER.md) · [December 15 runtime repair](docs/master/RUNTIME_REPAIR_20261215.md) · [Full master contract](protocols/parquet_master_handoff.md)
 
@@ -15,18 +41,3 @@ The generated checkpoint below provides current work, completed/total jobs and w
 - Storage cleanup: `44f47fb56c17eb047092`, complete. All 179,256 inventoried files preserved off-host. [Restoration index](storage/cleanup/44f47fb56c17eb047092/AUDIT.json).
 
 The [previous status](docs/history/pre-master-20261214/STATUS.md) retains the final census and cleanup reporting. Their historical flags do not reopen those tasks.
-
-<!-- substancenet-master:start -->
-## Parquet master
-
-State: **blocked_budget**. Checkpoint: 2026-12-15 09:36:18 CST (0s ago)
-
-**Current:** Identify export interface for integrating classified archive references
-
-- **Tracked jobs:** 83,350 / 84,388 (98.8%) validated; 83,350 converted, 0 reused in batch journals.
-- **Whole collection:** 120,794 frozen catalog entries; whole-master coverage has not been reconciled.
-- **Conversion workers:** 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running.
-- **Repair agents:** 0 active / 3 requested; ceiling 3; 0 queued, 4 ready for coordinator, 21 blocked. Repair results await supervisor application/review.
-
-[Work totals, blockers, assignments and spending](MASTER_PROGRESS.md)
-<!-- substancenet-master:end -->

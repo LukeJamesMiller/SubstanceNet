@@ -1,40 +1,43 @@
-# Current runtime
+# Runtime reference
 
-## Parquet master
+[AGENTS.md](AGENTS.md) defines the current contract. [MASTER.md](MASTER.md) provides operations and component responsibilities. This file records environment facts, not an additional work order.
 
-- Launcher: `~/SubstanceNet/substancenet_master.py`.
-- Interpreter: `~/substancenet-runtime/.venv/bin/python`.
-- Existing runtime: `~/substancenet-runtime`.
-- Frozen-catalog/restoration module: `substancenet_master_catalog.py`.
-- Initial conversion/access module: `substancenet_master_data.py`.
-- Bulk workspace: `/mnt/substancenet_data/parquet-master/<task-key>`.
-- Stage journal: the repository's existing private runtime state, under `parquet-master/`.
-- Budget epoch: `parquet-master-v1`; new $200 cumulative master allowance, $30 per run. Historical ledgers stay unchanged.
-- Launch, status, stop and explicit new-run instructions: [MASTER.md](MASTER.md).
+## Active master environment
 
-Use the existing authenticated runtime, its supervisor lock and accounting API. This is a separate master phase, not storage-cleanup or census-closeout mode. No credential values belong in code or reports.
+| Item | Established location or setting |
+|---|---|
+| Repository | `/home/substancenet/SubstanceNet` |
+| Entry point | `substancenet_master.py` |
+| Runtime | `/home/substancenet/substancenet-runtime` |
+| Supervisor Python | `/home/substancenet/substancenet-runtime/.venv/bin/python` |
+| Data Python | `/home/substancenet/substancenet-parquet/bin/python` |
+| Bulk workspace | `/mnt/substancenet_data/parquet-master/<task-key>` |
+| Private runtime base | `/home/substancenet/.substancenet-runtime/e9ec1268e482f85d` |
+| Existing master epoch | `parquet-master-v1` |
+| Recorded model before rework | `gpt-6.2-sol`; saved reasoning effort `low` |
+| Recorded concurrency before rework | Eight requested conversion workers; three repair-agent ceiling |
 
-The initial Parquet core targets the already documented PyArrow 20.0.0 environment. Its public access layer requires PyArrow and the Python standard library, without PyTorch. Record any additional source reader dependency when that reader is implemented. Missing dependencies and missing readers are repair work, not permanent data exclusions.
+Settings describe the recorded installation. They are not evidence of active workers or a requirement to keep an implementation choice forever. Current spending, controls and observed work are reported in [STATUS.md](STATUS.md).
 
-## Completed census
+The documented Parquet environment has PyArrow 20.0.0. The access layer uses PyArrow and the Python standard library, without PyTorch. Preserve working environments. Record additional dependencies when a reader actually requires them; consult [requirements-master-data.txt](requirements-master-data.txt).
 
-- Current package: `2026-12-census-4`.
-- Entry point: `~/substancenet-runtime/substancenet_execution_census.py`.
-- Interpreter: `~/substancenet-runtime/.venv/bin/python`.
-- Repository: `~/SubstanceNet`.
-- Production root: `/mnt/substancenet_data`.
-- Snapshot: `first-2025-12`.
-- Installation, launch, status, and stop commands: [CENSUS.md](CENSUS.md).
+## Live dependencies
 
-The census shares the existing repository identity, run lock, and cumulative spending ledger. Compatible completed source/artifact receipts survive a runtime update. Do not remove the state directory or recreate the collection to recover a failed census launch.
+The master inherits `TaskRunner` from `substancenet_census_closeout.py`. Resource sampling imports `memory_limits` and `process_tree_rss` from `substancenet_storage_finish.py`. These files remain live dependencies despite their historical workflow names.
 
-The launch shell must supply GitHub authentication. Supported token variables are `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, and `GITHUB_API_TOKEN`. `OPENAI_API_KEY` supplies bounded model repairs. Names may appear in documentation; values must not. Credentials exported in one shell may be absent from a new SSH or tmux shell.
+The installed runtime supplies authentication, controls, publication, accounting and execution modules outside this repository. Repository cleanup must preserve these imports and the existing supervisor lock. Do not replace the installed runtime from an obsolete distribution bundle.
 
-The documented Parquet environment is `~/substancenet-parquet/bin/python` with PyArrow 20.0.0. Ordinary standard-library collection programs use `/usr/bin/python3`. Preserve these working environments. Consult a source's current reader requirements before installing anything new.
+## Authentication and private state
 
-## Historical collection environments
+Use the established private runtime configuration. Supported GitHub credential environment names are `SUBSTANCENET_RELEASE_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN` and `GITHUB_API_TOKEN`. `OPENAI_API_KEY` supplies model access. A new SSH/tmux shell may not inherit values exported elsewhere. Keep values out of commands, questions, reports and commits.
 
-Earlier browser, temporary PDF-reader, source-specific parsing, and staging commands are preserved in the [pre-census runtime notes](docs/history/pre-census-20261212/RUNTIME_NOTES.md). They are reference material for a concrete reader issue, not a new collection queue. Paths under `/tmp` were temporary and are not guaranteed to remain installed.
+Resolve actual task paths from the private `parquet-master/latest.json` and task receipt. Reuse conversation/tool receipts, repair results, batch journals, catalog indexes, table manifests and reconciliation records. These private records are not public release contents.
 
-`repository-organization-001` was completed on 2026-12-04. The current consolidation archives superseded controls and supplies one census launch path. It does not move source data, collectors, manifests, or runtime entry points.
+## Completed environments
 
+- [Census reference](CENSUS.md): completed `2026-12-census-4` installation and its retained receipts.
+- [Storage cleanup reference](STORAGE_CLEANUP.md): completed task `44f47fb56c17eb047092` and exact restoration records.
+- [Pre-census runtime notes](docs/history/pre-census-20261212/RUNTIME_NOTES.md): historical browser and source-specific environments. Temporary `/tmp` paths are not assumed to remain installed.
+- [Pre-rework documents](docs/history/pre-autonomy-20261215/README.md): exact earlier instructions and deployment context.
+
+These references support a concrete repair. They do not reopen completed collection, census or cleanup work.

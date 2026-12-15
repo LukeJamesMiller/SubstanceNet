@@ -111,7 +111,7 @@ class MasterSupervisionTests(unittest.TestCase):
         self.assertEqual(self.runner.data["repair_agents"]["ready"], 3)
         text = render_terminal(self.runner.data)
         self.assertIn("Repair agents: 0 active / 3 requested", text)
-        self.assertIn("3 ready for coordinator", text)
+        self.assertIn("3 returned for coordinator", text)
 
     def test_heartbeat_services_repairs_before_thirty_second_display_throttle(self):
         self.runner.last_heartbeat = 90
@@ -145,7 +145,7 @@ class MasterSupervisionTests(unittest.TestCase):
         self.assertEqual(self.runner.data["step"], 4)
         self.assertEqual(self.runner.data["resources"]["active_workers"], 0)
         self.assertEqual(self.runner.data["resources"]["worker_rss_bytes"], {})
-        self.assertIn("stage 4/6", output.getvalue())
+        self.assertIn("Account for tables and provenance", output.getvalue())
         self.assertIn("Current: Building FBI provenance indexes", output.getvalue())
         self.assertNotIn("Old batch drained", output.getvalue())
 

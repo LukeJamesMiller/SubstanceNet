@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from substancenet_master_resume_parallel import GENERATED_REPORT_PATHS, run_git, update_checkout
+import substancenet_master_resume_parallel as updater
 
 
 def git(repository, *arguments):
@@ -145,6 +146,35 @@ class MasterResumeReportTests(unittest.TestCase):
         self.assertEqual(git(self.checkout, "rev-parse", "HEAD"), expected_head)
         self.assertEqual(json.loads((self.checkout / "master_controls.json").read_text())["action"], "stop")
         self.assert_local_source_edits_preserved()
+
+    def test_update_only_installs_under_stop_without_changing_the_owner_control(self):
+        self.write(self.upstream, "master_controls.json", json.dumps({
+            "action": "stop", "budget_epoch": "parquet-master-v1"}))
+        expected_head = self.commit_upstream()
+        with redirect_stdout(StringIO()):
+            actual_head = update_checkout(self.checkout, self.state, local_authentication, update_only=True)
+        self.assertEqual(actual_head, expected_head)
+        self.assertEqual(json.loads((self.checkout / "master_controls.json").read_text())["action"], "stop")
+        self.assert_local_source_edits_preserved()
+        self.assert_report_stash()
+
+    def test_update_only_main_never_executes_the_supervisor(self):
+        lock = (self.state / "test.lock").open("a+b")
+        state_module = SimpleNamespace(canonical_repository_identity=lambda value: "fixture",
+                                       state_path=lambda value: str(self.state))
+        auth_module = SimpleNamespace(census_git_authentication=local_authentication)
+        def module(name):
+            return state_module if name == "substancenet_execution_state" else auth_module
+        with patch.object(updater.importlib, "import_module", side_effect=module), \
+                patch.object(updater, "run_git", return_value="fixture-origin"), \
+                patch.object(updater, "acquire_after_stop", return_value=lock), \
+                patch.object(updater, "update_checkout", return_value="a" * 40) as update, \
+                patch.object(updater.os, "execv") as execute, redirect_stdout(StringIO()):
+            result = updater.main(["--repo", str(self.checkout), "--runtime", str(self.root), "--update-only"])
+        self.assertEqual(result, 0)
+        self.assertTrue(lock.closed)
+        self.assertTrue(update.call_args.kwargs["update_only"])
+        execute.assert_not_called()
 
     def test_merge_diagnostics_are_bounded_and_remove_remote_urls_and_credentials(self):
         token = "private-github-token-example"
