@@ -6,20 +6,20 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Loading the Parquet master journal and exact input contracts",
+  "activity": "Frozen Census row-29-csv parallel batch",
   "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
-  "issue": "",
-  "updated_utc": "2026-12-15T13:04:44.618244+00:00",
-  "model_calls": 1852,
+  "issue": "TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.",
+  "updated_utc": "2026-12-15T13:13:59.453842+00:00",
+  "model_calls": 2061,
   "spending": {
-    "run_usd": 14.0967005,
-    "project_usd": 14.0967005,
-    "remaining_usd": 15.6275195,
-    "run_reserved_usd": 0.27578,
-    "project_reserved_usd": 0.27578
+    "run_usd": 18.6807926,
+    "project_usd": 18.6807926,
+    "remaining_usd": 11.3192074,
+    "run_reserved_usd": 0.0,
+    "project_reserved_usd": 0.0
   },
   "settings": {
-    "action": "run",
+    "action": "pause",
     "budget_usd": 30.0,
     "project_budget_usd": 200.0,
     "max_model_calls": null,
@@ -34,77 +34,159 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "action": "run",
-    "active_workers": 0,
-    "admitted_workers": null,
-    "available_bytes": 7677202432,
+    "action": "pause",
+    "active_workers": 8,
+    "admitted_workers": 8,
+    "available_bytes": 7003402240,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7610073088,
+    "cgroup_memory_current_bytes": 6591180800,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 1242,
     "configured_workers": 8,
-    "disk_free_bytes": 39138684928,
+    "disk_free_bytes": 12413173760,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 134256268,
+    "disk_reserved_bytes": 2868447424,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7448453120,
+    "host_available_bytes": 6999879680,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
-    "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 286007296,
+    "memory_reserved_bytes": 2217304064,
     "parallel_capable": true,
-    "peak_active_workers": 3,
-    "process_pool_workers": 0,
-    "process_tree_rss_bytes": 70254592,
-    "queued_chunks": 0,
+    "peak_active_workers": 8,
+    "process_pool_workers": 8,
+    "process_tree_rss_bytes": 1185075200,
+    "queued_chunks": 10,
     "requested_workers": 8,
-    "runnable_tasks": 0,
-    "stopped": false,
-    "submitted_groups": 1242,
-    "throttling_reason": "No foreground conversion command is running",
-    "worker_rss_bytes": {},
-    "workers_spawned": 3,
+    "runnable_tasks": 10,
+    "throttling_reason": "Agent/owner paused admission; active chunks are draining",
+    "worker_rss_bytes": {
+      "1926507": 131747840,
+      "1926509": 130207744,
+      "1926511": 119652352,
+      "1926513": 133423104,
+      "1926515": 118194176,
+      "1926517": 119832576,
+      "1926519": 132939776,
+      "1926521": 117923840
+    },
+    "workers_spawned": 8,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "09afc81941d98b98c6dea98df80906a7e997646f",
-    "time": "2026-12-15T12:50:44.436600+00:00"
+    "commit": "eb49c61cae65e0cdd51b9cfcbf85a9ec9a8c1f94",
+    "time": "2026-12-15T13:13:16.803363+00:00"
   },
   "repair_agents": {
-    "active": 3,
+    "active": 0,
     "requested": 3,
     "ceiling": 3,
     "queued": 0,
-    "ready": 0,
-    "blocked": 0,
+    "ready": 2,
+    "blocked": 12,
     "tasks": [
       {
         "task_id": "auto-dbc2a22b5fcbd4df0dfc",
         "activity": "Resolve row-58-gzip held jobs",
-        "state": "running",
-        "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 1
+        "state": "blocked",
+        "reason": "Kansas extract needs exact frozen manifest lineage; no reader change or retry justified yet.",
+        "model_calls": 9
       },
       {
         "task_id": "auto-7209eb24ef9785477ae1",
         "activity": "Resolve row-29-gzip failed jobs",
-        "state": "running",
-        "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 1
+        "state": "blocked",
+        "reason": "Exact scoped selector not established; obtain indexed asset identity before authorizing retry.",
+        "model_calls": 9
       },
       {
         "task_id": "auto-e0174fc05e434c3ce2a7",
         "activity": "Resolve row-05-gzip held jobs",
-        "state": "running",
-        "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 1
+        "state": "blocked",
+        "reason": "Need digest-qualified frozen CART input and recipe before relaxing role gate; no retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-146708a32e6d8ec39183",
+        "activity": "Resolve row-36-gzip held jobs",
+        "state": "blocked",
+        "reason": "Row 36 requires exact MSA layout artifact role and derivation evidence; no CSV retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-0da44afe6f2311fb142a",
+        "activity": "Resolve row-46-zip-csv held jobs",
+        "state": "blocked",
+        "reason": "88 private legacy-occurrence holds remain; do not substitute snapshot ZIPs or retry without exact occurrence scope and preservation evidence.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-4b02c76ad2b6305cb5d7",
+        "activity": "Resolve row-34-gzip held jobs",
+        "state": "blocked",
+        "reason": "Need exact row 34 routing and receipt-backed lineage; no retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-0f50d7e2191617b7628a",
+        "activity": "Resolve row-47-gzip held jobs",
+        "state": "blocked",
+        "reason": "2012–2016 geography extract is separate from verified 2024 originals. Keep hold pending exact output and native input binding.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "row29-selector",
+        "activity": "Recover exact scoped input selector",
+        "state": "blocked",
+        "reason": "Scoped pinned lookup identified asset row-29-asset-a5b1c1820d7cd4d67d266bb3; table evidence names multiple prepared partitions. No exact member selected and no retry performed.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-eefe3ec44717f559f322",
+        "activity": "Resolve row-22-gzip held jobs",
+        "state": "blocked",
+        "reason": "No exact derivation binding; retain source-role hold without retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-c990806145cfe5270326",
+        "activity": "Resolve lehd held jobs",
+        "state": "blocked",
+        "reason": "No exact surviving manifest established by bounded search; preserve receipts and do not use generic retry or rerun aggregation.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-ee7a9184c00083c57477",
+        "activity": "Resolve row-29-gzip held jobs",
+        "state": "blocked",
+        "reason": "No exact preserved edition manifest binding; retain source-role hold and do not retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-b0ff0ab923d6b723d835",
+        "activity": "Resolve row-18-csv failed jobs",
+        "state": "blocked",
+        "reason": "Private JSONL occurrence requires its exact preservation and partition manifest binding; no snapshot matcher substitution or CSV retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "acs-adopt-runner",
+        "activity": "ACS adoption coordinator",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 9
+      },
+      {
+        "task_id": "snapshot-gap",
+        "activity": "Inventory snapshot package blockers",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 9
       }
     ],
-    "reason": "Repair agents are investigating engineering blockers"
+    "reason": "Repair results await supervisor application/review"
   },
   "expected_census_counts": {
     "asset_records": 66605,
@@ -132,27 +214,129 @@
     "tables": 120794,
     "unknown_object_sizes": 0
   },
-  "current_operation_id": "8418ae108cdc4a5eabb54ff1b42d3b25",
-  "current_operation_bulk": false,
-  "current_operation_finished_utc": "2026-12-15T12:50:56.120337+00:00",
+  "current_operation_id": "24c5cd95d8f44df7b5ade46b076d85ef",
+  "current_operation_bulk": true,
+  "current_operation_finished_utc": "2026-12-15T13:13:24.426567+00:00",
   "counts": {
-    "bytes_written": 60222257104,
+    "bytes_written": 60267301848,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 83253,
-    "failed_tables": 230,
+    "converted_tables": 83254,
+    "failed_tables": 221,
     "held_tables": 816,
     "known_batch_tables": 84299,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 5437947826,
+    "records_written": 5438601049,
     "reused_parquet_tables": 0,
-    "running_tables": 0,
+    "running_tables": 8,
     "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000009",
+      "chunk_tables": 1,
+      "pid": 1926507,
+      "rss_bytes": 131747840,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-19b2be0b88d585ff9168d982"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000002",
+      "chunk_tables": 1,
+      "pid": 1926509,
+      "rss_bytes": 130207744,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-33d4bfec3d018de24c17d4b4"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000003",
+      "chunk_tables": 1,
+      "pid": 1926511,
+      "rss_bytes": 119652352,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-3b73ae124b1d77a9a87d5490"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000010",
+      "chunk_tables": 1,
+      "pid": 1926513,
+      "rss_bytes": 133423104,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-0289dbd1a07f0300adf6f9a8"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000011",
+      "chunk_tables": 1,
+      "pid": 1926515,
+      "rss_bytes": 118194176,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-5dbf6f6a0a5736f6dd6e151d"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000006",
+      "chunk_tables": 1,
+      "pid": 1926517,
+      "rss_bytes": 119832576,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-504b1cb0e7e251cdcffee786"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000007",
+      "chunk_tables": 1,
+      "pid": 1926519,
+      "rss_bytes": 132939776,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-44afc656092839ccb26faea6"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000008",
+      "chunk_tables": 1,
+      "pid": 1926521,
+      "rss_bytes": 117923840,
+      "source_row": 29,
+      "state": "running",
+      "task_id": "row-29-table-471158c53b3e47497a5c7d5a"
+    }
+  ],
   "issues": [
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-csv",
+      "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte",
+      "state": "failed",
+      "task_id": "row-29-table-3b209a0dbb29f16ef7bff6fc"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-csv",
+      "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 3136: invalid start byte",
+      "state": "failed",
+      "task_id": "row-29-table-24df36c19e51be1622616800"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-csv",
+      "message": "SourceReferenceError: Pinned Git object is unavailable: 6dd302787fbf6995ac15d32c2b5fc8e37192d8e3:snapshots/first-2025-12/row_29/native-originals/Hospital_and_other.DATA.Q4_2025.csv.sidecar.json; fetch the recorded commit or use its preservation receipt",
+      "state": "failed",
+      "task_id": "row-29-table-27e862f0633fa2f15f189ece"
+    },
     {
       "disposition": "repair_pending",
       "family": "row-29-gzip",
@@ -341,29 +525,8 @@
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-29-table-ae9d55963ed8ac1d2da9ab78"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-0d122387896d25d36151abcf"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-9c6b7e49be74f224f3170b29"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-94b5b83b6b0091dec1f33bc9"
     }
   ],
-  "engine_last_activity": "Frozen Census row-59-json batch drained",
+  "engine_last_activity": "Frozen Census row-29-csv parallel batch",
   "publication_preparation": "Private batch; package not assembled"
 }
