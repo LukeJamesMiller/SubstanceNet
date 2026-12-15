@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Bound 12,688 frozen ACS 2012–2016 county extract candidates to exact sequence receipts with matching hashes, sizes and row counts.",
-  "remaining": "Use the bindings to implement and validate ACS extracted-table lineage and conversion; continue other reader families, reconcile coverage, and assemble the release.",
-  "issue": "Receipt bindings are not converted tables or final coverage. The ACS role check has not been relaxed.",
-  "updated_utc": "2026-12-15T09:20:50.172930+00:00",
-  "model_calls": 839,
+  "activity": "Converted and validated 27 previously held ACS county-extract tables using frozen sequence, geography, template, and parser receipts.",
+  "remaining": "Reconcile outputs against the frozen catalogs, continue remaining reader families and held/failed jobs, and assemble and validate linked release packages.",
+  "issue": "The batch journal records 61,542 conversions, 50 failures, and 218 holds across 61,810 known batch tables. These are batch counts, not full catalog coverage.",
+  "updated_utc": "2026-12-15T09:21:55.799503+00:00",
+  "model_calls": 853,
   "spending": {
-    "run_usd": 5.7030649,
-    "project_usd": 5.7030649,
-    "remaining_usd": 24.2969351,
+    "run_usd": 5.8234127,
+    "project_usd": 5.8234127,
+    "remaining_usd": 24.1765873,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -35,57 +35,60 @@
   "resources": {
     "action": "run",
     "active_workers": 0,
-    "admitted_workers": 1,
-    "available_bytes": 7641796608,
+    "admitted_workers": 4,
+    "available_bytes": 7646908416,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7278727168,
+    "cgroup_memory_current_bytes": 7546871808,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 7,
+    "completed_groups": 25,
     "configured_workers": 8,
-    "disk_free_bytes": 141136433152,
+    "disk_free_bytes": 141113790464,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 1610612736,
+    "disk_reserved_bytes": 2147536878,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7355432960,
+    "host_available_bytes": 7495880704,
     "idle_eligible_workers": 0,
-    "input_queue_exhausted": true,
+    "input_queue_exhausted": false,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 291131392,
+    "memory_reserved_bytes": 1258463232,
     "parallel_capable": true,
-    "peak_active_workers": 1,
+    "peak_active_workers": 4,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 72826880,
-    "queued_chunks": 0,
-    "requested_workers": 1,
+    "process_tree_rss_bytes": 72839168,
+    "queued_chunks": 12,
+    "requested_workers": 4,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 7,
+    "submitted_groups": 25,
     "throttling_reason": null,
     "worker_rss_bytes": {
-      "1858822": 245739520
+      "1860306": 87175168,
+      "1860308": 88207360,
+      "1860310": 88424448,
+      "1860312": 88342528
     },
-    "workers_spawned": 1,
+    "workers_spawned": 4,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "9fcc153a1da1e511a3263c02af9b6f9004270e16",
-    "time": "2026-12-15T09:20:47.522521+00:00"
+    "commit": "79b0155d507ee8407a8c3e1e2d4b3b658adb55ed",
+    "time": "2026-12-15T09:21:53.397352+00:00"
   },
   "counts": {
-    "bytes_written": 22664489669,
+    "bytes_written": 22667189312,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 61515,
+    "converted_tables": 61542,
     "failed_tables": 50,
-    "held_tables": 245,
+    "held_tables": 218,
     "known_batch_tables": 61810,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 1442914005,
+    "records_written": 1442915548,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -270,50 +273,38 @@
     },
     {
       "disposition": "held",
-      "family": "row-47-gzip",
-      "message": "Requires source role or derivation reconciliation",
+      "family": "row-46-zip-csv",
+      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
       "state": "held",
-      "task_id": "row-47-table-7625bd638480d60377cdabf7"
+      "task_id": "row-46-table-fe69d19f319e16cd3f8a223d"
     },
     {
       "disposition": "held",
-      "family": "row-47-gzip",
-      "message": "Requires source role or derivation reconciliation",
+      "family": "row-46-zip-csv",
+      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
       "state": "held",
-      "task_id": "row-47-table-c1a1ddaad6437d4fa897fd10"
+      "task_id": "row-46-table-fa4095c462def48638af1c60"
     },
     {
       "disposition": "held",
-      "family": "row-47-gzip",
-      "message": "Requires source role or derivation reconciliation",
+      "family": "row-46-zip-csv",
+      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
       "state": "held",
-      "task_id": "row-47-table-77e3b454ea00721ac97ec7b7"
+      "task_id": "row-46-table-f61c66c899c9f5140806e6ff"
     },
     {
       "disposition": "held",
-      "family": "row-47-gzip",
-      "message": "Requires source role or derivation reconciliation",
+      "family": "row-46-zip-csv",
+      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
       "state": "held",
-      "task_id": "row-47-table-786bfe74b37f22b74bb82668"
+      "task_id": "row-46-table-f46da1b7f02215de36e275b2"
     },
     {
       "disposition": "held",
-      "family": "row-47-gzip",
-      "message": "Requires source role or derivation reconciliation",
+      "family": "row-46-zip-csv",
+      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
       "state": "held",
-      "task_id": "row-47-table-07187bc5656c90a54604ddc4"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/1327be769b02ec1e8bca6758755f84269a2a43dda402d21be723b75291b48cb4.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/7027a92b0840a0d9c0f17d1d4ec47d3ac5bcd106b304b503dbf29197be919892.json",
-      "state": "recovery_error"
+      "task_id": "row-46-table-f33d3058787faa4ab194b45c"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
