@@ -18,6 +18,39 @@ from substancenet_master_parallel import (BatchJournal, GIB, MIB, ParallelContro
     sample_resources, utc_now, worker_stopping)
 
 
+
+def acs_lineage(store, asset, table):
+    from substancenet_master_catalog import EVIDENCE_REVISION
+    match = re.fullmatch(r'2012-2016/([a-z]{2})/([0-9]{4})/([em])\.csv\.gz', asset['path'])
+    if not match or table['name'] != asset['path']:
+        return None
+    state, seq, kind = match.groups()
+    path = str(Path(asset['evidence_reference']).with_name('receipt.json'))
+    r = store.json(path)
+    m, g = r['members'][kind], r['county_geography']
+    if (r['jurisdiction'], r['sequence'], m['sha256'], m['bytes'], m['county_rows']) != (
+            state, seq, asset['sha256'], asset['size_bytes'], table.get('row_count')):
+        raise ValueError('ACS frozen receipt does not match extract')
+    parsers = {'parse_acs_2016_counties.py': '09f408e81e9ba2ce17a8a419abcd62a2270b581f06e3483b387b9b4d05e99922',
+               'read_acs_xls.py': 'ecd4ea842c846e3981b878ad48a151c7a78012c22d7c8ed7e036f0eebac8e6d3'}
+    if r['parser'] != parsers:
+        raise ValueError('ACS parser identities differ from frozen revision')
+    inputs = []
+    for name, member, digest, sheet in (
+        ('All_Geographies_Not_Tracts_Block_Groups.tar.gz', m['source_member'], m['source_sha256'], None),
+        ('2016_ACS_Geography_Files.zip', g['member'], g['source_sha256'], None),
+        ('2016_5yr_Summary_FileTemplates.zip', r['template_member'], m['template_sha256'], m['worksheet']),
+    ):
+        x = r['inputs'][name]
+        inputs.append(dict(artifact_id='sha256:' + x['sha256'], sha256=x['sha256'], size_bytes=x['bytes'],
+                           receipt_path=x['receipt'], archive_member=member, member_sha256=digest, worksheet=sheet))
+    return dict(level='input_tables_and_transformation', transformation=dict(
+        transformation_id=table['table_id'] + '-county-extract-v1', code_commit=EVIDENCE_REVISION,
+        operation='Filter sequence rows by county geography LOGRECNO membership; preserve lexical cells and source order; label columns from template',
+        grouping_keys=[], inputs=inputs, configuration=dict(jurisdiction=state, sequence=seq, kind=kind,
+            SUMLEVEL='050', COMPONENT='00', match_key='LOGRECNO', receipt_path=path,
+            code_files={f'collectors/{name}': digest for name, digest in parsers.items()})))
+
 def restore_population_split(resolver, source, digest, size):
     """Resolve an ordered transport receipt from the frozen source tree."""
     path = Path(source)
@@ -285,7 +318,8 @@ class BatchWorkerContext:
         highway = (source_row == 59 and zip_csv_only and
                    table.get('archive_member') == 'native-segments.csv' and
                    re.fullmatch(r'native-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+\.zip', asset['path']))
-        if not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
+        acs = acs_lineage(store, asset, table) if source_row == 47 and fmt == 'csv.gz' else None
+        if not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
             raise HeldTable('Requires source role or derivation reconciliation')
         profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
         if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only:
@@ -384,7 +418,7 @@ class BatchWorkerContext:
                           'Reversible byte-preserving fallback after strict UTF-8 failure; publisher encoding unverified')
         if hints.get('preserve_empty_records'):
             reader['preserve_empty_records'] = True
-        lineage = dict(level='direct_record_field')
+        lineage = acs or dict(level='direct_record_field')
         if highway:
             lineage = highway_derivative(catalog, store, task, asset, path)
         if dispensing_map:
