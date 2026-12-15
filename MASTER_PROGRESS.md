@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T11:29:36.328874+00:00
+Updated UTC: 2026-12-15T11:34:37.744963+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,16 +14,16 @@ Issue: Unresolved source-role holds and scoped selectors remain; selected builds
 
 | Measure | Count |
 |---|---:|
-| bytes written | 43822400392 |
+| bytes written | 46088727668 |
 | concrete conversion exceptions | 0 |
-| converted tables | 76610 |
+| converted tables | 76898 |
 | failed tables | 230 |
 | held tables | 816 |
-| known batch tables | 77660 |
+| known batch tables | 77948 |
 | output written tables | 0 |
 | pending batch tables | 0 |
 | reader work remaining | unknown |
-| records written | 3560415337 |
+| records written | 3824204337 |
 | reused parquet tables | 0 |
 | running tables | 4 |
 | unknown size receipts | 0 |

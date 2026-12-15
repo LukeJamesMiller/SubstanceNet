@@ -9,7 +9,7 @@
   "activity": "Execute next 1,000 pending native partitions and refresh catalog bindings",
   "remaining": "Resolve outstanding table and schema-reference dispositions, then assemble and validate release packages.",
   "issue": "Unresolved source-role holds and scoped selectors remain; selected builds are not complete release coverage.",
-  "updated_utc": "2026-12-15T11:29:36.293176+00:00",
+  "updated_utc": "2026-12-15T11:34:37.696183+00:00",
   "model_calls": 1409,
   "spending": {
     "run_usd": 9.997262599999999,
@@ -36,33 +36,33 @@
     "action": "run",
     "active_workers": 4,
     "admitted_workers": 4,
-    "available_bytes": 7305904128,
+    "available_bytes": 7305756672,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7521701888,
+    "cgroup_memory_current_bytes": 7539933184,
     "cgroup_memory_limit_bytes": null,
     "configured_workers": 8,
-    "disk_free_bytes": 90433912832,
+    "disk_free_bytes": 86658326528,
     "disk_reserve_bytes": 2147483648,
     "disk_reserved_bytes": 2147483648,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7307972608,
+    "host_available_bytes": 7306481664,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": false,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 1093722112,
+    "memory_reserved_bytes": 1087045632,
     "parallel_capable": true,
     "peak_active_workers": 4,
     "process_pool_workers": 4,
-    "process_tree_rss_bytes": 707350528,
+    "process_tree_rss_bytes": 701390848,
     "queued_chunks": 16,
     "requested_workers": 4,
     "runnable_tasks": 16,
-    "throttling_reason": "Planning frozen catalog; already validated receipts are skipped",
+    "throttling_reason": null,
     "worker_rss_bytes": {
-      "1898156": 128389120,
-      "1898158": 130691072,
-      "1898160": 128065536,
-      "1898162": 129744896
+      "1898156": 131485696,
+      "1898158": 127873024,
+      "1898160": 131715072,
+      "1898162": 132493312
     },
     "workers_spawned": 4,
     "total_bytes": 8326934528,
@@ -71,20 +71,20 @@
   },
   "publication": {
     "state": "published",
-    "commit": "51d6e911a2c153eba95bafd01983e094deb21b87",
-    "time": "2026-12-15T11:24:37.592027+00:00"
+    "commit": "2db988c7ae3914dd38bf314943aaca2dc81dc8c0",
+    "time": "2026-12-15T11:29:39.044042+00:00"
   },
   "counts": {
-    "bytes_written": 43822400392,
+    "bytes_written": 46088727668,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 76610,
+    "converted_tables": 76898,
     "failed_tables": 230,
     "held_tables": 816,
-    "known_batch_tables": 77660,
+    "known_batch_tables": 77948,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 3560415337,
+    "records_written": 3824204337,
     "reused_parquet_tables": 0,
     "running_tables": 4,
     "unknown_size_receipts": 0,
@@ -93,43 +93,43 @@
   "workers": [
     {
       "activity": "Resolve exact input and convert native table",
-      "chunk_id": "chunk-00000583",
+      "chunk_id": "chunk-00000884",
       "chunk_tables": 1,
       "pid": 1898156,
-      "rss_bytes": 128389120,
+      "rss_bytes": 131485696,
       "source_row": 56,
       "state": "running",
-      "task_id": "row-56-table-4e1db52121dc1db8bb7e2025"
+      "task_id": "row-56-table-9099aef16a6f838a347e3b67"
     },
     {
       "activity": "Resolve exact input and convert native table",
-      "chunk_id": "chunk-00000597",
+      "chunk_id": "chunk-00000877",
       "chunk_tables": 1,
       "pid": 1898158,
-      "rss_bytes": 130691072,
+      "rss_bytes": 127873024,
       "source_row": 56,
       "state": "running",
-      "task_id": "row-56-table-1f83370cdf0867624bb79192"
+      "task_id": "row-56-table-c73c06a6168cc3ebfb43e5d9"
     },
     {
       "activity": "Resolve exact input and convert native table",
-      "chunk_id": "chunk-00000596",
+      "chunk_id": "chunk-00000886",
       "chunk_tables": 1,
       "pid": 1898160,
-      "rss_bytes": 128065536,
+      "rss_bytes": 131715072,
       "source_row": 56,
       "state": "running",
-      "task_id": "row-56-table-54e701f318e05b73507cf6b9"
+      "task_id": "row-56-table-23b13f2786105e6b4ba5790f"
     },
     {
       "activity": "Resolve exact input and convert native table",
-      "chunk_id": "chunk-00000574",
+      "chunk_id": "chunk-00000881",
       "chunk_tables": 1,
       "pid": 1898162,
-      "rss_bytes": 129744896,
+      "rss_bytes": 132493312,
       "source_row": 56,
       "state": "running",
-      "task_id": "row-56-table-224a3d47eb92ff8258b348a0"
+      "task_id": "row-56-table-0b82790d70315aa6f1accf6e"
     }
   ],
   "issues": [
