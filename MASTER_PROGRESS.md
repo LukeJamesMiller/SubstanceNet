@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:02:49.924351+00:00
+Updated UTC: 2026-12-15T12:07:51.409098+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,18 +14,18 @@ Issue: Outstanding source-role holds and selector failures remain. No upload-rea
 
 | Measure | Count |
 |---|---:|
-| bytes written | 57808732285 |
+| bytes written | 59814133757 |
 | concrete conversion exceptions | 0 |
-| converted tables | 78652 |
+| converted tables | 78990 |
 | failed tables | 230 |
 | held tables | 816 |
-| known batch tables | 79702 |
+| known batch tables | 80037 |
 | output written tables | 0 |
 | pending batch tables | 0 |
 | reader work remaining | unknown |
-| records written | 5188210753 |
+| records written | 5421250096 |
 | reused parquet tables | 0 |
-| running tables | 4 |
+| running tables | 1 |
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
