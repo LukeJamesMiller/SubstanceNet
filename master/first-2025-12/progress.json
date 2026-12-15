@@ -9,7 +9,7 @@
   "activity": "Drain both archive queues without a command cutoff, reusing validated receipts",
   "remaining": "Resume the two interrupted selectors and drain pending work; reconcile held inputs, complete remaining native readers, and assemble and validate the release.",
   "issue": "Two bounded commands reached their time limits. Each archive journal has one interrupted running receipt; FBI also has 17 held selectors. None count as validated.",
-  "updated_utc": "2026-12-15T06:12:02.469834+00:00",
+  "updated_utc": "2026-12-15T06:17:03.500992+00:00",
   "model_calls": 621,
   "spending": {
     "run_usd": 3.9864851,
@@ -33,36 +33,36 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7492108288,
+    "available_bytes": 7519858688,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 161007312896,
-    "process_tree_rss_bytes": 247844864,
-    "worker_peak_rss_bytes": 225771520,
+    "disk_free_bytes": 160903065600,
+    "process_tree_rss_bytes": 247975936,
+    "worker_peak_rss_bytes": 226988032,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "10ce8dc2834a7c5c330792405faa2a6be82aae86",
-    "time": "2026-12-15T06:07:03.821485+00:00"
+    "commit": "78d223c6dd952771819cd863036d175a0b7da184",
+    "time": "2026-12-15T06:12:04.624622+00:00"
   },
   "counts": {
-    "bytes_written": 3872016005,
+    "bytes_written": 3910334194,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 28769,
+    "converted_tables": 29053,
     "reader_work_remaining": null,
-    "records_written": 93768508,
+    "records_written": 94681376,
     "usable_structured_tables": null
   },
   "workers": [
     {
       "activity": "Restore and convert",
-      "rss_bytes": 225771520,
+      "rss_bytes": 226988032,
       "source_row": 35,
       "state": "running",
-      "task_id": "row-35-table-d19ea2561f519c707545390c"
+      "task_id": "row-35-table-d3553ea23c399f7fc2c61221"
     }
   ],
   "issues": [],
