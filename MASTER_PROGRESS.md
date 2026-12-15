@@ -1,16 +1,16 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:11:08.881158+00:00
+Updated UTC: 2026-12-15T12:16:14.575323+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-56-gzip batch drained
+Current operation: Verify frozen LEHD wide payloads and footer contracts
 
 Remaining: Verify and integrate LEHD payloads and original locations; reconcile other pending families and assemble release.
 
-Issue: Metadata verification is not payload adoption or package validation.
+Issue: TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Metadata verification is not payload adoption or package validation.
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $10.2674 / $30; project $10.2674 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $10.4550 / $30; project $10.4550 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 

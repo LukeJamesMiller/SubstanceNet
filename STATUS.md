@@ -32,7 +32,7 @@ The [previous status](docs/history/pre-master-20261214/STATUS.md) retains the fi
 <!-- substancenet-master:start -->
 ## Parquet master
 
-State: **running**. Frozen Census row-56-gzip batch drained
+State: **running**. Verify frozen LEHD wide payloads and footer contracts
 
 [Current operation, coverage, resources and master-stage spending](MASTER_PROGRESS.md)
 <!-- substancenet-master:end -->
