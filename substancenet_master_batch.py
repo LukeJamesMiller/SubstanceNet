@@ -153,12 +153,15 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 digest = asset.get('sha256')
                 size = asset['size_bytes']
                 restore_source = source
-                private_occurrence = task == 'row-02-table-66b473cee7510d92c0142078'
+                private_occurrence = (task == 'row-02-table-66b473cee7510d92c0142078' or
+                                      (fmt == 'xlsx' and source_row in (27, 40) and
+                                       source.startswith('private-production/')))
                 if private_occurrence:
-                    prefix = 'private-production/production-jobs/'
+                    root = 'execution' if source_row == 27 else 'production-jobs'
+                    prefix = f'private-production/{root}/'
                     if source != asset['path'] or not source.startswith(prefix) or '..' in Path(source).parts:
                         raise ValueError('Unexpected private production selector')
-                    restore_source = '/mnt/substancenet_data/production-jobs/' + source.removeprefix(prefix)
+                    restore_source = f'/mnt/substancenet_data/{root}/' + source.removeprefix(prefix)
                     candidates = list(index.candidates(path=restore_source, size_bytes=size))
                     digests = {r['sha256'] for r in candidates if r['path'] == restore_source}
                     if len(digests) != 1 or (digest and digest not in digests):
@@ -168,7 +171,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     raise ValueError('Source selector is not a scoped source artifact path')
                 if not asset.get('acquired') or asset.get('format') != fmt or not digest:
                     raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
-                if source_row not in (1, 2, 12, 48) and asset.get('role') != 'original':
+                if not private_occurrence and source_row not in (1, 2, 12, 48) and asset.get('role') != 'original':
                     record(task, 'held', message='Requires source role or derivation reconciliation')
                     continue
                 if fmt != 'xlsx' and table['name'] != asset['path']:
@@ -231,7 +234,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
                     native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else table['name']),
-                    lineage=lineage, metadata=dict(census_table=table))
+                    lineage=lineage, metadata=dict(census_table=table, **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
                        rows=result['row_count'], packaging='pending',
