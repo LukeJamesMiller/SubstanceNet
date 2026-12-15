@@ -88,10 +88,10 @@ def restore_release_original(resolver, manifest, source, digest, size, *, source
 def restore_row29_native_csv(resolver, store, source, digest, size):
     """Use only digest-qualified, pinned native CSV sidecars."""
     path = Path(source)
-    if (path.parent.as_posix() != 'snapshots/first-2025-12/row_29/native-originals'
-            or path.suffix != '.csv'):
+    root = Path('snapshots/first-2025-12/row_29')
+    if path.parent not in (root, root / 'native-originals') or path.suffix != '.csv':
         raise SourceReferenceError('Unexpected row-29 native CSV path')
-    receipt = store.json(f'{path}.sidecar.json')
+    receipt = store.json(f'{root}/native-originals/{path.name}.sidecar.json')
     if (receipt.get('file_name'), receipt.get('sha256'), receipt.get('file_bytes')) != (path.name, digest, size):
         raise SourceReferenceError('Frozen row-29 sidecar identifies different bytes')
     asset_id = receipt.get('release_asset_id')
