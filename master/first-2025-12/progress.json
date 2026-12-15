@@ -9,7 +9,7 @@
   "activity": "Drain both archive queues without a command cutoff, reusing validated receipts",
   "remaining": "Resume the two interrupted selectors and drain pending work; reconcile held inputs, complete remaining native readers, and assemble and validate the release.",
   "issue": "Two bounded commands reached their time limits. Each archive journal has one interrupted running receipt; FBI also has 17 held selectors. None count as validated.",
-  "updated_utc": "2026-12-15T06:32:06.271037+00:00",
+  "updated_utc": "2026-12-15T06:37:07.190181+00:00",
   "model_calls": 621,
   "spending": {
     "run_usd": 3.9864851,
@@ -33,38 +33,30 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7508684800,
+    "available_bytes": 7507136512,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 160585175040,
-    "process_tree_rss_bytes": 253411328,
-    "worker_peak_rss_bytes": 230785024,
+    "disk_free_bytes": 160514113536,
+    "process_tree_rss_bytes": 251887616,
+    "worker_peak_rss_bytes": 231124992,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "36afeb041e4d482d71f1d7bd5a875804e7659220",
-    "time": "2026-12-15T06:27:07.396551+00:00"
+    "commit": "ef4c644922b3d12a55f30da1f68e533f2ab2556e",
+    "time": "2026-12-15T06:32:08.278592+00:00"
   },
   "counts": {
-    "bytes_written": 4027165284,
+    "bytes_written": 4063178063,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 29872,
+    "converted_tables": 30147,
     "reader_work_remaining": null,
-    "records_written": 97463728,
+    "records_written": 98340500,
     "usable_structured_tables": null
   },
-  "workers": [
-    {
-      "activity": "Restore and convert",
-      "rss_bytes": 230785024,
-      "source_row": 35,
-      "state": "running",
-      "task_id": "row-35-table-d8b6c609b4b4e1a79dbf7865"
-    }
-  ],
+  "workers": [],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
