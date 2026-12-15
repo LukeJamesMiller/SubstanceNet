@@ -9,7 +9,7 @@
   "activity": "Process all remaining unattempted schema-complete migration worksheets with durable per-table receipts",
   "remaining": "804 schema-complete row 58 workbook candidates remain unattempted. Continue independent conversion and reconcile remaining reader families, coverage, provenance and packaging.",
   "issue": "Rows 27 and 40 failures involve private production occurrences without census SHA-256 values; exact restoration receipts and source roles require reconciliation.",
-  "updated_utc": "2026-12-14T23:56:10.119327+00:00",
+  "updated_utc": "2026-12-15T00:01:11.078112+00:00",
   "model_calls": 403,
   "spending": {
     "run_usd": 2.6779923,
@@ -33,36 +33,36 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7522111488,
+    "available_bytes": 7550259200,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 189346344960,
-    "process_tree_rss_bytes": 286068736,
-    "worker_peak_rss_bytes": 247672832,
+    "disk_free_bytes": 189247774720,
+    "process_tree_rss_bytes": 285040640,
+    "worker_peak_rss_bytes": 247771136,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "7fc983623882bfaafc77a100bf47426eb0dd49c8",
-    "time": "2026-12-14T23:51:11.488762+00:00"
+    "commit": "0c50217e3a7d3e467e62b0e5f9f4eac94bee3d64",
+    "time": "2026-12-14T23:56:12.447569+00:00"
   },
   "counts": {
-    "bytes_written": 116642698,
+    "bytes_written": 173885124,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 503,
+    "converted_tables": 730,
     "reader_work_remaining": null,
-    "records_written": 2679829,
+    "records_written": 3977725,
     "usable_structured_tables": null
   },
   "workers": [
     {
       "activity": "Restore and convert",
-      "rss_bytes": 247672832,
+      "rss_bytes": 247771136,
       "source_row": 58,
       "state": "running",
-      "task_id": "row-58-table-ba661ba04b88c9b7fd9844c3"
+      "task_id": "row-58-table-eb1d6ed8041d7de6bd43e7c1"
     }
   ],
   "issues": [],
