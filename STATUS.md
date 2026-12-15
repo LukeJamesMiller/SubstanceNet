@@ -19,14 +19,14 @@ The [previous status](docs/history/pre-master-20261214/STATUS.md) retains the fi
 <!-- substancenet-master:start -->
 ## Parquet master
 
-State: **running**. Checkpoint: 2026-12-15 08:52:31 CST (0s ago)
+State: **running**. Checkpoint: 2026-12-15 09:25:32 CST (0s ago)
 
 **Current:** Loading the Parquet master journal and exact input contracts
 
 - **Tracked jobs:** 83,261 / 84,299 (98.8%) validated; 83,261 converted, 0 reused in batch journals.
 - **Whole collection:** 120,794 frozen catalog entries; whole-master coverage has not been reconciled.
 - **Conversion workers:** 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running.
-- **Repair agents:** 0 active / 3 requested; ceiling 3; 0 queued, 2 ready for coordinator, 12 blocked. Repair results await supervisor application/review.
+- **Repair agents:** 1 active / 3 requested; ceiling 3; 0 queued, 2 ready for coordinator, 12 blocked. Repair agents are investigating engineering blockers.
 
 [Work totals, blockers, assignments and spending](MASTER_PROGRESS.md)
 <!-- substancenet-master:end -->

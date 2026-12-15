@@ -9,17 +9,17 @@
   "activity": "Loading the Parquet master journal and exact input contracts",
   "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
   "issue": "",
-  "updated_utc": "2026-12-15T14:52:31.251864+00:00",
-  "model_calls": 2061,
+  "updated_utc": "2026-12-15T15:25:32.750226+00:00",
+  "model_calls": 2062,
   "spending": {
     "run_usd": 18.6807926,
     "project_usd": 18.6807926,
-    "remaining_usd": 11.3192074,
-    "run_reserved_usd": 0.0,
-    "project_reserved_usd": 0.0
+    "remaining_usd": 11.2115724,
+    "run_reserved_usd": 0.107635,
+    "project_reserved_usd": 0.107635
   },
   "settings": {
-    "action": "pause",
+    "action": "run",
     "budget_usd": 30.0,
     "project_budget_usd": 200.0,
     "max_model_calls": null,
@@ -37,13 +37,13 @@
     "action": "pause",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7658254336,
+    "available_bytes": 7672365056,
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_current_bytes": 6552551424,
     "cgroup_memory_limit_bytes": null,
     "completed_groups": 11,
     "configured_workers": 8,
-    "disk_free_bytes": 12336939008,
+    "disk_free_bytes": 12336906240,
     "disk_reserve_bytes": 2147483648,
     "disk_reserved_bytes": 0,
     "effective_cpu_cores": 4.0,
@@ -56,7 +56,7 @@
     "parallel_capable": true,
     "peak_active_workers": 8,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 43757568,
+    "process_tree_rss_bytes": 74612736,
     "queued_chunks": 10,
     "requested_workers": 8,
     "runnable_tasks": 0,
@@ -71,11 +71,11 @@
   },
   "publication": {
     "state": "published",
-    "commit": "1b3c458949d779cf5e29b55f6e1f7c1c884c96b7",
-    "time": "2026-12-15T13:14:04.230486+00:00"
+    "commit": "2df2a78e4152a3930accf0e8105e5a5ba4f3a7e7",
+    "time": "2026-12-15T14:52:33.464056+00:00"
   },
   "repair_agents": {
-    "active": 0,
+    "active": 1,
     "requested": 3,
     "ceiling": 3,
     "queued": 0,
@@ -179,9 +179,16 @@
         "state": "ready",
         "reason": "Repair result is ready for supervisor application/review",
         "model_calls": 9
+      },
+      {
+        "task_id": "auto-dbc2a22b5fcbd4df0dfc-evidence-v2",
+        "activity": "Resolve ACS county-to-county migration flows (row-58-gzip) held jobs",
+        "state": "running",
+        "reason": "Reasoning over the assigned repair evidence",
+        "model_calls": 1
       }
     ],
-    "reason": "Repair results await supervisor application/review"
+    "reason": "Repair agents are investigating engineering blockers"
   },
   "expected_census_counts": {
     "asset_records": 66605,
