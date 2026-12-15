@@ -1,30 +1,26 @@
 # SubstanceNet Parquet master progress
 
-State: **running**. Stage **3/6: Convert native tables**.
+State: **blocked_budget**. Stage **3/6: Convert native tables**.
 
-Checkpoint: 2026-12-15 09:25:32 CST (0s ago)
+Checkpoint: 2026-12-15 09:36:18 CST (0s ago)
 
-**Current work:** Loading the Parquet master journal and exact input contracts
+**Current work:** Identify export interface for integrating classified archive references
 
 | Measure | Status |
 |---|---|
-| Tracked batch jobs | 83,261 / 84,299 (98.8%) validated; 83,261 converted, 0 reused in batch journals |
+| Tracked batch jobs | 83,350 / 84,388 (98.8%) validated; 83,350 converted, 0 reused in batch journals |
 | Batch remaining | 1,038 need attention: 222 failed, 816 held; 0 pending, 0 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Repair agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 ready for coordinator, 12 blocked. Repair agents are investigating engineering blockers |
-| Outputs | 5,442,419,390 records; 56.37 GiB in batch outputs |
-| Budget | Run $18.68 / $30.00; $11.21 available this run. Project $18.68 / $200.00; reserved $0.11 |
+| Repair agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 ready for coordinator, 21 blocked. Repair results await supervisor application/review |
+| Outputs | 5,443,087,198 records; 56.38 GiB in batch outputs |
+| Budget | Run $29.34 / $30.00; $0.66 available this run. Project $29.34 / $200.00; reserved $0.00 |
 
 Batch totals cover the tracked conversion jobs. Separately staged reuse and schema-only references require their own catalog dispositions. The batch percentage is not the whole-master percentage.
 
 **Next:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
-**Issue:** None reported
-
-## Active assignments
-
-- Repair: auto-dbc2a22b5fcbd4df0dfc-evidence-v2 — Resolve ACS county-to-county migration flows (row-58-gzip) held jobs
+**Issue:** BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819.
 
 ## Reported blockers
 

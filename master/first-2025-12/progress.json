@@ -4,19 +4,19 @@
   "task_key": "517bfebe48b5ebafe1c6",
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "running",
+  "state": "blocked_budget",
   "step": 3,
-  "activity": "Loading the Parquet master journal and exact input contracts",
+  "activity": "Identify export interface for integrating classified archive references",
   "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
-  "issue": "",
-  "updated_utc": "2026-12-15T15:25:32.750226+00:00",
-  "model_calls": 2062,
+  "issue": "BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819.",
+  "updated_utc": "2026-12-15T15:36:18.669713+00:00",
+  "model_calls": 2401,
   "spending": {
-    "run_usd": 18.6807926,
-    "project_usd": 18.6807926,
-    "remaining_usd": 11.2115724,
-    "run_reserved_usd": 0.107635,
-    "project_reserved_usd": 0.107635
+    "run_usd": 29.3381814,
+    "project_usd": 29.3381814,
+    "remaining_usd": 0.6618186000000001,
+    "run_reserved_usd": 0.0,
+    "project_reserved_usd": 0.0
   },
   "settings": {
     "action": "run",
@@ -34,53 +34,53 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "action": "pause",
+    "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7672365056,
+    "available_bytes": 7662460928,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 6552551424,
+    "cgroup_memory_current_bytes": 363171840,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 11,
+    "completed_groups": 0,
     "configured_workers": 8,
-    "disk_free_bytes": 12336906240,
+    "disk_free_bytes": 12314759168,
     "disk_reserve_bytes": 2147483648,
     "disk_reserved_bytes": 0,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7053676544,
+    "host_available_bytes": 7605952512,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
     "memory_reserved_bytes": 0,
     "parallel_capable": true,
-    "peak_active_workers": 8,
+    "peak_active_workers": 0,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 74612736,
-    "queued_chunks": 10,
+    "process_tree_rss_bytes": 96112640,
+    "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
-    "stopped": true,
-    "submitted_groups": 11,
+    "stopped": false,
+    "submitted_groups": 0,
     "throttling_reason": "No foreground conversion command is running",
     "worker_rss_bytes": {},
-    "workers_spawned": 8,
+    "workers_spawned": 0,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "2df2a78e4152a3930accf0e8105e5a5ba4f3a7e7",
-    "time": "2026-12-15T14:52:33.464056+00:00"
+    "commit": "98bf59206e1f2c776cdaf5e59ea3b070713bf84b",
+    "time": "2026-12-15T15:30:51.923661+00:00"
   },
   "repair_agents": {
-    "active": 1,
+    "active": 0,
     "requested": 3,
     "ceiling": 3,
     "queued": 0,
-    "ready": 2,
-    "blocked": 12,
+    "ready": 4,
+    "blocked": 21,
     "tasks": [
       {
         "task_id": "auto-dbc2a22b5fcbd4df0dfc",
@@ -169,26 +169,96 @@
       {
         "task_id": "acs-adopt-runner",
         "activity": "ACS adoption coordinator",
-        "state": "ready",
-        "reason": "Repair result is ready for supervisor application/review",
+        "state": "blocked",
+        "reason": "Verified single B01001 adoption already reconciled; size-only preflight does not establish payload identity for other candidates. No bulk promotion.",
         "model_calls": 9
       },
       {
         "task_id": "snapshot-gap",
         "activity": "Inventory snapshot package blockers",
+        "state": "blocked",
+        "reason": "Scoped origin-receipt lookup did not establish public packaging eligibility; staged bytes not promoted.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-7209eb24ef9785477ae1-evidence-v2",
+        "activity": "Resolve CMS Provider of Services file (row-29-gzip) failed jobs",
+        "state": "blocked",
+        "reason": "No exact preserved identity for the full private QIES path; no prefix stripping or gzip retry. Separately integrated completed row-29 CSV receipts.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-e0174fc05e434c3ce2a7-evidence-v2",
+        "activity": "Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs",
+        "state": "blocked",
+        "reason": "Frozen inventory identifies retained CART gzip but does not establish its upstream transformation. No publication promotion or family retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-146708a32e6d8ec39183-evidence-v2",
+        "activity": "Resolve BEA county personal income (row-36-gzip) held jobs",
+        "state": "blocked",
+        "reason": "Parent ZIP evidence does not bind the layout output; no release promotion or retry.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-4b02c76ad2b6305cb5d7-evidence-v2",
+        "activity": "Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs",
+        "state": "blocked",
+        "reason": "Frozen digest binds the retained county gzip but does not establish its upstream recipe. No release promotion; private pilot not yet executed.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-0f50d7e2191617b7628a-evidence-v2",
+        "activity": "Resolve ACS 5-year county tables (row-47-gzip) held jobs",
         "state": "ready",
         "reason": "Repair result is ready for supervisor application/review",
         "model_calls": 9
       },
       {
-        "task_id": "auto-dbc2a22b5fcbd4df0dfc-evidence-v2",
-        "activity": "Resolve ACS county-to-county migration flows (row-58-gzip) held jobs",
-        "state": "running",
-        "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 1
+        "task_id": "auto-ee7a9184c00083c57477-evidence-v2",
+        "activity": "Resolve CMS Provider of Services file (row-29-gzip) held jobs",
+        "state": "blocked",
+        "reason": "Exact QIES part identity and upstream binding remain unproved; do not use row-18 lineage or retry this selector without an exact receipt.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-b0ff0ab923d6b723d835-evidence-v2",
+        "activity": "Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 9
+      },
+      {
+        "task_id": "auto-8779768b4f78b405c4fd",
+        "activity": "Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 9
+      },
+      {
+        "task_id": "snapshot-next",
+        "activity": "Identify package integration action",
+        "state": "blocked",
+        "reason": "Capacity is not an approved exact member plan; no private cleanup archive promoted.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "release-next",
+        "activity": "Identify public table integration action",
+        "state": "blocked",
+        "reason": "Retain private bindings without public promotion; FBI DDL index is a separate catalog-only subset and does not establish original availability.",
+        "model_calls": 9
+      },
+      {
+        "task_id": "fbi-asr-native",
+        "activity": "Design ASR fixed-width adapter",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 9
       }
     ],
-    "reason": "Repair agents are investigating engineering blockers"
+    "reason": "Repair results await supervisor application/review"
   },
   "expected_census_counts": {
     "asset_records": 66605,
@@ -273,20 +343,20 @@
     "59": "FHWA National Highway System",
     "61": "NOAA county climate series (nClimDiv)"
   },
-  "current_operation_id": "24c5cd95d8f44df7b5ade46b076d85ef",
-  "current_operation_bulk": true,
-  "current_operation_finished_utc": "2026-12-15T13:16:29.985180+00:00",
+  "current_operation_id": "f342ea03f8c448daa690d2bb28a93f2c",
+  "current_operation_bulk": false,
+  "current_operation_finished_utc": "2026-12-15T15:36:18.583704+00:00",
   "counts": {
-    "bytes_written": 60530938480,
+    "bytes_written": 60539620706,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 83261,
+    "converted_tables": 83350,
     "failed_tables": 222,
     "held_tables": 816,
-    "known_batch_tables": 84299,
+    "known_batch_tables": 84388,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 5442419390,
+    "records_written": 5443087198,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -505,6 +575,6 @@
       "task_id": "row-29-table-07d1527b0c428602206e57d0"
     }
   ],
-  "engine_last_activity": "Frozen Census row-29-csv batch interrupted",
+  "engine_last_activity": "Frozen Census row-46-zip-csv-private-pilot batch drained",
   "publication_preparation": "Private batch; package not assembled"
 }
