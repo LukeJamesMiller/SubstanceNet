@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:34:42.351574+00:00
+Updated UTC: 2026-12-15T12:34:48.188951+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -10,7 +10,7 @@ Current operation: Frozen Census row-59-json batch drained
 
 Remaining: Bind production receipts, reconcile residual source families and link exact originals before release assembly.
 
-Issue: The incremental inventory has 37,492 catalog tables without matching output candidates; these need disposition and are not classified as permanent exceptions.
+Issue: None
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,11 @@ Issue: The incremental inventory has 37,492 catalog tables without matching outp
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $12.1227 / $30; project $12.1227 / $200; pending reservations $0.0000.
+Workers: **0 active**, unknown admitted, target 8, ceiling 8.
+
+Admission reason: No foreground conversion command is running. Target selection: Use the authorized ceiling; measured admission governs active workers.
+
+Master spending epoch: `parquet-master-v1`. Run $12.1264 / $30; project $12.1264 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
