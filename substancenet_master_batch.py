@@ -327,8 +327,24 @@ class BatchWorkerContext:
             from substancenet_master_xlsx import sole_worksheet_name
             reader['sheet'] = sole_worksheet_name(path)
         if fmt == 'json':
-            reader = dict(format='json_array', encoding=table['sampling']['encoding'],
-                          json_path=[table['json_container']])
+            container = table['json_container']
+            if source_row == 5:
+                if not re.fullmatch(r'cart-[0-9]{4}-offset-[0-9]+\.json', asset['path']) or asset['role'] != 'original':
+                    raise HeldTable('CART page reader requires an original offset page')
+                reader = dict(format='json_object' if container == 'object metadata' else 'json_array',
+                              encoding=table['sampling']['encoding'])
+                if size > 64 * 1024 * 1024:
+                    raise HeldTable("CART page requires a streaming reader above 64 MiB")
+                if size > 16 * 1024 * 1024:
+                    reader["max_document_characters"] = size
+                if container != 'object metadata':
+                    reader['json_path'] = [container]
+                # Keep entire attributes and geometry objects at their frozen
+                # field IDs. Missing optional members are distinct from null.
+                fields = [dict(f, native_path=[f['native_name']]) for f in fields]
+            else:
+                reader = dict(format='json_array', encoding=table['sampling']['encoding'],
+                              json_path=[container])
         if fmt not in ('xlsx', 'json') and source_row not in (1, 2, 55):
             sampling = table.get('sampling') or {}
             if source_row in (7, 32) and sampling.get('encoding'):
@@ -476,7 +492,8 @@ def selected_table(table, configuration):
         if fmt != 'zip' or not str(table.get('archive_member')).lower().endswith('.csv'):
             return False
     elif configuration['json_only']:
-        if source_row != 14 or fmt != 'json' or table.get('json_container') not in ('data', 'filters'):
+        containers = {5: ('features', 'fields', 'object metadata'), 14: ('data', 'filters')}
+        if fmt != 'json' or table.get('json_container') not in containers.get(source_row, ()):
             return False
     elif configuration['gzip_only']:
         if fmt != 'csv.gz':

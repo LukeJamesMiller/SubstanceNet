@@ -918,7 +918,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
     fields = descriptor["fields"]
     native_names = [field["native_name"] for field in fields]
     schema = arrow.schema([arrow.field(RECORD_ORDINAL_COLUMN, arrow.int64(), nullable=False)] + [
-        arrow.field(field["master_column"], arrow.large_string(), nullable=reader.get("preserve_empty_records", False),
+        arrow.field(field["master_column"], arrow.large_string(), nullable=reader.get("preserve_empty_records", False) or "native_path" in field,
                     metadata={b"field_id": field["field_id"].encode("utf-8"),
                               b"native_position": str(field["native_position"]).encode("ascii")})
         for field in fields], metadata={b"substancenet_schema": SCHEMA_VERSION.encode("ascii"),
