@@ -305,6 +305,14 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     if reader["format"] == "fixed_width" and len(reader["character_widths"]) != len(fields):
         raise MasterDataError("Fixed-width layout must cover every field")
     fields.sort(key=lambda field: field["native_position"])
+    if reader["format"] in {"json_object", "json_array", "jsonl"} and any("native_path" in f for f in fields):
+        paths = [f.get("native_path") for f in fields]
+        if reader["format"] == "jsonl" or any(not isinstance(path, list) or not path
+                or any(not isinstance(key, str) for key in path) for path in paths):
+            raise MasterDataError("Nested JSON projection requires a property path for every field")
+        if len({tuple(path) for path in paths}) != len(paths):
+            raise MasterDataError("Nested JSON projection paths must be unique")
+
     if [field["native_position"] for field in fields] != list(range(1, len(fields) + 1)):
         raise MasterDataError("native_position must cover every input field once, from 1 through the field count")
     native_names = [field["native_name"] for field in fields]
@@ -813,7 +821,7 @@ def _fixed_width_records(text, widths):
         yield values
 
 
-def _json_object_records(text, names, limit, *, array=False, path=()):
+def _json_object_records(text, names, limit, *, array=False, path=(), field_paths=None):
     """Project exact value lexemes from a bounded root object or array of objects."""
     document = text.read(limit + 1)
     if len(document) > limit:
@@ -853,8 +861,29 @@ def _json_object_records(text, names, limit, *, array=False, path=()):
         if end != len(document) or key not in values:
             raise MasterDataError(f"Invalid JSON object or missing path property {key!r}")
         document = values[key]
+    def parse_nested(lexeme):
+        nonlocal document
+        parent = document
+        try:
+            document = lexeme
+            return properties(0)[1]
+        finally:
+            document = parent
     def record(index):
         end, values = properties(index)
+        if field_paths is not None:
+            # Missing properties become Arrow null; explicit null retains its lexeme.
+            objects = {(): values}
+            def lookup(keys):
+                prefix = ()
+                for key in keys[:-1]:
+                    child = prefix + (key,)
+                    if child not in objects:
+                        lexeme = objects[prefix].get(key)
+                        objects[child] = {} if lexeme in (None, "null") else parse_nested(lexeme)
+                    prefix = child
+                return objects[prefix].get(keys[-1])
+            return end, [lookup(keys) for keys in field_paths]
         if len(names) != len(values) or set(names) != values.keys():
             raise MasterDataError("JSON properties do not match the explicit native field mapping")
         return end, [values[name] for name in names]
@@ -922,7 +951,9 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                            if reader["format"] == "jsonl" else _fixed_width_records(text, reader["character_widths"])
                            if reader["format"] == "fixed_width" else
                            _json_object_records(text, native_names, reader["max_document_characters"],
-                                                array=reader["format"] == "json_array", path=reader.get("json_path", ()))
+                                                array=reader["format"] == "json_array", path=reader.get("json_path", ()),
+                                                field_paths=[f["native_path"] for f in fields]
+                                                if "native_path" in fields[0] else None)
                            if reader["format"] in {"json_object", "json_array", "jsonl"} else csv.reader(text, delimiter=reader["delimiter"], quotechar=reader["quotechar"],
                                      escapechar=reader["escapechar"], doublequote=reader["doublequote"], strict=True))
                 with parquet.ParquetWriter(output_path, schema, compression=reader["compression"],
