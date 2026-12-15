@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Continued conversion of frozen QCEW and FBI archive members: 200 QCEW and 195 FBI tables validated, with no failures in these batches.",
+  "activity": "Drain the remaining pending archive CSV selectors in both families",
   "remaining": "Reconcile remaining archive selectors, implement and run outstanding native reader routes, and assemble coverage, provenance and release packages.",
   "issue": "The 12 private FBI legacy-regression selectors remain held for exact preservation and scope review; these are not final exceptions.",
-  "updated_utc": "2026-12-15T00:46:53.299225+00:00",
-  "model_calls": 612,
+  "updated_utc": "2026-12-15T00:52:13.849337+00:00",
+  "model_calls": 615,
   "spending": {
-    "run_usd": 3.9461117,
-    "project_usd": 3.9461117,
-    "remaining_usd": 26.0538883,
+    "run_usd": 3.95818,
+    "project_usd": 3.95818,
+    "remaining_usd": 26.04182,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,30 +33,38 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7680286720,
+    "available_bytes": 7633420288,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 172247973888,
-    "process_tree_rss_bytes": 72372224,
-    "worker_peak_rss_bytes": 129810432,
+    "disk_free_bytes": 171724931072,
+    "process_tree_rss_bytes": 189042688,
+    "worker_peak_rss_bytes": 122195968,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "b4261e342aad9d8a1edd2f6a335a4fe9a8781cff",
-    "time": "2026-12-15T00:44:51.653205+00:00"
+    "commit": "9eedb573a9ed52843680f976ec98782a5436b318",
+    "time": "2026-12-15T00:46:55.467273+00:00"
   },
   "counts": {
-    "bytes_written": 160339007,
+    "bytes_written": 131826802,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 195,
+    "converted_tables": 979,
     "reader_work_remaining": null,
-    "records_written": 12389936,
+    "records_written": 3197228,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Restore and convert",
+      "rss_bytes": 122195968,
+      "source_row": 35,
+      "state": "running",
+      "task_id": "row-35-table-174f5a013fffa08907c97e7e"
+    }
+  ],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
