@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T08:32:29.278899+00:00
+Updated UTC: 2026-12-15T08:37:30.587975+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-35-zip-csv batch
+Current operation: Frozen Census row-46-zip-csv parallel batch
 
 Remaining: Resume the two interrupted selectors and drain pending work; reconcile held inputs, complete remaining native readers, and assemble and validate the release.
 
@@ -14,11 +14,19 @@ Issue: Two bounded commands reached their time limits. Each archive journal has 
 
 | Measure | Count |
 |---|---:|
-| bytes written | 4836873042 |
+| bytes written | 11352766705 |
 | concrete conversion exceptions | 0 |
-| converted tables | 35898 |
+| converted tables | 46454 |
+| failed tables | 49 |
+| held tables | 126 |
+| known batch tables | 46670 |
+| output written tables | 0 |
+| pending batch tables | 33 |
 | reader work remaining | unknown |
-| records written | 117124908 |
+| records written | 555333433 |
+| reused parquet tables | 0 |
+| running tables | 8 |
+| unknown size receipts | 0 |
 | usable structured tables | unknown |
 
 Master spending epoch: `parquet-master-v1`. Run $3.9865 / $30; project $3.9865 / $200; pending reservations $0.0000.
