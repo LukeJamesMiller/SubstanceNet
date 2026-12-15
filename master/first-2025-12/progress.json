@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Reconciled the frozen LEHD aggregate adoption journal: 48 validated Parquet tables, 25,584,200 output records, and 4,764 distinct exact input table references.",
-  "remaining": "Complete remaining reader routes, reconcile held and failed jobs, and assemble and validate the linked release.",
-  "issue": "LEHD lineage binds the exact input tables and retained transformation receipts; the historical executable has not been verified. No upload-ready release exists.",
-  "updated_utc": "2026-12-15T00:11:55.672224+00:00",
-  "model_calls": 511,
+  "activity": "Probed strict gzip CSV conversion across seven source families",
+  "remaining": "Bind exact remote receipts and derivative recipes; implement archive member and remaining reader routes, then reconcile, package and validate.",
+  "issue": "The gzip probes converted no tables: 17 source-role holds and four restoration or selector failures. No upload-ready release exists.",
+  "updated_utc": "2026-12-15T00:15:13.695123+00:00",
+  "model_calls": 531,
   "spending": {
-    "run_usd": 3.3685045,
-    "project_usd": 3.3685045,
-    "remaining_usd": 26.6314955,
+    "run_usd": 3.4881086,
+    "project_usd": 3.4881086,
+    "remaining_usd": 26.5118914,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,30 +33,38 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7679545344,
+    "available_bytes": 7674462208,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 188899508224,
-    "process_tree_rss_bytes": 72130560,
-    "worker_peak_rss_bytes": 104472576,
+    "disk_free_bytes": 186932404224,
+    "process_tree_rss_bytes": 72171520,
+    "worker_peak_rss_bytes": 30400512,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "f7bb31e829dd829f077497ce2e46366e6634ded6",
-    "time": "2026-12-15T00:11:32.768490+00:00"
+    "commit": "8b26958c2b8f372c72d128d88272bcaad59eff9b",
+    "time": "2026-12-15T00:15:07.784944+00:00"
   },
   "counts": {
-    "bytes_written": 164237,
+    "bytes_written": 0,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 2,
+    "converted_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 18865,
+    "records_written": 0,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Restore and convert",
+      "rss_bytes": 30400512,
+      "source_row": 58,
+      "state": "running",
+      "task_id": "row-58-table-00bfe0a32abbd3ae54b7f2c2"
+    }
+  ],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
