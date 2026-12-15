@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T00:37:27.553857+00:00
+Updated UTC: 2026-12-15T00:42:49.435009+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,14 +14,14 @@ Issue: Five FBI jobs in this partition failed source-path scoping. They remain p
 
 | Measure | Count |
 |---|---:|
-| bytes written | 393825472 |
+| bytes written | 340404992 |
 | concrete conversion exceptions | 0 |
-| converted tables | 595 |
+| converted tables | 543 |
 | reader work remaining | unknown |
-| records written | 29530990 |
+| records written | 26682460 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $3.8427 / $30; project $3.8427 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $3.8755 / $30; project $3.8755 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
