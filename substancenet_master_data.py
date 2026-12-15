@@ -100,7 +100,7 @@ _FORMAT_READER_DEFINITIONS = {
     "json_object": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_json_object_records"),
     "json_array": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_json_object_records"),
     "jsonl": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_json_object_records", "_json_line_records"),
-    "xlsx": ("_convert_workbook",),
+    "xlsx": ("_convert_workbook", "_write_workbook"),
     "parquet": ("_adopt_parquet_table",),
 }
 
@@ -274,6 +274,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
         reader.setdefault("max_field_characters", 16 * 1024 * 1024)
     elif reader["format"] == "xlsx":
         _require_text(reader, "sheet")
+        if "zip_member" in reader:
+            _require_text(reader, "zip_member")
         reader.setdefault("first_row", 1)
         if type(reader["first_row"]) is not int or reader["first_row"] < 1:
             raise MasterDataError("xlsx first_row must be a positive worksheet coordinate")
@@ -1080,12 +1082,29 @@ def _adopt_parquet_table(descriptor: dict[str, Any], staging: Path) -> dict[str,
 
 
 def _convert_workbook(descriptor, staging):
+    artifact, reader = (descriptor[key] for key in ("artifact", "reader"))
+    path = Path(artifact["path"])
+    digest = _verified_input_digest(descriptor, _stat_identity(path)) or _file_digest(path)
+    if "zip_member" in reader:
+        with zipfile.ZipFile(path) as archive:
+            matches = [entry for entry in archive.infolist() if entry.filename == reader["zip_member"]]
+            if len(matches) != 1 or matches[0].is_dir():
+                raise MasterDataError("Workbook archive member is missing or ambiguous")
+            materialized = staging / "archive-workbook.xlsx"
+            try:
+                with archive.open(matches[0]) as source, materialized.open("xb") as target:
+                    shutil.copyfileobj(source, target, length=1024 * 1024)
+                return _write_workbook(descriptor, staging, materialized, digest)
+            finally:
+                materialized.unlink(missing_ok=True)
+    return _write_workbook(descriptor, staging, path, digest)
+
+
+def _write_workbook(descriptor, staging, path, digest):
     from substancenet_master_xlsx import worksheet_rows, worksheet_member
 
     arrow, _, parquet = _arrow()
     artifact, reader, fields = (descriptor[key] for key in ("artifact", "reader", "fields"))
-    path = Path(artifact["path"])
-    digest = _verified_input_digest(descriptor, _stat_identity(path)) or _file_digest(path)
     member = worksheet_member(path, reader["sheet"])
     cell_type = arrow.struct([arrow.field(key, arrow.large_string()) for key in
                               ("kind", "style", "value", "text", "formula", "formula_attributes")])
@@ -1159,7 +1178,7 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
         context = {key: reader[key] for key in ("encoding", "zip_member", "tar_member", "json_path", "positional_string_arrays", "input_compression") if key in reader}
         first_ordinal = reader["header_records"] + 1
     elif reader["format"] == "xlsx":
-        context = {"sheet": reader["sheet"]}
+        context = {key: reader[key] for key in ("sheet", "zip_member") if key in reader}
         first_ordinal = reader["first_row"]
     else:
         context = {}

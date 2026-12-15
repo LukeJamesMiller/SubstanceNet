@@ -283,6 +283,7 @@ class BatchWorkerContext:
         gzip_only = self.configuration['gzip_only']
         zip_csv_only = self.configuration['zip_csv_only']
         task, fmt = table['table_id'], table['format']
+        nested = source_row == 57 and fmt == 'zip' and self.configuration['workbook_only']
         lookup = self.lookup
         catalog, cache, index = self.catalog, self.cache, self.index
         store, resolver, layouts = self.store, self.resolver, self.layouts
@@ -315,6 +316,8 @@ class BatchWorkerContext:
             raise ValueError('Source selector is not a scoped source artifact path')
         if not asset.get('acquired') or asset.get('format') != fmt or not digest:
             raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
+        if nested:
+            fmt = 'xlsx'
         cms_part = None
         if source_row == 18 and fmt == 'jsonl.gz':
             match = re.fullmatch(r'address-(20(?:1[7-9]|2[0-4]))/(part-[0-9]+\.jsonl\.gz)', asset['path'])
@@ -375,6 +378,12 @@ class BatchWorkerContext:
                       for pos, name in enumerate(prefix, 1)] + fields
         reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                   dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt in ('csv.gz', 'tsv.gz') else None))
+        if nested:
+            member = table['archive_member']
+            prefix = member + '#'
+            if not table['name'].startswith(prefix) or not table['name'][len(prefix):]:
+                raise HeldTable('Invalid frozen archive worksheet selector')
+            reader.update(zip_member=member, sheet=table['name'][len(prefix):])
         if fmt == 'tsv.gz':
             sampling = table.get('sampling') or {}
             reader.update(format='tsv', delimiter='\t')
@@ -583,7 +592,8 @@ def selected_table(table, configuration):
         if fmt != 'csv.gz' and not (source_row == 2 and fmt == 'tsv.gz'):
             return False
     elif configuration['workbook_only']:
-        if fmt != 'xlsx':
+        if fmt != 'xlsx' and not (source_row == 57 and fmt == 'zip' and
+                                  str(table.get('archive_member')).lower().endswith('.xlsx')):
             return False
     elif fmt not in ({'csv.gz', 'xlsx', 'txt'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv', 'tsv'} if source_row == 9 else {'csv', 'jsonl.gz'} if source_row == 18 else {'csv'}):
         return False
@@ -602,7 +612,7 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
         size = max(0, int(asset.get('size_bytes') or 0))
         # CSV/worksheet readers bound their decoded batches. JSON arrays are
         # materialized by the existing exact reader, so reserve expansion space.
-        memory = max(512 * MIB, size * 6) if fmt == 'json' else 768 * MIB if fmt == 'xlsx' else 384 * MIB
+        memory = max(512 * MIB, size * 6) if fmt == 'json' else 768 * MIB if fmt == 'xlsx' or configuration['workbook_only'] else 384 * MIB
         output = max(128 * MIB, size * 2) if fmt in {'csv', 'tsv'} else 128 * MIB if fmt == 'zip' else 512 * MIB
         checksum = asset.get('sha256')
         cached = cache.lookup('artifact:' + checksum, checksum, size) if checksum else None
