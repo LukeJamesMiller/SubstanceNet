@@ -69,17 +69,17 @@ def restore_population_split(resolver, source, digest, size):
                                  destination=dict(kind='github_split', parts=parts)))
 
 
-def restore_lodes_original(resolver, manifest, source, digest, size):
+def restore_release_original(resolver, manifest, source, digest, size, *, source_row):
     """Bind a frozen original by scoped filename, digest and length, not URL."""
     path = Path(source)
-    if path.parent.as_posix() != 'snapshots/first-2025-12/row_56':
-        raise SourceReferenceError('Unexpected LEHD original path')
+    if path.parent.as_posix() != f'snapshots/first-2025-12/row_{source_row}':
+        raise SourceReferenceError('Unexpected Release original path')
     entry = manifest['external_originals'].get(path.name, {})
     if (entry.get('sha256'), entry.get('file_bytes')) != (digest, size):
-        raise SourceReferenceError('No exact frozen LEHD external original receipt')
+        raise SourceReferenceError('No exact frozen Release external original receipt')
     asset_id = entry.get('release_asset_id')
     if type(asset_id) is not int or asset_id <= 0:
-        raise SourceReferenceError('Frozen LEHD receipt lacks a numeric Release asset ID')
+        raise SourceReferenceError('Frozen Release receipt lacks a numeric Release asset ID')
     return resolver.restore(dict(sha256=digest, size_bytes=size,
                                  destination=dict(kind='github_release', asset_id=asset_id)))
 
@@ -256,7 +256,8 @@ class BatchWorkerContext:
         self.layouts = (GitMetadataStore(Path(configuration['repo']), self.cache,
                        revision='92e2758a1d402022440d8b0efa69c7801fc4a27d')
                        .json(GEOGRAPHY_LAYOUT, sha256=GEOGRAPHY_LAYOUT_SHA)) if self.source_row == 1 else {}
-        self.lodes_manifest = self.qcew_manifest = None
+        self.release_manifests = {}
+        self.qcew_manifest = None
 
     @staticmethod
     def report_activity(event):
@@ -352,10 +353,10 @@ class BatchWorkerContext:
                 if self.qcew_manifest is None:
                     self.qcew_manifest = store.json('snapshots/first-2025-12/row_35/manifest.json')
                 path = restore_qcew_original(resolver, self.qcew_manifest, source, digest, size)
-            elif source_row == 56:
-                if self.lodes_manifest is None:
-                    self.lodes_manifest = store.json('snapshots/first-2025-12/row_56/manifest.json')
-                path = restore_lodes_original(resolver, self.lodes_manifest, source, digest, size)
+            elif source_row in (18, 56):
+                if source_row not in self.release_manifests:
+                    self.release_manifests[source_row] = store.json(f'snapshots/first-2025-12/row_{source_row}/manifest.json')
+                path = restore_release_original(resolver, self.release_manifests[source_row], source, digest, size, source_row=source_row)
             else:
                 raise
         emit_worker_event('input_ready', input_identity=digest, asset_id=asset['asset_id'])
