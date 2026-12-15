@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Recorded state: **blocked_budget**. Stage: **Account for tables and provenance**.
+Recorded state: **running**. Stage: **Account for tables and provenance**.
 
-Checkpoint: **2026-12-15 13:24:20 CST (2026-12-15 19:24:20 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 13:25:54 CST (2026-12-15 19:25:54 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
 
-**Current work at checkpoint:** Importing retained conversion receipts
+**Current work at checkpoint:** Loading retained work and the current objective
 
 **Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
 
@@ -18,7 +18,7 @@ Checkpoint: **2026-12-15 13:24:20 CST (2026-12-15 19:24:20 UTC)**. This is a sav
 
 Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity. One source-qualified frozen census asset ID with native data tables or an acquired non-reference asset awaiting a table/reader mapping. Equal file weight; not content-deduplicated or byte-weighted.
 
-Measured at 2026-12-15 13:24:12 CST (2026-12-15 19:24:12 UTC).
+Measured at 2026-12-15 13:25:54 CST (2026-12-15 19:25:54 UTC).
 
 | Measure | Status |
 |---|---|
@@ -62,11 +62,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 13:24:16 CST (2026-12-15 19:24:16 UTC) to 2026-12-15 13:24:21 CST (2026-12-15 19:24:21 UTC).
+**Interval:** 2026-12-15 13:24:21 CST (2026-12-15 19:24:21 UTC) to 2026-12-15 13:25:54 CST (2026-12-15 19:25:54 UTC).
 
 0 original tasks resolved; 0 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 6s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 1m 39s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -76,7 +76,7 @@ Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.jso
 
 | Measure | Status |
 |---|---|
-| Conversion workers | 0 active / 8 requested; ceiling 8, admitted 0. Importing retained conversion receipts |
+| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No conversion coordinator is running |
 | Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 29 blocked task records. Independent repairs are executing |
 
 Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
@@ -87,11 +87,11 @@ Worker counts describe the checkpoint. Requested capacity is configuration. Retu
 
 ## Blockers and owner action
 
-**Current blocker:** BudgetExceeded: Request reservation $2.956300 exceeds the remaining allowance $1.047170.
+**Current blocker:** None reported
 
-Recorded since 2026-12-15 13:24:20 CST (2026-12-15 19:24:20 UTC); unchanged for 0s at this checkpoint.
+Duration not recorded; this checkpoint does not establish when the blocker began.
 
-**Owner action:** Change the total allowance with `substancenet budget`, then resume the same run with `substancenet resume`, or explicitly start a new run. Saving a budget does not start work. Routine development and deterministic work remain authorized. [Owner commands](MASTER.md#owner-commands).
+**Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
 ### Owner instruction receipt
 
@@ -99,7 +99,7 @@ Fetched revision: `1878066e360912a79b746f5d63bb6b33a71c936ba97f4815c064461d3d8a1
 
 ### Control application receipt
 
-Applied at 2026-12-15 13:24:01 CST (2026-12-15 19:24:01 UTC). Local owner settings: action, budget_usd, github_seconds, project_budget_usd, shell_seconds. Use `substancenet controls` to compare current requests with this receipt.
+Applied at 2026-12-15 13:25:51 CST (2026-12-15 19:25:51 UTC). Local owner settings: action, budget_usd, github_seconds, project_budget_usd, shell_seconds. Use `substancenet controls` to compare current requests with this receipt.
 
 [Owner commands](MASTER.md#owner-commands) · [GitHub settings](OVERRIDES.md#supervisor-settings).
 
@@ -150,7 +150,7 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 83,328 physically complete / 84,299 known original task IDs; 25 adopted outputs included in the completed count. 210 failed, 761 held, 0 pending
 
-**Measured at:** 2026-12-15 13:24:21 CST (2026-12-15 19:24:21 UTC).
+**Measured at:** 2026-12-15 13:25:53 CST (2026-12-15 19:25:53 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -167,10 +167,10 @@ Batch totals describe journal jobs, including private pilots; they do not establ
 
 ## Budget and publication
 
-Run $58.52 / $60.00; $1.05 available this run; reserved $0.43. Project $58.52 / $200.00; $141.05 remaining after reservations; reserved $0.43.
+Run $0.00 / $60.00; $59.53 available this run; reserved $0.47. Project $58.53 / $200.00; $141.00 remaining after reservations; reserved $0.47.
 
 GitHub publication recorded: **published**. Package: Retained physical conversion; provenance and release dispositions remain separate.
 
-Run: `20261214T230036Z-parquet-master-125380b1`. Budget epoch: `parquet-master-v1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
+Run: `20261215T192551Z-parquet-master-118f5e67`. Budget epoch: `parquet-master-v1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
 [Machine-readable checkpoint](master/first-2025-12/progress.json).

@@ -1,22 +1,22 @@
 {
   "version": "2026-12-15-parquet-master-8",
-  "run_id": "20261214T230036Z-parquet-master-125380b1",
+  "run_id": "20261215T192551Z-parquet-master-118f5e67",
   "task_key": "517bfebe48b5ebafe1c6",
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "blocked_budget",
+  "state": "running",
   "step": 4,
-  "activity": "Importing retained conversion receipts",
+  "activity": "Loading retained work and the current objective",
   "remaining": "Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.",
-  "issue": "BudgetExceeded: Request reservation $2.956300 exceeds the remaining allowance $1.047170.",
-  "updated_utc": "2026-12-15T19:24:20.715943+00:00",
-  "model_calls": 3333,
+  "issue": "",
+  "updated_utc": "2026-12-15T19:25:54.468392+00:00",
+  "model_calls": 3,
   "spending": {
-    "run_usd": 58.5236395,
-    "project_usd": 58.5236395,
-    "remaining_usd": 1.0471704999999984,
-    "run_reserved_usd": 0.42918999999999996,
-    "project_reserved_usd": 0.42918999999999996
+    "run_usd": 0.0,
+    "project_usd": 58.530478,
+    "remaining_usd": 59.531365,
+    "run_reserved_usd": 0.468635,
+    "project_reserved_usd": 0.468635
   },
   "settings": {
     "action": "run",
@@ -36,43 +36,34 @@
   "resources": {
     "action": "run",
     "active_workers": 0,
-    "admitted_workers": 0,
-    "available_bytes": 7560921088,
+    "admitted_workers": null,
+    "available_bytes": 7558754304,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 6495531008,
+    "cgroup_memory_current_bytes": 1120612352,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 1,
     "configured_workers": 8,
-    "disk_free_bytes": 8049938432,
+    "disk_free_bytes": 8040398848,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 134217728,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7373873152,
+    "host_available_bytes": 7544598528,
     "idle_eligible_workers": 0,
-    "input_queue_exhausted": true,
-    "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 293662720,
     "parallel_capable": true,
-    "peak_active_workers": 1,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 131469312,
-    "queued_chunks": 0,
+    "process_tree_rss_bytes": 140660736,
     "requested_workers": 8,
     "runnable_tasks": 0,
-    "stopped": false,
-    "submitted_groups": 1,
-    "throttling_reason": "Importing retained conversion receipts",
+    "supervisor_alive": true,
+    "throttling_reason": "No conversion coordinator is running",
     "worker_rss_bytes": {},
-    "workers_spawned": 1,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "9e76f25ef3d3290d61210f378d1de77d56fd321e",
-    "time": "2026-12-15T19:24:18.862372+00:00"
+    "commit": "88a59da31c56cafe7274d5e32d5032927128907b",
+    "time": "2026-12-15T19:24:23.208484+00:00"
   },
   "repair_agents": {
     "active": 3,
@@ -926,7 +917,7 @@
         "task_id": "auto-1627d8c9836f0611d784",
         "activity": "Resolve CDC AtlasPlus (row-24-csv) held jobs",
         "state": "running",
-        "model_calls": 4,
+        "model_calls": 5,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -953,7 +944,7 @@
         "task_id": "auto-7c60a87691538f164901",
         "activity": "Integrate preserved local code repairs",
         "state": "running",
-        "model_calls": 2,
+        "model_calls": 3,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -980,7 +971,7 @@
         "task_id": "auto-f773bac335f8ba6e9045",
         "activity": "Resolve FCC broadband data (census-row-50-reader) held jobs",
         "state": "running",
-        "model_calls": 2,
+        "model_calls": 3,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -1094,8 +1085,8 @@
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T19:24:16.810893+00:00",
-    "until_utc": "2026-12-15T19:24:21.153763+00:00",
+    "since_utc": "2026-12-15T19:24:21.153763+00:00",
+    "until_utc": "2026-12-15T19:25:54.518471+00:00",
     "original_tasks_resolved": 0,
     "outputs_adopted": 0,
     "milestones_completed": [],
@@ -1119,7 +1110,7 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": "2026-12-15T19:24:20.715932+00:00",
+  "issue_since_utc": null,
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
@@ -1128,7 +1119,7 @@
     "held_original_tables": 761,
     "pending_original_tables": 0,
     "adopted_original_tables": 25,
-    "as_of": "2026-12-15T19:24:21.115083+00:00",
+    "as_of": "2026-12-15T19:25:53.538787+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
@@ -1157,7 +1148,7 @@
       "max_model_calls": "github"
     },
     "field_revisions": {
-      "action": "local:d95af40a01174efea0f6c44e2a33d01f",
+      "action": "local:04760ffd6a104ae4b7dd3f77f55c952c",
       "budget_usd": "local:4b0e52411a3e44429d94b4638c457ec3",
       "project_budget_usd": "local:dd8e641f1bb445609b0a1094070ff7d3",
       "max_workers": "github:29bbd6ae004334458031940859d23a4f04714bb6e97b060e61eb57e680ef69c9",
@@ -1166,7 +1157,7 @@
       "github_seconds": "local:639bd97ab3b04de3adb69a5b026f3c24",
       "max_model_calls": "github:387dae43f262afdc9db7455ece30d437eee3c64ba91a5854a2a242703cbffafa"
     },
-    "local_revision": "e3c3fe8605304a218e95e08b980f411c0c3fd13ce83a577c0187cfd5bad122cb",
+    "local_revision": "8eae1985406c30074e21a9f15bfd7e81c8836d1046154ece86a4f33106346775",
     "local_fields": [
       "action",
       "budget_usd",
@@ -1174,8 +1165,8 @@
       "project_budget_usd",
       "shell_seconds"
     ],
-    "revision": "998f8f04b4f56d2f435be7167ba20197f82aa548a3b1cf2a21977cd53e86bbef",
-    "applied_utc": "2026-12-15T19:24:01.272207+00:00",
+    "revision": "e4d76da8fc6b06222a8a603498163f1bfaa482bbe98261199dc6933dd475d451",
+    "applied_utc": "2026-12-15T19:25:51.519265+00:00",
     "effective_settings": {
       "action": "run",
       "budget_usd": 60.0,
@@ -1188,12 +1179,12 @@
     }
   },
   "owner_control_interface_version": 1,
-  "owner_controls_revision": "e41504ca2f9230ae28c20a509a280be378e99d9eb1ee8df0b741949687ea9ca5",
+  "owner_controls_revision": "334802b0d535d4453a64d2f1e1ab6784fa78c285ad789c665b3101da05a0ebaf",
   "file_coverage": {
     "approximate": true,
-    "as_of": "2026-12-15T19:24:12.928839+00:00",
+    "as_of": "2026-12-15T19:25:54.457057+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity.",
-    "cache_state": "deferred",
+    "cache_state": "unchanged",
     "catalog": {
       "asset_records": 66605,
       "duplicate_asset_records": 0,
@@ -1241,7 +1232,7 @@
       "Known documentary/control/transport assets without data tables and explicit reference-only tables are listed separately from the data denominator.",
       "Final assembly, source-document linkage, provenance completeness and demonstrated read-only access remain separate milestones."
     ],
-    "refreshed_files": 66605,
+    "refreshed_files": 0,
     "schema_version": 1,
     "scope": "frozen_census_file_processing",
     "state": "measured",
@@ -1270,12 +1261,12 @@
     "accounting_note": null
   },
   "conversion_job": {
-    "state": "running",
+    "state": "stopped",
     "operation_id": "56b800eddae9484989232099fd13fa84",
     "pid": 1944983,
     "started_utc": "2026-12-15T19:24:18.959104+00:00",
-    "finished_utc": null,
-    "exit_code": null,
+    "finished_utc": "2026-12-15T19:24:23.607982+00:00",
+    "exit_code": -15,
     "source_rows": []
   },
   "source_document_map": null,
