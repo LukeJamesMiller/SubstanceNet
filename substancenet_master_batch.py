@@ -29,6 +29,21 @@ def restore_population_split(resolver, source, digest, size):
                                  destination=dict(kind='github_split', parts=parts)))
 
 
+def restore_lodes_original(resolver, manifest, source, digest, size):
+    """Bind a frozen original by scoped filename, digest and length, not URL."""
+    path = Path(source)
+    if path.parent.as_posix() != 'snapshots/first-2025-12/row_56':
+        raise SourceReferenceError('Unexpected LEHD original path')
+    entry = manifest['external_originals'].get(path.name, {})
+    if (entry.get('sha256'), entry.get('file_bytes')) != (digest, size):
+        raise SourceReferenceError('No exact frozen LEHD external original receipt')
+    asset_id = entry.get('release_asset_id')
+    if type(asset_id) is not int or asset_id <= 0:
+        raise SourceReferenceError('Frozen LEHD receipt lacks a numeric Release asset ID')
+    return resolver.restore(dict(sha256=digest, size_bytes=size,
+                                 destination=dict(kind='github_release', asset_id=asset_id)))
+
+
 GEOGRAPHY_CODE = '1c61e41433379132e35f1d7050e132b60235fd87'
 GEOGRAPHY_LAYOUT = 'snapshots/first-2025-12/row_01/annual-geographies-layouts.json'
 GEOGRAPHY_LAYOUT_SHA = 'eb374e01d9b25f838da06fc8eeaa15785947b88b5c33bdf64c17a3749fb8b81f'
@@ -178,6 +193,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         with journal.open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(dict(task_id=task, state=state, **detail), ensure_ascii=False) + '\n')
 
+    lodes_manifest = None
+
     def lookup(kind, identity):
         matches = catalog.execute('SELECT payload FROM records WHERE catalog=? AND identity=? LIMIT 2',
                                   (kind, identity)).fetchall()
@@ -250,9 +267,16 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 try:
                     path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
                 except SourceReferenceError as error:
-                    if private_occurrence or source_row != 2 or not str(error).startswith('No cleanup preservation receipt'):
+                    if private_occurrence or not str(error).startswith('No cleanup preservation receipt'):
                         raise
-                    path = restore_population_split(resolver, source, digest, size)
+                    if source_row == 2:
+                        path = restore_population_split(resolver, source, digest, size)
+                    elif source_row == 56:
+                        if lodes_manifest is None:
+                            lodes_manifest = store.json('snapshots/first-2025-12/row_56/manifest.json')
+                        path = restore_lodes_original(resolver, lodes_manifest, source, digest, size)
+                    else:
+                        raise
                 fields = [dict(f, native_name=f['name'], native_position=f['position'] + 1,
                                census_native_position=f['position'], census_position_convention='zero_based')
                           for f in schema['fields']]
