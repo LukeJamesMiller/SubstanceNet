@@ -374,7 +374,14 @@ class BatchWorkerContext:
                            census_position_scope='not_listed_in_dictionary')
                       for pos, name in enumerate(prefix, 1)] + fields
         reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
-                  dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
+                  dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt in ('csv.gz', 'tsv.gz') else None))
+        if fmt == 'tsv.gz':
+            sampling = table.get('sampling') or {}
+            reader.update(format='tsv', delimiter='\t')
+            encoding = sampling.get('encoding')
+            if encoding:
+                reader.update(encoding='latin-1' if encoding.startswith('latin-1 (') else encoding,
+                              encoding_evidence=encoding)
         if source_row == 1 and fmt == 'txt':
             reader['delimiter'] = '|'
             if asset['path'] == 'national_county.txt':
@@ -573,7 +580,7 @@ def selected_table(table, configuration):
         if fmt != 'json' or table.get('json_container') not in containers.get(source_row, ()):
             return False
     elif configuration['gzip_only']:
-        if fmt != 'csv.gz':
+        if fmt != 'csv.gz' and not (source_row == 2 and fmt == 'tsv.gz'):
             return False
     elif configuration['workbook_only']:
         if fmt != 'xlsx':
