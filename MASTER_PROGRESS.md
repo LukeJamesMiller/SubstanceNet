@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:15:08.790068+00:00
+Updated UTC: 2026-12-15T09:19:13.656653+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-05-json batch drained
 
-Remaining: Complete remaining native readers and lineage, reconcile frozen coverage, and assemble and validate linked packages.
+Remaining: Classify unmatched catalog entries, convert remaining usable tables, and assemble and validate the linked release.
 
-Issue: The batch journal has 50 failed and 245 held tables after CART retries. These are batch counts, not release-wide coverage.
+Issue: Fresh reconciliation found 61,564 distinct tables with candidate outputs and 59,230 without; candidate status is not final coverage.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: The batch journal has 50 failed and 245 held tables after CART retries. T
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $5.3882 / $30; project $5.3882 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $5.5216 / $30; project $5.5216 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
