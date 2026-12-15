@@ -314,12 +314,29 @@ class BatchWorkerContext:
             raise ValueError('Source selector is not a scoped source artifact path')
         if not asset.get('acquired') or asset.get('format') != fmt or not digest:
             raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
+        cms_part = None
+        if source_row == 18 and fmt == 'jsonl.gz':
+            match = re.fullmatch(r'address-(20(?:1[7-9]|2[0-4]))/(part-[0-9]+\.jsonl\.gz)', asset['path'])
+            if not match:
+                raise HeldTable('Unrecognized CMS positional part')
+            year, filename = match.groups()
+            manifest_path = source.rsplit('/', 1)[0] + '/manifest.json'
+            manifest = store.json(manifest_path)
+            parts = [p for p in manifest['parts'] if p['path'] == filename]
+            if (len(parts) != 1 or parts[0]['bytes'] != size or parts[0]['sha256'] != digest
+                    or manifest['fields'] != [f['name'] for f in schema['fields']]):
+                raise ValueError('CMS frozen part identity or fields disagree with census')
+            cms_part = dict(manifest_path=manifest_path, year=int(year), part=parts[0],
+                            recorded_program_sha256=manifest['program_sha256'],
+                            original=manifest['source'].get('published_asset') or
+                            manifest['source']['original_at_collection'],
+                            selector_note='Original CSV bounds are recipe data ordinals, not master selectors')
         dispensing_map = source_row == 14 and asset['path'] == 'county-map-2019-2024.csv'
         highway = (source_row == 59 and zip_csv_only and
                    table.get('archive_member') == 'native-segments.csv' and
                    re.fullmatch(r'native-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+\.zip', asset['path']))
         acs = acs_lineage(store, asset, table) if source_row == 47 and fmt == 'csv.gz' else None
-        if not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
+        if not cms_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
             raise HeldTable('Requires source role or derivation reconciliation')
         profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
         if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only:
@@ -395,7 +412,10 @@ class BatchWorkerContext:
             else:
                 reader = dict(format='json_array', encoding=table['sampling']['encoding'],
                               json_path=[container])
-        if fmt not in ('xlsx', 'json') and source_row not in (1, 2, 55):
+        if cms_part:
+            reader = dict(format='jsonl', encoding='utf-8', input_compression='gzip',
+                          positional_string_arrays=True, header_records=1)
+        if fmt not in ('xlsx', 'json', 'jsonl.gz') and source_row not in (1, 2, 55):
             sampling = table.get('sampling') or {}
             if source_row in (7, 32) and sampling.get('encoding'):
                 # Frozen census inventory CSV profiler uses comma for CSV
@@ -470,6 +490,8 @@ class BatchWorkerContext:
             verification=cache.verification(path)), fields=fields, reader=reader,
             native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
             lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
+        if cms_part:
+            descriptor['metadata']['cms_part_receipt'] = cms_part
         return descriptor
 
 
@@ -552,7 +574,7 @@ def selected_table(table, configuration):
     elif configuration['workbook_only']:
         if fmt != 'xlsx':
             return False
-    elif fmt not in ({'csv.gz', 'xlsx', 'txt'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv', 'tsv'} if source_row == 9 else {'csv'}):
+    elif fmt not in ({'csv.gz', 'xlsx', 'txt'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv', 'tsv'} if source_row == 9 else {'csv', 'jsonl.gz'} if source_row == 18 else {'csv'}):
         return False
     return bool(table.get('schema_complete'))
 
