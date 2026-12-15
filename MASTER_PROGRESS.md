@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T01:11:07.507611+00:00
+Updated UTC: 2026-12-15T01:16:08.310677+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,11 +14,11 @@ Issue: Two bounded commands reached their time limits. Each archive journal has 
 
 | Measure | Count |
 |---|---:|
-| bytes written | 424115491 |
+| bytes written | 546746146 |
 | concrete conversion exceptions | 0 |
-| converted tables | 3123 |
+| converted tables | 4001 |
 | reader work remaining | unknown |
-| records written | 10225948 |
+| records written | 13174296 |
 | usable structured tables | unknown |
 
 Master spending epoch: `parquet-master-v1`. Run $3.9865 / $30; project $3.9865 / $200; pending reservations $0.0000.
