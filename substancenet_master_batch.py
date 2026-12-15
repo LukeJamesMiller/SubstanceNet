@@ -292,6 +292,10 @@ class BatchWorkerContext:
                               'latin-1 (reversible fallback; publisher encoding unverified)' else encoding,
                               delimiter=sampling.get('delimiter', ','),
                               encoding_evidence=encoding)
+            elif source_row == 43 and zip_csv_only and 'encoding' not in sampling:
+                # All three frozen parse_hud_chas_county collectors specify CP1252.
+                reader.update(encoding='cp1252', delimiter=sampling.get('delimiter', ','),
+                              encoding_evidence='frozen parse_hud_chas_county collectors: CSV_ENCODING')
             elif not sampling and (gzip_only or (source_row in (18, 29, 45) and fmt == 'csv')):
                 # Retained metadata lacks a sampling receipt. Try strict
                 # UTF-8 comma-separated parsing; the core verifies the
