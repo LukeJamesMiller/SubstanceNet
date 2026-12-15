@@ -5,11 +5,36 @@ that the original package, payload, or transformation has been verified.
 """
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import sqlite3
 import tempfile
 
+
+
+def checkpoint_receipt(work, record, checkpoints):
+    """Verify small committed checkpoint receipts, never rehash payloads."""
+    path = PurePosixPath(record['manifest'])
+    if path.is_absolute() or '..' in path.parts or len(path.parts) < 2:
+        raise ValueError('Unsafe candidate manifest path')
+    family = path.parts[0]
+    if family not in checkpoints:
+        manifest = work / family / 'MANIFEST.json'
+        entries = json.loads(manifest.read_text())['tables'] if manifest.is_file() else []
+        checkpoints[family] = {entry['manifest']: entry for entry in entries}
+        if len(entries) != len(checkpoints[family]):
+            raise ValueError('Repeated checkpoint manifest path')
+    entry = checkpoints[family].get(str(PurePosixPath(*path.parts[1:])))
+    if entry is None:
+        return 'no_validation_receipt'
+    expected = (record['table_id'], record['fingerprint'], record['rows'], record['disposition'])
+    actual = tuple(entry.get(key) for key in ('table_id', 'build_fingerprint', 'row_count', 'disposition'))
+    if (actual != expected or entry.get('state') not in ('complete', 'complete_with_limitations')
+            or hashlib.sha256((work / path).read_bytes()).hexdigest() != entry.get('manifest_sha256')):
+        return 'checkpoint_conflict'
+    record['checkpoint'] = family + '/MANIFEST.json'
+    return 'checkpoint_bound'
 
 def bind(work):
     stats = Counter()
@@ -27,6 +52,7 @@ def bind(work):
             receipts[key] = (family, rows, disposition)
     output = work / 'validated-receipt-bindings.jsonl'
     seen = set()
+    checkpoints = {}
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf8', dir=work, delete=False) as dest:
         pending = Path(dest.name)
         with (work / 'output-reconciliation.jsonl').open(encoding='utf8') as source:
@@ -37,7 +63,7 @@ def bind(work):
                 key = record['table_id'], record['manifest']
                 receipt = receipts.get(key)
                 if receipt is None:
-                    state = 'no_parallel_receipt'
+                    state = checkpoint_receipt(work, record, checkpoints)
                 elif receipt[1:] != (record['rows'], record['disposition']):
                     state = 'receipt_conflict'
                 else:
