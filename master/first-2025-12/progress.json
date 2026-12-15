@@ -9,7 +9,7 @@
   "activity": "Drain both archive queues without a command cutoff, reusing validated receipts",
   "remaining": "Resume the two interrupted selectors and drain pending work; reconcile held inputs, complete remaining native readers, and assemble and validate the release.",
   "issue": "Two bounded commands reached their time limits. Each archive journal has one interrupted running receipt; FBI also has 17 held selectors. None count as validated.",
-  "updated_utc": "2026-12-15T03:31:33.139943+00:00",
+  "updated_utc": "2026-12-15T03:36:34.078113+00:00",
   "model_calls": 621,
   "spending": {
     "run_usd": 3.9864851,
@@ -33,11 +33,11 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7561789440,
+    "available_bytes": 7560605696,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 164688121856,
-    "process_tree_rss_bytes": 219389952,
+    "disk_free_bytes": 164556869632,
+    "process_tree_rss_bytes": 224260096,
     "worker_peak_rss_bytes": 184950784,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -45,15 +45,15 @@
   },
   "publication": {
     "state": "published",
-    "commit": "6016a47defa5697247c986223377c3bf2563d511",
-    "time": "2026-12-15T03:26:34.497443+00:00"
+    "commit": "2ae713b394067abf26bc15c3406b440b08a56e8b",
+    "time": "2026-12-15T03:31:35.202450+00:00"
   },
   "counts": {
-    "bytes_written": 2481093668,
+    "bytes_written": 2530056590,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 18331,
+    "converted_tables": 18724,
     "reader_work_remaining": null,
-    "records_written": 60084992,
+    "records_written": 61293684,
     "usable_structured_tables": null
   },
   "workers": [
@@ -62,7 +62,7 @@
       "rss_bytes": 184950784,
       "source_row": 35,
       "state": "running",
-      "task_id": "row-35-table-8ecbb7d64a181c7e12e4942e"
+      "task_id": "row-35-table-91793790754447563f31ce22"
     }
   ],
   "issues": [],
