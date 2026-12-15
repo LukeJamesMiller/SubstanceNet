@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:37:26.067363+00:00
+Updated UTC: 2026-12-15T12:40:57.878188+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-59-json batch drained
 
-Remaining: Reconcile 14,605 other non-DDL tables and 17,688 DDL references, then assemble linked components and run release validation.
+Remaining: Reconcile the remaining native and derived families, integrate exact original and DDL references, and assemble and validate the linked release.
 
-Issue: LEHD subset verification is not full release coverage; exact external originals remain receipt references under Q-024.
+Issue: FCC terminal bindings are evidence only; the complete release and coverage manifests have not passed validation.
 
 | Measure | Count |
 |---|---:|
@@ -33,7 +33,7 @@ Workers: **0 active**, unknown admitted, target 8, ceiling 8.
 
 Admission reason: No foreground conversion command is running. Target selection: Use the authorized ceiling; measured admission governs active workers.
 
-Master spending epoch: `parquet-master-v1`. Run $12.3989 / $30; project $12.3989 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $12.7292 / $30; project $12.7292 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
