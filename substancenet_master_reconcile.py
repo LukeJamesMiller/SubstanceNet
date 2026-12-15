@@ -9,6 +9,21 @@ from pathlib import Path
 import sqlite3
 
 
+EXPANDED_SCHEMA_SUFFIXES = {
+    1: {'-historical-unpivot-schema-v1'},
+    55: {'-commuting-unpivot-schema-v1', '-physical-worksheet-v1'},
+}
+
+
+def matches_schema(desc, table, source, schema):
+    if desc['schema_id'] == schema:
+        return True
+    original = desc.get('metadata', {}).get('census_table', {})
+    return (original.get('table_id') == table
+            and original.get('schema_id') == schema
+            and desc['schema_id'] in {table + suffix for suffix in EXPANDED_SCHEMA_SUFFIXES.get(source, ())})
+
+
 def reconcile(work):
     catalog = sqlite3.connect(f'file:{work}/inputs/catalog.sqlite3?mode=ro', uri=True)
     known = {row[0]: row[1:] for row in catalog.execute(
@@ -37,7 +52,8 @@ def reconcile(work):
                         emit(**info, state='outside_catalog_identity')
                         continue
                     source, asset, schema = known[table]
-                    if (desc['source_row'], desc['artifact']['asset_id'], desc['schema_id']) != (source, asset, schema):
+                    if ((desc['source_row'], desc['artifact']['asset_id']) != (source, asset)
+                            or not matches_schema(desc, table, source, schema)):
                         raise ValueError('source/asset/schema binding differs from catalog')
                     files = meta['data_files']
                     if not files:
@@ -49,7 +65,7 @@ def reconcile(work):
                             raise ValueError('data path escapes output root')
                         if not target.is_file() or target.stat().st_size != item['size']:
                             raise ValueError('missing or truncated data file')
-                    emit(**info, state='candidate', disposition=meta['disposition'],
+                    emit(**info, state='candidate', census_schema_id=schema, output_schema_id=desc['schema_id'], disposition=meta['disposition'],
                          fingerprint=meta['build_fingerprint'], rows=meta['row_count'])
                     seen.add(table)
                 except (OSError, ValueError, KeyError, TypeError) as exc:
