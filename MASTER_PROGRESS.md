@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:19:13.656653+00:00
+Updated UTC: 2026-12-15T09:20:50.187239+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-05-json batch drained
 
-Remaining: Classify unmatched catalog entries, convert remaining usable tables, and assemble and validate the linked release.
+Remaining: Use the bindings to implement and validate ACS extracted-table lineage and conversion; continue other reader families, reconcile coverage, and assemble the release.
 
-Issue: Fresh reconciliation found 61,564 distinct tables with candidate outputs and 59,230 without; candidate status is not final coverage.
+Issue: Receipt bindings are not converted tables or final coverage. The ACS role check has not been relaxed.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Fresh reconciliation found 61,564 distinct tables with candidate outputs 
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $5.5216 / $30; project $5.5216 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $5.7031 / $30; project $5.7031 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
