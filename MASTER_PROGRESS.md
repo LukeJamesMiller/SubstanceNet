@@ -1,35 +1,35 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:27:31.395794+00:00
+Updated UTC: 2026-12-15T12:32:32.946513+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-57-xlsx batch drained
+Current operation: Frozen Census row-59-json parallel batch
 
 Remaining: Implement and validate the row 59 feature-archive reader; reconcile the other residual families and link originals before assembling the release.
 
-Issue: Receipt-backed candidates are not release coverage. Exact package membership and release validation remain outstanding.
+Issue: TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.
 
 | Measure | Count |
 |---|---:|
-| bytes written | 59975046979 |
+| bytes written | 60096680567 |
 | concrete conversion exceptions | 0 |
-| converted tables | 79811 |
+| converted tables | 81460 |
 | failed tables | 230 |
 | held tables | 816 |
-| known batch tables | 80857 |
+| known batch tables | 82509 |
 | output written tables | 0 |
-| pending batch tables | 0 |
+| pending batch tables | 3 |
 | reader work remaining | unknown |
-| records written | 5436964216 |
+| records written | 5437434021 |
 | reused parquet tables | 0 |
 | running tables | 0 |
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $11.4288 / $30; project $11.4288 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $12.0635 / $30; project $12.0635 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
