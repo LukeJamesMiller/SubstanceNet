@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T00:44:49.634146+00:00
+Updated UTC: 2026-12-15T00:46:53.311809+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,20 +8,20 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-46-zip-csv batch
 
-Remaining: Continue native conversion and missing reader work; reconcile lineage, coverage, and release packages before validation.
+Remaining: Reconcile remaining archive selectors, implement and run outstanding native reader routes, and assemble coverage, provenance and release packages.
 
-Issue: Twelve FBI private legacy-regression selectors are held for exact preservation and scope review; no final disposition was assigned.
+Issue: The 12 private FBI legacy-regression selectors remain held for exact preservation and scope review; these are not final exceptions.
 
 | Measure | Count |
 |---|---:|
-| bytes written | 649541983 |
+| bytes written | 160339007 |
 | concrete conversion exceptions | 0 |
-| converted tables | 997 |
+| converted tables | 195 |
 | reader work remaining | unknown |
-| records written | 50320949 |
+| records written | 12389936 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $3.8885 / $30; project $3.8885 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $3.9461 / $30; project $3.9461 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
