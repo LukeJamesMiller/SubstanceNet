@@ -24,7 +24,9 @@ def matches_schema(desc, table, source, schema):
             and desc['schema_id'] in {table + suffix for suffix in EXPANDED_SCHEMA_SUFFIXES.get(source, ())})
 
 
-def reconcile(work):
+def reconcile(work, roots=()):
+    if any(Path(root).parts != (root,) or root in (".", "..") for root in roots):
+        raise ValueError("Expected immediate output directory names")
     catalog = sqlite3.connect(f'file:{work}/inputs/catalog.sqlite3?mode=ro', uri=True)
     known = {row[0]: row[1:] for row in catalog.execute(
         "SELECT identity, source_row, asset_id, schema_id FROM records WHERE catalog='tables'")}
@@ -39,7 +41,16 @@ def reconcile(work):
             stats[record['state']] += 1
             stream.write(json.dumps(record, sort_keys=True) + '\n')
 
-        for root in sorted(work.iterdir()):
+        if roots:
+            with output.open(encoding='utf8') as previous:
+                for line in previous:
+                    record = json.loads(line)
+                    if record['state'] == 'no_matching_output' or Path(record['manifest']).parts[0] in roots:
+                        continue
+                    emit(**record)
+                    if record['state'] == 'candidate':
+                        seen.add(record['table_id'])
+        for root in sorted({work / name for name in roots} if roots else work.iterdir()):
             if not root.is_dir() or not (root / 'tables').is_dir():
                 continue
             for manifest in (root / 'tables').glob('*/*/TABLE.json'):
@@ -79,4 +90,6 @@ def reconcile(work):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('work', type=Path)
-    print(json.dumps(reconcile(parser.parse_args().work.resolve()), sort_keys=True))
+    parser.add_argument('--root', action='append', default=[], help='Refresh only this changed directory against the existing inventory')
+    args = parser.parse_args()
+    print(json.dumps(reconcile(args.work.resolve(), args.root), sort_keys=True))
