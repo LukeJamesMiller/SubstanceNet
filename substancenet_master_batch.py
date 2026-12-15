@@ -737,7 +737,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         with (work / 'row-46-zip-csv-jobs.jsonl').open() as journal_file:
             configuration['fbi_private_ids'] = frozenset(
                 item['task_id'] for item in map(json.loads, journal_file)
-                if item.get('state') == 'held' and item.get('message', '').startswith(
+                if item.get('state') == 'held' and (item.get('message') or '').startswith(
                     'Private legacy-regression archive occurrence;'))
         if not configuration['fbi_private_ids']:
             raise ValueError('No exact private FBI hold entries found')
