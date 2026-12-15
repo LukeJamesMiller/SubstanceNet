@@ -2,23 +2,23 @@
 
 ## Parquet master
 
-**State:** starting | **Observed UTC:** 2026-12-15T22:42:10.423358+00:00
+**State:** running | **Observed UTC:** 2026-12-15T22:47:11.202070+00:00
 
 **File processing:** ~94.85% (33429/35245); measured 2026-12-15T22:31:49.781329+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: deterministic only.
+**Workers:** 0 active / 8 requested. Engineering: 1 active, 1 returned; supervisor: working.
 
-**Activity:** Reconcile the current pool's terminal receipt, retry the exact AtlasPlus hold if not already converted, and refresh and verify the source map after writes settle.
+**Activity:** Converting eligible retained census tables across source families
 
-**Issue:** None reported
+**Issue:** Planning eligible census tables; retained completed outputs are reused
 
-**Budget:** $16.87 / $100 run; $75.40 / $200 project.
+**Budget:** $18.03 / $100 run; $76.56 / $200 project.
 
 **Final assembly:** prepared; private master verification separate.
 
 ## Advancement since previous report
 
-Since 2026-12-15T22:31:50.576195+00:00 (619.8s; previous GitHub report)
+Since 2026-12-15T22:42:10.423358+00:00 (300.8s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -27,19 +27,19 @@ Since 2026-12-15T22:31:50.576195+00:00 (619.8s; previous GitHub report)
 | Partial source files | 709 | not refreshed | 2026-12-15T22:31:49.781329+00:00 |
 | Blocked source files | 979 | not refreshed | 2026-12-15T22:31:49.781329+00:00 |
 | File coverage | 94.85% | not refreshed | 2026-12-15T22:31:49.781329+00:00 |
-| Validated batch tables | 94,543 | not refreshed | 2026-12-15T22:31:46.543344+00:00 |
-| Output records | 8,806,662,195 | not refreshed | 2026-12-15T22:31:46.543344+00:00 |
-| Accounted Parquet bytes | 83.29 GiB | not refreshed | 2026-12-15T22:31:46.543344+00:00 |
-| Failed batch tables | 1,461 | not refreshed | 2026-12-15T22:31:46.543344+00:00 |
-| Held batch tables | 89 | not refreshed | 2026-12-15T22:31:46.543344+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-15T22:42:10.423629+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-15T22:42:10.431867+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-15T22:42:10.431867+00:00 |
-| Primary free space | 72.38 GiB | -0.00 GiB | 2026-12-15T22:42:10.423358+00:00 |
-| Data-volume free space | 6.60 GiB | -0.00 GiB | 2026-12-15T22:42:10.423358+00:00 |
-| Run charges | $16.8672 | +$0.0000 | 2026-12-15T22:42:10.430298+00:00 |
-| Project charges | $75.3977 | +$0.0000 | 2026-12-15T22:42:10.430298+00:00 |
-| Pending reservations | $0.0000 | +$0.0000 | 2026-12-15T22:42:10.430298+00:00 |
+| Validated batch tables | 94,543 | +0 | 2026-12-15T22:47:11.059020+00:00 |
+| Output records | 8,806,662,195 | +0 | 2026-12-15T22:47:11.059020+00:00 |
+| Accounted Parquet bytes | 83.29 GiB | +0.00 GiB | 2026-12-15T22:47:11.059020+00:00 |
+| Failed batch tables | 1,461 | +0 | 2026-12-15T22:47:11.059020+00:00 |
+| Held batch tables | 89 | +0 | 2026-12-15T22:47:11.059020+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-15T22:47:11.059020+00:00 |
+| Active repair agents | 1 | +1 | 2026-12-15T22:47:11.209670+00:00 |
+| Returned repairs | 1 | +1 | 2026-12-15T22:47:11.209670+00:00 |
+| Primary free space | 66.77 GiB | -5.61 GiB | 2026-12-15T22:47:11.202070+00:00 |
+| Data-volume free space | 12.20 GiB | +5.60 GiB | 2026-12-15T22:47:11.202070+00:00 |
+| Run charges | $18.0310 | +$1.1638 | 2026-12-15T22:47:11.206927+00:00 |
+| Project charges | $76.5615 | +$1.1638 | 2026-12-15T22:47:11.206927+00:00 |
+| Pending reservations | $0.3285 | +$0.3285 | 2026-12-15T22:47:11.206927+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -85,18 +85,18 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
   },
   "resources": {
     "active_workers": 0,
-    "configured_workers": null,
-    "requested_workers": null,
-    "throttling_reason": null,
+    "configured_workers": 8,
+    "requested_workers": 8,
+    "throttling_reason": "Planning eligible census tables; retained completed outputs are reused",
     "resource_deferred": null,
-    "disk_free_bytes": null,
-    "available_bytes": null
+    "disk_free_bytes": 13095137280,
+    "available_bytes": 7344332800
   },
-  "worker_checkpoint_utc": "2026-12-15T22:31:46.543344+00:00",
+  "worker_checkpoint_utc": "2026-12-15T22:47:11.059020+00:00",
   "spending": {
-    "run_usd": 16.8672398,
-    "project_usd": 75.3977178,
-    "project_pending_reservations_usd": 0
+    "run_usd": 18.0310156,
+    "project_usd": 76.5614936,
+    "project_pending_reservations_usd": 0.32845
   }
 }
 ```
