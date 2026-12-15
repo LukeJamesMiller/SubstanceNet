@@ -2,7 +2,7 @@
 
 Recorded state: **running**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 11:56:02 CST (2026-12-15 17:56:02 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
@@ -36,7 +36,7 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC) to 2026-12-15 11:56:00 CST (2026-12-15 17:56:00 UTC).
+**Interval:** 2026-12-15 11:56:00 CST (2026-12-15 17:56:00 UTC) to 2026-12-15 11:56:02 CST (2026-12-15 17:56:02 UTC).
 
 0 original tasks resolved; 0 existing outputs adopted
 
