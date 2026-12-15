@@ -139,7 +139,7 @@ def dispensing_map_derivative(catalog, store, task, source):
                            'Opioid Dispensing Rate (per 100 persons)'], unavailable_token='Data unavailable')))
 
 
-def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False, json_only=False, gzip_only=False):
+def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False, json_only=False, gzip_only=False, zip_csv_only=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
     index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -153,6 +153,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         family = f'row-{source_row:02d}-json'
     if gzip_only:
         family = f'row-{source_row:02d}-gzip'
+    if zip_csv_only:
+        family = f'row-{source_row:02d}-zip-csv'
     journal = work / f'{family}-jobs.jsonl'
     latest = {}
     latin1_tasks = set()
@@ -209,7 +211,10 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
             fmt = table.get('format')
             if table["table_id"] != "row-01-table-2d8adfbb77fcedb73b000bde" and crosswalk_only:
                 continue
-            if json_only:
+            if zip_csv_only:
+                if fmt != 'zip' or not str(table.get('archive_member')).lower().endswith('.csv'):
+                    continue
+            elif json_only:
                 if source_row != 14 or fmt != 'json' or table.get('json_container') not in ('data', 'filters'):
                     continue
             elif gzip_only:
@@ -262,7 +267,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     record(task, 'held', message='Requires source role or derivation reconciliation')
                     continue
                 profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
-                if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias:
+                if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only:
                     raise ValueError('CSV selector is not the whole asset')
                 try:
                     path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
@@ -315,6 +320,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                         reader['encoding_evidence'] = 'strict UTF-8 decode; no publisher encoding claim'
                     else:
                         reader.update(encoding=sampling['encoding'], delimiter=sampling['delimiter'])
+                if zip_csv_only:
+                    reader['zip_member'] = table['archive_member']
                 if source_row == 2 and (private_occurrence or task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
                     # Frozen row-02 collectors decode original population CSVs as
                     # Latin-1; grouped ages explicitly documents the F1 spelling.
@@ -353,7 +360,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
                     source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
-                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
+                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
                     lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
@@ -389,5 +396,6 @@ if __name__ == '__main__':
                         help="Select only previously failed jobs; counts describe this invocation")
     parser.add_argument("--json-only", action="store_true")
     parser.add_argument("--gzip-only", action="store_true")
+    parser.add_argument("--zip-csv-only", action="store_true")
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only)
+    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only, args.zip_csv_only)
