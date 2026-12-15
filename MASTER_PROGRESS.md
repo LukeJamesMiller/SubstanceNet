@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:49:13.936260+00:00
+Updated UTC: 2026-12-15T09:50:08.515096+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-43-json batch drained
 
-Remaining: Verify original package members, bind candidate table outputs, and resolve 28,745 other unmatched table dispositions or reader cases.
+Remaining: Validate the 178 candidates against their source-specific receipts, reconcile multiple candidates per table, verify original package membership, and continue the 28,745 other unmatched table cases.
 
-Issue: Catalog binding is not package verification or observation coverage. Derivative lineage holds still need exact transformation evidence.
+Issue: Receipt binding is private selection evidence, not release coverage or confirmation of aggregate lineage.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Catalog binding is not package verification or observation coverage. Deri
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $6.5739 / $30; project $6.5739 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $6.6934 / $30; project $6.6934 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
