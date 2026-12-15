@@ -1,16 +1,16 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:21:55.829966+00:00
+Updated UTC: 2026-12-15T09:23:57.172868+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-47-gzip batch drained
+Current operation: Reconciled current native outputs against frozen table identities
 
-Remaining: Reconcile outputs against the frozen catalogs, continue remaining reader families and held/failed jobs, and assemble and validate linked release packages.
+Remaining: Resolve duplicate candidates, bind receipts and lineage, continue outstanding reader families, and assemble and validate the linked release.
 
-Issue: The batch journal records 61,542 conversions, 50 failures, and 218 holds across 61,810 known batch tables. These are batch counts, not full catalog coverage.
+Issue: 61,591 of 120,794 frozen tables have candidate outputs; 59,203 have no matching output, including 17,688 DDL reference candidates that are not yet final dispositions. This is not release coverage.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: The batch journal records 61,542 conversions, 50 failures, and 218 holds 
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $5.8234 / $30; project $5.8234 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $5.9092 / $30; project $5.9092 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
