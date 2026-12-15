@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T10:09:14.698652+00:00
+Updated UTC: 2026-12-15T10:10:11.606631+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-02-gzip batch drained
 
-Remaining: Validate original conversion receipts and attach the partition transformation and package references; continue other reader work and release reconciliation.
+Remaining: Resolve package references and remaining reader and lineage work; reconcile release coverage and validate the linked package.
 
-Issue: Candidates are not release coverage. No upload-ready release or public deposit verified.
+Issue: Recipe data ordinals are not asserted equivalent to master record selectors. No upload-ready release or public deposit verified.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Candidates are not release coverage. No upload-ready release or public de
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $8.2670 / $30; project $8.2670 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $8.3739 / $30; project $8.3739 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
