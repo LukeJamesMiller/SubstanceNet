@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Process all remaining unattempted schema-complete migration worksheets with durable per-table receipts",
-  "remaining": "804 schema-complete row 58 workbook candidates remain unattempted. Continue independent conversion and reconcile remaining reader families, coverage, provenance and packaging.",
-  "issue": "Rows 27 and 40 failures involve private production occurrences without census SHA-256 values; exact restoration receipts and source roles require reconciliation.",
-  "updated_utc": "2026-12-15T00:01:11.078112+00:00",
-  "model_calls": 403,
+  "activity": "Validated all 804 remaining schema-complete row 58 worksheets and 14 formerly failed private workbook occurrences in rows 27 and 40; no failures in these batches.",
+  "remaining": "Resolve row 55 grouped census selectors against native worksheet columns, execute remaining reader families, and reconcile coverage and package manifests.",
+  "issue": "Private inputs in rows 27 and 40 were verified through exact receipts; their public release dispositions still need review. Row 55 census fields describe column groups, not physical column positions.",
+  "updated_utc": "2026-12-15T00:03:27.769876+00:00",
+  "model_calls": 409,
   "spending": {
-    "run_usd": 2.6779923,
-    "project_usd": 2.6779923,
-    "remaining_usd": 27.3220077,
+    "run_usd": 2.7143658999999998,
+    "project_usd": 2.7143658999999998,
+    "remaining_usd": 27.2856341,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,38 +33,30 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7550259200,
+    "available_bytes": 7646138368,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 189247774720,
-    "process_tree_rss_bytes": 285040640,
-    "worker_peak_rss_bytes": 247771136,
+    "disk_free_bytes": 189213212672,
+    "process_tree_rss_bytes": 71905280,
+    "worker_peak_rss_bytes": 124653568,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "0c50217e3a7d3e467e62b0e5f9f4eac94bee3d64",
-    "time": "2026-12-14T23:56:12.447569+00:00"
+    "commit": "b239ecc08b6816ff461342cf05a9a1a4306edd47",
+    "time": "2026-12-15T00:03:25.192831+00:00"
   },
   "counts": {
-    "bytes_written": 173885124,
+    "bytes_written": 2326314,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 730,
+    "converted_tables": 12,
     "reader_work_remaining": null,
-    "records_written": 3977725,
+    "records_written": 42944,
     "usable_structured_tables": null
   },
-  "workers": [
-    {
-      "activity": "Restore and convert",
-      "rss_bytes": 247771136,
-      "source_row": 58,
-      "state": "running",
-      "task_id": "row-58-table-eb1d6ed8041d7de6bd43e7c1"
-    }
-  ],
+  "workers": [],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
