@@ -5,21 +5,21 @@
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Recorded state:** failed. **Stage:** Convert native tables.
+**Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 12:10:43 CST (2026-12-15 18:10:43 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Check live master checkpoint and release artifacts
+**Work at checkpoint:** Loading retained work and the current objective
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
 | Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 26 blocked task records. Repair agents are investigating engineering blockers |
-| Recent advancement | 1 original tasks resolved; 1 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 11:59:05 CST (2026-12-15 17:59:05 UTC); 24s elapsed through this checkpoint. |
-| Blocker | CompactionBudgetError: The newest complete exchange cannot fit with the binding instructions and current work memory. Its reasoning, arguments, or non-text result are indivisible; use a durable artifact reference for oversized results or explicitly raise repair_max_input_bytes. No API request was made. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 11:59:05 CST (2026-12-15 17:59:05 UTC); 11m 38s elapsed through this checkpoint. |
+| Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $34.14 / $60.00; $25.32 available this run; reserved $0.54. Project $34.14 / $200.00; $165.32 remaining after reservations; reserved $0.54 |
+| Budget | Run $34.15 / $60.00; $25.30 available this run; reserved $0.55. Project $34.15 / $200.00; $165.30 remaining after reservations; reserved $0.55 |
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 

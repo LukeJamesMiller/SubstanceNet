@@ -1,22 +1,22 @@
 {
-  "version": "2026-12-15-parquet-master-6",
+  "version": "2026-12-15-parquet-master-7",
   "run_id": "20261214T230036Z-parquet-master-125380b1",
   "task_key": "517bfebe48b5ebafe1c6",
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "failed",
+  "state": "running",
   "step": 3,
-  "activity": "Check live master checkpoint and release artifacts",
+  "activity": "Loading retained work and the current objective",
   "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
-  "issue": "CompactionBudgetError: The newest complete exchange cannot fit with the binding instructions and current work memory. Its reasoning, arguments, or non-text result are indivisible; use a durable artifact reference for oversized results or explicitly raise repair_max_input_bytes. No API request was made.",
-  "updated_utc": "2026-12-15T17:59:29.404042+00:00",
-  "model_calls": 2562,
+  "issue": "",
+  "updated_utc": "2026-12-15T18:10:43.826002+00:00",
+  "model_calls": 2563,
   "spending": {
-    "run_usd": 34.1395232,
-    "project_usd": 34.1395232,
-    "remaining_usd": 25.3182668,
-    "run_reserved_usd": 0.54221,
-    "project_reserved_usd": 0.54221
+    "run_usd": 34.1538809,
+    "project_usd": 34.1538809,
+    "remaining_usd": 25.295549100000002,
+    "run_reserved_usd": 0.55057,
+    "project_reserved_usd": 0.55057
   },
   "settings": {
     "action": "run",
@@ -37,7 +37,7 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7572099072,
+    "available_bytes": 7593832448,
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_current_bytes": 5939654656,
     "cgroup_memory_limit_bytes": null,
@@ -56,7 +56,7 @@
     "parallel_capable": true,
     "peak_active_workers": 1,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 159543296,
+    "process_tree_rss_bytes": 92041216,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
@@ -71,8 +71,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "62fd19f949e57c74090c845a887b132df93f2b2e",
-    "time": "2026-12-15T17:58:48.584913+00:00"
+    "commit": "981707a80ed3107084f54296accc1abf1905560f",
+    "time": "2026-12-15T17:59:31.571526+00:00"
   },
   "repair_agents": {
     "active": 1,
@@ -341,7 +341,7 @@
         "activity": "Implement and test read-only SubstanceNet access",
         "state": "running",
         "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 7,
+        "model_calls": 8,
         "follows_task_id": null,
         "original_outcomes": null
       }
@@ -437,10 +437,10 @@
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T17:58:46.256638+00:00",
-    "until_utc": "2026-12-15T17:59:29.451201+00:00",
-    "original_tasks_resolved": 1,
-    "outputs_adopted": 1,
+    "since_utc": "2026-12-15T17:59:29.451201+00:00",
+    "until_utc": "2026-12-15T18:10:43.872056+00:00",
+    "original_tasks_resolved": 0,
+    "outputs_adopted": 0,
     "milestones_completed": [],
     "intermediate_progress": [],
     "evidence_paths": [
@@ -462,7 +462,7 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": "2026-12-15T17:59:29.404023+00:00",
+  "issue_since_utc": null,
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
@@ -471,7 +471,7 @@
     "held_original_tables": 814,
     "pending_original_tables": 0,
     "adopted_original_tables": 1,
-    "as_of": "2026-12-15T17:59:08.682649+00:00",
+    "as_of": "2026-12-15T18:10:43.774856+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
@@ -500,7 +500,7 @@
       "max_model_calls": "github"
     },
     "field_revisions": {
-      "action": "local:761253556a494c18a570eedf9d7fc2b9",
+      "action": "local:45fa7d3b4e424de0834c6a4ec3e2ccae",
       "budget_usd": "local:4b0e52411a3e44429d94b4638c457ec3",
       "project_budget_usd": "local:dd8e641f1bb445609b0a1094070ff7d3",
       "max_workers": "github:29bbd6ae004334458031940859d23a4f04714bb6e97b060e61eb57e680ef69c9",
@@ -509,7 +509,7 @@
       "github_seconds": "local:f1545b0e33da4acebbbb1c11de7eed1d",
       "max_model_calls": "github:387dae43f262afdc9db7455ece30d437eee3c64ba91a5854a2a242703cbffafa"
     },
-    "local_revision": "f717fee6e70a6976c7e303afc0394e4ef9e7f1bb11fed9bcc420641a674a6ef3",
+    "local_revision": "6bfb96c1e06c65049d60b53b15f25e2bc82a0f1556ff9465f9b7da342ff88a94",
     "local_fields": [
       "action",
       "budget_usd",
@@ -517,8 +517,8 @@
       "project_budget_usd",
       "shell_seconds"
     ],
-    "revision": "4cddb3edc376ce1ad3238661acc850303ca1054774555f568d045025372d746d",
-    "applied_utc": "2026-12-15T17:58:31.471721+00:00",
+    "revision": "33b977a6150ec142e87d0b5174d671ae5b513089c2265d7a9b62c16c4a97cb47",
+    "applied_utc": "2026-12-15T18:10:42.406231+00:00",
     "effective_settings": {
       "action": "run",
       "budget_usd": 60.0,
@@ -531,7 +531,7 @@
     }
   },
   "owner_control_interface_version": 1,
-  "owner_controls_revision": "2fadd81231e90f1e7ecbd1111b18cfd1f45756a0eef2fe9cf8eff6168876d2e6",
+  "owner_controls_revision": "176512bdee5953d8c9768a1f14ebcfebc51b5c210c38e96ad7064230fd0a3e32",
   "counts": {
     "bytes_written": 60539658425,
     "concrete_conversion_exceptions": 0,

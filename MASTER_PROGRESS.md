@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Recorded state: **failed**. Stage: **Convert native tables**.
+Recorded state: **running**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 12:10:43 CST (2026-12-15 18:10:43 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Current work at checkpoint:** Check live master checkpoint and release artifacts
+**Current work at checkpoint:** Loading retained work and the current objective
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
@@ -36,11 +36,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC) to 2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC).
+**Interval:** 2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC) to 2026-12-15 12:10:43 CST (2026-12-15 18:10:43 UTC).
 
-1 original tasks resolved; 1 existing outputs adopted
+0 original tasks resolved; 0 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 11:59:05 CST (2026-12-15 17:59:05 UTC); 24s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 11:59:05 CST (2026-12-15 17:59:05 UTC); 11m 38s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -59,9 +59,9 @@ Worker counts describe the checkpoint. Requested capacity is configuration. Retu
 
 ## Blockers and owner action
 
-**Current blocker:** CompactionBudgetError: The newest complete exchange cannot fit with the binding instructions and current work memory. Its reasoning, arguments, or non-text result are indivisible; use a durable artifact reference for oversized results or explicitly raise repair_max_input_bytes. No API request was made.
+**Current blocker:** None reported
 
-Recorded since 2026-12-15 11:59:29 CST (2026-12-15 17:59:29 UTC); unchanged for 0s at this checkpoint.
+Duration not recorded; this checkpoint does not establish when the blocker began.
 
 **Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
@@ -71,7 +71,7 @@ Fetched revision: `bc6db010f8bdbf04590a017f0a018a1f4c10ea49f0d19253693a4ec393149
 
 ### Control application receipt
 
-Applied at 2026-12-15 11:58:31 CST (2026-12-15 17:58:31 UTC). Local owner settings: action, budget_usd, github_seconds, project_budget_usd, shell_seconds. Use `substancenet controls` to compare current requests with this receipt.
+Applied at 2026-12-15 12:10:42 CST (2026-12-15 18:10:42 UTC). Local owner settings: action, budget_usd, github_seconds, project_budget_usd, shell_seconds. Use `substancenet controls` to compare current requests with this receipt.
 
 [Owner commands](MASTER.md#owner-commands) · [GitHub settings](OVERRIDES.md#supervisor-settings).
 
@@ -132,7 +132,7 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 83,262 physically complete / 84,299 known original task IDs; 1 adopted outputs included in the completed count. 223 failed, 814 held, 0 pending
 
-**Measured at:** 2026-12-15 11:59:08 CST (2026-12-15 17:59:08 UTC).
+**Measured at:** 2026-12-15 12:10:43 CST (2026-12-15 18:10:43 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -149,7 +149,7 @@ Batch totals describe journal jobs, including private pilots; they do not establ
 
 ## Budget and publication
 
-Run $34.14 / $60.00; $25.32 available this run; reserved $0.54. Project $34.14 / $200.00; $165.32 remaining after reservations; reserved $0.54.
+Run $34.15 / $60.00; $25.30 available this run; reserved $0.55. Project $34.15 / $200.00; $165.30 remaining after reservations; reserved $0.55.
 
 GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 
