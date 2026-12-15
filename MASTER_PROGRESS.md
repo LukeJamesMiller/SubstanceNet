@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:26:52.294510+00:00
+Updated UTC: 2026-12-15T12:27:31.395794+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-57-xlsx batch drained
 
-Remaining: Bind worksheet receipts to frozen IDs; reconcile other worksheet candidates and continue the remaining reader families and linked packaging.
+Remaining: Implement and validate the row 59 feature-archive reader; reconcile the other residual families and link originals before assembling the release.
 
-Issue: Local conversion validation is not release coverage or verified original package membership.
+Issue: Receipt-backed candidates are not release coverage. Exact package membership and release validation remain outstanding.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Local conversion validation is not release coverage or verified original 
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $11.3630 / $30; project $11.3630 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $11.4288 / $30; project $11.4288 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
