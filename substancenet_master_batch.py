@@ -322,6 +322,10 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                         reader.update(encoding=sampling['encoding'], delimiter=sampling['delimiter'])
                 if zip_csv_only:
                     reader['zip_member'] = table['archive_member']
+                    encoding = reader['encoding']
+                    if encoding in ('latin-1 (byte-preserving fallback; publisher encoding unverified)',
+                                    'latin-1 (reversible fallback; publisher encoding unverified)'):
+                        reader.update(encoding='latin-1', encoding_evidence=encoding)
                 if source_row == 2 and (private_occurrence or task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
                     # Frozen row-02 collectors decode original population CSVs as
                     # Latin-1; grouped ages explicitly documents the F1 spelling.
@@ -370,7 +374,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 totals['converted_tables'] += 1
                 totals['records_written'] += result['row_count']
                 totals['bytes_written'] += sum(f['size'] for f in result['data_files'])
-            except (ValueError, KeyError, RuntimeError, OSError) as exc:
+            except (ValueError, LookupError, RuntimeError, OSError) as exc:
                 issue = dict(task_id=task, message=str(exc), disposition='repair_pending')
                 issues.append(issue)
                 record(task, 'failed', message=str(exc))
