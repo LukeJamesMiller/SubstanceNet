@@ -226,6 +226,23 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     reader['preserve_empty_records'] = True
                 lineage = dict(level='direct_record_field')
                 schema_id = table['schema_id']
+                if fmt == 'xlsx' and source_row == 55:
+                    layout_path = 'snapshots/first-2025-12/row_55/flow-layouts.json'
+                    layout = store.json(layout_path)[Path(source).name]
+                    if layout['input_sha256'] != digest:
+                        raise ValueError('Commuting layout does not identify these workbook bytes')
+                    width_columns = layout['schema'][0]
+                    if width_columns != 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(width_columns)]:
+                        raise ValueError('Unexpected commuting layout column coordinates')
+                    from substancenet_master_xlsx import worksheet_declared_last_column
+                    last_column = worksheet_declared_last_column(path, reader['sheet'])
+                    if len(last_column) != 1:
+                        raise ValueError('Unexpected commuting worksheet dimension')
+                    width_columns = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:max(len(width_columns), ord(last_column) - 64)]
+                    schema_id = task + '-physical-worksheet-v1'
+                    fields = [dict(native_name=letter, native_position=i,
+                                   field_id=f'{task}-worksheet-{letter}')
+                              for i, letter in enumerate(width_columns, 1)]
                 if fmt == 'csv.gz' and table['name'] in layouts:
                     fields, lineage = geography_derivative(catalog, layouts[table['name']], task, table['name'])
                     schema_id = task + '-historical-unpivot-schema-v1'
@@ -234,7 +251,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
                     native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else table['name']),
-                    lineage=lineage, metadata=dict(census_table=table, **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
+                    lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
                        rows=result['row_count'], packaging='pending',

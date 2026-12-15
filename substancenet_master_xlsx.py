@@ -57,6 +57,21 @@ def worksheet_member(path, name):
         return _worksheet_member(z, name)
 
 
+def worksheet_declared_last_column(path, name):
+    """Read the publisher XML dimension without scanning sheet records."""
+    with ZipFile(path) as z, z.open(_worksheet_member(z, name)) as stream:
+        for _, element in ET.iterparse(stream, events=('start',)):
+            if element.tag == NS + 'sheetData':
+                break
+            if element.tag == NS + 'dimension':
+                endpoint = element.attrib['ref'].split(':')[-1]
+                match = re.fullmatch(r'([A-Z]+)[1-9][0-9]*', endpoint)
+                if match:
+                    return match[1]
+                break
+    raise ValueError('Worksheet has no usable declared dimension')
+
+
 def worksheet_rows(path, name, width, workspace, *, first_row=1):
     """Yield (member, worksheet row number, position-aligned cell structures).
 
