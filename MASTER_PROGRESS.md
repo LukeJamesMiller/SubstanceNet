@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T00:32:05.570535+00:00
+Updated UTC: 2026-12-15T00:37:11.310781+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,14 +14,14 @@ Issue: The catalog labels 17,688 FBI SQL selectors DDL-only; that scope requires
 
 | Measure | Count |
 |---|---:|
-| bytes written | 23609955 |
+| bytes written | 360727141 |
 | concrete conversion exceptions | 0 |
-| converted tables | 30 |
+| converted tables | 528 |
 | reader work remaining | unknown |
-| records written | 1826218 |
+| records written | 27201898 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $3.7889 / $30; project $3.7889 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $3.8346 / $30; project $3.8346 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 

@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated 100 more QCEW ZIP tables (362,540 records) and 30 FBI ZIP CSV tables (1,826,218 records); both batches reported zero failures.",
+  "activity": "Convert two bounded archive partitions against pinned members",
   "remaining": "Continue native conversions, verify archive/schema dispositions and aggregate inputs, reconcile coverage, assemble packages, and validate release.",
   "issue": "The catalog labels 17,688 FBI SQL selectors DDL-only; that scope requires confirmation against the archived members before final disposition.",
-  "updated_utc": "2026-12-15T00:32:05.560721+00:00",
-  "model_calls": 583,
+  "updated_utc": "2026-12-15T00:37:11.296776+00:00",
+  "model_calls": 591,
   "spending": {
-    "run_usd": 3.7889089,
-    "project_usd": 3.7889089,
-    "remaining_usd": 26.2110911,
+    "run_usd": 3.8346076,
+    "project_usd": 3.8346076,
+    "remaining_usd": 26.1653924,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,30 +33,59 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7632453632,
+    "available_bytes": 7569854464,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 178299654144,
-    "process_tree_rss_bytes": 72318976,
-    "worker_peak_rss_bytes": 123494400,
+    "disk_free_bytes": 174252740608,
+    "process_tree_rss_bytes": 194547712,
+    "worker_peak_rss_bytes": 127950848,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "45cb673242cdc46c7ee69325ab8abbe5aa802ca0",
-    "time": "2026-12-15T00:31:13.885841+00:00"
+    "commit": "578136f9c4c01cf8be0ad1b0b5586c3ef772134f",
+    "time": "2026-12-15T00:32:07.614452+00:00"
   },
   "counts": {
-    "bytes_written": 23609955,
+    "bytes_written": 360727141,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 30,
+    "converted_tables": 528,
     "reader_work_remaining": null,
-    "records_written": 1826218,
+    "records_written": 27201898,
     "usable_structured_tables": null
   },
-  "workers": [],
-  "issues": [],
+  "workers": [
+    {
+      "activity": "Restore and convert",
+      "rss_bytes": 127950848,
+      "source_row": 46,
+      "state": "running",
+      "task_id": "row-46-table-0baab5fbcbbc61d8964dcb80"
+    }
+  ],
+  "issues": [
+    {
+      "disposition": "repair_pending",
+      "message": "Source selector is not a scoped source artifact path",
+      "task_id": "row-46-table-05b59bf87ea8e00c463f917f"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "Source selector is not a scoped source artifact path",
+      "task_id": "row-46-table-06e989c90a8c4556797e468d"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "Source selector is not a scoped source artifact path",
+      "task_id": "row-46-table-0850f3efb53243409b70a878"
+    },
+    {
+      "disposition": "repair_pending",
+      "message": "Source selector is not a scoped source artifact path",
+      "task_id": "row-46-table-08d26e3b16f88808c22f7d1d"
+    }
+  ],
   "publication_preparation": "Private batch; package not assembled"
 }
