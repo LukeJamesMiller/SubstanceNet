@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated 617 additional frozen row-09 WONDER tables across two runs; published the TSV reader repair. The notes boundary is recorded and notes remain in the exact original.",
-  "remaining": "Reconcile outstanding tables against frozen catalogs, resolve failed and held jobs, complete remaining readers, and assemble and validate the linked release.",
-  "issue": "The batch journal records 53 failed and 197 held tables. These are not final exceptions; release coverage is not yet reconciled.",
-  "updated_utc": "2026-12-15T08:54:12.978576+00:00",
-  "model_calls": 664,
+  "activity": "Validated 288 additional native gzip tables in rows 2 and 56; parallel journal now holds 60,834 validated conversions.",
+  "remaining": "Continue original conversion, bind exact recipes for derived products, reconcile independent receipts, and package and validate the release.",
+  "issue": "49 failed and 245 held jobs in the parallel journal; 48 new holds in rows 47 and 58 require source-role or derivation reconciliation, not retries of unchanged inputs.",
+  "updated_utc": "2026-12-15T08:58:57.513057+00:00",
+  "model_calls": 679,
   "spending": {
-    "run_usd": 4.3419331,
-    "project_usd": 4.3419331,
-    "remaining_usd": 25.6580669,
+    "run_usd": 4.4611862,
+    "project_usd": 4.4611862,
+    "remaining_usd": 25.5388138,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -36,37 +36,37 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": 4,
-    "available_bytes": 7648043008,
+    "available_bytes": 7669321728,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7307329536,
+    "cgroup_memory_current_bytes": 7349448704,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 605,
+    "completed_groups": 120,
     "configured_workers": 8,
-    "disk_free_bytes": 146235346944,
+    "disk_free_bytes": 143999938560,
     "disk_reserve_bytes": 2147483648,
     "disk_reserved_bytes": 536870912,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7427530752,
+    "host_available_bytes": 7330951168,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 1216925696,
+    "memory_reserved_bytes": 277020672,
     "parallel_capable": true,
     "peak_active_workers": 4,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 72847360,
-    "queued_chunks": 15,
+    "process_tree_rss_bytes": 72892416,
+    "queued_chunks": 0,
     "requested_workers": 4,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 605,
+    "submitted_groups": 120,
     "throttling_reason": null,
     "worker_rss_bytes": {
-      "1854243": 100003840,
-      "1854245": 98238464,
-      "1854247": 97382400,
-      "1854249": 98062336
+      "1855585": 125632512,
+      "1855587": 123432960,
+      "1855589": 123867136,
+      "1855591": 124833792
     },
     "workers_spawned": 4,
     "total_bytes": 8326934528,
@@ -75,20 +75,20 @@
   },
   "publication": {
     "state": "published",
-    "commit": "486342378eb5f443122081cde0ccd8bc0fbecfef",
-    "time": "2026-12-15T08:54:10.362693+00:00"
+    "commit": "3ac8ef489858ad08a64c8b85957181ea2b423947",
+    "time": "2026-12-15T08:54:15.011056+00:00"
   },
   "counts": {
-    "bytes_written": 20478893451,
+    "bytes_written": 21742753120,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 60542,
-    "failed_tables": 53,
-    "held_tables": 197,
-    "known_batch_tables": 60792,
+    "converted_tables": 60834,
+    "failed_tables": 49,
+    "held_tables": 245,
+    "known_batch_tables": 61128,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 1236602384,
+    "records_written": 1382369970,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -97,214 +97,214 @@
   "workers": [],
   "issues": [
     {
-      "disposition": "repair_pending",
-      "family": "row-09-csv",
-      "message": "MasterDataError: Native logical record 6286 has 1 fields; expected 10. No row was dropped.",
-      "state": "failed",
-      "task_id": "row-09-table-91d788c535acf75713675093"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-09-csv",
-      "message": "MasterDataError: Native logical record 6286 has 1 fields; expected 10. No row was dropped.",
-      "state": "failed",
-      "task_id": "row-09-table-094f64dc89c3a91469244e59"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-09-csv",
-      "message": "MasterDataError: Native logical record 3144 has 1 fields; expected 11. No row was dropped.",
-      "state": "failed",
-      "task_id": "row-09-table-fc79298e4e7b26911f52ae9a"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-09-csv",
-      "message": "MasterDataError: Native logical record 3144 has 1 fields; expected 11. No row was dropped.",
-      "state": "failed",
-      "task_id": "row-09-table-2d305b72f30b321e7ac3ed9c"
+      "disposition": "held",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-58-table-fe856088ee2650c9b97e2a52"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-fe69d19f319e16cd3f8a223d"
+      "task_id": "row-58-table-d277552ba25e0c69a0321d44"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-fa4095c462def48638af1c60"
+      "task_id": "row-58-table-9d154a1897d3cb5035b274b6"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-f61c66c899c9f5140806e6ff"
+      "task_id": "row-58-table-65927a448a431e939118fd5d"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-f46da1b7f02215de36e275b2"
+      "task_id": "row-58-table-b47976f0aa3334998a88969f"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-f33d3058787faa4ab194b45c"
+      "task_id": "row-58-table-dc09392daddf9f3119518f94"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-ee4f7690b03d8cc20dda2d05"
+      "task_id": "row-58-table-cef76ce9cfed040e5a216a9d"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-e9cf09f78bd9d93050383198"
+      "task_id": "row-58-table-161b2ff34729ac1859225057"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-ddc8c4548e70ffc6e75d4474"
+      "task_id": "row-58-table-cd323fcac8d3958310c60a1b"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-dc62d75c340e47bc51f43eaf"
+      "task_id": "row-58-table-8d7b68a13209128054e4d529"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-d4a2285cc6129b2e6f0906be"
+      "task_id": "row-58-table-73e01bbf4dede10fc47e5195"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-ce651ec1d18c5db1860df635"
+      "task_id": "row-58-table-f5580d0410fd63af32290d72"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-cc4f1edc5d9f52b6c0bf0289"
+      "task_id": "row-58-table-6ed76743de9dbd28df30b3ab"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-aaef72617930553ca1a95477"
+      "task_id": "row-58-table-6ca8e805bd5dfb718e283cb2"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-a911e2c54e13b0d1a6d408f2"
+      "task_id": "row-58-table-4465735d87de216a439f001a"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-8ae84aa0753e7abf566e7a45"
+      "task_id": "row-58-table-8080f8686f075333bf8012b3"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-894ff372b8d0233445e08a7e"
+      "task_id": "row-58-table-db650439cd3b5c077035d6b5"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-69b399f6a35e739dd5cffa76"
+      "task_id": "row-58-table-4ebbf588a2f8b4b04d3b3905"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-4ec7d35e79d9cf2e26e924a1"
+      "task_id": "row-58-table-11663b8a945eb6156e840b58"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-c19de02429e66dc77c593230"
+      "task_id": "row-58-table-a4a58f9d0513826a48c6659b"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-bf9982310ca846a0f99e2245"
+      "task_id": "row-58-table-469b68df8f114d6076e0fca7"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-bc3d41fb61996557206d4d5b"
+      "task_id": "row-58-table-f4d45716640fe866e104e7a4"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-b6757e39b021b72d3077546f"
+      "task_id": "row-58-table-7313bbcecd31817df36c25d3"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-58-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-4cc80a09518e48a9fcb38f02"
+      "task_id": "row-58-table-5ecebddc126908afce9fcf7e"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-b452f8980836b4bd4cb4ba7f"
+      "task_id": "row-47-table-7625bd638480d60377cdabf7"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-4c8e6a94f97f6ad4007f375e"
+      "task_id": "row-47-table-c1a1ddaad6437d4fa897fd10"
     },
     {
       "disposition": "held",
-      "family": "row-46-zip-csv",
-      "message": "Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-46-table-b04c5ccdd891911fe7230a51"
+      "task_id": "row-47-table-77e3b454ea00721ac97ec7b7"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-786bfe74b37f22b74bb82668"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-07187bc5656c90a54604ddc4"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-d0a7ad420840fa70259d8acd"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"

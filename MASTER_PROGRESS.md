@@ -1,35 +1,35 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T08:54:12.992684+00:00
+Updated UTC: 2026-12-15T08:58:57.526579+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-09-csv batch drained
+Current operation: Frozen Census row-56-gzip batch drained
 
-Remaining: Reconcile outstanding tables against frozen catalogs, resolve failed and held jobs, complete remaining readers, and assemble and validate the linked release.
+Remaining: Continue original conversion, bind exact recipes for derived products, reconcile independent receipts, and package and validate the release.
 
-Issue: The batch journal records 53 failed and 197 held tables. These are not final exceptions; release coverage is not yet reconciled.
+Issue: 49 failed and 245 held jobs in the parallel journal; 48 new holds in rows 47 and 58 require source-role or derivation reconciliation, not retries of unchanged inputs.
 
 | Measure | Count |
 |---|---:|
-| bytes written | 20478893451 |
+| bytes written | 21742753120 |
 | concrete conversion exceptions | 0 |
-| converted tables | 60542 |
-| failed tables | 53 |
-| held tables | 197 |
-| known batch tables | 60792 |
+| converted tables | 60834 |
+| failed tables | 49 |
+| held tables | 245 |
+| known batch tables | 61128 |
 | output written tables | 0 |
 | pending batch tables | 0 |
 | reader work remaining | unknown |
-| records written | 1236602384 |
+| records written | 1382369970 |
 | reused parquet tables | 0 |
 | running tables | 0 |
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $4.3419 / $30; project $4.3419 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $4.4612 / $30; project $4.4612 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
