@@ -5,23 +5,23 @@
 
 **Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
 
-**Recorded state:** running. **Stage:** Convert native tables.
+**Recorded state:** failed. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 13:33:45 CST (2026-12-15 19:33:45 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC). Saved observation; live process state is unverified.
 
 **Work at checkpoint:** Converting eligible retained census tables across source families
 
 | Measure | Status |
 |---|---|
-| File processing | ~66.2% files complete (23,322 / 35,245 data files). [File counts and basis](MASTER_PROGRESS.md#file-processing-estimate). |
+| File processing | ~66.2% files complete (23,345 / 35,245 data files). [File counts and basis](MASTER_PROGRESS.md#file-processing-estimate). |
 | Final assembly | Source-document companion prepared: 83,328 tables, 23,598 source documents, 0 unresolved links; whole-master verification remains open |
 | Read-only access | No completed read-only access demonstration recorded |
-| Conversion workers | 2 active / 8 requested; ceiling 8, admitted 2. Resource admission: memory headroom 4463038464 bytes, next minimum 199864320; disk headroom 0 bytes, next minimum 536870912 |
-| Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 29 blocked task records. Independent repairs are executing |
-| Recent advancement | 344 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:33:43 CST (2026-12-15 19:33:43 UTC); 2s elapsed through this checkpoint. |
-| Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Conversion workers | 1 active / 8 requested; ceiling 8, admitted 1. Resource admission: memory headroom 4754141184 bytes, next minimum 252399616; disk headroom 45297664 bytes, next minimum 536871410 |
+| Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 22 returned for coordinator, 29 blocked task records. Independent repairs are executing |
+| Recent advancement | 59 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC). |
+| Blocker | CompactionBudgetError: Binding instructions and current work memory require 120626 bytes; the input budget is 120000. Reduce referenced document text or redundant working-memory detail; instructions were not dropped. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $1.25 / $60.00; $57.71 available this run; reserved $1.04. Project $59.78 / $200.00; $139.18 remaining after reservations; reserved $1.04 |
+| Budget | Run $16.72 / $60.00; $42.89 available this run; reserved $0.39. Project $75.25 / $200.00; $124.36 remaining after reservations; reserved $0.39 |
 
 **Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
 

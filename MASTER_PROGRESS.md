@@ -1,8 +1,8 @@
 # SubstanceNet Parquet master progress
 
-Recorded state: **running**. Stage: **Convert native tables**.
+Recorded state: **failed**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 13:33:45 CST (2026-12-15 19:33:45 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
 
@@ -14,19 +14,19 @@ Checkpoint: **2026-12-15 13:33:45 CST (2026-12-15 19:33:45 UTC)**. This is a sav
 
 ## File processing estimate
 
-**~66.2% files complete (23,322 / 35,245 data files).** 23,322 completed; 510 partial; 10,317 pending; 1,096 blocked; 31,360 non-data references outside the data denominator.
+**~66.2% files complete (23,345 / 35,245 data files).** 23,345 completed; 511 partial; 10,054 pending; 1,335 blocked; 31,360 non-data references outside the data denominator.
 
 Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity. One source-qualified frozen census asset ID with native data tables or an acquired non-reference asset awaiting a table/reader mapping. Equal file weight; not content-deduplicated or byte-weighted.
 
-Measured at 2026-12-15 13:33:45 CST (2026-12-15 19:33:45 UTC).
+Measured at 2026-12-15 13:38:16 CST (2026-12-15 19:38:16 UTC).
 
 | Measure | Status |
 |---|---|
 | Data files in denominator | 35,245 |
-| Completed files | 23,322 |
-| Partially completed files | 510 |
-| Pending files | 10,317 |
-| Blocked files | 1,096 |
+| Completed files | 23,345 |
+| Partially completed files | 511 |
+| Pending files | 10,054 |
+| Blocked files | 1,335 |
 | Non-data references, outside denominator | 31,360 |
 | Data files without native table entries | 6 |
 | Files needing a reader or table mapping | 243 |
@@ -62,11 +62,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 13:25:56 CST (2026-12-15 19:25:56 UTC) to 2026-12-15 13:33:45 CST (2026-12-15 19:33:45 UTC).
+**Interval:** 2026-12-15 13:33:45 CST (2026-12-15 19:33:45 UTC) to 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC).
 
-344 original tasks resolved; 0 existing outputs adopted
+59 original tasks resolved; 0 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 13:33:43 CST (2026-12-15 19:33:43 UTC); 2s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC).
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -76,22 +76,21 @@ Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.jso
 
 | Measure | Status |
 |---|---|
-| Conversion workers | 2 active / 8 requested; ceiling 8, admitted 2. Resource admission: memory headroom 4463038464 bytes, next minimum 199864320; disk headroom 0 bytes, next minimum 536870912 |
-| Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 29 blocked task records. Independent repairs are executing |
+| Conversion workers | 1 active / 8 requested; ceiling 8, admitted 1. Resource admission: memory headroom 4754141184 bytes, next minimum 252399616; disk headroom 45297664 bytes, next minimum 536871410 |
+| Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 22 returned for coordinator, 29 blocked task records. Independent repairs are executing |
 
 Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
 
-- Conversion: row-35-table-8722f20db164d50bd9960087 — Resolve exact input and convert native table
-- Conversion: row-50-table-683096e96b1c4a5bfad00a36 — Resolve exact input and convert native table
-- Repair: auto-1627d8c9836f0611d784 — Resolve CDC AtlasPlus (row-24-csv) held jobs
-- Repair: auto-7c60a87691538f164901 — Integrate preserved local code repairs
-- Repair: auto-f773bac335f8ba6e9045 — Resolve FCC broadband data (census-row-50-reader) held jobs
+- Conversion: row-21-table-b839542518798b015b3a7e41 — Resolve exact input and convert native table
+- Repair: auto-71938558e24f9faa251d — Resolve HUD Comprehensive Housing Affordability Strategy (row-43-zip-csv) failed jobs
+- Repair: auto-b25f5ba1fcbd707805b4 — Resolve Census county population estimates (row-02-zip-csv) failed jobs
+- Repair: auto-b5c8d4ffb3182818561a — Resolve CMS Medicare Part D prescribers (row-18-csv) held jobs
 
 ## Blockers and owner action
 
-**Current blocker:** None reported
+**Current blocker:** CompactionBudgetError: Binding instructions and current work memory require 120626 bytes; the input budget is 120000. Reduce referenced document text or redundant working-memory detail; instructions were not dropped.
 
-Duration not recorded; this checkpoint does not establish when the blocker began.
+Recorded since 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC); unchanged for 0s at this checkpoint.
 
 **Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
@@ -109,6 +108,26 @@ Applied at 2026-12-15 13:25:51 CST (2026-12-15 19:25:51 UTC). Local owner settin
 
 - Resolve CMS Provider of Services file (row-29-gzip) held jobs: Repair result awaits supervisor integration
 - Resolve DEA NFLIS-Drug public data (row-21-csv) held jobs: Repair result awaits supervisor integration
+- Resolve CDC AtlasPlus (row-24-csv) held jobs: Repair result awaits supervisor integration
+- Integrate preserved local code repairs: Supervisor capability decision required
+- Resolve FCC broadband data (census-row-50-reader) held jobs: Supervisor capability decision required
+- Resolve CMS Provider of Services file (census-row-29-reader) held jobs: Supervisor capability decision required
+- Resolve CMS Provider of Services file (census-row-29-reader) held jobs: Repair result awaits supervisor integration
+- Resolve FBI Crime Data Explorer (census-row-46-reader) held jobs: Repair result awaits supervisor integration
+- Resolve HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files (row-04-json) failed jobs: Supervisor capability decision required
+- Resolve CDC WONDER multiple cause of death (row-09-json) failed jobs: Supervisor capability decision required
+- Resolve HUD Continuum of Care boundary files (row-05-json) held jobs: Repair result awaits supervisor integration
+- Resolve CDC buprenorphine and naloxone dispensing rates (row-15-json) failed jobs: Supervisor capability decision required
+- Resolve CDC WONDER multiple cause of death (row-09-json) failed jobs: Supervisor capability decision required
+- Resolve DEA NFLIS-Drug public data (row-21-json) failed jobs: Supervisor capability decision required
+- Resolve Census Small Area Health Insurance Estimates (row-33-zip-csv) failed jobs: Supervisor capability decision required
+- Resolve OMB metropolitan and micropolitan delineation files (row-03-json) failed jobs: Supervisor capability decision required
+- Resolve Census Small Area Income and Poverty Estimates (row-37-csv) held jobs: Supervisor capability decision required
+- Resolve Census Building Permits Survey (row-42-csv) failed jobs: Supervisor capability decision required
+- Resolve BLS Local Area Unemployment Statistics (row-34-csv) failed jobs: Supervisor capability decision required
+- Resolve ACS 5-year county tables (row-47-csv) failed jobs: Supervisor capability decision required
+- Resolve DEA NFLIS-Drug public data (census-row-21-reader) held jobs: Supervisor capability decision required
+- Resolve Census county population estimates (row-02-json) failed jobs: Supervisor capability decision required
 
 ### Blocked engineering task records
 
@@ -148,31 +167,36 @@ Attempts can overlap; these are not independently established source exclusions.
 
 Distinct messages in the published issue sample; this is not a complete classification.
 
-- BLS Local Area Unemployment Statistics (row-34-csv): SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup
-- CMS Provider of Services file (row-29-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
-- HRSA shortage area designations (row-27-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
-- CDC AtlasPlus (row-24-json): MasterDataError: Expected JSON token '{' at character 1
-- BEA county personal income (row-36-zip-csv): MasterDataError: Native logical record 784 has 1 fields; expected 62. No row was dropped.
-- DEA NFLIS-Drug public data (row-21-json): MasterDataError: Expected JSON token '{' at character 6
-- Census Small Area Health Insurance Estimates (row-33-zip-csv): MasterDataError: Input header does not match the explicit native field names/positions
-- CDC buprenorphine and naloxone dispensing rates (row-15-json): SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup
-- CDC WONDER multiple cause of death (row-09-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
-- HUD Continuum of Care boundary files (row-05-json): CART page reader requires an exact retained offset page
-- HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files (row-04-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
-- OMB metropolitan and micropolitan delineation files (row-03-json): MasterDataError: Expected JSON token '{' at character 6
-- Census county population estimates (row-02-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
-- LEHD origin-destination files (row-56-json): MasterDataError: Expected JSON token '{' at character 6
-- ACS 5-year county tables (row-47-csv): SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup
-- HUD Comprehensive Housing Affordability Strategy (row-43-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
+- HUD Comprehensive Housing Affordability Strategy (row-43-gzip): Resource admission: memory headroom 4974624768 bytes, next minimum 226226176; disk headroom 179699712 bytes, next minimum 536871410
+- HUD Fair Market Rents (row-40-gzip): Resource admission: memory headroom 4974555136 bytes, next minimum 226226176; disk headroom 179699712 bytes, next minimum 536871410
+- Census County Business Patterns (row-38-gzip): Resource admission: memory headroom 4974514176 bytes, next minimum 226226176; disk headroom 179699712 bytes, next minimum 536871410
+- BEA county personal income (row-36-gzip): Resource admission: memory headroom 4974510080 bytes, next minimum 226226176; disk headroom 179699712 bytes, next minimum 536872682
+- BLS Quarterly Census of Employment and Wages (row-35-parquet): Resource admission: memory headroom 4974493696 bytes, next minimum 226226176; disk headroom 179699712 bytes, next minimum 536872682
+- BLS Quarterly Census of Employment and Wages (row-35-gzip): Resource admission: memory headroom 4974473216 bytes, next minimum 226226176; disk headroom 179703808 bytes, next minimum 536872682
 - Census county population estimates (row-02-zip-csv): MasterDataError: Input header does not match the explicit native field names/positions
-- Census Building Permits Survey (row-42-csv): MasterDataError: Input header does not match the explicit native field names/positions
-- Census Small Area Income and Poverty Estimates (row-37-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
-- Census Small Area Income and Poverty Estimates (row-37-csv): Text census lacks an explicit delimiter or established native layout
-- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 2466: invalid start byte
-- BEA county personal income (row-36-zip-csv): MasterDataError: Native logical record 1313 has 1 fields; expected 62. No row was dropped.
-- HRSA shortage area designations (row-27-json): MasterDataError: Expected JSON token '{' at character 6
-- CDC AtlasPlus (row-24-json): MasterDataError: Invalid JSON object or missing path property 'object metadata'
-- CMS Medicare Part D prescribers (row-18-csv): Unrecognized CMS positional part
+- BLS Local Area Unemployment Statistics (row-34-gzip): Resource admission: memory headroom 4979081216 bytes, next minimum 226230272; disk headroom 179712000 bytes, next minimum 536872682
+- CMS Provider of Services file (row-29-json): Resource admission: memory headroom 4953821184 bytes, next minimum 226230272; disk headroom 179712000 bytes, next minimum 536871518
+- CMS Provider of Services file (row-29-gzip): Resource admission: memory headroom 4969189376 bytes, next minimum 226230272; disk headroom 179712000 bytes, next minimum 536871518
+- CMS Provider of Services file (row-29-csv): Resource admission: memory headroom 4969209856 bytes, next minimum 226230272; disk headroom 179712000 bytes, next minimum 301420245
+- DEA ARCOS retail drug summary reports (row-22-gzip): Resource admission: memory headroom 4983074816 bytes, next minimum 226230272; disk headroom 179712000 bytes, next minimum 301420245
+- CMS Medicare Part D prescribers (row-18-csv): Resource admission: memory headroom 4982984704 bytes, next minimum 226230272; disk headroom 179712000 bytes, next minimum 301420245
+- CDC WONDER multiple cause of death (row-09-parquet): Resource admission: memory headroom 4982956032 bytes, next minimum 226230272; disk headroom 179712000 bytes, next minimum 301420245
+- HUD Comprehensive Housing Affordability Strategy (row-43-zip-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 840: invalid continuation byte
+- CDC WONDER multiple cause of death (row-09-json): Resource admission: memory headroom 4991295488 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- HUD Continuum of Care boundary files (row-05-gzip): Resource admission: memory headroom 4991295488 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files (row-04-json): Resource admission: memory headroom 4991188992 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files (row-04-gzip): Resource admission: memory headroom 4985851904 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- Census county population estimates (row-02-json): Resource admission: memory headroom 4984750080 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- BEA county personal income (row-36-zip-csv): MasterDataError: Native logical record 2164 has 1 fields; expected 62. No row was dropped.
+- ACS county-to-county migration flows (row-58-gzip): Resource admission: memory headroom 4978380800 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- LEHD origin-destination files (row-56-parquet): Resource admission: memory headroom 4995076096 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- LEHD origin-destination files (row-56-json): Resource admission: memory headroom 4966617088 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- ACS 5-year county tables (row-47-parquet): Resource admission: memory headroom 4965289984 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- ACS 5-year county tables (row-47-gzip): Resource admission: memory headroom 4974678016 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- FBI Crime Data Explorer (row-46-parquet): Resource admission: memory headroom 4971716608 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- HUD Comprehensive Housing Affordability Strategy (row-43-parquet): Resource admission: memory headroom 4971692032 bytes, next minimum 226963456; disk headroom 179822592 bytes, next minimum 301420245
+- HUD Comprehensive Housing Affordability Strategy (row-43-json): Resource admission: memory headroom 4988715008 bytes, next minimum 226963456; disk headroom 179036160 bytes, next minimum 536871386
+- HUD Comprehensive Housing Affordability Strategy (row-43-gzip): Resource admission: memory headroom 4987506688 bytes, next minimum 226975744; disk headroom 179625984 bytes, next minimum 536871386
 
 ## Source-family outcomes
 
@@ -180,9 +204,9 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 ## Original task outcomes
 
-83,672 physically complete / 84,628 known original task IDs; 25 adopted outputs included in the completed count. 316 failed, 638 held, 2 pending
+83,731 physically complete / 85,013 known original task IDs; 25 adopted outputs included in the completed count. 320 failed, 961 held, 1 pending
 
-**Measured at:** 2026-12-15 13:33:43 CST (2026-12-15 19:33:43 UTC).
+**Measured at:** 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -190,16 +214,16 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 | Measure | Status |
 |---|---|
-| Tracked batch jobs | 83,786 / 84,743 (98.9%) validated; 83,755 converted, 31 reused in batch journals |
-| Batch remaining | 955 need attention: 316 failed, 639 held; 0 pending, 2 running, 0 awaiting validation |
+| Tracked batch jobs | 83,845 / 85,128 (98.5%) validated; 83,814 converted, 31 reused in batch journals |
+| Batch remaining | 1,282 need attention: 320 failed, 962 held; 0 pending, 1 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
-| Batch outputs | 5,600,676,190 records; 58.92 GiB in batch outputs |
+| Batch outputs | 5,679,756,701 records; 59.55 GiB in batch outputs |
 
 Batch totals describe journal jobs, including private pilots; they do not establish unique source-table coverage. Their percentage is not final-product completion. Physical conversion, provenance completeness, canonical coverage and public release disposition remain separate.
 
 ## Budget and publication
 
-Run $1.25 / $60.00; $57.71 available this run; reserved $1.04. Project $59.78 / $200.00; $139.18 remaining after reservations; reserved $1.04.
+Run $16.72 / $60.00; $42.89 available this run; reserved $0.39. Project $75.25 / $200.00; $124.36 remaining after reservations; reserved $0.39.
 
 GitHub publication recorded: **published**. Package: Retained physical conversion; provenance and release dispositions remain separate.
 
