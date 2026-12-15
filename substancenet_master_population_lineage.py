@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sqlite3
 
 REV = '6dd302787fbf6995ac15d32c2b5fc8e37192d8e3'
 ROOT = 'snapshots/first-2025-12/row_02/'
@@ -70,15 +71,43 @@ def inventory(repo):
                        recipe=recipe)
 
 
+def bind(records, catalog):
+    """Add exact frozen identities, without treating metadata as converted coverage."""
+    with sqlite3.connect(f'file:{catalog.resolve()}?mode=ro', uri=True) as db:
+        assets = {}
+        for identity, payload in db.execute(
+                "SELECT identity,payload FROM records WHERE catalog='assets' AND source_row=2"):
+            a = json.loads(payload)
+            assets.setdefault((a.get('path'), a.get('sha256')), []).append((identity, a))
+        tables = {}
+        for identity, asset, schema in db.execute(
+                "SELECT identity,asset_id,schema_id FROM records WHERE catalog='tables' AND source_row=2"):
+            tables.setdefault(asset, []).append((identity, schema))
+        for record in records:
+            bindings = {}
+            for kind in ('partition', 'original'):
+                name = Path(record[kind + '_path']).name
+                ((asset, metadata),) = assets[(name, record[kind + '_sha256'])]
+                ((table, schema),) = tables[asset]
+                if kind == 'original' and metadata['size_bytes'] != record['original_size']:
+                    raise ValueError(f'Original size mismatch: {name}')
+                bindings[kind] = dict(asset_id=asset, table_id=table, schema_id=schema)
+            yield dict(record, catalog_bindings=bindings)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('repo', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--catalog', type=Path)
     args = parser.parse_args()
     tmp = args.output.with_suffix('.tmp')
     count = 0
     with tmp.open('w', encoding='utf8') as stream:
-        for record in inventory(args.repo):
+        records = inventory(args.repo)
+        if args.catalog:
+            records = bind(records, args.catalog)
+        for record in records:
             stream.write(json.dumps(record, sort_keys=True) + '\n')
             count += 1
     tmp.replace(args.output)
