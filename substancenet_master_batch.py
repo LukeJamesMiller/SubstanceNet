@@ -430,7 +430,10 @@ class BatchWorkerContext:
                 # All three frozen parse_hud_chas_county collectors specify CP1252.
                 reader.update(encoding='cp1252', delimiter=sampling.get('delimiter', ','),
                               encoding_evidence='frozen parse_hud_chas_county collectors: CSV_ENCODING')
-            elif not sampling and (gzip_only or (source_row in (18, 29, 45) and fmt == 'csv')):
+            elif source_row == 18 and fmt == 'csv' and not sampling.get('encoding'):
+                reader.update(encoding='utf-8-sig', delimiter=',',
+                              encoding_evidence='frozen collectors/cms_part_d_prescribers.py')
+            elif not sampling and (gzip_only or (source_row in (29, 45) and fmt == 'csv')):
                 # Retained metadata lacks a sampling receipt. Try strict
                 # UTF-8 comma-separated parsing; the core verifies the
                 # exact native header and every logical record width.
