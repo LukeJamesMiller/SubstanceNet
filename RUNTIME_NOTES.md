@@ -8,6 +8,7 @@
 |---|---|
 | Repository | `/home/substancenet/SubstanceNet` |
 | Entry point | `substancenet_master.py` |
+| Owner interface | `~/SubstanceNet/substancenet` |
 | Runtime | `/home/substancenet/substancenet-runtime` |
 | Supervisor Python | `/home/substancenet/substancenet-runtime/.venv/bin/python` |
 | Data Python | `/home/substancenet/substancenet-parquet/bin/python` |
@@ -26,6 +27,8 @@ The documented Parquet environment has PyArrow 20.0.0. The access layer uses PyA
 The master inherits `TaskRunner` from `substancenet_census_closeout.py`. Resource sampling imports `memory_limits` and `process_tree_rss` from `substancenet_storage_finish.py`. These files remain live dependencies despite their historical workflow names.
 
 The installed runtime supplies authentication, controls, publication, accounting and execution modules outside this repository. Repository cleanup must preserve these imports and the existing supervisor lock. Do not replace the installed runtime from an obsolete distribution bundle.
+
+The current owner interface uses stage-specific local settings and the current `OVERRIDES.md` settings table. Use `substancenet controls` for effective values, sources and the last application receipt. The older census control utility remains an internal dependency for directions, question answers and credentials; its historical monetary and action settings do not control the master.
 
 ## Authentication and private state
 

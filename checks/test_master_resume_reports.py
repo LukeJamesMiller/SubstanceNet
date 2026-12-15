@@ -13,6 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from substancenet_master_resume_parallel import GENERATED_REPORT_PATHS, run_git, update_checkout
 import substancenet_master_resume_parallel as updater
+from substancenet_master_controls import update_local_controls
 
 
 def git(repository, *arguments):
@@ -39,7 +40,8 @@ class MasterResumeReportTests(unittest.TestCase):
         git(self.upstream, "init", "--initial-branch=main")
         self.configure(self.upstream)
         self.write(self.upstream, "master_controls.json", json.dumps({
-            "action": "run", "budget_epoch": "parquet-master-v1"}))
+            "version": 1, "action": "run", "budget_epoch": "parquet-master-v1"}))
+        self.write(self.upstream, "OVERRIDES.md", "## Supervisor Settings\n\n| Setting | Value |\n|---|---|\n\n## Instructions\n")
         for path in GENERATED_REPORT_PATHS:
             self.write(self.upstream, path, "baseline report\n")
         self.write(self.upstream, "reader.py", "baseline reader\n")
@@ -129,7 +131,7 @@ class MasterResumeReportTests(unittest.TestCase):
 
     def test_allow_paused_updates_checkout_without_changing_pause_control(self):
         self.write(self.upstream, "master_controls.json", json.dumps({
-            "action": "pause", "budget_epoch": "parquet-master-v1"}))
+            "version": 1, "action": "pause", "budget_epoch": "parquet-master-v1"}))
         expected_head = self.commit_upstream()
         with redirect_stdout(StringIO()):
             actual_head = update_checkout(self.checkout, self.state, local_authentication, allow_paused=True)
@@ -139,7 +141,7 @@ class MasterResumeReportTests(unittest.TestCase):
 
     def test_allow_paused_cannot_bypass_stop_control(self):
         self.write(self.upstream, "master_controls.json", json.dumps({
-            "action": "stop", "budget_epoch": "parquet-master-v1"}))
+            "version": 1, "action": "stop", "budget_epoch": "parquet-master-v1"}))
         expected_head = self.commit_upstream()
         with redirect_stdout(StringIO()), self.assertRaisesRegex(RuntimeError, "do not request run"):
             update_checkout(self.checkout, self.state, local_authentication, allow_paused=True)
@@ -149,7 +151,7 @@ class MasterResumeReportTests(unittest.TestCase):
 
     def test_update_only_installs_under_stop_without_changing_the_owner_control(self):
         self.write(self.upstream, "master_controls.json", json.dumps({
-            "action": "stop", "budget_epoch": "parquet-master-v1"}))
+            "version": 1, "action": "stop", "budget_epoch": "parquet-master-v1"}))
         expected_head = self.commit_upstream()
         with redirect_stdout(StringIO()):
             actual_head = update_checkout(self.checkout, self.state, local_authentication, update_only=True)
@@ -157,6 +159,30 @@ class MasterResumeReportTests(unittest.TestCase):
         self.assertEqual(json.loads((self.checkout / "master_controls.json").read_text())["action"], "stop")
         self.assert_local_source_edits_preserved()
         self.assert_report_stash()
+
+    def test_local_pause_is_honored_even_when_compatibility_file_says_run(self):
+        self.commit_upstream()
+        update_local_controls(self.state, {"action": "pause"})
+        with redirect_stdout(StringIO()), self.assertRaisesRegex(RuntimeError, "do not request run"):
+            update_checkout(self.checkout, self.state, local_authentication)
+        with redirect_stdout(StringIO()):
+            update_checkout(self.checkout, self.state, local_authentication, allow_paused=True)
+        self.assertEqual(updater.effective_owner_controls(self.checkout, self.state)["action"], "pause")
+
+    def test_markdown_stop_is_honored_without_editing_json(self):
+        self.write(self.upstream, "OVERRIDES.md", "## Supervisor Settings\n\n| Setting | Value |\n|---|---|\n| Action | stop |\n\n## Instructions\n")
+        self.commit_upstream()
+        with redirect_stdout(StringIO()), self.assertRaisesRegex(RuntimeError, "do not request run"):
+            update_checkout(self.checkout, self.state, local_authentication, allow_paused=True)
+        self.assertEqual(updater.effective_owner_controls(self.checkout, self.state)["action"], "stop")
+
+    def test_update_only_does_not_require_valid_control_requests(self):
+        expected_head = self.commit_upstream()
+        (self.state / "parquet-master").mkdir()
+        (self.state / "parquet-master/owner-controls.json").write_text("invalid prior owner edit")
+        with redirect_stdout(StringIO()):
+            actual_head = update_checkout(self.checkout, self.state, local_authentication, update_only=True)
+        self.assertEqual(actual_head, expected_head)
 
     def test_update_only_main_never_executes_the_supervisor(self):
         lock = (self.state / "test.lock").open("a+b")
@@ -166,6 +192,7 @@ class MasterResumeReportTests(unittest.TestCase):
         def module(name):
             return state_module if name == "substancenet_execution_state" else auth_module
         with patch.object(updater.importlib, "import_module", side_effect=module), \
+                patch.object(updater, "load_private_runtime_credentials") as credentials, \
                 patch.object(updater, "run_git", return_value="fixture-origin"), \
                 patch.object(updater, "acquire_after_stop", return_value=lock), \
                 patch.object(updater, "update_checkout", return_value="a" * 40) as update, \
@@ -174,7 +201,20 @@ class MasterResumeReportTests(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertTrue(lock.closed)
         self.assertTrue(update.call_args.kwargs["update_only"])
+        credentials.assert_called_once_with(self.checkout, self.state)
         execute.assert_not_called()
+
+    def test_update_uses_installed_private_credential_loader_without_fetching(self):
+        calls = []
+        class Controls:
+            def __init__(self, repository, state_directory):
+                calls.append((repository, state_directory))
+            def poll(self, fetch=False):
+                calls.append(fetch)
+                return {}
+        with patch.object(updater.importlib, "import_module", return_value=SimpleNamespace(CensusControls=Controls)):
+            updater.load_private_runtime_credentials(self.checkout, self.state)
+        self.assertEqual(calls, [(self.checkout, self.state), False])
 
     def test_merge_diagnostics_are_bounded_and_remove_remote_urls_and_credentials(self):
         token = "private-github-token-example"

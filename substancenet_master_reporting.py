@@ -241,7 +241,7 @@ def _owner_action_summary(record):
         return prefix + summary + (f" [Decision]({link})." if link else "")
     state = str(record.get("state") or "")
     if state == "blocked_budget":
-        return "The next paid run requires owner initiation after review of the rework. Routine development and deterministic work remain authorized. [Directions](OVERRIDES.md#current-owner-directions)."
+        return "Change the total allowance with `substancenet budget`, then resume the same run with `substancenet resume`, or explicitly start a new run. Saving a budget does not start work. Routine development and deterministic work remain authorized. [Owner commands](MASTER.md#owner-commands)."
     if state in {"waiting_for_owner", "blocked_owner", "paused_by_owner"}:
         return "Review the recorded owner question or run control. [Open questions](QUESTIONS.md#open-questions) · [Directions](OVERRIDES.md#current-owner-directions)."
     return "No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions)."
@@ -270,6 +270,17 @@ def _owner_input_summary(record):
     if evidence:
         parts.append("Application evidence: " + evidence)
     return ". ".join(parts) + ". Receipt and review alone do not establish applied behavior."
+
+
+def _control_receipt_summary(record):
+    controls = _mapping(record.get("master_owner_controls"))
+    if not controls.get("revision"):
+        return "No command-control application receipt was recorded in this checkpoint."
+    fields = [str(value) for value in _items(controls.get("local_fields"))]
+    text = "Applied at " + _timestamp(controls.get("applied_utc")) + ". "
+    text += ("Local owner settings: " + ", ".join(fields) + ". " if fields else
+             "No local owner settings override GitHub. ")
+    return text + "Use `substancenet controls` to compare current requests with this receipt."
 
 
 def _blocker_age(record):
@@ -414,6 +425,7 @@ def status_summary(record, expected_census_counts=None, *, now=None):
         "issue": str(record.get("issue") or record.get("progress_read_issue") or "None reported"),
         "issue_age": _blocker_age(record), "owner_action": _owner_action_summary(record),
         "owner_inputs": _owner_input_summary(record),
+        "control_receipt": _control_receipt_summary(record),
         "publication": str(_mapping(record.get("publication")).get("state", "not yet confirmed")),
         "package": str(record.get("publication_preparation", engine.get("publication_preparation")) or "Not reported"),
         "tasks": tasks, "blockers": blockers, "returned_repairs": returned_repairs,
@@ -443,6 +455,8 @@ def render_terminal(record, expected_census_counts=None, *, now=None):
              f"GitHub: {summary['publication']}; package: {summary['package']}"]
     if summary["originals"]:
         lines.append("Packaging: " + summary["originals"])
+    if record.get("master_owner_controls"):
+        lines.append("Owner controls: " + summary["control_receipt"])
     if summary["outcome_tracking_issue"]:
         lines.append("Outcome measurement retained; refresh failed: " + summary["outcome_tracking_issue"])
     lines.extend(summary["tasks"])
@@ -502,6 +516,8 @@ def render_markdown(record, expected_census_counts=None, *, now=None):
     text += "\n## Blockers and owner action\n\n**Current blocker:** " + summary["issue"] + "\n\n" + summary["issue_age"] + ".\n\n"
     text += "**Owner action:** " + summary["owner_action"] + "\n"
     text += "\n### Owner instruction receipt\n\n" + summary["owner_inputs"] + "\n"
+    text += "\n### Control application receipt\n\n" + summary["control_receipt"] + "\n"
+    text += "\n[Owner commands](MASTER.md#owner-commands) · [GitHub settings](OVERRIDES.md#supervisor-settings).\n"
     if summary["returned_repairs"]:
         text += "\n### Returned engineering results\n\n" + "\n".join("- " + value for value in summary["returned_repairs"]) + "\n"
     if summary["blocked_repairs"]:
@@ -566,7 +582,8 @@ def render_status_block(record, expected_census_counts=None, *, now=None):
             "[Worker assignments](MASTER_PROGRESS.md#worker-assignments) · "
             "[Source-family outcomes](MASTER_PROGRESS.md#source-family-outcomes) · "
             "[Failures and holds](MASTER_PROGRESS.md#blockers-and-owner-action) · "
-            "[Supporting counts](MASTER_PROGRESS.md#supporting-counts)\n" + STATUS_END)
+            "[Supporting counts](MASTER_PROGRESS.md#supporting-counts) · "
+            "[Owner commands](MASTER.md#owner-commands)\n" + STATUS_END)
 
 
 def merge_status_block(original, block):

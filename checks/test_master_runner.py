@@ -100,12 +100,16 @@ class MasterLockAndBudgetTests(unittest.TestCase):
 
 class MasterControlAndCompletionTests(unittest.TestCase):
     def runner_for_controls(self, requested=None):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
         runner = master.MasterTaskRunner.__new__(master.MasterTaskRunner)
+        runner.state_directory = Path(temporary.name)
         runner.controls = SimpleNamespace(poll=lambda fetch=False: {
             "settings": {"budget_usd": 900, "project_budget_usd": 900, "reasoning_effort": "low", "action": "stop"},
             "revision": "owner-controls", "changed": False, "errors": []})
         runner._git_json = lambda revision, path: {"version": 1, "budget_epoch": master.BUDGET_EPOCH,
                                                    "budget_usd": 30, "project_budget_usd": 200, "action": "run"}
+        runner._git_text = lambda revision, path: ""
         runner.stage_budget_controls = {}
         runner.cli_settings = requested or {}
         runner.previous_control_settings = {}
@@ -123,7 +127,7 @@ class MasterControlAndCompletionTests(unittest.TestCase):
 
     def test_local_flags_cannot_raise_fetched_owner_caps(self):
         runner = self.runner_for_controls({"budget_usd": 31})
-        with self.assertRaisesRegex(ValueError, "exceeds fetched owner"):
+        with self.assertRaisesRegex(ValueError, "exceeds the current owner"):
             runner.refresh_controls()
 
     def test_model_publication_cannot_promote_budget_or_binding_edits(self):

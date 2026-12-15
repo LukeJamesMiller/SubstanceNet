@@ -4,13 +4,23 @@
 
 | Setting | Value |
 |---|---|
+| Action | run |
+| Run budget USD | 30 |
+| Project budget USD | 200 |
+| Workers | 8 |
+| Max workers | 8 |
+| Shell seconds | 30 |
+| GitHub seconds | 300 |
+| Max model calls | none |
 | Acknowledged credential incidents | da57bab |
 
 ## Instructions
 
 ## Current owner directions
 
-[AGENTS.md](AGENTS.md) is the concise current contract. These directions record the owner's applicable decisions; a later scoped direction supersedes an earlier routine procedure. Scientific/source rulings continue within their recorded scope. Numeric controls in [master_controls.json](master_controls.json) implement the authorized limits; they do not independently authorize a new spending period.
+[AGENTS.md](AGENTS.md) is the concise current contract. These directions record the owner's applicable decisions; a later scoped direction supersedes an earlier routine procedure. Scientific/source rulings continue within their recorded scope.
+
+The settings table above is an active control interface. Edit and commit its values on GitHub, or use the [owner commands](MASTER.md#owner-commands) on the droplet. Explicit local settings take precedence until `substancenet controls --use-github` clears them; `substancenet controls` shows the source and application state. No JSON editing is required. Budget values are total limits including existing spending. Changing a budget does not start work, create a run, or reset spending.
 
 ### Autonomy and repository rework — December 15, 2026
 
@@ -30,7 +40,9 @@ Keep stable question IDs, answers and application records. Separate effective di
 
 **Acknowledged:** Included in the current contract and interface definitions.
 
-**Applied:** Interface files remain active. The running system must identify which instruction revision it has read and which behavior has changed. A repository edit alone does not establish runtime application.
+**Correction:** The initial rework restored reports but incorrectly required JSON edits for core controls. The owner rejected that interface. The corrected implementation provides one `substancenet` command for status, budgets, workers, pause, resume, stop, update, directions and answers, and applies the Markdown settings table directly. Existing monetary limits remain unchanged by this code repair.
+
+**Applied:** Command and Markdown control support is published with its integration checks. The running system must identify which instruction revision it has read and which behavior has changed. A repository edit alone does not establish droplet activation or runtime application.
 
 ### Master scope and scientific decisions
 
@@ -42,7 +54,7 @@ Collection, census and cleanup are complete. Use the frozen `first-2025-12` evid
 
 ### Master budget and continuity
 
-The owner authorized initializing `parquet-master-v1` at zero **once**, with **$30 per run and $200 cumulative across master runs**. That initialization has already occurred. Preserve charges, unsettled reservations and all historical ledgers. Updates and resume retain the existing task/run allowance. Do not copy a historical cleanup allowance or reset this epoch.
+The owner authorized initializing `parquet-master-v1` at zero **once**, with **$30 per run and $200 cumulative across master runs**. That initialization has already occurred. Subsequent owner commands and current settings-table edits can change the limits. Preserve charges, unsettled reservations and all historical ledgers. Updates and resume retain the existing task/run identity. Do not copy a historical cleanup allowance or reset this epoch.
 
 The published production checkpoint at **2026-12-15 09:36:18 America/Chicago (15:36:18 UTC)** records $29.3381814 charged, $0.6618186 remaining in the run and zero reservations. The next reservation exceeded that remaining amount, so the run stopped. [Recorded checkpoint](master/first-2025-12/progress.json)
 

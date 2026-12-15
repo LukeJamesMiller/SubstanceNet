@@ -147,6 +147,27 @@ def acquire_after_stop(repository, runtime, state_directory, python, wait_second
         raise
 
 
+def effective_owner_controls(repository, state_directory):
+    # This helper can be bootstrapped from /tmp before the new module exists.
+    # Import only after the checkout update, using the installed repository.
+    repository_path = str(repository)
+    if repository_path not in sys.path:
+        sys.path.insert(0, repository_path)
+    importlib.invalidate_caches()
+    owner_controls = importlib.import_module("substancenet_master_controls")
+    defaults = json.loads(run_git(repository, "show", "origin/main:master_controls.json"))
+    markdown = run_git(repository, "show", "origin/main:OVERRIDES.md")
+    return owner_controls.resolve_controls(
+        defaults, owner_controls.parse_markdown_controls(markdown), state_directory)["controls"]
+
+
+def load_private_runtime_credentials(repository, state_directory):
+    # Reuse the same private loader as the supervisor. A fresh shell may not
+    # inherit the credential variables used in an earlier terminal.
+    controls = importlib.import_module("substancenet_census_controls")
+    controls.CensusControls(repository, state_directory).poll(fetch=False)
+
+
 def update_checkout(repository, state_directory, authentication, *, allow_paused=False, update_only=False):
     """Fast-forward only; preserve unrelated dirty files and any divergence."""
     if run_git(repository, "branch", "--show-current") != "main":
@@ -160,10 +181,12 @@ def update_checkout(repository, state_directory, authentication, *, allow_paused
         run_git(repository, "fetch", "origin", "main", environment=environment)
         preserve_generated_reports(repository, environment=environment)
         run_git(repository, "merge", "--ff-only", "--no-autostash", "origin/main", environment=environment)
-    controls = read_json(repository / "master_controls.json")
+    if update_only:
+        return run_git(repository, "rev-parse", "HEAD")
+    controls = effective_owner_controls(repository, state_directory)
     if controls.get("action") not in {"run", "pause", "stop"}:
         raise RuntimeError("The updated master controls contain an invalid action; no run was started.")
-    if not update_only and controls.get("action") != "run" and not (allow_paused and controls.get("action") == "pause"):
+    if controls.get("action") != "run" and not (allow_paused and controls.get("action") == "pause"):
         raise RuntimeError("Current owner controls do not request run; the updated checkout was left stopped.")
     if controls.get("budget_epoch") != "parquet-master-v1":
         raise RuntimeError("The master accounting epoch changed unexpectedly; no run was started.")
@@ -192,13 +215,14 @@ def main(argv=None):
     state_directory = Path(state.state_path(identity)).expanduser().resolve()
     lock = acquire_after_stop(repository, runtime, state_directory, sys.executable, arguments.wait_seconds)
     try:
+        load_private_runtime_credentials(repository, state_directory)
         task_arguments = resume_task_arguments(state_directory)
         commit = update_checkout(repository, state_directory, authentication,
                                  allow_paused=arguments.allow_paused, update_only=arguments.update_only)
         if arguments.update_only:
             print(f"Updated to {commit[:12]}. Master left stopped; existing work, run and spending ledger retained.", flush=True)
             return 0
-        action = read_json(repository / "master_controls.json").get("action")
+        action = effective_owner_controls(repository, state_directory).get("action")
         print(f"Updated to {commit[:12]}. " + (
             "Loading the existing master under the current pause; no new model work is admitted."
             if action == "pause" else "Resuming the existing master run and its remaining allowance."), flush=True)

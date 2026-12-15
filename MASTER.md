@@ -33,6 +33,8 @@ Collection, census and storage cleanup are complete. The master, whole-inventory
 | [outcomes.py](substancenet_master_outcomes.py) | Reuse previously accepted output for an original job, verify scoped repair outcomes and count original identities |
 | Source-specific master helpers | Native readers, layouts, artifact bindings and recorded transformations |
 | [resume helper](substancenet_master_resume_parallel.py) | Orderly update and same-run resume, preserving work and accounting |
+| [substancenet](substancenet) / [owner CLI](substancenet_master_control.py) | Human commands for monitoring, budgets, workers, pause, resume, stop and owner input |
+| [owner controls](substancenet_master_controls.py) | Current Markdown and stage-specific local requests, validated without changing accounting |
 
 The master still depends on [substancenet_census_closeout.py](substancenet_census_closeout.py), [substancenet_storage_finish.py](substancenet_storage_finish.py), and the installed runtime outside the repository. Their historical names do not make them obsolete. [Environment details](RUNTIME_NOTES.md)
 
@@ -40,45 +42,54 @@ The master still depends on [substancenet_census_closeout.py](substancenet_censu
 
 Use the existing authenticated `substancenet` account. These paths refer to the droplet; a ChatGPT scratch checkout is a separate machine.
 
-### Status, stop and local check
+### Install the command interface
 
-Read the saved state without starting model work:
-
-```bash
-~/substancenet-runtime/.venv/bin/python \
-  ~/SubstanceNet/substancenet_master.py --repo ~/SubstanceNet --status
-```
-
-Add `--json` for structured state. A saved checkpoint is not a live-process check. `--check` checks runtime imports, controls and configuration without a model request; it does not validate the production dataset.
-
-If an active supervisor needs an orderly stop:
-
-```bash
-~/substancenet-runtime/.venv/bin/python \
-  ~/SubstanceNet/substancenet_master.py --repo ~/SubstanceNet --stop
-```
-
-### Update and continuation
-
-The [resume helper](substancenet_master_resume_parallel.py) waits for the supervisor lock, preserves local changes and updates with a fast-forward. `--update-only` installs the code and leaves the master stopped without a model request or new run. Conflicts remain intact. A Python process must load the new code before a repository change affects its behavior. `--allow-paused` loads an update under an existing pause; it does not authorize model work.
-
-To install this revision when the existing checkout has an older helper:
+The first update installs the new owner command without starting work:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/substancenet_master_resume_parallel.py -o /tmp/substancenet-master-update.py
 ~/substancenet-runtime/.venv/bin/python /tmp/substancenet-master-update.py --repo ~/SubstanceNet --update-only
 ```
 
-The ordinary launcher resumes the existing task and remaining allowance:
+### Owner commands
+
+Use the full path `~/SubstanceNet/substancenet`, or define this shortcut once per shell session:
 
 ```bash
-~/substancenet-runtime/.venv/bin/python \
-  ~/SubstanceNet/substancenet_master.py --repo ~/SubstanceNet
+alias substancenet="$HOME/SubstanceNet/substancenet"
 ```
 
-The published run is budget-blocked. An unchanged same-run launch preserves that stop. A separate paid continuation requires the owner's applicable authorization for its concrete purpose. `--new-run` changes the run, not the cumulative master ledger, and is never an update or budget-bypass option.
+| Command | Behavior |
+|---|---|
+| `substancenet status` | Saved progress, live ledger totals, process-lock observation and requested/applied controls. No model request. |
+| `substancenet status --watch 10` | Repeat the read-only status every ten seconds; Ctrl+C stops monitoring. |
+| `substancenet status --json` | Structured status for scripts. |
+| `substancenet budget --run 60 --project 200` | Example: set a $60 total run cap and $200 cumulative cap. Preserve charges and reservations; do not start work. |
+| `substancenet pause` | Request a pause. The running supervisor applies it at a control poll; active work reaches its stopping boundary. |
+| `substancenet resume` | Resume an active paused master, or launch the stopped master in the foreground with the same run identity. |
+| `substancenet stop` | Request an orderly stop and retain completed output, journals and accounting. |
+| `substancenet start --new-run` | Explicitly start another run allowance under the cumulative cap. Existing work and total project spending remain. |
+| `substancenet workers 8` | Set the requested conversion-worker count within the current ceiling. Resource admission still applies. |
+| `substancenet workers 12 --max 12` | Example: change the owner ceiling and target together. |
+| `substancenet reporting --shell-seconds 30 --github-seconds 300` | Set shell and GitHub reporting intervals. |
+| `substancenet controls` | Show requested controls, their sources and the last runtime application. |
+| `substancenet controls --use-github` | Clear local master setting overrides and follow the current GitHub table. |
+| `substancenet instruct "Prioritize the retained repair reports."` | Replace the current local owner instruction. |
+| `substancenet answer Q-054 "Answer text"` | Answer that question through the existing owner-input channel. |
+| `substancenet check` | Check the runtime, contracts, controls and credential availability without model requests. Run while the master is stopped. |
+| `substancenet update` | Safely stop if necessary, install the latest code and leave stopped. |
+| `substancenet update --resume` | Install, then explicitly resume the same run. |
+| `substancenet --help` | Show all commands; each command also accepts `--help`. |
 
-The supervisor runs in the foreground. Use the established persistent terminal/tmux arrangement when needed. Preserve existing report stashes and owner worktree changes. Do not apply an old status stash over current journals.
+Budget values are total caps, not additional dollars. Raising the current run cap from $30 to $60 leaves $60 minus that run's existing charges and reservations available, subject to the cumulative cap. Saving a budget does not restart a stopped process. To continue the same run after changing its allowance, use `substancenet resume`. An unchanged budget-blocked run remains blocked.
+
+Local command settings override the [Supervisor Settings table](OVERRIDES.md#supervisor-settings) until cleared with `controls --use-github`. The table remains an active GitHub interface: edit and commit its values. The current process normally reads local requests within 15 seconds and fetches GitHub controls about once per minute. `controls` distinguishes saved requests from actual runtime application. The compatibility JSON is not a required user interface. Instructions and question answers retain their existing Markdown interfaces.
+
+`resume` and `start` run in the foreground when no master is active. `start --minutes 120` adds an elapsed two-hour cutoff; zero means no time cutoff. Use the established persistent terminal/tmux arrangement when needed. Ctrl+C on the foreground master requests an orderly stop. Ctrl+C on `status --watch` only stops monitoring.
+
+The [update helper](substancenet_master_resume_parallel.py) waits for the supervisor lock, preserves local changes and updates with a fast-forward. Code changes take effect when a new Python process loads them. Existing generated-report stashes remain available for recovery. The legacy direct `substancenet_master.py --status`, `--stop`, `--check` and run flags remain supported.
+
+No command in this table deletes production data or resets the spending epoch. A new run exists only when explicitly requested with `start --new-run`.
 
 ## State and retained evidence
 

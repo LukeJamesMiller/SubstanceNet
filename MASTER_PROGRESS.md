@@ -61,11 +61,17 @@ No active assignments were recorded.
 
 Duration not recorded; this checkpoint does not establish when the blocker began.
 
-**Owner action:** The next paid run requires owner initiation after review of the rework. Routine development and deterministic work remain authorized. [Directions](OVERRIDES.md#current-owner-directions).
+**Owner action:** Change the total allowance with `substancenet budget`, then resume the same run with `substancenet resume`, or explicitly start a new run. Saving a budget does not start work. Routine development and deterministic work remain authorized. [Owner commands](MASTER.md#owner-commands).
 
 ### Owner instruction receipt
 
 No instruction receipt was recorded in this checkpoint; runtime application is unverified.
+
+### Control application receipt
+
+No command-control application receipt was recorded in this checkpoint.
+
+[Owner commands](MASTER.md#owner-commands) · [GitHub settings](OVERRIDES.md#supervisor-settings).
 
 ### Returned engineering results
 

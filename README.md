@@ -16,6 +16,7 @@ The `first-2025-12` collection, native-data census and storage cleanup are compl
 | [MASTER_PROGRESS.md](MASTER_PROGRESS.md) | Detailed conversion, repair, coverage and package evidence |
 | [QUESTIONS.md](QUESTIONS.md#open-questions) | Owner decisions, answers and recorded application |
 | [OVERRIDES.md](OVERRIDES.md#current-owner-directions) | Current owner directions and acknowledgement/application |
+| [Owner commands](MASTER.md#owner-commands) | Status, budget, workers, pause, resume, stop, updates and answers |
 | [AGENTS.md](AGENTS.md) | Concise objective, constraints, preferences and completion contract |
 | [MASTER.md](MASTER.md) | Current components, runtime operations and evidence locations |
 
@@ -30,4 +31,4 @@ The master preserves native grains, editions, values, time/geography definitions
 - [Runtime environments and dependencies](RUNTIME_NOTES.md)
 - [Repository history and superseded workflows](docs/history/README.md)
 
-The existing master epoch is `parquet-master-v1`, with a **$30 run limit and $200 cumulative project limit**. Its recorded spending continues across updates and runs. The epoch is not initialized again during this rework. [Current controls](master_controls.json) · [Budget direction](OVERRIDES.md#master-budget-and-continuity)
+The existing master epoch is `parquet-master-v1`, initially with a **$30 run limit and $200 cumulative project limit**. Its recorded spending continues across updates and runs. The epoch is not initialized again during this rework. Change limits through `substancenet budget` or the [settings table](OVERRIDES.md#supervisor-settings); JSON is internal storage. [Budget direction](OVERRIDES.md#master-budget-and-continuity)

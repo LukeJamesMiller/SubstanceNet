@@ -18,12 +18,12 @@
 | Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 returned for coordinator, 21 blocked task records. Repair results await supervisor application/review |
 | Recent advancement | No measured advancement interval was retained in this checkpoint. [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). |
 | Blocker | BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
-| Owner action | The next paid run requires owner initiation after review of the rework. Routine development and deterministic work remain authorized. [Directions](OVERRIDES.md#current-owner-directions). |
+| Owner action | Change the total allowance with `substancenet budget`, then resume the same run with `substancenet resume`, or explicitly start a new run. Saving a budget does not start work. Routine development and deterministic work remain authorized. [Owner commands](MASTER.md#owner-commands). |
 | Budget | Run $29.34 / $30.00; $0.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00 |
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
-[Milestones](MASTER_PROGRESS.md#deliverable-milestones) · [Worker assignments](MASTER_PROGRESS.md#worker-assignments) · [Source-family outcomes](MASTER_PROGRESS.md#source-family-outcomes) · [Failures and holds](MASTER_PROGRESS.md#blockers-and-owner-action) · [Supporting counts](MASTER_PROGRESS.md#supporting-counts)
+[Milestones](MASTER_PROGRESS.md#deliverable-milestones) · [Worker assignments](MASTER_PROGRESS.md#worker-assignments) · [Source-family outcomes](MASTER_PROGRESS.md#source-family-outcomes) · [Failures and holds](MASTER_PROGRESS.md#blockers-and-owner-action) · [Supporting counts](MASTER_PROGRESS.md#supporting-counts) · [Owner commands](MASTER.md#owner-commands)
 <!-- substancenet-master:end -->
 
 ## Collection context

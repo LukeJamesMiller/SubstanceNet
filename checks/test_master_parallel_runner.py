@@ -27,6 +27,8 @@ class ParallelRunnerTests(unittest.TestCase):
         runner = self.runner
         runner.controls = SimpleNamespace(poll=self.poll_controls)
         runner._git_json = lambda revision, path: dict(self.owner)
+        runner._git_text = lambda revision, path: ""
+        runner.state_directory = self.root / "state"
         runner.stage_budget_controls = {}
         runner.cli_settings = {}
         runner.previous_control_settings = {}

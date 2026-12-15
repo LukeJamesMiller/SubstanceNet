@@ -1,0 +1,4 @@
+#!/bin/sh
+# Use the installed runtime; do not create or change an environment.
+substancenet_repository=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$HOME/substancenet-runtime/.venv/bin/python" "$substancenet_repository/substancenet_master_control.py" --repo "$substancenet_repository" "$@"

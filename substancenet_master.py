@@ -34,9 +34,10 @@ import substancenet_census_closeout as existing_runner
 from substancenet_master_reporting import (
     merge_question_sections, merge_status_block, render_markdown, render_status_block, render_terminal,
 )
+from substancenet_master_controls import CONTROL_FIELDS, parse_markdown_controls, resolve_controls
 
 
-VERSION = "2026-12-15-parquet-master-5"
+VERSION = "2026-12-15-parquet-master-6"
 INPUT_REVISION = "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3"
 BUDGET_EPOCH = "parquet-master-v1"
 DEFAULT_WORKER_CEILING = 8
@@ -97,8 +98,8 @@ def argument_parser():
     parser.add_argument("--production-root", type=Path, default=Path("/mnt/substancenet_data"))
     parser.add_argument("--snapshot", default="first-2025-12")
     parser.add_argument("--input-revision", default=INPUT_REVISION)
-    parser.add_argument("--budget-usd", type=float, help="Optional lower allowance for this run; cannot exceed fetched owner master controls (initially $30).")
-    parser.add_argument("--project-budget-usd", type=float, help="Optional lower cap for the existing master epoch; cannot exceed fetched owner controls (initially $200). Never resets spending.")
+    parser.add_argument("--budget-usd", type=float, help="Optional lower total run cap. Change the owner limit with `substancenet budget --run USD` or OVERRIDES.md.")
+    parser.add_argument("--project-budget-usd", type=float, help="Optional lower cumulative cap. Change the owner limit with `substancenet budget --project USD`. Never resets spending.")
     parser.add_argument("--max-model-calls", type=int, help="Optional explicit call limit; otherwise retain existing controls.")
     parser.add_argument("--workers", type=int, help="Requested concurrent conversion workers, up to the current owner ceiling. Default: saved agent target or the ceiling; CPU count does not cap it.")
     parser.add_argument("--minutes", type=float, default=0, help="Optional elapsed-time cutoff; 0 means no cutoff.")
@@ -390,6 +391,10 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.parallel_controls_path = self.work_directory / "parallel_controls.json"
         self.epoch_directory = self.directory / "accounting" / BUDGET_EPOCH
         self.stage_budget_controls = {}
+        self.master_owner_controls = {}
+        self._prior_master_owner_controls = {}
+        self._launch_cli_settings = dict(self.cli_settings)
+        self._owner_controls_loaded = False
         self.worker_preference = None
         self._worker_cli_pending = getattr(args, "workers", None) is not None
         self.last_parallel_probe = 0.0
@@ -483,6 +488,11 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                                 capture_output=True, check=True, timeout=30)
         return json.loads(result.stdout)
 
+    def _git_text(self, revision, path):
+        result = subprocess.run(["git", "-C", str(self.repository), "show", revision + ":" + path],
+                                capture_output=True, check=True, timeout=30, text=True)
+        return result.stdout
+
     def _acquire_lock(self):
         self.state_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.lock = (self.state_directory / "supervisor.lock").open("a")
@@ -504,23 +514,45 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         if fetch:
             self.last_remote_control_fetch = time.monotonic()
         settings = dict(result["settings"])
-        # Read the fetched owner's master controls, never mutable task output or
-        # the old cleanup's one-time budget increase.
-        controls = self._git_json("origin/main", "master_controls.json")
+        # The JSON remains a compatibility default. Current Markdown and the
+        # owner's stage-specific command requests are the human interfaces.
+        # Legacy census/cleanup monetary controls never enter this merge.
+        compatibility = self._git_json("origin/main", "master_controls.json")
+        remote_settings = parse_markdown_controls(self._git_text("origin/main", "OVERRIDES.md"))
+        owner_request = resolve_controls(compatibility, remote_settings, self.state_directory)
+        controls = owner_request["controls"]
+        previous_request = (getattr(self, "master_owner_controls", {}) or
+                            getattr(self, "_prior_master_owner_controls", {}))
+        request_changed = owner_request["revision"] != previous_request.get("revision")
+        previous_tokens = previous_request.get("field_revisions", {})
+        next_tokens = owner_request.get("field_revisions", {})
+        initial_load = not getattr(self, "_owner_controls_loaded", False)
+
+        def owner_field_changed(name):
+            if name in previous_tokens:
+                return previous_tokens[name] != next_tokens.get(name)
+            # On the first upgrade, a newly supplied master command or a
+            # Markdown value differing from the compatibility setting is an
+            # explicit direction. Unchanged defaults preserve old lower caps.
+            source = owner_request["sources"].get(name)
+            return (source == "local" or source == "github" and
+                    controls.get(name) != compatibility.get(name))
         if controls.get("version") != 1 or controls.get("budget_epoch") != BUDGET_EPOCH:
             raise ValueError("The fetched master controls do not identify the authorized spending epoch.")
         if controls.get("action") not in {"run", "pause", "stop"}:
             raise ValueError("The fetched master action must be run, pause or stop.")
-        settings["action"] = controls["action"]
+        for name in CONTROL_FIELDS:
+            if name in controls:
+                settings[name] = controls[name]
         for name in ("budget_usd", "project_budget_usd"):
             value = controls.get(name)
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
                 raise ValueError("The master budget control must be positive and finite: " + name)
             settings[name] = float(value)
-        previous_stage_controls = self.stage_budget_controls
         for name in list(self.cli_settings):
-            if name in {"budget_usd", "project_budget_usd"}:
-                if previous_stage_controls and controls.get(name) != previous_stage_controls.get(name):
+            if name in CONTROL_FIELDS:
+                fresh_launch_flag = initial_load and name in getattr(self, "_launch_cli_settings", {})
+                if owner_field_changed(name) and not fresh_launch_flag:
                     self.cli_settings.pop(name)
             elif self.previous_control_settings and settings.get(name) != self.previous_control_settings.get(name):
                 self.cli_settings.pop(name)
@@ -528,7 +560,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.stage_budget_controls = dict(controls)
         for name in ("budget_usd", "project_budget_usd"):
             if name in self.cli_settings and self.cli_settings[name] > controls[name]:
-                raise ValueError("The requested " + name + " exceeds fetched owner master controls; the cap was not increased.")
+                raise ValueError("The requested " + name + " exceeds the current owner limit; use substancenet budget to change that limit.")
         settings.update(self.cli_settings)
         ceiling = worker_count(controls.get("max_workers", settings.get("max_workers", DEFAULT_WORKER_CEILING)), "max_workers")
         owner_requested = controls.get("requested_workers")
@@ -545,7 +577,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                           "owner_requested_workers": owner_requested}
             self._worker_cli_pending = False
         elif (owner_requested is not None and (preference is None or
-                preference.get("owner_requested_workers") != owner_requested)):
+                preference.get("owner_requested_workers") != owner_requested or
+                owner_field_changed("requested_workers"))):
             preference = {"workers": owner_requested, "reason": "Current owner worker target", "source": "owner",
                           "owner_requested_workers": owner_requested}
         elif preference is not None:
@@ -559,6 +592,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         if requested > ceiling:
             self.data["worker_reason"] += "; current owner ceiling limits the saved target"
         self.settings = settings
+        self.master_owner_controls = dict(owner_request)
+        self._owner_controls_loaded = True
         if self.ledger is not None:
             self.ledger.run_budget_usd = float(settings["budget_usd"])
             self.ledger.project_budget_usd = float(settings["project_budget_usd"])
@@ -567,7 +602,14 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "repair_request_seconds", "repair_max_output_tokens", "repair_max_input_bytes",
             "max_workers", "requested_workers", "shell_seconds", "github_seconds")}
         self.data["budget_epoch"] = BUDGET_EPOCH
-        self.data["owner_controls_revision"] = result["revision"]
+        self.data["owner_control_interface_version"] = 1
+        self.data["master_owner_controls"] = {
+            **owner_request,
+            "applied_utc": now() if request_changed else self.data.get("master_owner_controls", {}).get("applied_utc", now()),
+            "effective_settings": {name: settings.get(name) for name in CONTROL_FIELDS},
+        }
+        self.data["owner_controls_revision"] = hashlib.sha256(json.dumps(
+            [result["revision"], owner_request["revision"]], separators=(",", ":")).encode()).hexdigest()
         self.data["owner_controls_errors"] = result.get("errors", [])
         planning_revision = result.get("planning_revision", result["revision"])
         received = self.data.get("owner_inputs", {})
@@ -576,15 +618,15 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                 "revision": planning_revision, "received_utc": now(),
                 "settings_state": "applied", "instructions_state": "received",
                 "note": "Runtime settings applied; prose directions await a scoped application receipt.",
-                "evidence_paths": ["master_controls.json", "OVERRIDES.md", "QUESTIONS.md"]}
-        if ((result["changed"] or controls != previous_stage_controls)
+                "evidence_paths": ["OVERRIDES.md", "QUESTIONS.md"]}
+        if ((result["changed"] or request_changed)
                 and hasattr(self.controls, "acknowledge_applied")):
             self.controls.acknowledge_applied(result["revision"], settings=dict(settings))
         self.last_controls = time.monotonic()
         if (getattr(self, "parallel_controls_path", None) is not None and self.work_directory.is_dir()
                 and not getattr(self.args, "check", False)):
             self._write_parallel_controls()
-        if (result["changed"] or controls != previous_stage_controls) and hasattr(self, "messages"):
+        if (result["changed"] or request_changed) and hasattr(self, "messages"):
             self.pending_owner_update = (result["planning_instructions"] +
                 "\nCurrent master-stage budget controls supersede historical budget text:\n" + json.dumps(controls))
         return result
@@ -674,6 +716,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
     def initialize(self):
         self._acquire_lock()
         prior = read_json(self.receipt_path)
+        self._prior_master_owner_controls = prior.get("master_owner_controls", {})
         self.worker_preference = prior.get("worker_preference")
         if self.worker_preference is not None and not isinstance(self.worker_preference, dict):
             raise ValueError("The saved worker preference is malformed; no conversion was started.")
@@ -711,6 +754,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                            "Stopped by the current owner run control" if launch_state == "stopped" else
                            "Loading retained work and the current objective")
         owner_inputs = self.data.get("owner_inputs", {})
+        applied_owner_controls = self.data.get("master_owner_controls", {})
+        applied_owner_revision = self.data.get("owner_controls_revision")
         if prior.get("owner_inputs", {}).get("revision") == owner_inputs.get("revision"):
             owner_inputs = prior["owner_inputs"]
         self.event_path = self.task_directory / "events.jsonl"
@@ -727,6 +772,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "model_calls": prior.get("model_calls", 0) if self.run_id == old_run else 0,
             "cli_settings": dict(self.cli_settings), "issue": prior.get("issue", "") if self.retained_budget_stop else "",
             "owner_inputs": owner_inputs,
+            "owner_control_interface_version": 1,
+            "master_owner_controls": applied_owner_controls,
+            "owner_controls_revision": applied_owner_revision,
             "expected_census_counts": self.expected_counts, "source_names": self.source_names}
         if self.data["issue"]:
             self.data["issue_since_utc"] = prior.get("issue_since_utc", prior.get("updated_utc", now()))
@@ -1330,7 +1378,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "repair_agents", "expected_census_counts", "source_names", "current_operation_id", "current_operation_bulk",
             "current_operation_finished_utc", "progress_estimate", "milestones", "advancement",
             "owner_action", "owner_inputs", "next_milestone", "issue_since_utc", "family_outcomes",
-            "original_task_counts", "original_outcome_tracking_issue", "last_advancement_utc")}
+            "original_task_counts", "original_outcome_tracking_issue", "last_advancement_utc",
+            "master_owner_controls", "owner_control_interface_version", "owner_controls_revision")}
         record["resources"] = {**(record.get("resources") or {}), **self._worker_capacity(progress)}
         current_bulk = (self.current_command is not None and self.data.get("current_operation_bulk")
                         and progress.get("operation_id") == self.data.get("current_operation_id"))

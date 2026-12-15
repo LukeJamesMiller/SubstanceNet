@@ -12,7 +12,7 @@ Read [STATUS.md](STATUS.md) for the current checkpoint. Retrieve detailed contra
 
 ## Hard constraints
 
-- Preserve the existing `parquet-master-v1` ledger, charges and reservations. Limits remain **$30 per run and $200 across master runs**. The one-time epoch initialization already happened. Resume retains the run allowance; another run cannot silently evade a budget stop. A new paid run requires the owner's applicable authorization.
+- Preserve the existing `parquet-master-v1` ledger, charges and reservations. Owner limits start at **$30 per run and $200 across master runs** and change only through applicable owner directions, the settings table or owner-issued commands. The agent must not use the owner interface to raise its own limits. The one-time epoch initialization already happened. Resume retains the run identity; a new run requires explicit owner initiation.
 - Use frozen input revision `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`. Read manifest-listed catalog shards and reconstruct fragmented logical records. Restore exact retained bytes from existing preservation evidence; do not substitute newer observations.
 - Preserve unique originals, useful outputs, immutable receipts, journals, private evidence and existing table/record/field identities. Movement, adoption or repartitioning must not create new observations.
 - Preserve values, lexical identifiers, duplicate occurrences, native grain, units, suppression, missingness, uncertainty, time windows, geography and edition distinctions. Keep direct record/field locators; existing aggregates require exact input files/tables and the recorded transformation.
