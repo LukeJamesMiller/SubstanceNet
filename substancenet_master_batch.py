@@ -316,6 +316,9 @@ class BatchWorkerContext:
             # Latin-1; grouped ages explicitly documents the F1 spelling.
             reader['encoding'] = 'latin-1'
             reader['encoding_evidence'] = 'frozen row-02 collectors; derive_county_grouped_ages.py'
+        if source_row == 57 and zip_csv_only and hints.get('latin1'):
+            reader.update(encoding='latin-1', encoding_evidence=
+                          'Reversible byte-preserving fallback after strict UTF-8 failure; publisher encoding unverified')
         if hints.get('preserve_empty_records'):
             reader['preserve_empty_records'] = True
         lineage = dict(level='direct_record_field')
