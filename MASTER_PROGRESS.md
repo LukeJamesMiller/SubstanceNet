@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:58:05.949428+00:00
+Updated UTC: 2026-12-15T10:02:32.577434+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-43-json batch drained
 
-Remaining: Complete pending readers, reconcile release coverage, bind originals to eligible package members, and verify CMS 2021–2024 lineage.
+Remaining: Complete pending readers, reconcile coverage, bind originals to eligible package members, and verify CMS 2021–2024 lineage.
 
-Issue: LEHD traces bind frozen receipts and exact census tables; the historical executable recipe has not been identified. Local validation is not release coverage.
+Issue: The wide converter is not the historical county-flow aggregation executable. County-flow recipe identity remains unresolved; receipt verification does not establish release coverage.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: LEHD traces bind frozen receipts and exact census tables; the historical 
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $7.4120 / $30; project $7.4120 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $7.6972 / $30; project $7.6972 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
