@@ -67,6 +67,38 @@ def geography_derivative(catalog, layout, task, name):
     return fields, dict(level='input_tables_and_transformation', transformation=transform)
 
 
+def commuting_derivative(catalog, store, task, source):
+    layout_path = str(Path(source).with_name('flow-layouts.json'))
+    workbook = source.removesuffix('.csv.gz') + '.xlsx'
+    layout = store.json(layout_path)[Path(workbook).name]
+    matches = catalog.execute("""
+        SELECT t.payload,a.payload FROM records a JOIN records t
+          ON json_extract(t.payload,'$.asset_id')=a.identity
+        WHERE a.catalog='assets' AND t.catalog='tables' AND a.source_row=55 AND t.source_row=55
+          AND json_extract(t.payload,'$.format')='xlsx'
+          AND json_extract(a.payload,'$.evidence_reference')=?
+          AND json_extract(a.payload,'$.sha256')=?
+    """, (workbook, layout['input_sha256'])).fetchall()
+    if len(matches) != 1:
+        raise ValueError(f'Expected one exact commuting worksheet input; got {len(matches)}')
+    table, asset = map(json.loads, matches[0])
+    columns, destination, measures = layout['schema']
+    header = (*GEOGRAPHY_COLUMNS,
+              *(c for c in columns if c not in measures))
+    fields = [dict(field_id=f'{task}-output-field-{i}', native_position=i, native_name=column)
+              for i, column in enumerate(header, 1)]
+    return fields, dict(level='input_tables_and_transformation', transformation=dict(
+        transformation_id=f'{task}-commuting-unpivot-v1',
+        code_commit='ec1731f4334d44741e7bc1ebb553d5e795970447',
+        code_path='collectors/derive_commuting.py', grouping_keys=['worksheet_row', 'variable'],
+        operation='Recorded commuting worksheet unpivot; worker and margin records in native order, no aggregation.',
+        inputs=[dict(artifact_id=asset['asset_id'], table_id=table['table_id'], sha256=asset['sha256'],
+                     member='xl/worksheets/sheet1.xml', worksheet=table['name'])],
+        configuration=dict(layout_path=layout_path, sidecar_path=workbook + '.sidecar.json',
+                           worksheet_columns=columns, destination_columns=destination,
+                           measure_columns=measures, input_revision=store.revision)))
+
+
 def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
@@ -133,7 +165,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 continue
             if workbook_only and fmt != 'xlsx':
                 continue
-            if (not workbook_only and fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv'})) or not table.get('schema_complete'):
+            if (not workbook_only and fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv'})) or not table.get('schema_complete'):
                 continue
             task = table['table_id']
             if pending_only and task in latest:
@@ -171,7 +203,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     raise ValueError('Source selector is not a scoped source artifact path')
                 if not asset.get('acquired') or asset.get('format') != fmt or not digest:
                     raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
-                if not private_occurrence and source_row not in (1, 2, 12, 48) and asset.get('role') != 'original':
+                if not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
                     record(task, 'held', message='Requires source role or derivation reconciliation')
                     continue
                 if fmt != 'xlsx' and table['name'] != asset['path']:
@@ -200,7 +232,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 if fmt == 'xlsx' and table['name'] == asset['path']:
                     from substancenet_master_xlsx import sole_worksheet_name
                     reader['sheet'] = sole_worksheet_name(path)
-                if fmt != 'xlsx' and source_row not in (1, 2):
+                if fmt != 'xlsx' and source_row not in (1, 2, 55):
                     sampling = table.get('sampling') or {}
                     if source_row in (7, 32) and sampling.get('encoding'):
                         # Frozen census inventory CSV profiler uses comma for CSV
@@ -243,6 +275,9 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     fields = [dict(native_name=letter, native_position=i,
                                    field_id=f'{task}-worksheet-{letter}')
                               for i, letter in enumerate(width_columns, 1)]
+                if fmt == 'csv.gz' and source_row == 55:
+                    fields, lineage = commuting_derivative(catalog, store, task, source)
+                    schema_id = task + '-commuting-unpivot-schema-v1'
                 if fmt == 'csv.gz' and table['name'] in layouts:
                     fields, lineage = geography_derivative(catalog, layouts[table['name']], task, table['name'])
                     schema_id = task + '-historical-unpivot-schema-v1'
