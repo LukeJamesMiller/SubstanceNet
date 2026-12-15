@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Probed strict gzip CSV conversion across seven source families",
-  "remaining": "Bind exact remote receipts and derivative recipes; implement archive member and remaining reader routes, then reconcile, package and validate.",
-  "issue": "The gzip probes converted no tables: 17 source-role holds and four restoration or selector failures. No upload-ready release exists.",
-  "updated_utc": "2026-12-15T00:15:13.695123+00:00",
-  "model_calls": 531,
+  "activity": "Restored frozen LEHD originals by exact Release asset ID, SHA-256 and size; validated 83 native tables (53,801,915 rows) across retry and pending batches.",
+  "remaining": "Continue LEHD and other source families, implement missing reader routes, reconcile coverage, and assemble and validate the linked release.",
+  "issue": "Other source-role holds and reader gaps remain. Validated LEHD outputs are not yet packaged.",
+  "updated_utc": "2026-12-15T00:19:43.498838+00:00",
+  "model_calls": 541,
   "spending": {
-    "run_usd": 3.4881086,
-    "project_usd": 3.4881086,
-    "remaining_usd": 26.5118914,
+    "run_usd": 3.5479799,
+    "project_usd": 3.5479799,
+    "remaining_usd": 26.4520201,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,38 +33,30 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7674462208,
+    "available_bytes": 7689740288,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 186932404224,
-    "process_tree_rss_bytes": 72171520,
-    "worker_peak_rss_bytes": 30400512,
+    "disk_free_bytes": 186139746304,
+    "process_tree_rss_bytes": 72200192,
+    "worker_peak_rss_bytes": 126906368,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "8b26958c2b8f372c72d128d88272bcaad59eff9b",
-    "time": "2026-12-15T00:15:07.784944+00:00"
+    "commit": "bcab2f9582aa74ab889cf1b1b080995a86d8e353",
+    "time": "2026-12-15T00:15:45.141690+00:00"
   },
   "counts": {
-    "bytes_written": 0,
+    "bytes_written": 453422871,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 0,
+    "converted_tables": 80,
     "reader_work_remaining": null,
-    "records_written": 0,
+    "records_written": 53472111,
     "usable_structured_tables": null
   },
-  "workers": [
-    {
-      "activity": "Restore and convert",
-      "rss_bytes": 30400512,
-      "source_row": 58,
-      "state": "running",
-      "task_id": "row-58-table-00bfe0a32abbd3ae54b7f2c2"
-    }
-  ],
+  "workers": [],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
