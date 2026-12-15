@@ -3,23 +3,25 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
+**Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
 
 **Recorded state:** running. **Stage:** Account for tables and provenance.
 
-**Checkpoint:** 2026-12-15 12:36:48 CST (2026-12-15 18:36:48 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Reconciled retained output and reference evidence
+**Work at checkpoint:** Loading retained work and the current objective
 
 | Measure | Status |
 |---|---|
-| Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
-| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 2 active / 3 requested; ceiling 3; 0 queued, 1 returned for coordinator, 29 blocked task records. Repair agents are investigating engineering blockers |
-| Recent advancement | 5 original tasks resolved; 2 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:35:41 CST (2026-12-15 18:35:41 UTC); 1m 7s elapsed through this checkpoint. |
-| Blocker | 37,068 catalog tables lack a matching output in reconciliation; this is not a count of missing usable tables. No linked release entry point exists. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| File processing | ~65.5% files complete (23,103 / 35,245 data files). [File counts and basis](MASTER_PROGRESS.md#file-processing-estimate). |
+| Final assembly | No completed master/source-document assembly recorded |
+| Read-only access | No completed read-only access demonstration recorded |
+| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No conversion coordinator is running |
+| Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 29 blocked task records. Independent repairs are executing |
+| Recent advancement | 3 original tasks resolved; 2 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 0s elapsed through this checkpoint. |
+| Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $56.34 / $60.00; $2.64 available this run; reserved $1.02. Project $56.34 / $200.00; $142.64 remaining after reservations; reserved $1.02 |
+| Budget | Run $58.51 / $60.00; $1.10 available this run; reserved $0.39. Project $58.51 / $200.00; $141.10 remaining after reservations; reserved $0.39 |
 
 **Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
 
