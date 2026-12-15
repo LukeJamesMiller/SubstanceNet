@@ -124,7 +124,7 @@ def dispensing_map_derivative(catalog, store, task, source):
                            'Opioid Dispensing Rate (per 100 persons)'], unavailable_token='Data unavailable')))
 
 
-def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False):
+def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False, json_only=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
     index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -134,6 +134,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
     family = {1: 'geography', 2: 'population'}.get(source_row, f'row-{source_row:02d}-csv')
     if workbook_only and source_row != 1:
         family = f'row-{source_row:02d}-xlsx'
+    if json_only:
+        family = f'row-{source_row:02d}-json'
     journal = work / f'{family}-jobs.jsonl'
     latest = {}
     latin1_tasks = set()
@@ -188,9 +190,14 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
             fmt = table.get('format')
             if table["table_id"] != "row-01-table-2d8adfbb77fcedb73b000bde" and crosswalk_only:
                 continue
-            if workbook_only and fmt != 'xlsx':
+            if json_only:
+                if source_row != 14 or fmt != 'json' or table.get('json_container') not in ('data', 'filters'):
+                    continue
+            elif workbook_only and fmt != 'xlsx':
                 continue
-            if (not workbook_only and fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv'})) or not table.get('schema_complete'):
+            elif not workbook_only and fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv'}):
+                continue
+            if not table.get('schema_complete'):
                 continue
             task = table['table_id']
             if pending_only and task in latest:
@@ -232,7 +239,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 if not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
                     record(task, 'held', message='Requires source role or derivation reconciliation')
                     continue
-                if fmt != 'xlsx' and table['name'] != asset['path']:
+                if fmt not in ('xlsx', 'json') and table['name'] != asset['path']:
                     raise ValueError('CSV selector is not the whole asset')
                 try:
                     path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
@@ -258,7 +265,10 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 if fmt == 'xlsx' and table['name'] == asset['path']:
                     from substancenet_master_xlsx import sole_worksheet_name
                     reader['sheet'] = sole_worksheet_name(path)
-                if fmt != 'xlsx' and source_row not in (1, 2, 55):
+                if fmt == 'json':
+                    reader = dict(format='json_array', encoding=table['sampling']['encoding'],
+                                  json_path=[table['json_container']])
+                if fmt not in ('xlsx', 'json') and source_row not in (1, 2, 55):
                     sampling = table.get('sampling') or {}
                     if source_row in (7, 32) and sampling.get('encoding'):
                         # Frozen census inventory CSV profiler uses comma for CSV
@@ -313,7 +323,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
                     source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
-                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else table['name']),
+                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else table['name']),
                     lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
@@ -347,5 +357,6 @@ if __name__ == '__main__':
     parser.add_argument("--source-row", type=int, default=1)
     parser.add_argument("--retry-failed", action="store_true",
                         help="Select only previously failed jobs; counts describe this invocation")
+    parser.add_argument("--json-only", action="store_true")
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only)
+    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only, args.json_only)
