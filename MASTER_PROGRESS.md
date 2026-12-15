@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:49:27.552945+00:00
+Updated UTC: 2026-12-15T12:50:42.137231+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-59-json batch drained
 
-Remaining: Verify and adopt derivative payloads; resolve original package references; reconcile residual families and validate the linked release.
+Remaining: Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
-Issue: The selector index is dependency evidence, not release coverage. Original package resolution and ACS payload adoption are pending.
+Issue: Receipt routing is verified; remote payload integrity, package membership, and release coverage are not yet established.
 
 | Measure | Count |
 |---|---:|
@@ -33,7 +33,7 @@ Workers: **0 active**, unknown admitted, target 8, ceiling 8.
 
 Admission reason: No foreground conversion command is running. Target selection: Use the authorized ceiling; measured admission governs active workers.
 
-Master spending epoch: `parquet-master-v1`. Run $13.8766 / $30; project $13.8766 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $14.0444 / $30; project $14.0444 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
