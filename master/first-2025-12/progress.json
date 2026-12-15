@@ -4,19 +4,19 @@
   "task_key": "517bfebe48b5ebafe1c6",
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "running",
+  "state": "blocked_budget",
   "step": 4,
-  "activity": "Loading retained work and the current objective",
+  "activity": "Importing retained conversion receipts",
   "remaining": "Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.",
-  "issue": "",
-  "updated_utc": "2026-12-15T19:24:16.715683+00:00",
-  "model_calls": 3330,
+  "issue": "BudgetExceeded: Request reservation $2.956300 exceeds the remaining allowance $1.047170.",
+  "updated_utc": "2026-12-15T19:24:20.715943+00:00",
+  "model_calls": 3333,
   "spending": {
-    "run_usd": 58.5098641,
-    "project_usd": 58.5098641,
-    "remaining_usd": 1.0983908999999985,
-    "run_reserved_usd": 0.391745,
-    "project_reserved_usd": 0.391745
+    "run_usd": 58.5236395,
+    "project_usd": 58.5236395,
+    "remaining_usd": 1.0471704999999984,
+    "run_reserved_usd": 0.42918999999999996,
+    "project_reserved_usd": 0.42918999999999996
   },
   "settings": {
     "action": "run",
@@ -36,7 +36,7 @@
   "resources": {
     "action": "run",
     "active_workers": 0,
-    "admitted_workers": null,
+    "admitted_workers": 0,
     "available_bytes": 7560921088,
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_current_bytes": 6495531008,
@@ -62,7 +62,7 @@
     "runnable_tasks": 0,
     "stopped": false,
     "submitted_groups": 1,
-    "throttling_reason": "No conversion coordinator is running",
+    "throttling_reason": "Importing retained conversion receipts",
     "worker_rss_bytes": {},
     "workers_spawned": 1,
     "total_bytes": 8326934528,
@@ -71,8 +71,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "e8553f9f12141c3de7123f9a3d7b4bf72c7a978f",
-    "time": "2026-12-15T19:24:16.710636+00:00"
+    "commit": "9e76f25ef3d3290d61210f378d1de77d56fd321e",
+    "time": "2026-12-15T19:24:18.862372+00:00"
   },
   "repair_agents": {
     "active": 3,
@@ -926,7 +926,7 @@
         "task_id": "auto-1627d8c9836f0611d784",
         "activity": "Resolve CDC AtlasPlus (row-24-csv) held jobs",
         "state": "running",
-        "model_calls": 3,
+        "model_calls": 4,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -953,7 +953,7 @@
         "task_id": "auto-7c60a87691538f164901",
         "activity": "Integrate preserved local code repairs",
         "state": "running",
-        "model_calls": 1,
+        "model_calls": 2,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -980,7 +980,7 @@
         "task_id": "auto-f773bac335f8ba6e9045",
         "activity": "Resolve FCC broadband data (census-row-50-reader) held jobs",
         "state": "running",
-        "model_calls": 1,
+        "model_calls": 2,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -1094,8 +1094,8 @@
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T19:24:14.607386+00:00",
-    "until_utc": "2026-12-15T19:24:16.810893+00:00",
+    "since_utc": "2026-12-15T19:24:16.810893+00:00",
+    "until_utc": "2026-12-15T19:24:21.153763+00:00",
     "original_tasks_resolved": 0,
     "outputs_adopted": 0,
     "milestones_completed": [],
@@ -1119,7 +1119,7 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": null,
+  "issue_since_utc": "2026-12-15T19:24:20.715932+00:00",
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
@@ -1128,7 +1128,7 @@
     "held_original_tables": 761,
     "pending_original_tables": 0,
     "adopted_original_tables": 25,
-    "as_of": "2026-12-15T19:24:14.513789+00:00",
+    "as_of": "2026-12-15T19:24:21.115083+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
@@ -1193,7 +1193,7 @@
     "approximate": true,
     "as_of": "2026-12-15T19:24:12.928839+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity.",
-    "cache_state": "unchanged",
+    "cache_state": "deferred",
     "catalog": {
       "asset_records": 66605,
       "duplicate_asset_records": 0,
@@ -1269,238 +1269,24 @@
     "preferred_supervisor_model": "gpt-6.2-astra",
     "accounting_note": null
   },
-  "conversion_job": null,
+  "conversion_job": {
+    "state": "running",
+    "operation_id": "56b800eddae9484989232099fd13fa84",
+    "pid": 1944983,
+    "started_utc": "2026-12-15T19:24:18.959104+00:00",
+    "finished_utc": null,
+    "exit_code": null,
+    "source_rows": []
+  },
   "source_document_map": null,
   "master_product_verification": null,
   "counts": {
-    "bytes_written": 62046371230,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 83441,
-    "failed_tables": 211,
-    "held_tables": 762,
-    "known_batch_tables": 84414,
-    "output_written_tables": 0,
-    "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 5486985627,
-    "reused_parquet_tables": 0,
-    "running_tables": 0,
-    "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
   "workers": [],
-  "issues": [
-    {
-      "disposition": "held",
-      "family": "row-29-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-29-table-970bef3f15b1a99c03798746"
-    },
-    {
-      "disposition": "held",
-      "family": "row-29-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-29-table-37f82df9a8bd99fc3d1a98b0"
-    },
-    {
-      "disposition": "held",
-      "family": "row-29-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-29-table-2801243f8cccf06e4596161d"
-    },
-    {
-      "disposition": "held",
-      "family": "row-29-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-29-table-dc799afca84a711baeeaa4e0"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "KeyError: 'delimiter'",
-      "state": "failed",
-      "task_id": "row-29-table-7918b6a1dc9b5209221f9e2e"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-csv",
-      "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8d in position 1927: invalid start byte",
-      "state": "failed",
-      "task_id": "row-29-table-0289dbd1a07f0300adf6f9a8"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-csv",
-      "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte",
-      "state": "failed",
-      "task_id": "row-29-table-3b209a0dbb29f16ef7bff6fc"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-csv",
-      "message": "SourceReferenceError: Pinned Git object is unavailable: 6dd302787fbf6995ac15d32c2b5fc8e37192d8e3:snapshots/first-2025-12/row_29/native-originals/Hospital_and_other.DATA.Q4_2025.csv.sidecar.json; fetch the recorded commit or use its preservation receipt",
-      "state": "failed",
-      "task_id": "row-29-table-27e862f0633fa2f15f189ece"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-7e4d4685c634914f1a0110a2"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-080d679ea7cbe0d3393a8980"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-e561ac750105e7dc6f90d02e"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-a7ee9aa84c8320e20c4054e6"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-acfa1ce5ad30488486dff83f"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-098ba34fcfa9543605f5c18d"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-2f47a5800f3a029a9aa9c495"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-0f6181d71d1dd8b4407cea56"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-9629c8b1562bcba68f76baa2"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-3d3df51d0b6448d525807518"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-3e9513cf5c040dbaf2ab3b35"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-5c782c7b5aa7a58356ffebe6"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-7fdca19785f3646872f631c1"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-3a351519145bb9b27df50c05"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-fa56fb3972560381ac296eff"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-73617972a7faf7af7a06dddf"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-8843a3d54aa08f76335aec8f"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-efc6054c0f40da5e1289d275"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-07d1527b0c428602206e57d0"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-ae9d55963ed8ac1d2da9ab78"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-0d122387896d25d36151abcf"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-9c6b7e49be74f224f3170b29"
-    }
-  ],
-  "engine_last_activity": "Frozen Census row-11-csv-private-unresolved batch drained",
-  "publication_preparation": "Private batch; package not assembled"
+  "issues": [],
+  "engine_last_activity": "Importing retained conversion receipts",
+  "publication_preparation": "Retained physical conversion; provenance and release dispositions remain separate"
 }

@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Recorded state: **running**. Stage: **Account for tables and provenance**.
+Recorded state: **blocked_budget**. Stage: **Account for tables and provenance**.
 
-Checkpoint: **2026-12-15 13:24:16 CST (2026-12-15 19:24:16 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 13:24:20 CST (2026-12-15 19:24:20 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
 
-**Current work at checkpoint:** Loading retained work and the current objective
+**Current work at checkpoint:** Importing retained conversion receipts
 
 **Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
 
@@ -55,18 +55,18 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 | Component | Recorded state | Evidence |
 |---|---|---|
-| Usable source-native outputs | Batch outputs exist; see the separate coverage record | Not separately recorded |
+| Usable source-native outputs | No complete output coverage recorded | Not separately recorded |
 | Native row and source-document links | 120,794 frozen catalog entries; whole-master coverage has not been reconciled | Not separately recorded |
 | Read-only access interface | No completed read-only access demonstration recorded | Not separately recorded |
 | Master and sibling source documents | No completed master/source-document assembly recorded | Not separately recorded |
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC) to 2026-12-15 13:24:16 CST (2026-12-15 19:24:16 UTC).
+**Interval:** 2026-12-15 13:24:16 CST (2026-12-15 19:24:16 UTC) to 2026-12-15 13:24:21 CST (2026-12-15 19:24:21 UTC).
 
 0 original tasks resolved; 0 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 2s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 6s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -76,7 +76,7 @@ Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.jso
 
 | Measure | Status |
 |---|---|
-| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No conversion coordinator is running |
+| Conversion workers | 0 active / 8 requested; ceiling 8, admitted 0. Importing retained conversion receipts |
 | Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 29 blocked task records. Independent repairs are executing |
 
 Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
@@ -87,11 +87,11 @@ Worker counts describe the checkpoint. Requested capacity is configuration. Retu
 
 ## Blockers and owner action
 
-**Current blocker:** None reported
+**Current blocker:** BudgetExceeded: Request reservation $2.956300 exceeds the remaining allowance $1.047170.
 
-Duration not recorded; this checkpoint does not establish when the blocker began.
+Recorded since 2026-12-15 13:24:20 CST (2026-12-15 19:24:20 UTC); unchanged for 0s at this checkpoint.
 
-**Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
+**Owner action:** Change the total allowance with `substancenet budget`, then resume the same run with `substancenet resume`, or explicitly start a new run. Saving a budget does not start work. Routine development and deterministic work remain authorized. [Owner commands](MASTER.md#owner-commands).
 
 ### Owner instruction receipt
 
@@ -142,17 +142,6 @@ Attempts can overlap; these are not independently established source exclusions.
 - Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs: Retained engineering blocker; private task receipt contains details
 - Build deterministic linked inventory assembly: Retained engineering blocker; private task receipt contains details
 
-### Reported conversion failures and holds
-
-Distinct messages in the published issue sample; this is not a complete classification.
-
-- CMS Provider of Services file (row-29-gzip): Requires source role or derivation reconciliation
-- CMS Provider of Services file (row-29-gzip): KeyError: 'delimiter'
-- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8d in position 1927: invalid start byte
-- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte
-- CMS Provider of Services file (row-29-csv): SourceReferenceError: Pinned Git object is unavailable: 6dd302787fbf6995ac15d32c2b5fc8e37192d8e3:snapshots/first-2025-12/row_29/native-originals/Hospital_and_other.DATA.Q4_2025.csv.sidecar.json; fetch the recorded commit or use its preservation receipt
-- CMS Provider of Services file (row-29-gzip): ValueError: Source selector is not a scoped source artifact path
-
 ## Source-family outcomes
 
 A reconciled source-family outcome table was not retained in this checkpoint. The failure sample and engineering task list above are partial evidence; they are not family completion totals.
@@ -161,7 +150,7 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 83,328 physically complete / 84,299 known original task IDs; 25 adopted outputs included in the completed count. 210 failed, 761 held, 0 pending
 
-**Measured at:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC).
+**Measured at:** 2026-12-15 13:24:21 CST (2026-12-15 19:24:21 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -169,18 +158,18 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 | Measure | Status |
 |---|---|
-| Tracked batch jobs | 83,441 / 84,414 (98.8%) validated; 83,441 converted, 0 reused in batch journals |
-| Batch remaining | 973 need attention: 211 failed, 762 held; 0 pending, 0 running, 0 awaiting validation |
+| Tracked batch jobs | unknown / unknown validated; unknown converted, unknown reused in batch journals |
+| Batch remaining | unknown need attention: unknown failed, unknown held; unknown pending, unknown running, unknown awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
-| Batch outputs | 5,486,985,627 records; 57.79 GiB in batch outputs |
+| Batch outputs | unknown records; output size unknown |
 
 Batch totals describe journal jobs, including private pilots; they do not establish unique source-table coverage. Their percentage is not final-product completion. Physical conversion, provenance completeness, canonical coverage and public release disposition remain separate.
 
 ## Budget and publication
 
-Run $58.51 / $60.00; $1.10 available this run; reserved $0.39. Project $58.51 / $200.00; $141.10 remaining after reservations; reserved $0.39.
+Run $58.52 / $60.00; $1.05 available this run; reserved $0.43. Project $58.52 / $200.00; $141.05 remaining after reservations; reserved $0.43.
 
-GitHub publication recorded: **published**. Package: Private batch; package not assembled.
+GitHub publication recorded: **published**. Package: Retained physical conversion; provenance and release dispositions remain separate.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Budget epoch: `parquet-master-v1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
