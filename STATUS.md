@@ -7,19 +7,19 @@
 
 **Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 12:10:45 CST (2026-12-15 18:10:45 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 12:16:02 CST (2026-12-15 18:16:02 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Loading retained work and the current objective
+**Work at checkpoint:** Identify release assembly modules and existing package files
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 26 blocked task records. Repair agents are investigating engineering blockers |
-| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 11:59:05 CST (2026-12-15 17:59:05 UTC); 11m 40s elapsed through this checkpoint. |
-| Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 27 blocked task records. Repair agents are investigating engineering blockers |
+| Recent advancement | 38 original tasks resolved; 5 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:15:44 CST (2026-12-15 18:15:44 UTC); 17s elapsed through this checkpoint. |
+| Blocker | ValueError: Use deterministic conversion workers; do not launch a competing master supervisor. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $34.15 / $60.00; $25.30 available this run; reserved $0.55. Project $34.15 / $200.00; $165.30 remaining after reservations; reserved $0.55 |
+| Budget | Run $40.67 / $60.00; $18.01 available this run; reserved $1.32. Project $40.67 / $200.00; $158.01 remaining after reservations; reserved $1.32 |
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
