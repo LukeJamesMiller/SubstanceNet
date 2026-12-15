@@ -5,18 +5,18 @@
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
-  "step": 4,
-  "activity": "Loading retained work and the current objective",
+  "step": 3,
+  "activity": "Converting eligible retained census tables across source families",
   "remaining": "Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.",
   "issue": "",
-  "updated_utc": "2026-12-15T19:25:56.597331+00:00",
-  "model_calls": 3,
+  "updated_utc": "2026-12-15T19:33:45.525046+00:00",
+  "model_calls": 27,
   "spending": {
-    "run_usd": 0.0,
-    "project_usd": 58.530478,
-    "remaining_usd": 59.531365,
-    "run_reserved_usd": 0.468635,
-    "project_reserved_usd": 0.468635
+    "run_usd": 1.2531309,
+    "project_usd": 59.7836089,
+    "remaining_usd": 57.707684099999994,
+    "run_reserved_usd": 1.039185,
+    "project_reserved_usd": 1.039185
   },
   "settings": {
     "action": "run",
@@ -35,35 +35,50 @@
   "budget_epoch": "parquet-master-v1",
   "resources": {
     "action": "run",
-    "active_workers": 0,
-    "admitted_workers": null,
-    "available_bytes": 7558754304,
+    "active_workers": 2,
+    "admitted_workers": 2,
+    "available_bytes": 5700243456,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 1120612352,
+    "cgroup_memory_current_bytes": 6628941824,
     "cgroup_memory_limit_bytes": null,
     "configured_workers": 8,
-    "disk_free_bytes": 8040398848,
+    "disk_free_bytes": 2947870720,
     "disk_reserve_bytes": 2147483648,
+    "disk_reserved_bytes": 1073741824,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7544598528,
+    "host_available_bytes": 5675524096,
     "idle_eligible_workers": 0,
+    "input_queue_exhausted": false,
     "memory_reserve_bytes": 805306368,
+    "memory_reserved_bytes": 459849728,
     "parallel_capable": true,
-    "process_pool_workers": 0,
-    "process_tree_rss_bytes": 140660736,
+    "peak_active_workers": 8,
+    "process_pool_workers": 8,
+    "process_tree_rss_bytes": 2398629888,
+    "queued_chunks": 16,
     "requested_workers": 8,
-    "runnable_tasks": 0,
+    "runnable_tasks": 16,
     "supervisor_alive": true,
-    "throttling_reason": "No conversion coordinator is running",
-    "worker_rss_bytes": {},
+    "throttling_reason": "Resource admission: memory headroom 4463038464 bytes, next minimum 199864320; disk headroom 0 bytes, next minimum 536870912",
+    "worker_rss_bytes": {
+      "1945550": 181161984,
+      "1945552": 202788864,
+      "1945554": 164294656,
+      "1945556": 153415680,
+      "1945558": 187613184,
+      "1945560": 464089088,
+      "1945562": 128696320,
+      "1945564": 125849600
+    },
+    "workers_spawned": 8,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "14a0ebb589d87c28759ed78e2eafd1a185540d81",
-    "time": "2026-12-15T19:25:56.592105+00:00"
+    "commit": "9031d20fff9605bf486ff0b1879fc3d6e201e2e0",
+    "time": "2026-12-15T19:25:58.719594+00:00"
   },
   "repair_agents": {
     "active": 3,
@@ -917,7 +932,7 @@
         "task_id": "auto-1627d8c9836f0611d784",
         "activity": "Resolve CDC AtlasPlus (row-24-csv) held jobs",
         "state": "running",
-        "model_calls": 5,
+        "model_calls": 12,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -944,7 +959,7 @@
         "task_id": "auto-7c60a87691538f164901",
         "activity": "Integrate preserved local code repairs",
         "state": "running",
-        "model_calls": 3,
+        "model_calls": 9,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -971,7 +986,7 @@
         "task_id": "auto-f773bac335f8ba6e9045",
         "activity": "Resolve FCC broadband data (census-row-50-reader) held jobs",
         "state": "running",
-        "model_calls": 3,
+        "model_calls": 10,
         "follows_task_id": null,
         "model": "gpt-6.2-sol",
         "reasoning_effort": "low",
@@ -1079,15 +1094,15 @@
     "59": "FHWA National Highway System",
     "61": "NOAA county climate series (nClimDiv)"
   },
-  "current_operation_id": "eb5c791c00a544eaaa233b6a1d34bf07",
+  "current_operation_id": "eed39273114140b884587d9c593ddab5",
   "current_operation_bulk": false,
-  "current_operation_finished_utc": "2026-12-15T18:38:37.090228+00:00",
+  "current_operation_finished_utc": "2026-12-15T19:26:12.699169+00:00",
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T19:25:54.518471+00:00",
-    "until_utc": "2026-12-15T19:25:56.695886+00:00",
-    "original_tasks_resolved": 0,
+    "since_utc": "2026-12-15T19:25:56.695886+00:00",
+    "until_utc": "2026-12-15T19:33:45.590668+00:00",
+    "original_tasks_resolved": 344,
     "outputs_adopted": 0,
     "milestones_completed": [],
     "intermediate_progress": [],
@@ -1095,7 +1110,7 @@
       "master/first-2025-12/progress.json"
     ],
     "basis": "Set differences of canonical original task IDs in retained job metadata; private pilot families excluded.",
-    "last_advancement_utc": "2026-12-15T19:24:14.550881+00:00"
+    "last_advancement_utc": "2026-12-15T19:33:43.451880+00:00"
   },
   "owner_action": null,
   "owner_inputs": {
@@ -1113,17 +1128,17 @@
   "issue_since_utc": null,
   "family_outcomes": null,
   "original_task_counts": {
-    "known_original_tables": 84299,
-    "physically_complete_original_tables": 83328,
-    "failed_original_tables": 210,
-    "held_original_tables": 761,
-    "pending_original_tables": 0,
+    "known_original_tables": 84628,
+    "physically_complete_original_tables": 83672,
+    "failed_original_tables": 316,
+    "held_original_tables": 638,
+    "pending_original_tables": 2,
     "adopted_original_tables": 25,
-    "as_of": "2026-12-15T19:25:53.538787+00:00",
+    "as_of": "2026-12-15T19:33:43.409601+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
-  "last_advancement_utc": "2026-12-15T19:24:14.550881+00:00",
+  "last_advancement_utc": "2026-12-15T19:33:43.451880+00:00",
   "master_owner_controls": {
     "controls": {
       "version": 1,
@@ -1182,7 +1197,7 @@
   "owner_controls_revision": "334802b0d535d4453a64d2f1e1ab6784fa78c285ad789c665b3101da05a0ebaf",
   "file_coverage": {
     "approximate": true,
-    "as_of": "2026-12-15T19:25:54.457057+00:00",
+    "as_of": "2026-12-15T19:33:45.490986+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity.",
     "cache_state": "unchanged",
     "catalog": {
@@ -1203,7 +1218,7 @@
         "records": 120794
       }
     },
-    "completed_percent": 65.55,
+    "completed_percent": 66.17,
     "denominator": "One source-qualified frozen census asset ID with native data tables or an acquired non-reference asset awaiting a table/reader mapping. Equal file weight; not content-deduplicated or byte-weighted.",
     "evidence_paths": [
       "inputs/catalog.sqlite3",
@@ -1211,19 +1226,19 @@
       "output-reconciliation.jsonl"
     ],
     "files": {
-      "blocked": 1068,
+      "blocked": 1096,
       "catalog_asset_ids": 66605,
-      "completed": 23103,
+      "completed": 23322,
       "missing_reader_or_table_mapping": 243,
       "non_data_references": 31360,
-      "partial": 495,
-      "partial_with_blocked_tables": 7,
-      "pending": 10579,
+      "partial": 510,
+      "partial_with_blocked_tables": 18,
+      "pending": 10317,
       "total": 35245,
       "without_table_entries": 6
     },
     "journal": {
-      "canonical_job_rows": 84325,
+      "canonical_job_rows": 84654,
       "ignored_pilot_rows": 89
     },
     "limitations": [
@@ -1232,21 +1247,21 @@
       "Known documentary/control/transport assets without data tables and explicit reference-only tables are listed separately from the data denominator.",
       "Final assembly, source-document linkage, provenance completeness and demonstrated read-only access remain separate milestones."
     ],
-    "refreshed_files": 0,
+    "refreshed_files": 330,
     "schema_version": 1,
     "scope": "frozen_census_file_processing",
     "state": "measured",
     "tables": {
-      "adopted_outputs": 25,
-      "blocked": 4479,
+      "adopted_outputs": 113,
+      "blocked": 4462,
       "catalog_table_ids": 120794,
       "completed_journal_ids_outside_catalog": 0,
       "conflicting_asset_ids": 0,
       "direct_link_ids_outside_catalog": 0,
       "direct_output_links": 9,
       "non_data_references": 405,
-      "pending": 32582,
-      "with_output_evidence": 83328,
+      "pending": 32255,
+      "with_output_evidence": 83672,
       "without_matching_asset": 0
     },
     "worklist_path": "file-coverage.sqlite3"
@@ -1261,23 +1276,352 @@
     "accounting_note": null
   },
   "conversion_job": {
-    "state": "stopped",
-    "operation_id": "56b800eddae9484989232099fd13fa84",
-    "pid": 1944983,
-    "started_utc": "2026-12-15T19:24:18.959104+00:00",
-    "finished_utc": "2026-12-15T19:24:23.607982+00:00",
-    "exit_code": -15,
+    "state": "running",
+    "operation_id": "a74ceee56af5410490927b1d036d7820",
+    "pid": 1945472,
+    "started_utc": "2026-12-15T19:25:58.795277+00:00",
+    "finished_utc": null,
+    "exit_code": null,
     "source_rows": []
   },
-  "source_document_map": null,
+  "source_document_map": {
+    "state": "prepared",
+    "manifest": "master-entrypoint.json",
+    "documents": "source-map/3cc35f4462554a51836a68a4f5a4465d/source-documents.jsonl",
+    "documents_csv": "source-map/3cc35f4462554a51836a68a4f5a4465d/source-documents.csv",
+    "locators": "source-map/3cc35f4462554a51836a68a4f5a4465d/table-locators.jsonl",
+    "index": "source-map/3cc35f4462554a51836a68a4f5a4465d/source-documents.sqlite3",
+    "unresolved": "source-map/3cc35f4462554a51836a68a4f5a4465d/unresolved-links.jsonl",
+    "counts": {
+      "documents": 23598,
+      "tables": 83328,
+      "data_files": 83328,
+      "unresolved_tables": 0,
+      "ignored_outside_catalog": 0
+    },
+    "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
+    "public_release_ready": false,
+    "cache_state": "refreshed"
+  },
   "master_product_verification": null,
   "counts": {
+    "bytes_written": 63265830690,
     "concrete_conversion_exceptions": 0,
+    "converted_tables": 83755,
+    "failed_tables": 316,
+    "held_tables": 639,
+    "known_batch_tables": 84743,
+    "output_written_tables": 0,
+    "pending_batch_tables": 0,
     "reader_work_remaining": null,
+    "records_written": 5600676190,
+    "reused_parquet_tables": 31,
+    "running_tables": 2,
+    "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
-  "workers": [],
-  "issues": [],
-  "engine_last_activity": "Importing retained conversion receipts",
+  "workers": [
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000388",
+      "chunk_tables": 1,
+      "family": "row-35-gzip",
+      "pid": 1945550,
+      "rss_bytes": 181161984,
+      "source_row": 35,
+      "state": "running",
+      "task_id": "row-35-table-8722f20db164d50bd9960087"
+    },
+    {
+      "activity": "Waiting for admitted work",
+      "chunk_id": null,
+      "chunk_tables": 0,
+      "family": null,
+      "pid": 1945552,
+      "rss_bytes": 202788864,
+      "source_row": null,
+      "state": "idle",
+      "task_id": null
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000083",
+      "chunk_tables": 1,
+      "family": "row-50-gzip",
+      "pid": 1945554,
+      "rss_bytes": 158724096,
+      "source_row": 50,
+      "state": "running",
+      "task_id": "row-50-table-683096e96b1c4a5bfad00a36"
+    },
+    {
+      "activity": "Waiting for admitted work",
+      "chunk_id": null,
+      "chunk_tables": 0,
+      "family": null,
+      "pid": 1945556,
+      "rss_bytes": 153415680,
+      "source_row": null,
+      "state": "idle",
+      "task_id": null
+    },
+    {
+      "activity": "Waiting for admitted work",
+      "chunk_id": null,
+      "chunk_tables": 0,
+      "family": null,
+      "pid": 1945558,
+      "rss_bytes": 187613184,
+      "source_row": null,
+      "state": "idle",
+      "task_id": null
+    },
+    {
+      "activity": "Waiting for admitted work",
+      "chunk_id": null,
+      "chunk_tables": 0,
+      "family": null,
+      "pid": 1945560,
+      "rss_bytes": 464089088,
+      "source_row": null,
+      "state": "idle",
+      "task_id": null
+    },
+    {
+      "activity": "Waiting for admitted work",
+      "chunk_id": null,
+      "chunk_tables": 0,
+      "family": null,
+      "pid": 1945562,
+      "rss_bytes": 128696320,
+      "source_row": null,
+      "state": "idle",
+      "task_id": null
+    },
+    {
+      "activity": "Waiting for admitted work",
+      "chunk_id": null,
+      "chunk_tables": 0,
+      "family": null,
+      "pid": 1945564,
+      "rss_bytes": 125849600,
+      "source_row": null,
+      "state": "idle",
+      "task_id": null
+    }
+  ],
+  "issues": [
+    {
+      "disposition": "repair_pending",
+      "family": "row-34-csv",
+      "message": "SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "state": "failed",
+      "task_id": "row-34-table-b58cf82daff0d5fbe0f7f8da"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-29-table-2dde3ad4f1fbd71823449eae"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-27-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-27-table-20c2395a1c83eb4eaaa9c2a6"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-24-json",
+      "message": "MasterDataError: Expected JSON token '{' at character 1",
+      "state": "failed",
+      "task_id": "row-24-table-f94d483a739c8b23ac87f9d8"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-36-zip-csv",
+      "message": "MasterDataError: Native logical record 784 has 1 fields; expected 62. No row was dropped.",
+      "state": "failed",
+      "task_id": "row-36-table-1b48f9bdf599f5ac0ad76fb2"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-21-json",
+      "message": "MasterDataError: Expected JSON token '{' at character 6",
+      "state": "failed",
+      "task_id": "row-21-table-5e5e040ebc262b184c7b016e"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-33-zip-csv",
+      "message": "MasterDataError: Input header does not match the explicit native field names/positions",
+      "state": "failed",
+      "task_id": "row-33-table-9733cba0e04e9cac5956d917"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-15-json",
+      "message": "SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "state": "failed",
+      "task_id": "row-15-table-dd1f0ff51c21f73ebbdc9558"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-09-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-09-table-138e92b6bf9a8ebf87d441bf"
+    },
+    {
+      "disposition": "held",
+      "family": "row-05-json",
+      "message": "CART page reader requires an exact retained offset page",
+      "state": "held",
+      "task_id": "row-05-table-bc675d46e463291c03706c13"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-04-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-04-table-881f897d0440f6c591a34331"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-03-json",
+      "message": "MasterDataError: Expected JSON token '{' at character 6",
+      "state": "failed",
+      "task_id": "row-03-table-d1e99820355fd69cc4e0cdec"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-02-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-02-table-8eb46cc471b0cd377e247ecf"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-56-json",
+      "message": "MasterDataError: Expected JSON token '{' at character 6",
+      "state": "failed",
+      "task_id": "row-56-table-e51f1b30053fcd289a377ffc"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-47-csv",
+      "message": "SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "state": "failed",
+      "task_id": "row-47-table-347a4148641a3bed7757ccf9"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-43-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-43-table-fddb827872d408e4caf0fd41"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-02-zip-csv",
+      "message": "MasterDataError: Input header does not match the explicit native field names/positions",
+      "state": "failed",
+      "task_id": "row-02-table-fcb7d7494399dcf85715f9e2"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-42-csv",
+      "message": "MasterDataError: Input header does not match the explicit native field names/positions",
+      "state": "failed",
+      "task_id": "row-42-table-bf99132c29324130598c0db8"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-37-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-37-table-a4278356976506af0478564d"
+    },
+    {
+      "disposition": "held",
+      "family": "row-37-csv",
+      "message": "Text census lacks an explicit delimiter or established native layout",
+      "state": "held",
+      "task_id": "row-37-table-3d6bc33492fe992631850b8f"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-34-csv",
+      "message": "SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "state": "failed",
+      "task_id": "row-34-table-d4dc1caabfd8f4ade763f621"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-csv",
+      "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 2466: invalid start byte",
+      "state": "failed",
+      "task_id": "row-29-table-a5bca5ffb4e5080b51700a7d"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-36-zip-csv",
+      "message": "MasterDataError: Native logical record 1313 has 1 fields; expected 62. No row was dropped.",
+      "state": "failed",
+      "task_id": "row-36-table-12028dce406f1ee79271a1f5"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-33-zip-csv",
+      "message": "MasterDataError: Input header does not match the explicit native field names/positions",
+      "state": "failed",
+      "task_id": "row-33-table-c770bb4b43bec1c101e8f853"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-27-json",
+      "message": "MasterDataError: Expected JSON token '{' at character 6",
+      "state": "failed",
+      "task_id": "row-27-table-ce3f6121dd8f2c24c183b8c0"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-24-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-24-table-c4655e04e1b359c95e7140f8"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-21-json",
+      "message": "MasterDataError: Expected JSON token '{' at character 6",
+      "state": "failed",
+      "task_id": "row-21-table-5c0c264b103cd1d00c677f57"
+    },
+    {
+      "disposition": "held",
+      "family": "row-18-csv",
+      "message": "Unrecognized CMS positional part",
+      "state": "held",
+      "task_id": "row-18-table-a878f3e3a81a286f55f51ab1"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-15-json",
+      "message": "SourceReferenceError: No cleanup preservation receipt matches this identity; resolve its retained source/release receipt if it was already remote before cleanup",
+      "state": "failed",
+      "task_id": "row-15-table-a68bc4bd86c40cb18a9f73f4"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-09-json",
+      "message": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+      "state": "failed",
+      "task_id": "row-09-table-44f0cc8df8a9a79f80d8b71e"
+    }
+  ],
+  "engine_last_activity": "Converting eligible retained census tables across source families",
   "publication_preparation": "Retained physical conversion; provenance and release dispositions remain separate"
 }

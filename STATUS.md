@@ -5,23 +5,23 @@
 
 **Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
 
-**Recorded state:** running. **Stage:** Account for tables and provenance.
+**Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 13:25:56 CST (2026-12-15 19:25:56 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 13:33:45 CST (2026-12-15 19:33:45 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Loading retained work and the current objective
+**Work at checkpoint:** Converting eligible retained census tables across source families
 
 | Measure | Status |
 |---|---|
-| File processing | ~65.5% files complete (23,103 / 35,245 data files). [File counts and basis](MASTER_PROGRESS.md#file-processing-estimate). |
-| Final assembly | No completed master/source-document assembly recorded |
+| File processing | ~66.2% files complete (23,322 / 35,245 data files). [File counts and basis](MASTER_PROGRESS.md#file-processing-estimate). |
+| Final assembly | Source-document companion prepared: 83,328 tables, 23,598 source documents, 0 unresolved links; whole-master verification remains open |
 | Read-only access | No completed read-only access demonstration recorded |
-| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No conversion coordinator is running |
+| Conversion workers | 2 active / 8 requested; ceiling 8, admitted 2. Resource admission: memory headroom 4463038464 bytes, next minimum 199864320; disk headroom 0 bytes, next minimum 536870912 |
 | Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 29 blocked task records. Independent repairs are executing |
-| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 1m 42s elapsed through this checkpoint. |
+| Recent advancement | 344 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:33:43 CST (2026-12-15 19:33:43 UTC); 2s elapsed through this checkpoint. |
 | Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $0.00 / $60.00; $59.53 available this run; reserved $0.47. Project $58.53 / $200.00; $141.00 remaining after reservations; reserved $0.47 |
+| Budget | Run $1.25 / $60.00; $57.71 available this run; reserved $1.04. Project $59.78 / $200.00; $139.18 remaining after reservations; reserved $1.04 |
 
 **Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
 
