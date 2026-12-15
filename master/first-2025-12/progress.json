@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated all eight frozen commuting derivatives (2,081,580 records) and published the converter change.",
-  "remaining": "Implement remaining reader families, reconcile held and failed tables, and assemble and validate the linked release.",
-  "issue": "No verified upload-ready release or public data deposit exists.",
-  "updated_utc": "2026-12-15T00:07:28.346424+00:00",
-  "model_calls": 441,
+  "activity": "Reconciled row 58 worksheet receipts: 1,092 validated worksheets containing 6,037,152 rows; pending-only replay selected zero jobs.",
+  "remaining": "Complete remaining reader families and LEHD receipt binding, repair held and failed jobs, reconcile full coverage, and assemble and validate the linked release.",
+  "issue": "Row 58 counts cover only schema-complete XLSX candidates; the upload-ready release is not assembled.",
+  "updated_utc": "2026-12-15T00:08:40.305353+00:00",
+  "model_calls": 462,
   "spending": {
-    "run_usd": 2.8995949,
-    "project_usd": 2.8995949,
-    "remaining_usd": 27.1004051,
+    "run_usd": 3.0340554,
+    "project_usd": 3.0340554,
+    "remaining_usd": 26.9659446,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,11 +33,11 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7689555968,
+    "available_bytes": 7679893504,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
     "disk_free_bytes": 189125283840,
-    "process_tree_rss_bytes": 71958528,
+    "process_tree_rss_bytes": 72003584,
     "worker_peak_rss_bytes": 105476096,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -45,8 +45,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "99475c5f01460048c897231ff6b9c7a173c1ac6a",
-    "time": "2026-12-15T00:07:26.248939+00:00"
+    "commit": "410ffcd53552740412acf13ce9262ecbc29b3402",
+    "time": "2026-12-15T00:07:30.451111+00:00"
   },
   "counts": {
     "bytes_written": 28768683,
