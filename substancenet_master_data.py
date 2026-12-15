@@ -243,13 +243,13 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
                 _require_text(reader, selector)
         if "zip_member" in reader and "tar_member" in reader:
             raise MasterDataError("Select exactly one archive member convention")
-        if reader.get("input_compression") not in {None, "gzip"} or reader.get("header_records", 0) != 0:
+        if reader.get("input_compression") not in {None, "gzip"} or reader.get("header_records", 0) != int(reader["format"] == "jsonl" and reader.get("positional_string_arrays") is True):
             raise MasterDataError("Invalid JSON object input layout")
         path = reader.get("json_path")
         if path is not None and (reader["format"] == "jsonl" or not isinstance(path, list)
                                  or not path or any(not isinstance(key, str) for key in path)):
             raise MasterDataError("json_path requires a nonempty list of object property names")
-        reader["header_records"] = 0
+        reader.setdefault("header_records", 0)
         reader.setdefault("compression", "zstd")
         reader.setdefault("max_field_characters", 16 * 1024 * 1024)
         reader.setdefault("max_document_characters", 16 * 1024 * 1024)
@@ -904,12 +904,18 @@ def _json_object_records(text, names, limit, *, array=False, path=(), field_path
         raise MasterDataError("Unexpected material after the JSON root")
 
 
-def _json_line_records(text, names, limit):
+def _json_line_records(text, names, limit, positional=False):
     """Read one bounded JSON object per physical line; reject blank lines."""
     while line := text.readline(limit + 1):
         if len(line) > limit:
             raise MasterDataError("JSON line exceeds the configured reader bound")
-        yield from _json_object_records(io.StringIO(line), names, limit)
+        if positional:
+            values = json.loads(line)
+            if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+                raise MasterDataError("Expected a JSON array of strings")
+            yield values
+        else:
+            yield from _json_object_records(io.StringIO(line), names, limit)
 
 
 def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, Any]:
@@ -947,7 +953,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
         with _open_text_payload(descriptor, digest_state) as raw:
             decoded = gzip.GzipFile(fileobj=raw) if reader.get("input_compression") == "gzip" else raw
             with io.TextIOWrapper(decoded, encoding=reader["encoding"], newline="") as text:
-                records = (_json_line_records(text, native_names, reader["max_document_characters"])
+                records = (_json_line_records(text, native_names, reader["max_document_characters"], reader.get("positional_string_arrays"))
                            if reader["format"] == "jsonl" else _fixed_width_records(text, reader["character_widths"])
                            if reader["format"] == "fixed_width" else
                            _json_object_records(text, native_names, reader["max_document_characters"],
@@ -960,10 +966,11 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                                            use_dictionary=True, version="2.6") as writer:
                     try:
                         notes_ordinal = None
+                        ordinal = 0
                         for ordinal, values in enumerate(records, start=1):
                             if ordinal <= reader["header_records"]:
                                 if values != native_names:
-                                    raise MasterDataError("CSV header does not match the explicit native field names/positions")
+                                    raise MasterDataError("Input header does not match the explicit native field names/positions")
                                 continue
                             if (reader.get("section_boundary"), tuple(values)) in {
                                 ("cdc_wonder_notes", ("---",)), ("ct_crosswalk_glossary", ("GLOSSARY",))
@@ -984,7 +991,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                             row_count += 1
                             if len(buffered_columns[0]) >= reader["batch_rows"] or buffered_bytes >= reader["batch_bytes"]:
                                 flush(writer)
-                        if reader["header_records"] and records.line_num == 0:
+                        if reader["header_records"] and ordinal == 0:
                             raise MasterDataError("Input is empty but the descriptor declares a header record")
                         flush(writer)
                     except csv.Error as error:
@@ -998,7 +1005,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
     for field in fields:
         field["physical_column"] = field["master_column"]
         field["arrow_type"] = "large_string"
-        field["representation"] = ("exact_decoded_json_value_lexeme" if reader["format"] in {"json_object", "json_array", "jsonl"}
+        field["representation"] = ("exact_decoded_json_value_lexeme" if not reader.get("positional_string_arrays") and reader["format"] in {"json_object", "json_array", "jsonl"}
                                    else "decoded_published_lexical_token")
     return {"input_sha256": input_sha256, "row_count": row_count,
             "physical_schema_sha256": hashlib.sha256(schema.serialize().to_pybytes()).hexdigest(),
@@ -1149,8 +1156,8 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
         context = {key: reader[key] for key in ("encoding", "character_widths", "zip_member", "tar_member") if key in reader}
         first_ordinal = 1
     elif reader["format"] in {"json_object", "json_array", "jsonl"}:
-        context = {key: reader[key] for key in ("encoding", "zip_member", "tar_member", "json_path") if key in reader}
-        first_ordinal = 1
+        context = {key: reader[key] for key in ("encoding", "zip_member", "tar_member", "json_path", "positional_string_arrays", "input_compression") if key in reader}
+        first_ordinal = reader["header_records"] + 1
     elif reader["format"] == "xlsx":
         context = {"sheet": reader["sheet"]}
         first_ordinal = reader["first_row"]
