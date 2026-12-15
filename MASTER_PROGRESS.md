@@ -1,16 +1,16 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:47:44.926095+00:00
+Updated UTC: 2026-12-15T09:49:13.936260+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-38-gzip batch drained
+Current operation: Frozen Census row-43-json batch drained
 
-Remaining: Bind candidate outputs to release dispositions, verify 17,688 schema-reference candidates, and resolve 28,745 remaining disposition or reader cases before packaging.
+Remaining: Verify original package members, bind candidate table outputs, and resolve 28,745 other unmatched table dispositions or reader cases.
 
-Issue: Two-worker follow-up batches for source rows 22, 34, and 38 added 111 holds and no conversions. The source-role guard requires derivation evidence; unchanged retries will not resolve it.
+Issue: Catalog binding is not package verification or observation coverage. Derivative lineage holds still need exact transformation evidence.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Two-worker follow-up batches for source rows 22, 34, and 38 added 111 hol
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $6.4364 / $30; project $6.4364 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $6.5739 / $30; project $6.5739 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
