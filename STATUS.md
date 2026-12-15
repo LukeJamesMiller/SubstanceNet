@@ -3,29 +3,48 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
+**State:** starting | **Observed UTC:** 2026-12-15T21:57:00.309744+00:00
 
-**Recorded state:** failed. **Stage:** Convert native tables.
+**File processing:** ~69.56% (24516/35245); measured 2026-12-15T21:52:05.690818+00:00.
 
-**Checkpoint:** 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC). Saved observation; live process state is unverified.
+**Workers:** 0 active / 8 requested. Engineering: deterministic only.
 
-**Work at checkpoint:** Converting eligible retained census tables across source families
+**Activity:** 
 
-| Measure | Status |
-|---|---|
-| File processing | ~66.2% files complete (23,345 / 35,245 data files). [File counts and basis](MASTER_PROGRESS.md#file-processing-estimate). |
-| Final assembly | Source-document companion prepared: 83,328 tables, 23,598 source documents, 0 unresolved links; whole-master verification remains open |
-| Read-only access | No completed read-only access demonstration recorded |
-| Conversion workers | 1 active / 8 requested; ceiling 8, admitted 1. Resource admission: memory headroom 4754141184 bytes, next minimum 252399616; disk headroom 45297664 bytes, next minimum 536871410 |
-| Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 22 returned for coordinator, 29 blocked task records. Independent repairs are executing |
-| Recent advancement | 59 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:38:25 CST (2026-12-15 19:38:25 UTC). |
-| Blocker | CompactionBudgetError: Binding instructions and current work memory require 120626 bytes; the input budget is 120000. Reduce referenced document text or redundant working-memory detail; instructions were not dropped. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
-| Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $16.72 / $60.00; $42.89 available this run; reserved $0.39. Project $75.25 / $200.00; $124.36 remaining after reservations; reserved $0.39 |
+**Issue:** None reported
 
-**Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
+**Budget:** $16.73 / $100 run; $75.26 / $200 project.
 
-[Milestones](MASTER_PROGRESS.md#deliverable-milestones) · [Worker assignments](MASTER_PROGRESS.md#worker-assignments) · [Source-family outcomes](MASTER_PROGRESS.md#source-family-outcomes) · [Failures and holds](MASTER_PROGRESS.md#blockers-and-owner-action) · [Supporting counts](MASTER_PROGRESS.md#supporting-counts) · [Owner commands](MASTER.md#owner-commands)
+**Final assembly:** prepared; private master verification separate.
+
+## Advancement since previous report
+
+First observation (delta baseline established)
+
+| Metric | Current | Change | Measured UTC |
+|---|---:|---:|---|
+| Completed source files | 24,516 | baseline | 2026-12-15T21:52:05.690818+00:00 |
+| Pending source files | 9,295 | baseline | 2026-12-15T21:52:05.690818+00:00 |
+| Partial source files | 599 | baseline | 2026-12-15T21:52:05.690818+00:00 |
+| Blocked source files | 835 | baseline | 2026-12-15T21:52:05.690818+00:00 |
+| File coverage | 69.56% | baseline | 2026-12-15T21:52:05.690818+00:00 |
+| Validated batch tables | 85,227 | baseline | 2026-12-15T21:52:02.251186+00:00 |
+| Output records | 6,293,140,110 | baseline | 2026-12-15T21:52:02.251186+00:00 |
+| Accounted Parquet bytes | 64.82 GiB | baseline | 2026-12-15T21:52:02.251186+00:00 |
+| Failed batch tables | 705 | baseline | 2026-12-15T21:52:02.251186+00:00 |
+| Held batch tables | 290 | baseline | 2026-12-15T21:52:02.251186+00:00 |
+| Active conversion workers | 0 | baseline | 2026-12-15T21:57:00.309936+00:00 |
+| Active repair agents | 0 | baseline | 2026-12-15T21:57:00.328416+00:00 |
+| Returned repairs | 0 | baseline | 2026-12-15T21:57:00.328416+00:00 |
+| Primary free space | 84.35 GiB | baseline | 2026-12-15T21:57:00.309744+00:00 |
+| Data-volume free space | 7.83 GiB | baseline | 2026-12-15T21:57:00.309744+00:00 |
+| Run charges | $16.7288 | baseline | 2026-12-15T21:57:00.327438+00:00 |
+| Project charges | $75.2593 | baseline | 2026-12-15T21:57:00.327438+00:00 |
+| Pending reservations | $0.0000 | baseline | 2026-12-15T21:57:00.327438+00:00 |
+
+File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
+
+[Detailed progress](MASTER_PROGRESS.md) · [Questions](QUESTIONS.md) · [Overrides](OVERRIDES.md)
 <!-- substancenet-master:end -->
 
 ## Collection context
