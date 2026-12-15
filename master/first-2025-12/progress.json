@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated the CDC county dispensing derivative: 37,728 records and 274,034 Parquet bytes, with lineage to the exact archived JSON table and recorded transformation.",
-  "remaining": "Finish remaining reader routes and LEHD receipt binding, reconcile held and failed jobs, and assemble and validate the linked release.",
-  "issue": "Two other row 14 CSV candidates remain held for source-role or derivation reconciliation. No upload-ready release has been assembled.",
-  "updated_utc": "2026-12-15T00:10:36.531585+00:00",
-  "model_calls": 487,
+  "activity": "Reconciled the frozen LEHD aggregate adoption journal: 48 validated Parquet tables, 25,584,200 output records, and 4,764 distinct exact input table references.",
+  "remaining": "Complete remaining reader routes, reconcile held and failed jobs, and assemble and validate the linked release.",
+  "issue": "LEHD lineage binds the exact input tables and retained transformation receipts; the historical executable has not been verified. No upload-ready release exists.",
+  "updated_utc": "2026-12-15T00:11:55.672224+00:00",
+  "model_calls": 511,
   "spending": {
-    "run_usd": 3.2071349,
-    "project_usd": 3.2071349,
-    "remaining_usd": 26.7928651,
+    "run_usd": 3.3685045,
+    "project_usd": 3.3685045,
+    "remaining_usd": 26.6314955,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,38 +33,30 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7684935680,
+    "available_bytes": 7679545344,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 188904325120,
-    "process_tree_rss_bytes": 72056832,
-    "worker_peak_rss_bytes": 99913728,
+    "disk_free_bytes": 188899508224,
+    "process_tree_rss_bytes": 72130560,
+    "worker_peak_rss_bytes": 104472576,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "1e757697552eb782c4d3a617009a20011e9878dc",
-    "time": "2026-12-15T00:10:28.283561+00:00"
+    "commit": "f7bb31e829dd829f077497ce2e46366e6634ded6",
+    "time": "2026-12-15T00:11:32.768490+00:00"
   },
   "counts": {
-    "bytes_written": 274034,
+    "bytes_written": 164237,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 1,
+    "converted_tables": 2,
     "reader_work_remaining": null,
-    "records_written": 37728,
+    "records_written": 18865,
     "usable_structured_tables": null
   },
-  "workers": [
-    {
-      "activity": "Restore and convert",
-      "rss_bytes": 99913728,
-      "source_row": 14,
-      "state": "running",
-      "task_id": "row-14-table-ad65c8997bcae85cc3266382"
-    }
-  ],
+  "workers": [],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
