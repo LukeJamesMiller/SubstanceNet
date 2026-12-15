@@ -2,11 +2,11 @@
 
 Recorded state: **running**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 11:56:02 CST (2026-12-15 17:56:02 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Current work at checkpoint:** Loading retained work and the current objective
+**Current work at checkpoint:** Permit strict guarded CSV defaults only for the scoped private gzip trials
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
@@ -36,7 +36,7 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 11:56:00 CST (2026-12-15 17:56:00 UTC) to 2026-12-15 11:56:02 CST (2026-12-15 17:56:02 UTC).
+**Interval:** 2026-12-15 11:56:02 CST (2026-12-15 17:56:02 UTC) to 2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC).
 
 0 original tasks resolved; 0 existing outputs adopted
 
@@ -51,17 +51,17 @@ Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.jso
 | Measure | Status |
 |---|---|
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 returned for coordinator, 21 blocked task records. Repair results await supervisor application/review |
+| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 25 blocked task records. Repair agents are investigating engineering blockers |
 
 Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
 
-No active assignments were recorded.
+- Repair: auto-4b02c76ad2b6305cb5d7-capability-3 — Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs
 
 ## Blockers and owner action
 
-**Current blocker:** None reported
+**Current blocker:** ValueError: Supply original outcomes with resolved; accepted/blocked/dismissed do not claim task completion.
 
-Duration not recorded; this checkpoint does not establish when the blocker began.
+Recorded since 2026-12-15 11:58:17 CST (2026-12-15 17:58:17 UTC); unchanged for 28s at this checkpoint.
 
 **Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
@@ -71,16 +71,14 @@ Fetched revision: `bc6db010f8bdbf04590a017f0a018a1f4c10ea49f0d19253693a4ec393149
 
 ### Control application receipt
 
-Applied at 2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC). Local owner settings: action, budget_usd, project_budget_usd. Use `substancenet controls` to compare current requests with this receipt.
+Applied at 2026-12-15 11:58:31 CST (2026-12-15 17:58:31 UTC). Local owner settings: action, budget_usd, github_seconds, project_budget_usd, shell_seconds. Use `substancenet controls` to compare current requests with this receipt.
 
 [Owner commands](MASTER.md#owner-commands) · [GitHub settings](OVERRIDES.md#supervisor-settings).
 
 ### Returned engineering results
 
-- Resolve ACS 5-year county tables (row-47-gzip) held jobs: Repair result is ready for supervisor application/review
-- Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs: Repair result is ready for supervisor application/review
-- Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs: Repair result is ready for supervisor application/review
-- Design ASR fixed-width adapter: Repair result is ready for supervisor application/review
+- Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Repair result is ready for supervisor application/review
+- Resolve BEA county personal income (row-36-gzip) held jobs: Repair result is ready for supervisor application/review
 
 ### Blocked engineering task records
 
@@ -104,14 +102,20 @@ Attempts can overlap; these are not independently established source exclusions.
 - Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Frozen inventory identifies retained CART gzip but does not establish its upstream transformation. No publication promotion or family retry.
 - Resolve BEA county personal income (row-36-gzip) held jobs: Parent ZIP evidence does not bind the layout output; no release promotion or retry.
 - Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs: Frozen digest binds the retained county gzip but does not establish its upstream recipe. No release promotion; private pilot not yet executed.
+- Resolve ACS 5-year county tables (row-47-gzip) held jobs: The scoped receipt exports do not bind the representative gzip. Archive identity and 2024 sequence evidence do not establish 2012–2016 geography lineage. No retry.
 - Resolve CMS Provider of Services file (row-29-gzip) held jobs: Exact QIES part identity and upstream binding remain unproved; do not use row-18 lineage or retry this selector without an exact receipt.
+- Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs: No exact private JSONL occurrence binding in scoped receipt exports; snapshot CMS lineage is inapplicable. No retry.
+- Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs: Confirmed provenance gate precedes decoding. Exact CSV preservation was not established in the scoped exports, and PDF co-listing does not prove extraction lineage. No retry or promotion.
 - Identify package integration action: Capacity is not an approved exact member plan; no private cleanup archive promoted.
 - Identify public table integration action: Retain private bindings without public promotion; FBI DDL index is a separate catalog-only subset and does not establish original availability.
+- Design ASR fixed-width adapter: Routing alone cannot establish width- and edition-specific field spans; no decoder integrated or original job retried.
 
 ### Reported conversion failures and holds
 
 Distinct messages in the published issue sample; this is not a complete classification.
 
+- HUD Continuum of Care boundary files (row-05-gzip-private-unresolved): KeyError: 'delimiter'
+- CMS Provider of Services file (row-29-gzip): KeyError: 'delimiter'
 - CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8d in position 1927: invalid start byte
 - CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte
 - CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 3136: invalid start byte
@@ -125,9 +129,9 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 ## Original task outcomes
 
-83,261 physically complete / 84,299 known original task IDs; 0 adopted outputs included in the completed count. 222 failed, 816 held, 0 pending
+83,261 physically complete / 84,299 known original task IDs; 0 adopted outputs included in the completed count. 223 failed, 815 held, 0 pending
 
-**Measured at:** 2026-12-15 11:56:00 CST (2026-12-15 17:56:00 UTC).
+**Measured at:** 2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -135,8 +139,8 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 | Measure | Status |
 |---|---|
-| Tracked batch jobs | 83,350 / 84,388 (98.8%) validated; 83,350 converted, 0 reused in batch journals |
-| Batch remaining | 1,038 need attention: 222 failed, 816 held; 0 pending, 0 running, 0 awaiting validation |
+| Tracked batch jobs | 83,350 / 84,389 (98.8%) validated; 83,350 converted, 0 reused in batch journals |
+| Batch remaining | 1,039 need attention: 223 failed, 816 held; 0 pending, 0 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
 | Batch outputs | 5,443,087,198 records; 56.38 GiB in batch outputs |
 
@@ -144,7 +148,7 @@ Batch totals describe journal jobs, including private pilots; they do not establ
 
 ## Budget and publication
 
-Run $29.34 / $60.00; $30.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00.
+Run $33.03 / $60.00; $25.77 available this run; reserved $1.20. Project $33.03 / $200.00; $165.77 remaining after reservations; reserved $1.20.
 
 GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 

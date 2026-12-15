@@ -7,19 +7,19 @@
 
 **Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 11:56:02 CST (2026-12-15 17:56:02 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 11:58:46 CST (2026-12-15 17:58:46 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Loading retained work and the current objective
+**Work at checkpoint:** Permit strict guarded CSV defaults only for the scoped private gzip trials
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 returned for coordinator, 21 blocked task records. Repair results await supervisor application/review |
+| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 25 blocked task records. Repair agents are investigating engineering blockers |
 | Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). |
-| Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Blocker | ValueError: Supply original outcomes with resolved; accepted/blocked/dismissed do not claim task completion. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $29.34 / $60.00; $30.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00 |
+| Budget | Run $33.03 / $60.00; $25.77 available this run; reserved $1.20. Project $33.03 / $200.00; $165.77 remaining after reservations; reserved $1.20 |
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 

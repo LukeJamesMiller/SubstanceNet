@@ -6,17 +6,17 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Loading retained work and the current objective",
+  "activity": "Permit strict guarded CSV defaults only for the scoped private gzip trials",
   "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
-  "issue": "",
-  "updated_utc": "2026-12-15T17:56:02.760210+00:00",
-  "model_calls": 2401,
+  "issue": "ValueError: Supply original outcomes with resolved; accepted/blocked/dismissed do not claim task completion.",
+  "updated_utc": "2026-12-15T17:58:46.197908+00:00",
+  "model_calls": 2528,
   "spending": {
-    "run_usd": 29.3381814,
-    "project_usd": 29.3381814,
-    "remaining_usd": 30.6618186,
-    "run_reserved_usd": 0.0,
-    "project_reserved_usd": 0.0
+    "run_usd": 33.0344331,
+    "project_usd": 33.0344331,
+    "remaining_usd": 25.7680619,
+    "run_reserved_usd": 1.197505,
+    "project_reserved_usd": 1.197505
   },
   "settings": {
     "action": "run",
@@ -29,60 +29,60 @@
     "repair_max_input_bytes": 120000,
     "max_workers": 8,
     "requested_workers": 8,
-    "shell_seconds": 30.0,
-    "github_seconds": 300.0
+    "shell_seconds": 15.0,
+    "github_seconds": 150.0
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
     "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7709671424,
+    "available_bytes": 7584555008,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 363171840,
+    "cgroup_memory_current_bytes": 6099582976,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 0,
+    "completed_groups": 1,
     "configured_workers": 8,
-    "disk_free_bytes": 12313878528,
+    "disk_free_bytes": 11149987840,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 0,
+    "disk_reserved_bytes": 539639755,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7605952512,
+    "host_available_bytes": 7605161984,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 0,
+    "memory_reserved_bytes": 402653184,
     "parallel_capable": true,
-    "peak_active_workers": 0,
+    "peak_active_workers": 1,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 48197632,
+    "process_tree_rss_bytes": 138199040,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 0,
+    "submitted_groups": 1,
     "throttling_reason": "No foreground conversion command is running",
     "worker_rss_bytes": {},
-    "workers_spawned": 0,
+    "workers_spawned": 1,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "a69e2ccac5f3a45e0b7917af71e49e8653b89a52",
-    "time": "2026-12-15T17:56:02.752819+00:00"
+    "commit": "f0cfcb7734ea58187e65c1bd979e97d58e3d96f8",
+    "time": "2026-12-15T17:56:04.996789+00:00"
   },
   "repair_agents": {
-    "active": 0,
-    "reasoning": 0,
+    "active": 1,
+    "reasoning": 1,
     "executing_checks": 0,
     "requested": 3,
     "ceiling": 3,
     "queued": 0,
-    "ready": 4,
-    "blocked": 21,
+    "ready": 2,
+    "blocked": 25,
     "tasks": [
       {
         "task_id": "auto-dbc2a22b5fcbd4df0dfc",
@@ -249,11 +249,11 @@
       {
         "task_id": "auto-0f50d7e2191617b7628a-evidence-v2",
         "activity": "Resolve ACS 5-year county tables (row-47-gzip) held jobs",
-        "state": "ready",
-        "reason": "Repair result is ready for supervisor application/review",
+        "state": "blocked",
+        "reason": "The scoped receipt exports do not bind the representative gzip. Archive identity and 2024 sequence evidence do not establish 2012–2016 geography lineage. No retry.",
         "model_calls": 9,
         "follows_task_id": null,
-        "original_outcomes": null
+        "original_outcomes": []
       },
       {
         "task_id": "auto-ee7a9184c00083c57477-evidence-v2",
@@ -267,20 +267,20 @@
       {
         "task_id": "auto-b0ff0ab923d6b723d835-evidence-v2",
         "activity": "Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs",
-        "state": "ready",
-        "reason": "Repair result is ready for supervisor application/review",
+        "state": "blocked",
+        "reason": "No exact private JSONL occurrence binding in scoped receipt exports; snapshot CMS lineage is inapplicable. No retry.",
         "model_calls": 9,
         "follows_task_id": null,
-        "original_outcomes": null
+        "original_outcomes": []
       },
       {
         "task_id": "auto-8779768b4f78b405c4fd",
         "activity": "Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs",
-        "state": "ready",
-        "reason": "Repair result is ready for supervisor application/review",
+        "state": "blocked",
+        "reason": "Confirmed provenance gate precedes decoding. Exact CSV preservation was not established in the scoped exports, and PDF co-listing does not prove extraction lineage. No retry or promotion.",
         "model_calls": 9,
         "follows_task_id": null,
-        "original_outcomes": null
+        "original_outcomes": []
       },
       {
         "task_id": "snapshot-next",
@@ -303,14 +303,41 @@
       {
         "task_id": "fbi-asr-native",
         "activity": "Design ASR fixed-width adapter",
+        "state": "blocked",
+        "reason": "Routing alone cannot establish width- and edition-specific field spans; no decoder integrated or original job retried.",
+        "model_calls": 9,
+        "follows_task_id": null,
+        "original_outcomes": []
+      },
+      {
+        "task_id": "auto-e0174fc05e434c3ce2a7-capability-3",
+        "activity": "Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs",
         "state": "ready",
         "reason": "Repair result is ready for supervisor application/review",
-        "model_calls": 9,
+        "model_calls": 18,
+        "follows_task_id": null,
+        "original_outcomes": null
+      },
+      {
+        "task_id": "auto-146708a32e6d8ec39183-capability-3",
+        "activity": "Resolve BEA county personal income (row-36-gzip) held jobs",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 31,
+        "follows_task_id": null,
+        "original_outcomes": null
+      },
+      {
+        "task_id": "auto-4b02c76ad2b6305cb5d7-capability-3",
+        "activity": "Resolve BLS Local Area Unemployment Statistics (row-34-gzip) held jobs",
+        "state": "running",
+        "reason": "Reasoning over the assigned repair evidence",
+        "model_calls": 10,
         "follows_task_id": null,
         "original_outcomes": null
       }
     ],
-    "reason": "Repair results await supervisor application/review"
+    "reason": "Repair agents are investigating engineering blockers"
   },
   "expected_census_counts": {
     "asset_records": 66605,
@@ -395,14 +422,14 @@
     "59": "FHWA National Highway System",
     "61": "NOAA county climate series (nClimDiv)"
   },
-  "current_operation_id": "f342ea03f8c448daa690d2bb28a93f2c",
-  "current_operation_bulk": false,
-  "current_operation_finished_utc": "2026-12-15T15:36:18.583704+00:00",
+  "current_operation_id": "aed294a9ca664433ac088c0b8b87ea89",
+  "current_operation_bulk": true,
+  "current_operation_finished_utc": "2026-12-15T17:58:45.162394+00:00",
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T17:56:00.458443+00:00",
-    "until_utc": "2026-12-15T17:56:02.854176+00:00",
+    "since_utc": "2026-12-15T17:56:02.854176+00:00",
+    "until_utc": "2026-12-15T17:58:46.256638+00:00",
     "original_tasks_resolved": 0,
     "outputs_adopted": 0,
     "milestones_completed": [],
@@ -426,16 +453,16 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": null,
+  "issue_since_utc": "2026-12-15T17:58:17.707421+00:00",
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
     "physically_complete_original_tables": 83261,
-    "failed_original_tables": 222,
-    "held_original_tables": 816,
+    "failed_original_tables": 223,
+    "held_original_tables": 815,
     "pending_original_tables": 0,
     "adopted_original_tables": 0,
-    "as_of": "2026-12-15T17:56:00.417684+00:00",
+    "as_of": "2026-12-15T17:58:46.131650+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
@@ -449,8 +476,8 @@
       "project_budget_usd": 200.0,
       "max_workers": 8,
       "requested_workers": 8,
-      "shell_seconds": 30.0,
-      "github_seconds": 300.0,
+      "shell_seconds": 15.0,
+      "github_seconds": 150.0,
       "max_model_calls": null
     },
     "sources": {
@@ -459,8 +486,8 @@
       "project_budget_usd": "local",
       "max_workers": "github",
       "requested_workers": "github",
-      "shell_seconds": "github",
-      "github_seconds": "github",
+      "shell_seconds": "local",
+      "github_seconds": "local",
       "max_model_calls": "github"
     },
     "field_revisions": {
@@ -469,38 +496,40 @@
       "project_budget_usd": "local:dd8e641f1bb445609b0a1094070ff7d3",
       "max_workers": "github:29bbd6ae004334458031940859d23a4f04714bb6e97b060e61eb57e680ef69c9",
       "requested_workers": "github:b6aa2b8e91a8772113fb83b291c0cdd7a17dc56476679b579e09899a0eb1fc94",
-      "shell_seconds": "github:d2f49576cf2fe51c565d54cea729b832ddc9a7fcae242fa373ca731a40336d16",
-      "github_seconds": "github:5d5424e39cba5da1eed31987afbfaa3874a0af2cc828ecf23d50d8f24e89087e",
+      "shell_seconds": "local:a01e4d61bf224089857b3b650216a943",
+      "github_seconds": "local:f1545b0e33da4acebbbb1c11de7eed1d",
       "max_model_calls": "github:387dae43f262afdc9db7455ece30d437eee3c64ba91a5854a2a242703cbffafa"
     },
-    "local_revision": "ec6d5aeeec7928e43ac134dfb4fc2fb54f2e8c3bb88497624a0617de98985774",
+    "local_revision": "f717fee6e70a6976c7e303afc0394e4ef9e7f1bb11fed9bcc420641a674a6ef3",
     "local_fields": [
       "action",
       "budget_usd",
-      "project_budget_usd"
+      "github_seconds",
+      "project_budget_usd",
+      "shell_seconds"
     ],
-    "revision": "3c82a1e1999b9fad7991ba72d9e185cd59b381a439d4bf8c9f7a4a1fdfb232ce",
-    "applied_utc": "2026-12-15T17:55:59.076420+00:00",
+    "revision": "4cddb3edc376ce1ad3238661acc850303ca1054774555f568d045025372d746d",
+    "applied_utc": "2026-12-15T17:58:31.471721+00:00",
     "effective_settings": {
       "action": "run",
       "budget_usd": 60.0,
       "project_budget_usd": 200.0,
       "max_workers": 8,
       "requested_workers": 8,
-      "shell_seconds": 30.0,
-      "github_seconds": 300.0,
+      "shell_seconds": 15.0,
+      "github_seconds": 150.0,
       "max_model_calls": null
     }
   },
   "owner_control_interface_version": 1,
-  "owner_controls_revision": "26dc3e7eee62fd5de6595e84fbe641d06ca9fc5e596dafe1b7f3826d7ffa7239",
+  "owner_controls_revision": "2fadd81231e90f1e7ecbd1111b18cfd1f45756a0eef2fe9cf8eff6168876d2e6",
   "counts": {
     "bytes_written": 60539620706,
     "concrete_conversion_exceptions": 0,
     "converted_tables": 83350,
-    "failed_tables": 222,
+    "failed_tables": 223,
     "held_tables": 816,
-    "known_batch_tables": 84388,
+    "known_batch_tables": 84389,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
@@ -512,6 +541,20 @@
   },
   "workers": [],
   "issues": [
+    {
+      "disposition": "repair_pending",
+      "family": "row-05-gzip-private-unresolved",
+      "message": "KeyError: 'delimiter'",
+      "state": "failed",
+      "task_id": "row-05-table-00c08d57c5ebb7fb799b4f38"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "KeyError: 'delimiter'",
+      "state": "failed",
+      "task_id": "row-29-table-7918b6a1dc9b5209221f9e2e"
+    },
     {
       "disposition": "repair_pending",
       "family": "row-29-csv",
@@ -707,22 +750,8 @@
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
       "task_id": "row-29-table-e12a8873a543c19dcf768c5d"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-efc6054c0f40da5e1289d275"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-gzip",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-29-table-07d1527b0c428602206e57d0"
     }
   ],
-  "engine_last_activity": "Frozen Census row-46-zip-csv-private-pilot batch drained",
+  "engine_last_activity": "Frozen Census row-05-gzip-private-unresolved batch drained",
   "publication_preparation": "Private batch; package not assembled"
 }
