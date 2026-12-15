@@ -26,6 +26,9 @@ Collection, census and storage cleanup are complete. The master, whole-inventory
 | [substancenet_master_catalog.py](substancenet_master_catalog.py) | Manifest-aware frozen catalog reconstruction and exact input restoration |
 | [substancenet_master_data.py](substancenet_master_data.py) | Conversion, immutable receipts, native identity, provenance and read-only access |
 | [substancenet_master_batch.py](substancenet_master_batch.py) / [parallel.py](substancenet_master_parallel.py) | Deterministic conversion batches, resource admission and original job journal |
+| [dispatch.py](substancenet_master_dispatch.py) / [workflow.py](substancenet_master_workflow.py) | One census-wide pool across independent source families; background execution while the supervisor handles engineering |
+| [coverage.py](substancenet_master_coverage.py) | Approximate file progress from indexed census and existing output metadata |
+| [sources.py](substancenet_master_sources.py) | One sibling source-document map and native-row tracing over retained Parquet tables |
 | [memory.py](substancenet_master_memory.py) / [history.py](substancenet_master_history.py) | Durable plans, retained tool results and searchable findings |
 | [repairs.py](substancenet_master_repairs.py) | Delegated engineering tasks and their recorded outcomes |
 | [reporting.py](substancenet_master_reporting.py) | Evidence-based terminal and Markdown reporting |
@@ -108,13 +111,15 @@ Resolve current paths from the private `parquet-master/latest.json` and task rec
 | `output-associations/` and the private original-outcomes checkpoint | Immutable adoption evidence and unique original-task advancement across reported intervals |
 | Release manifests and coverage reports | Package/access readiness and remaining gaps |
 
-Four repair reports were ready at the last production checkpoint. Their private results should be reused before commissioning the same investigation again. A returned report is not proof that a patch was executed or that the original table advanced.
+Reuse returned repair results before commissioning the same investigation again. A returned report is not proof that a patch was executed or that the original table advanced. Returned reports remain an integration queue and occupy no active repair execution slot.
 
 ## Representation and provenance
 
 The [scientific contract](protocols/parquet_master_handoff.md#6-parquet-representation-contract) defines the source-native representation. Its [identity and lineage requirements](protocols/parquet_master_handoff.md#7-provenance-companion-and-stable-identities) govern conversion and adoption.
 
 Keep physical conversion, upstream-provenance completeness and release disposition distinct for the same canonical table. An explicit gap may coexist with usable private conversion. It cannot be hidden by declaring a pilot successful or acknowledging a diagnosis. Existing private outputs require a recorded identity-preserving association; they are not automatically public or additional unique coverage.
+
+The completed census is the input authority. Its source-file, table and schema links are reused directly. An original/derived label or upstream recipe gap does not prevent lossless conversion of an identified retained input. The sibling source map preserves those labels and gaps while mapping the output record namespace and native row ordinal to its source document. It does not duplicate billions of row-level mappings or require a fresh source census.
 
 Conversion fingerprints include descriptors and implementation identity. Metadata improvements must preserve immutable receipts and existing record IDs. Reuse compatible outputs; changing a module path or adding a provenance note is not by itself a reason to rehash or rebuild the corpus.
 
@@ -124,15 +129,27 @@ Current controls request eight conversion workers and allow three repair agents.
 
 Deterministic workers write independent outputs and durable receipts. Coordinated journal/manifest writes, accounting reservations, content locks and recovery remain runtime responsibilities. Engineering agents need capabilities appropriate to their assigned result. A blocked source does not stop unrelated useful work.
 
+Version 8 starts the existing eligible census worklist in a background coordinator. `start_conversion([], [])` is the supervisor tool for broad dispatch; source/table filters are available for genuinely scoped retries. The pool draws from multiple source families and reuses validated prior outputs, including compatible pilot output through canonical adoption receipts. A small tail can legitimately use fewer workers. When four independent jobs fit resources, the target is at least four active workers, up to the current requested ceiling.
+
+Repair discovery continues during conversion. The supervisor may inspect evidence, integrate shared fixes and publish commits while deterministic workers run. It uses `wait_for_work` when there is no engineering decision rather than repeatedly paying for status reasoning. Owner pause/stop reaches both the pool and repair agents; supervisor shutdown settles its child coordinator and outstanding billed requests. The conversion pool also checks its supervisor's process identity so a crashed parent cannot leave an uncontrolled intake loop.
+
+The file worklist also supplies repair assignments for retained census files missing a reader or table mapping, even when those files never entered a batch journal. Ordinary unadmitted tables become repair candidates only after the broad dispatcher drains and the metadata coverage refreshes. Existing failed jobs, completed outputs and explicit non-data references are not duplicated in that queue.
+
+### Models and repair escalation
+
+The preferred supervisor is `gpt-6.2-astra` at medium effort; ordinary repair agents use `gpt-6.2-sol` at low effort. Every model must be priced by the installed accounting module before a request is reserved. If an older installed price table cannot price Astra, the supervisor explicitly reports a Sol fallback; the runtime does not invent rates or bypass the ledger. `set_supervisor_model` records a concrete escalation route and effort within existing caps.
+
+`configure_repair` grants a settled task more evidence bytes, query time/rows, context, output, workspace or command capacity, or a different priced model/effort. `followup_repair` then continues a returned task using the retained result and the concrete capability change. Children may request these changes through structured escalation but cannot grant themselves resources or alter the monetary controls. SQLite source-cell size is separate from the bounded tool response. Large frozen text is read in bounded slices, without loading the entire object.
+
 ## Progress contract
 
 [STATUS.md](STATUS.md) is the compact owner dashboard. [MASTER_PROGRESS.md](MASTER_PROGRESS.md) and [progress.json](master/first-2025-12/progress.json) provide supporting detail. [QUESTIONS.md](QUESTIONS.md#open-questions) and [OVERRIDES.md](OVERRIDES.md#current-owner-directions) remain owner input channels; generated reports must preserve their contents.
 
-The dashboard distinguishes process state, conversion workers, engineering agents, canonical coverage, batch attempts, private conversion and release readiness. Advancement is tied to a stated observation interval and actual useful work. Overall progress accounts for usable data, provenance/coverage, access and the package. Report a range only with an evidence-based basis. State missing evidence and known milestones when an estimate cannot yet be supported.
+The dashboard computes an approximate census-file processing percentage automatically. Existing catalog table IDs are joined to canonical output receipts and grouped by source asset. Completed, partial, pending, blocked and non-data reference files are shown separately. The join uses metadata; it does not reopen source files, rehash Parquet or repeat census measurements. Cached joins refresh when their metadata changes. Master/source-map readiness and final packaging remain separate milestones. Duplicate family attempts and private pilots do not inflate the percentage.
 
 ## Completion evidence
 
-The existing completion gate inspects `<work_directory>/release/`. Its machine contract requires:
+The usable master/source-map checkpoint is independent of public release packaging. `assemble_source_map` creates its entry point and companion from retained manifests. `finish_master_product` checks required file/table coverage, retained Parquet membership and source locators, then publishes completion for that specific product. It leaves `public_release_ready=false`. The separate `finish` tool verifies the subsequent upload-ready release under `<work_directory>/release/`. That machine contract requires:
 
 - `release_manifest.json` with state, release/snapshot/master-build identities, provenance schema version and frozen input revision.
 - Explicit `snapshot`, `master`, `provenance` and `code` component manifests, with relative paths and hashes.

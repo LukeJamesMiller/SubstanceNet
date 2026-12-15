@@ -17,6 +17,95 @@ from substancenet_master_parallel import (BatchJournal, GIB, MIB, ParallelContro
     WorkerInterrupted, coordinator_lock, emit_worker_event, run_process_pool,
     sample_resources, utc_now, worker_stopping)
 
+CENSUS_CONVERSION_CAPABILITY = 'retained-native-artifact-v2'
+
+
+def retained_source_identity(asset, index):
+    """Resolve a census occurrence without changing its recorded source role.
+
+    The private-production prefix is the census's retained-path convention, not
+    an alias for a similar snapshot filename. Content-only restoration remains
+    qualified by the exact digest and size in the existing preservation index.
+    """
+    source = asset.get('evidence_reference')
+    if not isinstance(source, str) or not source or '..' in Path(source).parts or '\x00' in source:
+        raise ValueError('Census artifact lacks an exact retained source reference')
+    private = source.startswith('private-production/') or source.startswith('/mnt/substancenet_data/')
+    preserved = ('/mnt/substancenet_data/' + source.removeprefix('private-production/')
+                 if source.startswith('private-production/') else source)
+    digest, size = asset.get('sha256'), asset.get('size_bytes')
+    if type(size) is not int or size < 0:
+        raise ValueError('Census artifact lacks an exact retained byte count')
+    if not digest:
+        candidates = list(index.candidates(path=preserved, size_bytes=size))
+        digests = {entry['sha256'] for entry in candidates if entry['path'] == preserved}
+        if len(digests) != 1:
+            raise ValueError('Retained census path has no unique exact preservation digest')
+        digest = next(iter(digests))
+    if not re.fullmatch(r'[0-9a-f]{64}', str(digest)):
+        raise ValueError('Census artifact lacks a verified SHA-256 identity')
+    return source, preserved, digest, size, private
+
+
+def census_text_reader(table, *, archive_member=None):
+    """Use the frozen profiler's format and decoding evidence, without sniffing.
+
+    CSV/TSV are explicit serialization contracts even when an older profiler
+    omitted its redundant delimiter field. The core still verifies the native
+    header and every logical record width; decoding never replaces bad bytes.
+    """
+    sampling = table.get('sampling') or {}
+    fmt = table['format']
+    native_format = str(archive_member or fmt).lower()
+    is_tsv = native_format.endswith(('.tsv', '.tsv.gz')) or native_format in {'tsv', 'tsv.gz'}
+    delimiter = sampling.get('delimiter')
+    if delimiter is None:
+        if is_tsv:
+            delimiter = '\t'
+        elif fmt in {'csv', 'csv.gz'} or str(archive_member or '').lower().endswith('.csv'):
+            delimiter = ','
+        elif fmt == 'txt':
+            raise HeldTable('Text census lacks an explicit delimiter or established native layout')
+        else:
+            delimiter = ','
+    if not isinstance(delimiter, str) or len(delimiter) != 1:
+        raise ValueError('Census delimiter must identify one literal character')
+    recorded_encoding = sampling.get('encoding')
+    encoding = recorded_encoding or 'utf-8-sig'
+    if encoding in ('latin-1 (byte-preserving fallback; publisher encoding unverified)',
+                    'latin-1 (reversible fallback; publisher encoding unverified)'):
+        encoding = 'latin-1'
+    reader = dict(format='tsv' if is_tsv else 'csv', encoding=encoding,
+                  delimiter=delimiter, header_records=1,
+                  input_compression='gzip' if fmt in {'csv.gz', 'tsv.gz'} else None)
+    if recorded_encoding != encoding or not recorded_encoding:
+        reader['encoding_evidence'] = recorded_encoding or 'strict UTF-8 decode; no publisher encoding claim'
+    if sampling.get('delimiter') is None:
+        reader['delimiter_evidence'] = 'Frozen census serialization format; native header and every record width verified'
+    return reader
+
+
+def capability_retry(previous, table):
+    """Retry only old failures addressed by this exact conversion capability."""
+    if previous.get('conversion_capability') == CENSUS_CONVERSION_CAPABILITY:
+        return False
+    if previous.get('state') not in {'held', 'failed'}:
+        return False
+    message = previous.get('message') or ''
+    if message.startswith(('Requires source role or derivation reconciliation',
+                           'Private legacy-regression archive occurrence;',
+                           'ValueError: Source selector is not a scoped source artifact path',
+                           'ValueError: Unexpected private production selector',
+                           'Private staging requires a registered unclassified whole CSV asset')):
+        return True
+    if message.startswith(('ValueError: CSV selector is not the whole asset',
+                           'ValueError: CMS profile does not identify a frozen external original')):
+        return table.get('name') in {'csv_profile', 'tsv_profile'} and not table.get('archive_member')
+    if message == 'ValueError: CMS frozen part identity or fields disagree with census':
+        return table.get('format') == 'jsonl.gz' and str(table.get('table_id')).startswith('row-18-table-')
+    return message in {"KeyError: 'delimiter'", "KeyError: 'encoding'"} and table.get('format') in {
+        'csv', 'tsv', 'csv.gz', 'tsv.gz', 'zip'}
+
 
 
 def acs_lineage(store, asset, table):
@@ -281,9 +370,9 @@ class BatchWorkerContext:
 
     def __init__(self, configuration):
         self.configuration = configuration
-        self.source_row = configuration['source_row']
+        self.source_row = configuration.get('source_row')
         self.work = Path(configuration['work'])
-        self.output = Path(configuration['output'])
+        self.output = Path(configuration.get('output', self.work / 'dispatch-batch'))
         inputs = self.work / 'inputs'
         self.cache = VerifiedFileCache(inputs / 'cache', progress=self.report_activity)
         self.index = RestorationIndex(inputs / 'restoration.sqlite3')
@@ -295,6 +384,19 @@ class BatchWorkerContext:
                        .json(GEOGRAPHY_LAYOUT, sha256=GEOGRAPHY_LAYOUT_SHA)) if self.source_row == 1 else {}
         self.release_manifests = {}
         self.qcew_manifest = None
+        self.source_layouts = {self.source_row: self.layouts}
+
+    def configure(self, configuration):
+        """Switch source families without reopening catalogs or exact caches."""
+        self.configuration = configuration
+        self.source_row = configuration['source_row']
+        self.output = Path(configuration['output'])
+        if self.source_row not in self.source_layouts:
+            self.source_layouts[self.source_row] = (GitMetadataStore(
+                Path(configuration['repo']), self.cache,
+                revision='92e2758a1d402022440d8b0efa69c7801fc4a27d')
+                .json(GEOGRAPHY_LAYOUT, sha256=GEOGRAPHY_LAYOUT_SHA)) if self.source_row == 1 else {}
+        self.layouts = self.source_layouts[self.source_row]
 
     @staticmethod
     def report_activity(event):
@@ -321,95 +423,66 @@ class BatchWorkerContext:
         zip_csv_only = self.configuration['zip_csv_only']
         task, fmt = table['table_id'], table['format']
         feature_page = source_row == 59 and self.configuration['json_only'] and fmt == 'zip'
-        nested = source_row == 57 and fmt == 'zip' and self.configuration['workbook_only']
+        nested = fmt == 'zip' and self.configuration['workbook_only']
         lookup = self.lookup
         catalog, cache, index = self.catalog, self.cache, self.index
         store, resolver, layouts = self.store, self.resolver, self.layouts
         asset = lookup('assets', table['asset_id'])
         schema = lookup('schemas', table['schema_id'])
-        source = asset['evidence_reference']
-        digest = asset.get('sha256')
-        size = asset['size_bytes']
-        restore_source = source
+        source, restore_source, digest, size, private_occurrence = retained_source_identity(asset, index)
+        provenance_gaps = []
         legacy_occurrence = (zip_csv_only and source_row == 46 and source == asset['path']
                 and source.startswith('private-production/production-jobs/')
                 and '/legacy-regression/first-2025-12/row_46/' in source
                 and '..' not in Path(source).parts)
-        if legacy_occurrence and not self.configuration.get('fbi_private_pilot'):
-            raise HeldTable('Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals')
         if self.configuration.get('fbi_private_pilot') and not legacy_occurrence:
             raise HeldTable('Private FBI input no longer matches exact occurrence scope')
-        # Bind retained POS parts to the exact production occurrence, not to
-        # the similar snapshot suffix or to a publisher-original asset.
-        pos_private = (source_row == 29 and gzip_only and fmt == 'csv.gz' and
-                       source.startswith('private-production/production-jobs/'))
-        private_occurrence = (pos_private or legacy_occurrence or task == 'row-02-table-66b473cee7510d92c0142078' or
-                              (fmt == 'xlsx' and source_row in (27, 40) and
-                               source.startswith('private-production/')))
-        if private_occurrence:
-            root = 'execution' if source_row == 27 else 'production-jobs'
-            prefix = f'private-production/{root}/'
-            if source != asset['path'] or not source.startswith(prefix) or '..' in Path(source).parts:
-                raise ValueError('Unexpected private production selector')
-            restore_source = f'/mnt/substancenet_data/{root}/' + source.removeprefix(prefix)
-            candidates = list(index.candidates(path=restore_source, size_bytes=size))
-            digests = {r['sha256'] for r in candidates if r['path'] == restore_source}
-            if len(digests) != 1 or (digest and digest not in digests):
-                raise ValueError('Private production path has no unique exact preservation digest')
-            digest = next(iter(digests))
-        elif source != f'snapshots/first-2025-12/row_{source_row:02d}/' + asset['path']:
-            raise ValueError('Source selector is not a scoped source artifact path')
-        if not asset.get('acquired') or asset.get('format') != fmt or not digest:
-            raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
+        if asset.get('format') != fmt or not digest:
+            raise ValueError('No matching retained whole-file artifact with verified SHA-256')
         if nested:
             fmt = 'xlsx'
-        pos_part = (row29_prepared_part(store, source, asset, table, schema)
-                    if source_row == 29 and gzip_only and fmt == 'csv.gz' and not private_occurrence else None)
+        pos_part = None
+        if source_row == 29 and gzip_only and fmt == 'csv.gz' and not private_occurrence:
+            try:
+                pos_part = row29_prepared_part(store, source, asset, table, schema)
+            except (ValueError, KeyError, SourceReferenceError, HeldTable) as error:
+                provenance_gaps.append('Retained POS preparation receipt: ' + str(error))
         cms_part = None
-        if source_row == 18 and fmt == 'jsonl.gz':
+        cms_positional = source_row == 18 and fmt == 'jsonl.gz'
+        if cms_positional:
             match = re.fullmatch(r'address-(20(?:1[7-9]|2[0-4]))/(part-[0-9]+\.jsonl\.gz)', asset['path'])
             if not match:
                 raise HeldTable('Unrecognized CMS positional part')
             year, filename = match.groups()
             manifest_path = source.rsplit('/', 1)[0] + '/manifest.json'
-            manifest = store.json(manifest_path)
-            parts = [p for p in manifest['parts'] if p['path'] == filename]
-            if (len(parts) != 1 or parts[0]['bytes'] != size or parts[0]['sha256'] != digest
-                    or manifest['fields'] != [f['name'] for f in schema['fields']]):
-                raise ValueError('CMS frozen part identity or fields disagree with census')
-            cms_part = dict(manifest_path=manifest_path, year=int(year), part=parts[0],
-                            recorded_program_sha256=manifest['program_sha256'],
-                            original=manifest['source'].get('published_asset') or
-                            manifest['source']['original_at_collection'],
-                            selector_note='Original CSV bounds are recipe data ordinals, not master selectors')
+            try:
+                manifest = store.json(manifest_path)
+                parts = [p for p in manifest['parts'] if p['path'] == filename]
+                if (len(parts) != 1 or parts[0]['bytes'] != size or parts[0]['sha256'] != digest
+                        or manifest['fields'] != [f['name'] for f in schema['fields']]):
+                    raise ValueError('CMS frozen part identity or fields disagree with census')
+                cms_part = dict(manifest_path=manifest_path, year=int(year), part=parts[0],
+                    recorded_program_sha256=manifest['program_sha256'],
+                    original=manifest['source'].get('published_asset') or manifest['source']['original_at_collection'],
+                    selector_note='Original CSV bounds are recipe data ordinals, not master selectors')
+            except (ValueError, KeyError, SourceReferenceError) as error:
+                provenance_gaps.append('Retained CMS preparation receipt: ' + str(error))
         dispensing_map = source_row == 14 and asset['path'] == 'county-map-2019-2024.csv'
         highway = (source_row == 59 and zip_csv_only and
                    table.get('archive_member') == 'native-segments.csv' and
                    re.fullmatch(r'native-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+\.zip', asset['path']))
-        acs = acs_lineage(store, asset, table) if source_row == 47 and fmt == 'csv.gz' else None
-        private_pilot = self.configuration.get('arcos_private_pilot') and task == 'row-22-table-04c2f907dfa1e8a507489ff8' and digest == '48c7a96b4231fa8cd46f238a3fec70f7bfd954364aeb7e03551c13cbb231b585' and size == 166618
+        acs = None
+        if source_row == 47 and fmt == 'csv.gz':
+            try:
+                acs = acs_lineage(store, asset, table)
+            except (ValueError, KeyError, SourceReferenceError) as error:
+                provenance_gaps.append('Retained ACS upstream receipt: ' + str(error))
         private_unresolved = self.configuration.get('private_unresolved_table') == task
-        if private_unresolved and (asset.get('role') != 'unclassified' or asset.get('logical_original') is not False
-                                   or not asset.get('registered') or fmt != ('csv.gz' if gzip_only else 'csv') or table.get('archive_member')
-                                   or private_occurrence or acs or table['name'] != asset['path']):
-            raise HeldTable('Private staging requires a registered unclassified whole CSV asset in the selected format')
-        if private_unresolved:
-            manifest = store.json(source.rsplit('/', 1)[0] + '/manifest.json')
-            if manifest.get('files', {}).get(asset['path']) != digest:
-                raise HeldTable('Private CSV input does not match frozen manifest SHA-256')
-        if not private_unresolved and not private_pilot and not cms_part and not pos_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
-            raise HeldTable('Requires source role or derivation reconciliation')
-        profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
+        profile_alias = (fmt in {'csv', 'tsv', 'csv.gz', 'tsv.gz'} and
+                         table['name'] in {'csv_profile', 'tsv_profile'} and not table.get('archive_member'))
         cms_profile = (source_row == 18 and fmt == 'csv' and table['name'] == 'csv_profile'
-                       and not table.get('archive_member') and asset.get('role') == 'original')
-        if cms_profile:
-            # Retained sidecar profile names are labels, not CSV subselectors.
-            if source_row not in self.release_manifests:
-                self.release_manifests[source_row] = store.json(f'snapshots/first-2025-12/row_{source_row}/manifest.json')
-            entry = self.release_manifests[source_row]['external_originals'].get(asset['path'], {})
-            if (entry.get('sha256'), entry.get('file_bytes')) != (digest, size):
-                raise ValueError('CMS profile does not identify a frozen external original')
-        if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not (profile_alias or cms_profile) and not zip_csv_only and not feature_page:
+                       and not table.get('archive_member'))
+        if fmt not in ('xlsx', 'json', 'parquet') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only and not feature_page:
             raise ValueError('CSV selector is not the whole asset')
         try:
             path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
@@ -422,11 +495,15 @@ class BatchWorkerContext:
                 if self.qcew_manifest is None:
                     self.qcew_manifest = store.json('snapshots/first-2025-12/row_35/manifest.json')
                 path = restore_qcew_original(resolver, self.qcew_manifest, source, digest, size)
-            elif profile_alias:
+            elif profile_alias and source_row == 29:
                 path = restore_row29_native_csv(resolver, store, source, digest, size)
             elif source_row in (18, 56):
                 if source_row not in self.release_manifests:
                     self.release_manifests[source_row] = store.json(f'snapshots/first-2025-12/row_{source_row}/manifest.json')
+                if cms_profile:
+                    entry = self.release_manifests[source_row]['external_originals'].get(asset['path'], {})
+                    if (entry.get('sha256'), entry.get('file_bytes')) != (digest, size):
+                        raise ValueError('CMS profile does not identify a frozen external original')
                 path = restore_release_original(resolver, self.release_manifests[source_row], source, digest, size, source_row=source_row)
             else:
                 raise
@@ -445,7 +522,10 @@ class BatchWorkerContext:
                            census_position_scope='not_listed_in_dictionary')
                       for pos, name in enumerate(prefix, 1)] + fields
         reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
-                  dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt in ('csv.gz', 'tsv.gz') else None))
+                  dict(format='parquet', adoption_mode='reference') if fmt == 'parquet' else
+                  census_text_reader(table, archive_member=table.get('archive_member'))
+                  if fmt in {'csv', 'tsv', 'csv.gz', 'tsv.gz'} or zip_csv_only else
+                  dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression=None))
         if nested:
             member = table['archive_member']
             prefix = member + '#'
@@ -480,7 +560,7 @@ class BatchWorkerContext:
             reader['sheet'] = sole_worksheet_name(path)
         if feature_page:
             response = asset['metadata']['original_response']
-            if (asset['role'] != 'original' or response['member'] != 'features.json'
+            if (response['member'] != 'features.json'
                     or not 0 < response['bytes'] <= 32 * 1024 * 1024
                     or not re.fullmatch(r'[0-9a-f]{64}', response['sha256'])):
                 raise ValueError('Invalid frozen feature response receipt')
@@ -492,8 +572,8 @@ class BatchWorkerContext:
         elif fmt == 'json':
             container = table['json_container']
             if source_row == 5:
-                if not re.fullmatch(r'cart-[0-9]{4}-offset-[0-9]+\.json', asset['path']) or asset['role'] != 'original':
-                    raise HeldTable('CART page reader requires an original offset page')
+                if not re.fullmatch(r'cart-[0-9]{4}-offset-[0-9]+\.json', asset['path']):
+                    raise HeldTable('CART page reader requires an exact retained offset page')
                 reader = dict(format='json_object' if container == 'object metadata' else 'json_array',
                               encoding=table['sampling']['encoding'])
                 if size > 64 * 1024 * 1024:
@@ -508,22 +588,14 @@ class BatchWorkerContext:
             else:
                 reader = dict(format='json_array', encoding=table['sampling']['encoding'],
                               json_path=[container])
-        if cms_part:
+        if cms_positional:
             reader = dict(format='jsonl', encoding='utf-8', input_compression='gzip',
                           positional_string_arrays=True, header_records=1)
-        if fmt not in ('xlsx', 'json', 'jsonl.gz') and source_row not in (1, 2, 55):
+        if fmt not in ('xlsx', 'json', 'jsonl.gz', 'parquet') and source_row not in (1, 2, 55):
             sampling = table.get('sampling') or {}
             if pos_part:
                 reader.update(encoding='utf-8', delimiter=',',
                               encoding_evidence=pos_part['manifest_path'])
-            elif (source_row in (7, 32) or (source_row == 34 and private_unresolved)) and sampling.get('encoding'):
-                # Frozen census inventory CSV profiler uses comma for CSV
-                # and records the reversible decoding fallback verbatim.
-                encoding = sampling['encoding']
-                reader.update(encoding='latin-1' if encoding ==
-                              'latin-1 (reversible fallback; publisher encoding unverified)' else encoding,
-                              delimiter=sampling.get('delimiter', ','),
-                              encoding_evidence=encoding)
             elif source_row == 43 and zip_csv_only and 'encoding' not in sampling:
                 # All three frozen parse_hud_chas_county collectors specify CP1252.
                 reader.update(encoding='cp1252', delimiter=sampling.get('delimiter', ','),
@@ -531,16 +603,8 @@ class BatchWorkerContext:
             elif source_row == 18 and fmt == 'csv' and not sampling.get('encoding'):
                 reader.update(encoding='utf-8-sig', delimiter=',',
                               encoding_evidence='frozen collectors/cms_part_d_prescribers.py')
-            elif (private_unresolved or task == "row-29-table-7918b6a1dc9b5209221f9e2e") and gzip_only and fmt == "csv.gz" and not sampling.get("delimiter"):
-                # Exact private trials only; the core checks header and logical widths.
-                reader["encoding_evidence"] = "strict UTF-8 decode; no publisher encoding claim"
-            elif not sampling and (gzip_only or (source_row in (29, 45) and fmt == 'csv')):
-                # Retained metadata lacks a sampling receipt. Try strict
-                # UTF-8 comma-separated parsing; the core verifies the
-                # exact native header and every logical record width.
-                reader['encoding_evidence'] = 'strict UTF-8 decode; no publisher encoding claim'
-            else:
-                reader.update(encoding=sampling['encoding'], delimiter=sampling['delimiter'])
+            elif fmt == 'txt':
+                reader = census_text_reader(table)
         if source_row == 9 and fmt == 'tsv':
             reader.update(format='tsv', section_boundary='cdc_wonder_notes')
         if zip_csv_only:
@@ -562,9 +626,15 @@ class BatchWorkerContext:
             reader['preserve_empty_records'] = True
         lineage = acs or dict(level='direct_record_field')
         if highway:
-            lineage = highway_derivative(catalog, store, task, asset, path)
+            try:
+                lineage = highway_derivative(catalog, store, task, asset, path)
+            except (ValueError, KeyError, SourceReferenceError) as error:
+                provenance_gaps.append('Retained highway upstream receipt: ' + str(error))
         if dispensing_map:
-            lineage = dispensing_map_derivative(catalog, store, task, source)
+            try:
+                lineage = dispensing_map_derivative(catalog, store, task, source)
+            except (ValueError, KeyError, SourceReferenceError) as error:
+                provenance_gaps.append('Retained dispensing upstream receipt: ' + str(error))
         schema_id = table['schema_id']
         if fmt == 'xlsx' and source_row == 55:
             layout_path = 'snapshots/first-2025-12/row_55/flow-layouts.json'
@@ -589,19 +659,40 @@ class BatchWorkerContext:
         if fmt == 'csv.gz' and table['name'] in layouts:
             fields, lineage = geography_derivative(catalog, layouts[table['name']], task, table['name'])
             schema_id = task + '-historical-unpivot-schema-v1'
+        role = asset.get('role', 'unclassified')
+        upstream_status = ('recorded_transformation' if lineage.get('transformation') else
+                           'recorded_original' if role == 'original' and asset.get('logical_original') is not False
+                           else 'unresolved')
+        if upstream_status == 'unresolved':
+            provenance_gaps.append('Retained artifact source role is ' + str(role) +
+                '; upstream derivation or publisher-original status remains unresolved')
+        if provenance_gaps:
+            upstream_status = 'incomplete'
+        source_provenance = dict(census_asset=asset, census_table_id=task,
+            retained_source_reference=source, preservation_path=restore_source,
+            retained_sha256=digest, retained_size_bytes=size,
+            source_role=role, logical_original=asset.get('logical_original'),
+            physical_conversion_scope='Exact retained artifact; native row and field locators',
+            upstream_lineage_status=upstream_status, upstream_lineage_gaps=provenance_gaps)
         descriptor = dict(source_row=source_row, source_occurrence_id=asset['asset_id'], table_id=task,
             schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
             source_path=source, sha256=digest, identity_basis='verified_sha256',
             verification=cache.verification(path)), fields=fields, reader=reader,
             native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if (profile_alias or cms_profile) else table['name']),
-            lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 29, 40, 46) else {})))
+            lineage=lineage, metadata=dict(census_table=table, source_provenance=source_provenance,
+                source_role=role, logical_original=asset.get('logical_original'),
+                upstream_lineage_status=upstream_status, upstream_lineage_gaps=provenance_gaps,
+                release_eligible=False,
+                **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}),
+                **({'private_input_review_pending': True} if private_occurrence else {})))
+        if profile_alias:
+            descriptor['metadata']['census_profile_alias'] = dict(label=table['name'],
+                exact_whole_asset=asset['path'], basis='Recorded census profiler label; native header verified')
         if private_unresolved:
-            descriptor['metadata'].update(private_input_review_pending=True, release_eligible=False,
-                source_role=asset['role'], upstream_lineage_status='unresolved', logical_original=False)
+            descriptor['metadata']['private_input_review_pending'] = True
         if pos_part:
             descriptor['metadata'].update(private_input_review_pending=True, release_eligible=False,
-                source_role='prepared_derivative', upstream_lineage_status='recorded_not_reconciled',
-                logical_original=False, pos_part_receipt=pos_part)
+                pos_part_receipt=pos_part)
         if cms_part:
             descriptor['metadata']['cms_part_receipt'] = cms_part
         return descriptor
@@ -628,6 +719,8 @@ def close_batch_worker():
 
 
 def execute_table_chunk(chunk):
+    if 'configuration' in chunk:
+        _BATCH_WORKER.configure(chunk['configuration'])
     for job in chunk['jobs']:
         if worker_stopping():
             raise WorkerInterrupted()
@@ -642,17 +735,25 @@ def execute_table_chunk(chunk):
                 rows=result['row_count'], bytes_written=sum(item['size'] for item in result['data_files']),
                 disposition=result['disposition'], request_fingerprint=result['request_fingerprint'],
                 resumed=result.get('resumed', False),
+                conversion_capability=CENSUS_CONVERSION_CAPABILITY,
+                source_occurrence_id=descriptor['source_occurrence_id'],
+                source_path=descriptor['artifact']['source_path'],
+                artifact_sha256=descriptor['artifact']['sha256'],
+                record_namespace=result['record_identity']['namespace'],
+                native_locator_convention=result['record_identity']['locator_convention'],
                 preserve_empty_records=descriptor['reader'].get('preserve_empty_records', False))
         except WorkerInterrupted:
             emit_worker_event('task_result', task_id=task, state='interrupted',
                               message='Orderly worker stop; any promoted ready receipt is recovered on resume')
             raise
         except HeldTable as error:
-            emit_worker_event('task_result', task_id=task, state='held', message=str(error), hold_kind='source_review')
+            emit_worker_event('task_result', task_id=task, state='held', message=str(error), hold_kind='source_review',
+                              conversion_capability=CENSUS_CONVERSION_CAPABILITY)
         except (ValueError, LookupError, RuntimeError, OSError) as error:
             resource_hold = str(error).startswith('Restoration admission held:')
             emit_worker_event('task_result', task_id=task, state='held' if resource_hold else 'failed',
-                hold_kind='resource' if resource_hold else None, message=type(error).__name__ + ': ' + str(error))
+                hold_kind='resource' if resource_hold else None, message=type(error).__name__ + ': ' + str(error),
+                conversion_capability=CENSUS_CONVERSION_CAPABILITY)
 
 
 def batch_family(source_row, workbook_only=False, json_only=False, gzip_only=False, zip_csv_only=False):
@@ -682,6 +783,20 @@ def selected_table(table, configuration):
         return False
     if configuration['crosswalk_only'] and table['table_id'] != 'row-01-table-2d8adfbb77fcedb73b000bde':
         return False
+    if configuration.get('census_dispatch'):
+        if fmt not in configuration['native_formats']:
+            return False
+        if fmt == 'zip':
+            member = str(table.get('archive_member') or '').lower()
+            if configuration['zip_csv_only'] and not member.endswith(('.csv', '.tsv')):
+                return False
+            if configuration['workbook_only'] and not member.endswith('.xlsx'):
+                return False
+            if configuration['json_only'] and not (source_row == 59 and table.get('name') == 'features'):
+                return False
+        if fmt == 'json' and not table.get('json_container'):
+            return False
+        return bool(table.get('schema_complete'))
     if configuration['zip_csv_only']:
         if fmt != 'zip' or not str(table.get('archive_member')).lower().endswith('.csv'):
             return False
@@ -705,7 +820,7 @@ def selected_table(table, configuration):
 
 def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_tables,
                       retry_failed=False, retry_held=False, pending_only=False, limit=None,
-                      planning_progress=None):
+                      planning_progress=None, reuse_existing=None):
     """Read the frozen catalog once and queue bounded groups sharing one asset."""
     selected, scanned, current_asset, jobs, asset = 0, 0, None, [], None
     last_report = time.monotonic()
@@ -740,16 +855,19 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
         state = previous.get('state')
         if state == 'validated':
             continue
+        if reuse_existing is not None and reuse_existing(family, table):
+            continue
         resource_hold = state == 'held' and previous.get('hold_kind') == 'resource'
+        repaired_capability = capability_retry(previous, table)
         if retry_failed:
             if state != 'failed':
                 continue
         elif retry_held:
             if state != 'held':
                 continue
-        elif state in {'failed', 'held'} and not resource_hold:
+        elif state in {'failed', 'held'} and not (resource_hold or repaired_capability):
             continue
-        if pending_only and state in {'failed', 'held'} and not resource_hold:
+        if pending_only and state in {'failed', 'held'} and not (resource_hold or repaired_capability):
             continue
         if limit is not None and selected >= limit:
             break

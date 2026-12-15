@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import tracemalloc
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -358,6 +359,8 @@ class RepairAgentTests(unittest.TestCase):
         evidence = pool._read_text(task, "repository", "reader.py", 0, 24000)
         self.assertEqual(len(evidence["text"]), 24000)
         self.assertTrue(evidence["more"])
+        absolute = pool._read_text(task, "repository", str(self.runner.repository / "reader.py"), 0, 16)
+        self.assertEqual(absolute["text"], "x" * 16)
         for relative in ("../outside", ".env", ".git/config"):
             with self.assertRaises(ValueError):
                 pool._path("repository", relative)
@@ -381,7 +384,7 @@ class RepairAgentTests(unittest.TestCase):
     def test_large_catalog_cells_allow_small_selectors_and_bounded_replies(self):
         pool = self.pool()
         database_path = self.runner.work_directory / "large-catalog.sqlite3"
-        payload = json.dumps({"selector": "snapshots/cms/manifest.json", "members": "x" * 250000})
+        payload = json.dumps({"selector": "snapshots/cms/manifest.json", "members": "x" * (9 * 2**20)})
         with sqlite3.connect(database_path) as database:
             database.execute("CREATE TABLE records (identity TEXT, payload TEXT)")
             database.execute("INSERT INTO records VALUES (?, ?)", ("table-29", payload))
@@ -428,17 +431,236 @@ class RepairAgentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pool._read_frozen_text(task, "snapshots/cms/manifest.json", 0, 16)
 
-    def test_oversized_frozen_metadata_is_reported_before_payload_read(self):
+    def test_large_frozen_metadata_streams_a_late_slice_without_whole_blob_allocation(self):
         pool = self.pool()
-        pool.start_task("large-manifest", "Inspect a manifest", "Use indexed metadata when large")
-        self.runner.args.input_revision = "1" * 40
-        with patch("substancenet_master_repairs.subprocess.run", return_value=SimpleNamespace(
-                returncode=0, stdout=str(8 * 2**20 + 1).encode())) as git_read:
-            with self.assertRaisesRegex(ValueError, "8 MiB"):
-                pool._read_frozen_text(pool.tasks["large-manifest"], "snapshots/cms/manifest.json", 0, 100)
-        self.assertEqual(git_read.call_count, 1)
-        self.assertIn("protocol.allow=never", git_read.call_args.args[0])
-        self.assertEqual(git_read.call_args.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
+        pool.start_task("large-manifest", "Inspect a manifest", "Read the recorded source locator")
+        manifest = self.runner.repository / "snapshots/cms/manifest.json"
+        manifest.parent.mkdir(parents=True)
+        prefix = '{"padding":"' + "x" * (9 * 2**20) + '","source":"'
+        content = prefix + 'retained/native/table.csv"}'
+        manifest.write_text(content)
+        command = ["git", "-C", str(self.runner.repository)]
+        subprocess.run(command + ["init", "-q"], check=True, capture_output=True)
+        subprocess.run(command + ["add", "."], check=True, capture_output=True)
+        subprocess.run(command + ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                                  "commit", "-qm", "Large retained fixture"], check=True, capture_output=True)
+        self.runner.args.input_revision = subprocess.run(command + ["rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True).stdout.strip()
+        manifest.unlink()
+        tracemalloc.start()
+        try:
+            with patch("substancenet_master_repairs.subprocess.run", wraps=subprocess.run) as git_size:
+                result = pool._read_frozen_text(pool.tasks["large-manifest"],
+                    "snapshots/cms/manifest.json", len(prefix), 16)
+            _, peak = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+        self.assertEqual(result["text"], content[len(prefix):len(prefix) + 16])
+        self.assertEqual(result["size_bytes"], len(content))
+        self.assertTrue(result["more"])
+        self.assertLess(peak, 2 * 2**20)
+        self.assertEqual(git_size.call_count, 1)  # Only metadata uses capture_output.
+        self.assertIn("protocol.allow=never", git_size.call_args.args[0])
+        self.assertEqual(git_size.call_args.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
+
+    def test_evidence_limit_creates_supervisor_request_and_followup_inherits_grant(self):
+        pool = self.pool()
+        (self.runner.repository / "reader.py").write_text("x" * 60000)
+        pool.start_task("larger-evidence", "Inspect a large field", "Read one exact catalog field")
+        task = pool.tasks["larger-evidence"]
+        call = {"type": "function_call", "name": "read_text", "call_id": "larger-read",
+                "arguments": json.dumps({"root": "repository", "path": "reader.py", "start_byte": 0, "max_bytes": 60000})}
+        task["messages"].append(call)
+        task["pending_tools"] = [call]
+        pool._tools(task)
+        self.assertEqual(task["state"], "ready")
+        self.assertEqual(task["result"]["reason_code"], "task_limit_exceeded")
+        self.assertEqual(task["escalation"]["requested_configuration"]["limits"], {"read_bytes": 60000})
+        self.assertFalse(task["escalation"]["granted"])
+        self.assertEqual(pool._configuration(task)["limits"]["read_bytes"], 24000)
+        profile = pool.configure_task("larger-evidence", limits={"read_bytes": 65536, "query_rows": 100,
+            "max_input_bytes": 240000, "command_seconds": 300}, reason="Exact field needs a larger returned slice")
+        self.assertEqual(profile["state"], "ready")
+        self.assertEqual(len(self.runner.ledger.calls), 0)
+        followup = pool.followup("larger-evidence", "Read the same exact field and repair its parser",
+                                "Supervisor granted the 64 KiB evidence slice")
+        next_task = pool.tasks[followup["task_id"]]
+        self.assertEqual(len(pool._read_text(next_task, "repository", "reader.py", 0, 60000)["text"]), 60000)
+        tools = {tool["name"]: tool["parameters"]["properties"] for tool in pool._request_tools(next_task)}
+        self.assertEqual(tools["read_text"]["max_bytes"]["maximum"], 65536)
+        self.assertEqual(tools["query_sqlite"]["limit"]["maximum"], 100)
+        self.assertEqual(tools["run_workspace_command"]["timeout_seconds"]["maximum"], 300)
+        self.assertEqual(next_task["capabilities_version"], 4)
+        self.assertTrue(Path(task["result"]["result_path"]).is_file())
+
+    def test_child_escalation_does_not_grant_resources_or_start_paid_work(self):
+        pool = self.pool()
+        pool.start_task("needs-reasoning", "Repair ambiguous selector", "Use the recorded census identity")
+        task = pool.tasks["needs-reasoning"]
+        pool._request_escalation(task, "model_capability", "Two reader branches need supervisor reasoning",
+            "Review the retained branches and authorize a stronger model for this exact repair",
+            model="supervisor-model", reasoning_effort="high",
+            limits=[{"name": "max_input_bytes", "value": 240000}], evidence=["work:exact-receipt.json"])
+        self.assertEqual(task["state"], "ready")
+        self.assertEqual(pool._configuration(task)["model"], "installed-model")
+        self.assertEqual(pool._configuration(task)["limits"]["max_input_bytes"], 120000)
+        self.assertEqual(task["result"]["escalation"]["requested_configuration"]["model"], "supervisor-model")
+        pool.tick()
+        self.assertFalse(self.runner.ledger.calls)
+        self.assertFalse(self.runner.client.requests)
+
+    def test_configured_model_effort_and_limits_use_actual_route_and_shared_ledger(self):
+        pool = self.pool()
+        pool.model = "gpt-6.2-sol"
+        self.runner.settings["reasoning_effort"] = "high"  # Supervisor effort is independent.
+        estimates = []
+        def estimate(model, usage):
+            estimates.append((model, dict(usage)))
+            return {"gpt-6.2-sol": .1, "configured-escalation-model": .4}[model]
+        self.runner.runtime.budget.estimate_usage_cost = estimate
+        pool.start_task("cheap-attempt", "Repair native reader", "Use the exact failed original")
+        pool.tick()
+        self.wait_until(lambda: pool.snapshot()["ready"] == 1, lambda: pool.tick(admit=False))
+        cheap = self.runner.client.arguments[0]
+        self.assertEqual(cheap["model"], "gpt-6.2-sol")
+        self.assertEqual(cheap["reasoning"], {"effort": "low"})
+        previous_calls = pool.tasks["cheap-attempt"]["model_calls"]
+        pool.configure_task("cheap-attempt", model="configured-escalation-model", reasoning_effort="medium",
+                            limits={"max_output_tokens": 8000}, reason="Supervisor approved the exact unresolved branch")
+        followup = pool.followup("cheap-attempt", "Repair the retained branch", "Granted a stronger priced model")
+        pool.tick()
+        self.wait_until(lambda: pool.tasks[followup["task_id"]]["state"] == "ready", lambda: pool.tick(admit=False))
+        escalated = self.runner.client.arguments[-1]
+        self.assertEqual(escalated["model"], "configured-escalation-model")
+        self.assertEqual(escalated["reasoning"], {"effort": "medium"})
+        self.assertEqual(escalated["max_output_tokens"], 8000)
+        self.assertEqual([call[0] for call in self.runner.ledger.calls], ["gpt-6.2-sol", "configured-escalation-model"])
+        self.assertEqual(len(self.runner.ledger.finished), 2)
+        self.assertFalse(self.runner.ledger.reserved)
+        self.assertEqual(pool.tasks["cheap-attempt"]["model_calls"], previous_calls)
+        self.assertEqual(pool.tasks[followup["task_id"]]["request_model"], "configured-escalation-model")
+        self.assertTrue(any(model == "configured-escalation-model" and usage["output_tokens"] == 8000
+                            for model, usage in estimates))
+
+    def test_unknown_pricing_rejects_configuration_without_api_or_ledger_changes(self):
+        pool = self.pool()
+        pool.start_task("priced-route", "Repair a reader", "Use the existing priced model")
+        previous = pool._configuration(pool.tasks["priced-route"])
+        def estimate(model, usage):
+            if model != "installed-model":
+                raise KeyError("No installed pricing for this model")
+            return 1.0
+        self.runner.runtime.budget.estimate_usage_cost = estimate
+        with self.assertRaisesRegex(ValueError, "pricing preflight failed"):
+            pool.configure_task("priced-route", model="unpriced-model", limits={"read_bytes": 60000})
+        self.assertEqual(pool._configuration(pool.tasks["priced-route"]), previous)
+        with self.assertRaisesRegex(ValueError, "pricing preflight failed"):
+            pool.start_task("bad-route", "Repair a reader", "Use a new model", configuration={"model": "unpriced-model"})
+        self.assertNotIn("bad-route", pool.tasks)
+        self.assertFalse(self.runner.ledger.calls)
+        self.assertFalse(self.runner.client.requests)
+
+    def test_configuration_cannot_change_an_active_request(self):
+        gate = threading.Event()
+        self.gates.append(gate)
+        def handler(task_id):
+            gate.wait(3)
+            return report_response(task_id)
+        pool = self.pool(handler)
+        pool.start_task("active-route", "Repair a reader", "Use current route")
+        pool.tick()
+        with self.assertRaisesRegex(ValueError, "settle"):
+            pool.configure_task("active-route", model="different-model")
+        self.assertEqual(pool.tasks["active-route"]["request_model"], "installed-model")
+        gate.set()
+        self.wait_until(lambda: pool.tasks["active-route"]["state"] == "ready", lambda: pool.tick(admit=False))
+
+    def test_sqlite_timeout_returns_structured_escalation_without_repeated_model_calls(self):
+        pool = self.pool()
+        with sqlite3.connect(self.runner.work_directory / "query.sqlite3") as database:
+            database.execute("CREATE TABLE fixture (value TEXT)")
+        pool.start_task("query-time", "Read catalog evidence", "Use a targeted query",
+                        configuration={"limits": {"query_seconds": .000001}})
+        task = pool.tasks["query-time"]
+        call = {"type": "function_call", "name": "query_sqlite", "call_id": "slow-query",
+                "arguments": json.dumps({"root": "work", "path": "query.sqlite3", "query":
+                    "WITH RECURSIVE numbers(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM numbers WHERE x<100000) SELECT sum(x) FROM numbers",
+                    "parameters": [], "limit": 1})}
+        task["messages"].append(call)
+        task["pending_tools"] = [call]
+        pool._tools(task)
+        self.assertEqual(task["result"]["reason_code"], "sqlite_query_timeout")
+        self.assertGreater(task["escalation"]["requested_configuration"]["limits"]["query_seconds"], .000001)
+        pool.tick()
+        self.assertFalse(self.runner.ledger.calls)
+
+    def test_command_timeout_preserves_receipt_and_requests_specific_grant(self):
+        pool = self.pool()
+        pool.start_task("check-time", "Check repaired parser", "Use a private fixture",
+                        configuration={"limits": {"command_seconds": .001}})
+        task = pool.tasks["check-time"]
+        pool._write_workspace_file(task, "check_reader.py", "import time\ntime.sleep(1)\n")
+        call = {"name": "run_workspace_command", "call_id": "timed-check", "arguments": "{}"}
+        task["pending_tools"] = [call]
+        pool._start_command(task, call, "python check_reader.py", "Run exact fixture", .001)
+        self.wait_until(lambda: task["state"] == "ready", pool._poll_commands)
+        self.assertEqual(task["result"]["reason_code"], "workspace_command_timeout")
+        self.assertTrue(task["executed_checks"][0]["timed_out"])
+        self.assertTrue(Path(task["executed_checks"][0]["log_path"]).with_suffix(".json").is_file())
+        self.assertIn("command_seconds", task["escalation"]["requested_configuration"]["limits"])
+        self.assertFalse(task["result"]["verified_by_child"])
+        self.assertFalse(self.runner.ledger.calls)
+
+    def test_short_command_timeout_can_use_existing_grant_without_supervisor_escalation(self):
+        pool = self.pool()
+        pool.start_task("short-check", "Check parser", "Use the already granted command capacity")
+        task = pool.tasks["short-check"]
+        pool._write_workspace_file(task, "check_reader.py", "import time\ntime.sleep(1)\n")
+        call = {"name": "run_workspace_command", "call_id": "short-timeout", "arguments": "{}"}
+        task["pending_tools"] = [call]
+        pool._start_command(task, call, "python check_reader.py", "Run exact fixture", .001)
+        self.wait_until(lambda: task["state"] == "queued", pool._poll_commands)
+        self.assertNotIn("escalation", task)
+        output = json.loads(task["messages"][-1]["output"])
+        self.assertEqual(output["reason_code"], "command_timeout_below_task_grant")
+        self.assertIn("120", output["next_action"])
+        self.assertFalse(self.runner.ledger.calls)
+
+    def test_owner_stop_marker_prevents_pending_tools_and_interrupts_private_command(self):
+        pool = self.pool()
+        pool.start_task("stop-tools", "Repair parser", "Preserve work on owner stop")
+        task = pool.tasks["stop-tools"]
+        pool._write_workspace_file(task, "check_reader.py", "import time\ntime.sleep(1)\n")
+        call = {"name": "run_workspace_command", "call_id": "stop-check", "arguments": json.dumps({
+            "command": "python check_reader.py", "description": "Run fixture", "timeout_seconds": 10})}
+        task["pending_tools"] = [call]
+        self.runner.stop_path = self.runner.task_directory / "stop"
+        self.runner.stop_path.touch()
+        pool.tick()
+        self.assertFalse(pool.commands)
+        self.assertEqual(task["pending_tools"], [call])
+        self.assertFalse(self.runner.ledger.calls)
+        self.runner.stop_path.unlink()
+        pool._tools(task)
+        self.assertEqual(task["state"], "executing")
+        self.runner.settings["action"] = "stop"
+        pool._poll_commands()
+        self.assertEqual(task["state"], "blocked")
+        self.assertTrue(task["executed_checks"][-1]["interrupted"])
+        self.assertEqual(task["reason_code"], "workspace_command_interrupted")
+
+    def test_blocked_results_require_deterministic_action_and_keep_reason_code(self):
+        pool = self.pool()
+        pool.start_task("blocked-action", "Inspect a reader", "Use exact failure evidence")
+        task = pool.tasks["blocked-action"]
+        blocked = {"outcome": "blocked", "summary": "Need exact retained object", "diagnosis": "Local object absent",
+                   "patch": "", "next_action": "", "evidence": []}
+        with self.assertRaisesRegex(ValueError, "deterministic"):
+            pool._result(task, blocked)
+        blocked.update(reason_code="frozen_object_missing", next_action="Restore the recorded frozen object by its exact revision/path")
+        pool._result(task, blocked)
+        self.assertEqual(pool.results()[0]["reason_code"], "frozen_object_missing")
+        self.assertEqual(pool._summary(task)["next_action"], blocked["next_action"])
 
 
 if __name__ == "__main__":

@@ -172,6 +172,19 @@ class ParallelControls:
         if action not in {"run", "pause", "stop"}:
             raise ValueError("parallel action must be run, pause, or stop")
         limits = {"requested_workers": requested, "configured_workers": maximum, "action": action}
+        supervisor_pid = os.environ.get('SUBSTANCENET_MASTER_SUPERVISOR_PID')
+        if supervisor_pid is not None:
+            supervisor_start = os.environ.get('SUBSTANCENET_MASTER_SUPERVISOR_START')
+            try:
+                if not supervisor_pid.isdigit() or int(supervisor_pid) <= 1 or not supervisor_start:
+                    raise ValueError('Missing exact supervisor process identity')
+                fields = Path('/proc', supervisor_pid, 'stat').read_text().rsplit(')', 1)[1].split()
+                alive = fields[0] not in {'Z', 'X'} and fields[19] == supervisor_start
+            except (OSError, IndexError, ValueError):
+                alive = False
+            limits['supervisor_alive'] = alive
+            if not alive:
+                limits.update(action='stop', supervisor_stop_reason='Owning supervisor process ended or was replaced')
         for key, default in (("memory_reserve_bytes", DEFAULT_MEMORY_RESERVE),
                              ("disk_reserve_bytes", DEFAULT_DISK_RESERVE)):
             value = data.get(key, default)
@@ -460,7 +473,10 @@ def run_process_pool(groups, *, work, initializer, worker, configuration, on_eve
                 "throttling_reason": throttling, "process_pool_workers": len(pool),
                 "workers_spawned": stats["workers_spawned"], "peak_active_workers": stats["peak_active_workers"]}
             visible_workers = [{"pid": entry["process"].pid, "task_id": entry["task_id"],
-                "source_row": configuration.get("source_row"), "state": "running" if entry["chunk"] is not None else entry["state"],
+                "source_row": (entry["chunk"].get("source_row", configuration.get("source_row"))
+                               if entry["chunk"] else None),
+                "family": entry["chunk"].get("family") if entry["chunk"] else None,
+                "state": "running" if entry["chunk"] is not None else entry["state"],
                 "activity": entry["activity"], "chunk_id": entry["chunk"]["chunk_id"] if entry["chunk"] else None,
                 "chunk_tables": len(entry["chunk"]["jobs"]) if entry["chunk"] else 0,
                 "rss_bytes": worker_memory.get(entry["process"].pid, 0)} for entry in pool.values()]
@@ -549,6 +565,7 @@ class BatchJournal:
               bytes INTEGER, disposition TEXT NOT NULL DEFAULT 'converted',
               updated_utc TEXT NOT NULL, PRIMARY KEY(family,task_id));
             CREATE INDEX IF NOT EXISTS jobs_state ON jobs(state,updated_utc);
+            CREATE INDEX IF NOT EXISTS jobs_task_state ON jobs(task_id,state);
             CREATE TABLE IF NOT EXISTS imports (
               path TEXT PRIMARY KEY, device INTEGER, inode INTEGER, offset INTEGER);
         """)
@@ -609,7 +626,9 @@ class BatchJournal:
         # Older journals omitted size/disposition. Read each immutable TABLE
         # manifest once during migration, never hash its original or data files.
         if state == "validated" and merged.get("manifest") and merged.get("bytes_written") is None:
-            root = (self.work / (family + "-batch")).resolve()
+            root = (self.work / merged.get('output_root', family + "-batch")).resolve()
+            if not root.is_relative_to(self.work.resolve()):
+                raise ValueError('Batch receipt output root escapes its workspace')
             manifest = (root / merged["manifest"]).resolve()
             if not manifest.is_relative_to(root):
                 raise ValueError("Batch receipt manifest escapes its family output")

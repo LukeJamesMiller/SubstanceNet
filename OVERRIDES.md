@@ -22,6 +22,14 @@
 
 The settings table above is an active control interface. Edit and commit its values on GitHub, or use the [owner commands](MASTER.md#owner-commands) on the droplet. Explicit local settings take precedence until `substancenet controls --use-github` clears them; `substancenet controls` shows the source and application state. No JSON editing is required. Budget values are total limits including existing spending. Changing a budget does not start work, create a run, or reset spending.
 
+### Reuse the census and finish the master — December 15, 2026
+
+**Latest owner direction:** Reuse the source material and completed census. Produce the master Parquet interface and a sibling document mapping rows to source documents. The supervisor owns escalation, overall workflow, deployment of deterministic workers and GitHub commits. Delegate ordinary repair attempts to cheaper Sol agents. A child limited by evidence space should receive more working space; an upstream script defect should be repaired centrally. Do not impose additional provenance reconstruction or collection work before converting an identified input.
+
+**Implementation:** The census-wide dispatcher supplies independent source families to one coordinated conversion pool. Conversion runs asynchronously while the supervisor integrates repairs. Returned reports no longer occupy repair execution slots. File progress is computed from the census and existing outcomes. The source map reuses native row ordinals and recorded file/table identities. Original/derived status and upstream gaps remain explicit metadata rather than a physical-conversion gate. Repair resource/model grants stay within the existing monetary allowance and require no additional owner approval.
+
+**Application:** Version `2026-12-15-parquet-master-8` implements this behavior. A GitHub commit records implementation, not droplet activation or completed production data. Same-run update/resume retains all charged spending, reservations and useful output. Current budget values remain under the owner's existing command settings.
+
 ### Autonomy and repository rework — December 15, 2026
 
 **Owner direction:** “We need to rework the agent and clean the github. Review the document, and let's get to work.” The supplied handoff requires a clear objective, hard constraints and preferences, effective engineering delegation, retained evidence and original-task outcomes.
@@ -34,7 +42,7 @@ The settings table above is an active control interface. Edit and commit its val
 
 ### Owner interfaces — December 15, 2026
 
-**Direction:** Preserve `STATUS.md`, `QUESTIONS.md` and `OVERRIDES.md` as active interfaces. Status leads with the final product, a defensible overall estimate and basis, actual conversion workers and engineering agents, recent useful advancement, blockers, owner action, spending and absolute freshness. Link granular evidence. Do not substitute raw file counts, configured workers or pilot attempts for that picture.
+**Direction:** Preserve `STATUS.md`, `QUESTIONS.md` and `OVERRIDES.md` as active interfaces. Status leads with useful approximate census-file processing progress, actual conversion workers and engineering agents, recent useful advancement, blockers, owner action, spending and absolute freshness. Report final master/source-map and package readiness separately. Link granular evidence. Configured workers and duplicate pilot attempts do not establish actual advancement.
 
 Keep stable question IDs, answers and application records. Separate effective directions from history. Report both acknowledgement and actual application. Generated reports and updates preserve owner-written inputs. Agent implementation notes are not owner policy.
 

@@ -15,14 +15,15 @@ STAGE_NAMES = {
     2: "Implement readers",
     3: "Convert native tables",
     4: "Account for tables and provenance",
-    5: "Assemble linked package",
-    6: "Prepare release",
+    5: "Assemble master and source documents",
+    6: "Verify master access",
 }
 STATUS_START = "<!-- substancenet-master:start -->"
 STATUS_END = "<!-- substancenet-master:end -->"
 FINAL_PRODUCT = (
-    "Source-native Parquet, indexed record/field provenance, a read-only access "
-    "interface, and one linked, upload-ready collection of originals, data and code."
+    "Source-native Parquet, a sibling source-document map linking native records and fields "
+    "to their retained inputs, and a read-only access interface. Original-file packaging "
+    "and public upload readiness are tracked separately."
 )
 RECONCILED_STATES = {
     "reconciled", "passed", "passed_with_limitations", "complete", "complete_with_limitations"
@@ -177,6 +178,65 @@ def _estimate_summary(record, inventory_reconciled):
             "updated": "unknown", "available": False}
 
 
+def _file_coverage_summary(record):
+    coverage = _mapping(record.get("file_coverage"))
+    files = _mapping(coverage.get("files"))
+    counts = {name: _count(files.get(name)) for name in ("total", "completed", "partial", "pending", "blocked", "non_data_references")}
+    valid = (coverage.get("scope") == "frozen_census_file_processing"
+             and coverage.get("state") in {"measured", "stale"}
+             and all(value is not None for value in counts.values())
+             and sum(counts[name] for name in ("completed", "partial", "pending", "blocked")) == counts["total"])
+    if not valid:
+        return {"available": False, "value": "Existing census file estimate not recorded",
+                "detail": str(coverage.get("issue") or "The next runtime refresh derives this estimate from the existing census and retained output receipts."),
+                "updated": "unknown", "rows": [], "basis": "", "limitations": [], "issue": ""}
+    if counts["total"]:
+        percentage = 100 * counts["completed"] / counts["total"]
+        if counts["completed"] < counts["total"]:
+            percentage = min(99.9, percentage)
+        value = f"~{percentage:.1f}% files complete ({counts['completed']:,} / {counts['total']:,} data files)"
+    else:
+        value = "No data files in denominator; only reference records are indexed"
+    if coverage.get("state") == "stale":
+        value = "Last measured " + value
+    detail = "; ".join(f"{counts[name]:,} {name}" for name in ("completed", "partial", "pending", "blocked"))
+    detail += f"; {counts['non_data_references']:,} non-data references outside the data denominator"
+    rows = [(label, _display(files.get(key))) for key, label in (
+        ("total", "Data files in denominator"), ("completed", "Completed files"),
+        ("partial", "Partially completed files"), ("pending", "Pending files"),
+        ("blocked", "Blocked files"), ("non_data_references", "Non-data references, outside denominator"),
+        ("without_table_entries", "Data files without native table entries"),
+        ("missing_reader_or_table_mapping", "Files needing a reader or table mapping"),
+    )]
+    return {"available": True, "value": value, "detail": detail, "rows": rows,
+            "updated": _timestamp(coverage.get("as_of")),
+            "basis": str(coverage.get("basis") or "Exact census table IDs connect retained output receipts to census asset IDs.") + " " + str(coverage.get("denominator") or ""),
+            "limitations": [str(value) for value in _items(coverage.get("limitations"))],
+            "issue": str(coverage.get("issue") or "")}
+
+
+def _delivery_component(record, identifier, fallback):
+    verified = _mapping(record.get("master_product_verification"))
+    if (verified.get("scope") == "private_master_parquet_and_source_documents"
+            and verified.get("state") in {"master_ready", "complete"}):
+        if identifier == "linked_package":
+            return "Master Parquet and sibling source-document companion verified"
+        if identifier == "access_interface":
+            roots = _count(verified.get("native_trace_roots_demonstrated"))
+            return (f"Native record/field source tracing demonstrated across {_display(roots)} retained output roots"
+                    if roots is not None else "Native record/field source tracing verified")
+    companion = _mapping(record.get("source_document_map"))
+    if identifier == "linked_package" and companion.get("state") in {"prepared", "partial"}:
+        counts = _mapping(companion.get("counts"))
+        return (f"Source-document companion {companion['state']}: {_display(counts.get('tables'))} tables, "
+                f"{_display(counts.get('documents'))} source documents, {_display(counts.get('unresolved_tables'))} unresolved links; "
+                "whole-master verification remains open")
+    milestones = record.get("milestones")
+    item = (_mapping(milestones.get(identifier)) if isinstance(milestones, dict) else
+            next((_mapping(value) for value in _items(milestones) if _mapping(value).get("id") == identifier), {}))
+    return ": ".join(str(item[key]) for key in ("state", "detail") if item.get(key)) or fallback
+
+
 def _advancement_summary(record):
     advancement = _mapping(record.get("advancement"))
     since, until = (_datetime(advancement.get(key)) for key in ("since_utc", "until_utc"))
@@ -300,16 +360,21 @@ def _milestone_rows(record, summary):
         known = {item.get("id"): item for item in _items(supplied) if isinstance(item, dict) and item.get("id")}
     defaults = [
         ("native_outputs", "Usable source-native outputs", "Batch outputs exist; see the separate coverage record" if summary["has_outputs"] else "No complete output coverage recorded"),
-        ("coverage_provenance", "Coverage and provenance", summary["inventory"]),
-        ("access_interface", "Read-only access interface", "No completed access demonstration recorded"),
-        ("linked_package", "Linked release collection", summary["package"]),
+        ("coverage_provenance", "Native row and source-document links", summary["inventory"]),
+        ("access_interface", "Read-only access interface", summary["read_only_access"]),
+        ("linked_package", "Master and sibling source documents", summary["final_assembly"]),
     ]
     rows = []
+    verified = _mapping(record.get("master_product_verification"))
     for identifier, label, fallback in defaults:
         item = known.get(identifier, {})
         state = str(item.get("state") or "").strip()
         detail = str(item.get("detail") or "").strip()
         text = ": ".join(value for value in (state, detail) if value) or fallback
+        if (identifier in {"linked_package", "access_interface"}
+                and verified.get("scope") == "private_master_parquet_and_source_documents"
+                and verified.get("state") in {"master_ready", "complete"}):
+            text = fallback
         evidence = _evidence_links(item.get("evidence_paths"))
         rows.append((label, text, evidence or "Not separately recorded"))
     return rows
@@ -431,6 +496,9 @@ def status_summary(record, expected_census_counts=None, *, now=None):
         "tasks": tasks, "blockers": blockers, "returned_repairs": returned_repairs,
         "blocked_repairs": blocked_repairs, "family_outcomes": family_outcomes,
         "has_outputs": bool(validated or size), "estimate": _estimate_summary(record, reconciled),
+        "file_coverage": _file_coverage_summary(record),
+        "final_assembly": _delivery_component(record, "linked_package", "No completed master/source-document assembly recorded"),
+        "read_only_access": _delivery_component(record, "access_interface", "No completed read-only access demonstration recorded"),
         "advancement": _advancement_summary(record),
         "original_outcomes": _original_outcome_summary(record),
         "outcome_tracking_issue": str(record.get("original_outcome_tracking_issue") or ""),
@@ -444,7 +512,9 @@ def render_terminal(record, expected_census_counts=None, *, now=None):
     summary = status_summary(record, expected_census_counts, now=now)
     lines = [f"MASTER {summary['state']} | {summary['stage_name']}",
              "Checkpoint: " + summary["updated"] + "; " + summary["age"],
-             "Overall completion: " + summary["estimate"]["value"],
+             "File processing: " + summary["file_coverage"]["value"],
+             "File states: " + summary["file_coverage"]["detail"],
+             "Final assembly: " + summary["final_assembly"] + "; access: " + summary["read_only_access"],
              "Current: " + summary["activity"], "Conversion workers: " + summary["conversion_workers"],
              "Repair agents: " + summary["repair_agents"], "Advancement: " + summary["advancement"]["text"],
              "Interval: " + summary["advancement"]["interval"], "Issue: " + summary["issue"],
@@ -452,7 +522,15 @@ def render_terminal(record, expected_census_counts=None, *, now=None):
              "Budget: " + summary["budget"], summary["next_milestone_label"] + ": " + summary["next_milestone"],
              "Tracked batch jobs: " + summary["batch"], "Batch remaining: " + summary["unresolved"],
              "Whole collection: " + summary["inventory"], "Outputs: " + summary["output"],
-             f"GitHub: {summary['publication']}; package: {summary['package']}"]
+             f"GitHub: {summary['publication']}; originals/upload package: {summary['package']}"]
+    if summary["estimate"]["available"] or not summary["file_coverage"]["available"]:
+        lines.insert(5, "Overall completion: " + summary["estimate"]["value"])
+    if summary["file_coverage"]["issue"]:
+        lines.append("File coverage refresh: " + summary["file_coverage"]["issue"])
+    models = _mapping(record.get("model_policy"))
+    if models.get("supervisor_model") or models.get("repair_model"):
+        lines.append("Models: supervisor " + str(models.get("supervisor_model") or "not recorded") +
+                     "; engineering " + str(models.get("repair_model") or "not recorded"))
     if summary["originals"]:
         lines.append("Packaging: " + summary["originals"])
     if record.get("master_owner_controls"):
@@ -486,6 +564,16 @@ def render_markdown(record, expected_census_counts=None, *, now=None):
             f"**{summary['next_milestone_label']}:** {summary['next_milestone']}\n\n" +
             "[Dashboard](STATUS.md) · [Open questions](QUESTIONS.md#open-questions) · "
             "[Owner directions](OVERRIDES.md#current-owner-directions)\n")
+    file_coverage = summary["file_coverage"]
+    text += "\n## File processing estimate\n\n**" + file_coverage["value"] + ".** " + file_coverage["detail"] + ".\n"
+    if file_coverage["available"]:
+        text += "\n" + file_coverage["basis"] + "\n\nMeasured at " + file_coverage["updated"] + ".\n"
+        text += "\n" + _table(file_coverage["rows"])
+        if file_coverage["limitations"]:
+            text += "\n" + "\n".join("- " + value for value in file_coverage["limitations"]) + "\n"
+    if file_coverage["issue"]:
+        text += "\n**Refresh issue:** " + file_coverage["issue"] + ". The last measured file coverage is retained.\n"
+    text += "\n**Final assembly:** " + summary["final_assembly"] + ". **Read-only access:** " + summary["read_only_access"] + ".\n"
     text += "\n## Overall completion estimate\n\n**" + estimate["value"] + ".** " + estimate["basis"] + "\n"
     if estimate["missing"]:
         text += "\nMissing evidence from retained state:\n\n" + "\n".join("- " + item + "." for item in estimate["missing"]) + "\n"
@@ -564,7 +652,9 @@ def render_status_block(record, expected_census_counts=None, *, now=None):
     elif summary["last_advancement"] != "unknown":
         advancement_text += " Last recorded advancement: " + summary["last_advancement"] + "."
     rows = [
-        ("Overall completion", estimate_text),
+        ("File processing", summary["file_coverage"]["value"] + ". [File counts and basis](MASTER_PROGRESS.md#file-processing-estimate)."),
+        ("Final assembly", summary["final_assembly"]),
+        ("Read-only access", summary["read_only_access"]),
         ("Conversion workers", summary["conversion_workers"]),
         ("Engineering agents", summary["repair_agents"]),
         ("Recent advancement", advancement_text),
@@ -572,6 +662,8 @@ def render_status_block(record, expected_census_counts=None, *, now=None):
         ("Owner action", summary["owner_action"]),
         ("Budget", summary["budget"]),
     ]
+    if estimate["available"] or not summary["file_coverage"]["available"]:
+        rows.insert(1, ("Overall completion", estimate_text))
     return (STATUS_START + "\n## Parquet master\n\n" +
             f"**Final product:** {FINAL_PRODUCT}\n\n" +
             f"**Recorded state:** {summary['state']}. **Stage:** {summary['stage_name']}.\n\n" +

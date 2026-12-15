@@ -124,6 +124,54 @@ class MasterReportingTests(unittest.TestCase):
         self.assertFalse(status_summary(record)["estimate"]["available"])
         self.assertNotIn("token=secret", render_markdown(record))
 
+    def test_joined_file_estimate_is_prominent_without_model_assessment(self):
+        record = deepcopy(CHECKPOINT)
+        record.update(progress_estimate=None, milestones=None)
+        record["file_coverage"] = {
+            "scope": "frozen_census_file_processing", "state": "measured", "approximate": True,
+            "as_of": "2026-12-15T12:37:26Z", "completed_percent": 50,
+            "files": {"total": 10, "completed": 5, "partial": 2, "pending": 1, "blocked": 2,
+                      "non_data_references": 3, "without_table_entries": 1, "missing_reader_or_table_mapping": 1},
+            "basis": "Exact census table IDs joined to asset IDs.",
+            "denominator": "Equal-weight source-qualified data files.",
+        }
+        for renderer in (render_terminal, render_markdown, render_status_block):
+            rendered = renderer(record)
+            self.assertIn("~50.0% files complete (5 / 10 data files)", rendered)
+            self.assertIn("Final assembly", rendered)
+            self.assertIn("No completed read-only access demonstration recorded", rendered)
+        dashboard = render_status_block(record)
+        self.assertNotIn("Not yet defensibly estimated", dashboard)
+        self.assertIn("MASTER_PROGRESS.md#file-processing-estimate", dashboard)
+        details = render_markdown(record)
+        self.assertIn("2 partial; 1 pending; 2 blocked", details)
+        self.assertIn("3 non-data references outside the data denominator", details)
+        self.assertIn("Exact census table IDs joined to asset IDs", details)
+
+    def test_stale_file_estimate_is_marked_and_invalid_file_counts_are_not_percentage(self):
+        record = deepcopy(CHECKPOINT)
+        record["file_coverage"] = {
+            "scope": "frozen_census_file_processing", "state": "stale", "issue": "Metadata index busy",
+            "files": {"total": 2, "completed": 1, "partial": 0, "pending": 1, "blocked": 0, "non_data_references": 0},
+        }
+        self.assertIn("Last measured ~50.0%", render_status_block(record))
+        self.assertIn("Metadata index busy", render_markdown(record))
+        record["file_coverage"]["files"]["completed"] = 3
+        self.assertFalse(status_summary(record)["file_coverage"]["available"])
+        self.assertNotIn("150.0%", render_status_block(record))
+
+    def test_primary_master_verification_is_separate_from_upload_readiness(self):
+        record = deepcopy(CHECKPOINT)
+        record["master_product_verification"] = {"scope": "private_master_parquet_and_source_documents",
+            "state": "complete", "native_trace_roots_demonstrated": 2, "public_release_ready": False}
+        record["milestones"] = {"linked_package": {"state": "not_started"}}
+        dashboard = render_status_block(record)
+        self.assertIn("Master Parquet and sibling source-document companion verified", dashboard)
+        self.assertIn("tracing demonstrated across 2 retained output roots", dashboard)
+        self.assertIn("public upload readiness are tracked separately", dashboard)
+        self.assertNotIn("upload-ready collection", dashboard)
+        self.assertIn("Master Parquet and sibling source-document companion verified", render_markdown(record))
+
     def test_advancement_needs_interval_and_does_not_come_from_batch_totals(self):
         record = deepcopy(CHECKPOINT)
         record["counts"].update(converted_tables=90000, known_batch_tables=91046)

@@ -1,0 +1,457 @@
+"""Private source-document companion and one entry point for retained masters.
+
+Rows keep their existing snmr-v1 identities. A compact namespace/table locator
+joins them to source-document rows; billions of row-level copies are unnecessary.
+Building the companion reads retained metadata, never originals or Parquet.
+"""
+import argparse
+from contextlib import contextmanager
+import csv
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import uuid
+
+from substancenet_master_catalog import EVIDENCE_REVISION
+from substancenet_master_coverage import collect_file_coverage, _readonly, _signature, _utc_now
+from substancenet_master_data import MasterDataError, MasterInterface, _validate_manifest_metadata
+from substancenet_master_reconcile import matches_schema
+
+
+VERSION = 1
+
+
+def _json(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def _inside(root, name):
+    if not isinstance(name, str) or not name or Path(name).is_absolute() or ".." in Path(name).parts:
+        raise ValueError("Expected an existing work-relative metadata path")
+    path = (root / name).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError("Metadata path escapes the established work directory")
+    return path
+
+
+@contextmanager
+def _private_text(path):
+    descriptor = os.open(path, os.O_CREAT | os.O_TRUNC | os.O_WRONLY, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as stream:
+        yield stream
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def _write_json(path, value):
+    pending = path.with_name(path.name + ".tmp-" + uuid.uuid4().hex)
+    with _private_text(pending) as stream:
+        stream.write(_json(value) + "\n")
+    pending.replace(path)
+
+
+def _candidates(work):
+    candidates = {}
+    journal = work / "parallel_batches.sqlite3"
+    if journal.is_file():
+        with _readonly(journal) as source:
+            for family, task, output_root, manifest, fingerprint in source.execute("""
+                SELECT family,task_id,json_extract(payload,'$.output_root'),json_extract(payload,'$.manifest'),
+                       json_extract(payload,'$.build_fingerprint')
+                FROM jobs WHERE state='validated' AND family NOT LIKE '%-private-pilot'
+                ORDER BY task_id,updated_utc DESC,family"""):
+                candidates.setdefault(task, []).append({"output_root": output_root or family + "-batch",
+                    "manifest": manifest, "build_fingerprint": fingerprint, "receipt_kind": "canonical_validated_job"})
+    reconciliation = work / "output-reconciliation.jsonl"
+    if reconciliation.is_file():
+        with reconciliation.open(encoding="utf-8") as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                item = json.loads(line)
+                if item.get("state") == "candidate" and item.get("physical_status") == "retained_output_candidate" and item.get("table_id"):
+                    candidates.setdefault(item["table_id"], []).append({"output_root": item.get("output_root"),
+                        "manifest": item.get("manifest"), "build_fingerprint": item.get("fingerprint"),
+                        "receipt_kind": "reconciled_output_link"})
+    return candidates
+
+
+def _projection(work, task, candidate, expected, cache):
+    root = _inside(work, candidate["output_root"])
+    name = candidate["manifest"]
+    if not isinstance(name, str):
+        raise ValueError("Validated task has no retained manifest link")
+    # Reconciliation stores work-relative paths; batch receipts use root-relative paths.
+    from_work = _inside(work, name)
+    manifest_path = from_work if from_work.is_relative_to(root) else _inside(root, name)
+    relative_manifest = manifest_path.relative_to(work).as_posix()
+    signature = _signature(manifest_path)
+    if signature is None:
+        raise ValueError("Retained table manifest is missing")
+    existing = cache.execute("SELECT signature,locator,document FROM projections WHERE path=?", (relative_manifest,)).fetchone()
+    if existing and json.loads(existing[0]) == signature:
+        locator, document = json.loads(existing[1]), json.loads(existing[2])
+    else:
+        metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
+        _validate_manifest_metadata(metadata)
+        descriptor = metadata["descriptor"]
+        artifact = descriptor["artifact"]
+        identity = metadata["record_identity"]
+        namespace = identity["namespace"]
+        if (len(namespace) != 64 or any(character not in "0123456789abcdef" for character in namespace)
+                or type(metadata["row_count"]) is not int or metadata["row_count"] < 0
+                or type(identity["first_native_ordinal"]) is not int or identity["first_native_ordinal"] <= 0):
+            raise ValueError("Retained table has an invalid native record identity")
+        document_key = [descriptor["source_occurrence_id"], artifact["artifact_id"], artifact.get("sha256")]
+        document_id = "snsd-v1:" + hashlib.sha256(_json(document_key).encode("utf-8")).hexdigest()
+        detail = descriptor.get("metadata", {})
+        provenance = detail.get("source_provenance", {})
+        census_asset = detail.get("census_asset") or provenance.get("census_asset", {})
+        document = {
+            "source_document_id": document_id, "source_row": descriptor["source_row"],
+            "source_occurrence_id": descriptor["source_occurrence_id"], "artifact_id": artifact["artifact_id"],
+            "census_asset_id": artifact.get("asset_id", artifact["artifact_id"]), "artifact": artifact,
+            "role": census_asset.get("role", detail.get("source_role")),
+            "logical_original": census_asset.get("logical_original", detail.get("logical_original")),
+            "scientific_scope": census_asset.get("scientific_scope"),
+            "source_provenance": {key: value for key, value in provenance.items() if key != "census_asset"},
+        }
+        files = []
+        for item in metadata["data_files"]:
+            if item.get("relative_path"):
+                target = _inside(root, item["relative_path"])
+                files.append({"path": target.relative_to(work).as_posix(), "size_bytes": item["size"], "sha256": item.get("sha256")})
+            elif item.get("external_path"):
+                files.append({"external_path": item["external_path"], "size_bytes": item["size"], "sha256": item.get("sha256")})
+            else:
+                raise ValueError("Retained Parquet member has no location")
+        if not files:
+            raise ValueError("Retained table has no Parquet members")
+        locator = {
+            "table_id": descriptor["table_id"], "master_table_id": metadata["master_table_id"],
+            "build_fingerprint": metadata["build_fingerprint"], "schema_id": descriptor["schema_id"],
+            "census_schema_id": detail.get("census_table", {}).get("schema_id", descriptor["schema_id"]),
+            "record_namespace": namespace, "record_id_template": "snmr-v1:" + namespace + ":<native_record_ordinal>",
+            "source_document_id": document_id, "source_row": descriptor["source_row"],
+            "census_asset_id": document["census_asset_id"], "source_occurrence_id": descriptor["source_occurrence_id"],
+            "row_count": metadata["row_count"], "first_native_ordinal": identity["first_native_ordinal"],
+            "locator_convention": identity["locator_convention"], "native_table": descriptor["native_table"],
+            "reader": descriptor["reader"], "output_root": root.relative_to(work).as_posix(),
+            "table_manifest": relative_manifest, "manifest_signature": signature,
+            "data_files": files, "lineage_level": metadata.get("lineage_level"),
+            "lineage_gaps": metadata.get("lineage_gaps", []), "package_mapping_gaps": metadata.get("package_mapping_gaps", []),
+            "disposition": metadata.get("disposition"), "state": metadata.get("state"),
+            "first_field_id": descriptor["fields"][0]["field_id"] if descriptor.get("fields") else None,
+            "private_input_review_pending": bool(detail.get("private_input_review_pending")),
+        }
+        for key in ("ordinal_runs", "worksheet_member"):
+            if key in identity:
+                locator[key] = identity[key]
+        # Validate expanded schemas using the existing census-binding rule.
+        source, asset, schema = expected
+        if not matches_schema(descriptor, task, source, schema):
+            raise ValueError("Retained table schema differs from frozen census binding")
+        cache.execute("INSERT OR REPLACE INTO projections VALUES (?,?,?,?)",
+                      (relative_manifest, _json(signature), _json(locator), _json(document)))
+    source, asset, schema = expected
+    if (locator["table_id"], locator["source_row"], locator["census_asset_id"]) != (task, source, asset):
+        raise ValueError("Retained output differs from exact census table/source/asset identity")
+    if locator["schema_id"] != schema and locator["census_schema_id"] != schema:
+        raise ValueError("Retained table schema no longer matches the indexed census")
+    if candidate.get("build_fingerprint") and candidate["build_fingerprint"] != locator["build_fingerprint"]:
+        raise ValueError("Retained output fingerprint differs from its receipt")
+    locator["receipt_kind"] = candidate["receipt_kind"]
+    return locator, document
+
+
+def _input_revision(work):
+    inventory = work / "inputs/input_inventory.json"
+    if not inventory.is_file():
+        return None
+    return json.loads(inventory.read_text(encoding="utf-8")).get("evidence_revision")
+
+
+def _source_signatures(work):
+    return {name: _signature(work / name, database=name.endswith(".sqlite3")) for name in
+            ("inputs/catalog.sqlite3", "parallel_batches.sqlite3", "output-reconciliation.jsonl", "inputs/input_inventory.json")}
+
+
+def build_source_document_map(work_directory):
+    """Build/reuse private document and native-row locator metadata atomically."""
+    work = Path(work_directory).resolve()
+    if not (work / "inputs/catalog.sqlite3").is_file():
+        raise ValueError("Existing census index is required; no new census is requested")
+    lock = os.open(work / "source-map.lock", os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        signatures = _source_signatures(work)
+        entrypoint = work / "master-entrypoint.json"
+        if entrypoint.is_file():
+            previous = json.loads(entrypoint.read_text(encoding="utf-8"))
+            if previous.get("version") == VERSION and previous.get("source_signatures") == signatures:
+                if all(_inside(work, item["path"]).is_file() for item in previous["files"].values()):
+                    return dict(previous["result"], cache_state="unchanged")
+        with _readonly(work / "inputs/catalog.sqlite3") as source:
+            known = {identity: (source_row, asset, schema) for identity, source_row, asset, schema in source.execute(
+                "SELECT identity,source_row,asset_id,schema_id FROM records WHERE catalog='tables'")}
+        candidates = _candidates(work)
+        generation = uuid.uuid4().hex
+        directory = work / "source-map" / generation
+        directory.parent.mkdir(exist_ok=True, mode=0o700)
+        directory.mkdir(parents=True, mode=0o700)
+        index_path = directory / "source-documents.sqlite3"
+        cache_path = work / "source-map-cache.sqlite3"
+        cache = sqlite3.connect(cache_path)
+        os.chmod(cache_path, 0o600)
+        index = sqlite3.connect(index_path)
+        os.chmod(index_path, 0o600)
+        issues, table_count, data_files, ignored = [], 0, 0, 0
+        try:
+            cache.execute("CREATE TABLE IF NOT EXISTS projections(path TEXT PRIMARY KEY,signature TEXT,locator TEXT,document TEXT)")
+            index.executescript("""
+                CREATE TABLE documents(source_document_id TEXT PRIMARY KEY,payload TEXT NOT NULL);
+                CREATE TABLE tables(record_namespace TEXT PRIMARY KEY,table_id TEXT UNIQUE NOT NULL,
+                    master_table_id TEXT NOT NULL,source_document_id TEXT NOT NULL,payload TEXT NOT NULL);
+                CREATE INDEX master_table_ids ON tables(master_table_id);
+                CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+            """)
+            with cache, index:
+                for task in sorted(candidates):
+                    if task not in known:
+                        ignored += 1
+                        continue
+                    errors = []
+                    for candidate in candidates[task]:
+                        try:
+                            locator, document = _projection(work, task, candidate, known[task], cache)
+                            document_id = document["source_document_id"]
+                            prior = index.execute("SELECT payload FROM documents WHERE source_document_id=?", (document_id,)).fetchone()
+                            if prior is not None and json.loads(prior[0])["artifact"] != document["artifact"]:
+                                raise ValueError("One source-document identity has conflicting artifact metadata")
+                            if index.execute("SELECT 1 FROM tables WHERE record_namespace=?", (locator["record_namespace"],)).fetchone():
+                                raise ValueError("Two distinct census table IDs share one native record namespace")
+                            index.execute("INSERT OR IGNORE INTO documents VALUES (?,?)", (document_id, _json(document)))
+                            index.execute("INSERT INTO tables VALUES (?,?,?,?,?)", (locator["record_namespace"], task,
+                                locator["master_table_id"], document_id, _json(locator)))
+                            table_count += 1
+                            data_files += len(locator["data_files"])
+                            break
+                        except (KeyError, TypeError, ValueError, OSError, sqlite3.IntegrityError) as error:
+                            errors.append(str(error))
+                    else:
+                        issues.append({"table_id": task, "reason": "; ".join(dict.fromkeys(errors))[:500]})
+                input_revision = _input_revision(work)
+                index.execute("INSERT INTO metadata VALUES ('input_revision',?)", (_json(input_revision),))
+                index.execute("INSERT INTO metadata VALUES ('generation',?)", (_json(generation),))
+            documents_path = directory / "source-documents.jsonl"
+            csv_path = directory / "source-documents.csv"
+            locators_path = directory / "table-locators.jsonl"
+            columns = ["source_document_id", "artifact_id", "source_occurrence_id", "source_row", "sha256", "size_bytes", "source_path", "preserved_path", "package_id", "member_path", "role"]
+            with _private_text(documents_path) as documents, _private_text(csv_path) as csv_stream:
+                writer = csv.DictWriter(csv_stream, fieldnames=columns)
+                writer.writeheader()
+                for (payload,) in index.execute("SELECT payload FROM documents ORDER BY source_document_id"):
+                    documents.write(payload + "\n")
+                    document = json.loads(payload)
+                    artifact = document["artifact"]
+                    row = {key: document.get(key) for key in columns[:4]}
+                    row.update({key: artifact.get(key) for key in ("sha256", "size_bytes", "source_path", "package_id", "member_path")})
+                    row.update(preserved_path=artifact.get("path"), role=document.get("role"))
+                    writer.writerow(row)
+            with _private_text(locators_path) as locators:
+                for (payload,) in index.execute("SELECT payload FROM tables ORDER BY table_id"):
+                    locators.write(payload + "\n")
+            document_count = index.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
+        finally:
+            index.close()
+            cache.close()
+        issues_path = directory / "unresolved-links.jsonl"
+        with _private_text(issues_path) as stream:
+            for issue in issues:
+                stream.write(_json(issue) + "\n")
+        paths = {"documents": documents_path, "documents_csv": csv_path, "locators": locators_path,
+                 "index": index_path, "unresolved": issues_path}
+        result = {"state": "partial" if issues else "prepared", "manifest": entrypoint.name,
+                  **{key: value.relative_to(work).as_posix() for key, value in paths.items()},
+                  "counts": {"documents": document_count, "tables": table_count, "data_files": data_files,
+                             "unresolved_tables": len(issues), "ignored_outside_catalog": ignored},
+                  "input_revision": input_revision, "public_release_ready": False, "cache_state": "refreshed"}
+        manifest = {"version": VERSION, "kind": "private_master_source_documents", "generation": generation,
+                    "created_utc": _utc_now(), "input_revision": input_revision, "expected_input_revision": EVIDENCE_REVISION,
+                    "scope": "Existing source-native Parquet tables and a sibling document/row-locator index; originals and public upload packaging remain separate.",
+                    "source_signatures": signatures, "counts": result["counts"], "result": result,
+                    "files": {key: {"path": path.relative_to(work).as_posix(), "size_bytes": path.stat().st_size} for key, path in paths.items()},
+                    "private": True, "public_release_ready": False}
+        _write_json(entrypoint, manifest)
+        return result
+    finally:
+        os.close(lock)
+
+
+class _SelectedMasterTable(MasterInterface):
+    def __init__(self, root, metadata):
+        self.root, self.table = root, metadata
+        self._namespace_tables = {metadata["record_identity"]["namespace"]: metadata["master_table_id"]}
+
+    def _table(self, identifier):
+        if identifier not in {self.table["master_table_id"], self.table["descriptor"]["table_id"]}:
+            raise MasterDataError("Requested identity differs from selected retained table")
+        return self.table
+
+
+class MasterSourceInterface:
+    """Bounded private access across retained roots using exact existing IDs."""
+    def __init__(self, entrypoint):
+        entrypoint = Path(entrypoint).resolve()
+        self.work = entrypoint.parent
+        self.manifest = json.loads(entrypoint.read_text(encoding="utf-8"))
+        if self.manifest.get("version") != VERSION or self.manifest.get("kind") != "private_master_source_documents":
+            raise ValueError("Unsupported private master entry point")
+        self.index_path = _inside(self.work, self.manifest["files"]["index"]["path"])
+
+    def _select(self, identifier, *, namespace=False):
+        with _readonly(self.index_path) as index:
+            if namespace:
+                found = index.execute("SELECT payload FROM tables WHERE record_namespace=?", (identifier,)).fetchall()
+            else:
+                found = index.execute("SELECT payload FROM tables WHERE table_id=? OR master_table_id=?", (identifier, identifier)).fetchall()
+            if len(found) != 1:
+                raise MasterDataError("Table/record identity is absent or ambiguous in this private master")
+            locator = json.loads(found[0][0])
+            document = json.loads(index.execute("SELECT payload FROM documents WHERE source_document_id=?", (locator["source_document_id"],)).fetchone()[0])
+        path = _inside(self.work, locator["table_manifest"])
+        if _signature(path) != locator["manifest_signature"]:
+            raise MasterDataError("Retained table metadata changed after the source-document map was built")
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+        _validate_manifest_metadata(metadata)
+        if (metadata["master_table_id"], metadata["build_fingerprint"], metadata["record_identity"]["namespace"]) != (
+                locator["master_table_id"], locator["build_fingerprint"], locator["record_namespace"]):
+            raise MasterDataError("Retained table identity disagrees with source-document map")
+        return _SelectedMasterTable(_inside(self.work, locator["output_root"]), metadata), locator, document
+
+    def trace(self, record_id, field):
+        try:
+            prefix, namespace, ordinal = record_id.split(":")
+        except (ValueError, AttributeError) as error:
+            raise MasterDataError("Invalid master record ID") from error
+        if prefix != "snmr-v1":
+            raise MasterDataError("Invalid master record ID")
+        table, locator, document = self._select(namespace, namespace=True)
+        result = table.trace(record_id, field)
+        result["source_document_id"] = locator["source_document_id"]
+        result["source_document"] = document
+        return result
+
+    def scan(self, table_id, *, columns=None, filters=None, batch_size=32768, include_record_id=True):
+        table, locator, document = self._select(table_id)
+        return table.scan(locator["master_table_id"], columns=columns, filters=filters,
+                          batch_size=batch_size, include_record_id=include_record_id)
+
+
+def verify_master_product(work_directory):
+    """Check private data+document readiness independently of release packaging.
+
+    Uses current census joins, retained exact table metadata, native-row locator
+    coverage and Parquet presence/size. It does not rehash or scan data payloads.
+    """
+    work = Path(work_directory).resolve()
+    result = build_source_document_map(work)
+    coverage = collect_file_coverage(work, force=True)
+    issues = []
+    if coverage.get("state") != "measured":
+        issues.append("Current census file coverage is unavailable or stale")
+    files = coverage.get("files", {})
+    if not files.get("total") or any(files.get(key, 0) for key in ("partial", "pending", "blocked")):
+        issues.append("Data files still have pending, partial or blocked native-table work")
+    if coverage.get("tables", {}).get("without_matching_asset"):
+        issues.append("Some frozen table IDs have no exact census asset mapping")
+    if any(coverage.get("catalog", {}).get(name) for name in ("unkeyed_asset_records", "unkeyed_table_records")):
+        issues.append("Some frozen census records have no source-qualified identity")
+    if result["input_revision"] != EVIDENCE_REVISION:
+        issues.append("Source-document map lacks the pinned frozen input revision")
+    if result["counts"]["unresolved_tables"]:
+        issues.append("Some completed tasks have unresolved source-document links")
+    interface = MasterSourceInterface(work / result["manifest"])
+    metadata = interface.manifest
+    for member in metadata["files"].values():
+        path = _inside(work, member["path"])
+        if not path.is_file() or path.stat().st_size != member["size_bytes"]:
+            issues.append("A source-document companion member is missing or changed")
+    missing, bad_members, missing_locations, demonstrated = 0, 0, 0, set()
+    with _readonly(interface.index_path) as index:
+        measured = dict(documents=index.execute("SELECT COUNT(*) FROM documents").fetchone()[0],
+                        tables=index.execute("SELECT COUNT(*) FROM tables").fetchone()[0])
+        if any(measured[key] != result["counts"][key] for key in measured):
+            issues.append("Source-document map counts differ from its entry point")
+        recorded_revision = index.execute("SELECT value FROM metadata WHERE key='input_revision'").fetchone()
+        if not recorded_revision or json.loads(recorded_revision[0]) != EVIDENCE_REVISION:
+            issues.append("Source-document lookup index has another input revision")
+        recorded_generation = index.execute("SELECT value FROM metadata WHERE key='generation'").fetchone()
+        if not recorded_generation or json.loads(recorded_generation[0]) != metadata["generation"]:
+            issues.append("Source-document lookup index belongs to another companion generation")
+        mapped = {row[0] for row in index.execute("SELECT table_id FROM tables")}
+        cache_path = work / "file-coverage.sqlite3"
+        if cache_path.is_file():
+            with _readonly(cache_path) as inventory:
+                required = {row[0] for row in inventory.execute("""SELECT t.table_id FROM tables t
+                    JOIN assets a ON a.asset_id=t.asset_id LEFT JOIN linked_tables l ON l.table_id=t.table_id
+                    LEFT JOIN journal_tables j ON j.table_id=t.table_id
+                    WHERE a.state!='non_data_reference' AND (NOT COALESCE(l.reference,0) OR COALESCE(j.complete,0) OR COALESCE(l.complete,0))""")}
+                missing = len(required - mapped)
+        for (payload,) in index.execute("SELECT payload FROM tables"):
+            locator = json.loads(payload)
+            if _signature(_inside(work, locator["table_manifest"])) != locator["manifest_signature"]:
+                bad_members += 1
+            for member in locator["data_files"]:
+                path = _inside(work, member["path"]) if member.get("path") else Path(member["external_path"])
+                if not path.is_file() or path.stat().st_size != member["size_bytes"]:
+                    bad_members += 1
+            document_row = index.execute("SELECT payload FROM documents WHERE source_document_id=?", (locator["source_document_id"],)).fetchone()
+            artifact = json.loads(document_row[0])["artifact"] if document_row else {}
+            if not any(artifact.get(key) for key in ("path", "source_path", "evidence_reference", "member_path")):
+                missing_locations += 1
+            # One real native record/field trace per retained root; no data scan.
+            root = locator["output_root"]
+            if root not in demonstrated and locator["row_count"] and locator.get("first_field_id"):
+                runs = locator.get("ordinal_runs")
+                first_present = runs[0][0] if runs else locator["first_native_ordinal"]
+                record_id = "snmr-v1:" + locator["record_namespace"] + ":" + str(first_present)
+                try:
+                    traced = interface.trace(record_id, locator["first_field_id"])
+                    if traced["source_document_id"] != locator["source_document_id"]:
+                        raise ValueError("Source-document trace identity mismatch")
+                    demonstrated.add(root)
+                except (ValueError, KeyError, OSError) as error:
+                    issues.append("Native record/source-document access failed: " + str(error)[:200])
+    if missing:
+        issues.append(f"{missing} required native tables lack companion row locators")
+    if bad_members:
+        issues.append(f"{bad_members} retained metadata/Parquet members are missing or changed")
+    if missing_locations:
+        issues.append(f"{missing_locations} native tables lack a recorded source-document location")
+    report = {"state": "master_ready" if not issues else "incomplete", "verified_utc": _utc_now(),
+              "scope": "private_master_parquet_and_source_documents", "input_revision": result["input_revision"],
+              "manifest": result["manifest"], "counts": result["counts"], "file_coverage": files,
+              "missing_table_locators": missing, "unavailable_members": bad_members,
+              "native_trace_roots_demonstrated": len(demonstrated), "issues": list(dict.fromkeys(issues)),
+              "method": "Existing validated receipts, exact census IDs, document/namespace joins, native record/field traces and metadata-only file presence/size checks; no payload rehash or row scan.",
+              "public_release_ready": False, "originals_package_assembled": False}
+    _write_json(work / "master-product-verification.json", report)
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", required=True, type=Path)
+    parser.add_argument("--verify", action="store_true", help="Check private master/data-document readiness separately from public release")
+    args = parser.parse_args(argv)
+    result = verify_master_product(args.work) if args.verify else build_source_document_map(args.work)
+    print(json.dumps(result, sort_keys=True, indent=2))
+    return 0 if not args.verify or result["state"] == "master_ready" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

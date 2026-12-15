@@ -601,18 +601,22 @@ class TaskRunner:
             self.client = importlib.import_module("openai").OpenAI(max_retries=0)
         output_tokens = int(self.settings.get("repair_max_output_tokens", 5000))
         encoded_bound = len(json.dumps(self.messages).encode()) + len(json.dumps(self.tools).encode()) + 4096
-        reservation = self.runtime.budget.estimate_usage_cost(MODEL, {"input_tokens": encoded_bound, "output_tokens": output_tokens})
+        request_model = getattr(self, "model", MODEL)
+        request_effort = getattr(self, "model_reasoning_effort", self.settings.get("reasoning_effort", "low"))
+        reservation = self.runtime.budget.estimate_usage_cost(request_model, {"input_tokens": encoded_bound, "output_tokens": output_tokens})
+        if type(reservation) not in {int, float} or not math.isfinite(reservation) or reservation < 0:
+            raise ValueError("Installed accounting returned an invalid model reservation.")
         supports_reservations = "reservation_usd" in inspect.signature(self.runtime.budget.BudgetLedger.start_request).parameters
         kwargs = {"reservation_usd": max(reservation, .000001)} if supports_reservations else {}
-        identifier = self.ledger.start_request(MODEL, self.role, **kwargs)
+        identifier = self.ledger.start_request(request_model, self.role, **kwargs)
         self.data["model_calls"] += 1
-        self.log("api_start", request_id=identifier, model=MODEL, role=self.role, reservation_usd=reservation)
+        self.log("api_start", request_id=identifier, model=request_model, role=self.role, reservation_usd=reservation)
         self.save()
         timeout = float(self.settings.get("repair_request_seconds", 120))
         try:
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
                 future = executor.submit(self.client.with_options(timeout=timeout).responses.create,
-                    model=MODEL, input=self.messages, reasoning={"effort": self.settings.get("reasoning_effort", "low")},
+                    model=request_model, input=list(self.messages), reasoning={"effort": request_effort},
                     max_output_tokens=output_tokens, tools=self.tools, parallel_tool_calls=False, store=False, service_tier="default")
                 while not future.done():
                     time.sleep(.25)

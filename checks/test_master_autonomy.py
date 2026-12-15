@@ -61,7 +61,7 @@ class MasterAutonomyTests(unittest.TestCase):
                                        (family, "failed", f"table-{index}-{offset}", json.dumps({"message": message})))
                 if index < 12:
                     identifier = "auto-" + hashlib.sha256(json.dumps([family, "failed", message]).encode()).hexdigest()[:20]
-                    pool.tasks[identifier] = {"task_id": identifier, "state": "blocked", "capabilities_version": 3,
+                    pool.tasks[identifier] = {"task_id": identifier, "state": "blocked", "capabilities_version": 4,
                                               "result": {"summary": "Retained findings"}}
         with patch("substancenet_master.time.monotonic", return_value=100):
             self.runner._service_repair_agents()

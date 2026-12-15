@@ -4,6 +4,8 @@
 
 Prepared December 14, 2026. This is the implementation handoff for the next stage. It records the owner’s decisions and the current evidence. The Parquet master and public release described below have not yet been built.
 
+> **Owner clarification, December 15:** Collection and census are completed evidence. Reuse their source-document identities, file/table links, schemas and recorded lineage. The immediate product is source-native Parquet and a sibling row-to-source-document map. Unknown original/derived labels or missing upstream recipe detail remain metadata; they do not require repeating collection/census or block literal conversion of identified retained inputs. The supervisor owns shared implementation fixes, resource/model escalation, deterministic worker deployment and GitHub commits. Approximate file processing progress is sufficient. The packaging requirements below apply to the later upload-ready release, not admission of ordinary conversion work.
+
 ## 1. Objective and decisions already made
 
 Build the primary data interface for later SubstanceNet dataset builders from the closed first-2025-12 collection. Deliver a Parquet master, an indexed provenance companion, and an upload-ready collection containing the original snapshot, master, provenance, and conversion code.

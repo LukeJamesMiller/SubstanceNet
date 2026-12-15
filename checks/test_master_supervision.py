@@ -99,19 +99,53 @@ class MasterSupervisionTests(unittest.TestCase):
             self.runner._service_repair_agents()
         self.assertEqual(len(self.runner.repair_pool.started), 3)
 
-    def test_ready_results_occupy_slots_until_coordinator_resolves_them(self):
+    def test_returned_reports_leave_execution_slots_available(self):
         pool = self.runner.repair_pool
         pool.tasks = {str(index): {"task_id": str(index), "state": "ready", "activity": "Patch ready"}
                       for index in range(3)}
-        self.runner._repair_candidates = Mock(side_effect=AssertionError("Must integrate ready results first"))
+        self.seed_journal()
         with patch("substancenet_master.time.monotonic", return_value=100):
             self.runner._service_repair_agents()
-        self.assertFalse(pool.started)
-        self.runner._repair_candidates.assert_not_called()
+        self.assertEqual(len(pool.started), 3)
+        self.assertEqual(self.runner.data["repair_agents"]["active"], 3)
         self.assertEqual(self.runner.data["repair_agents"]["ready"], 3)
         text = render_terminal(self.runner.data)
-        self.assertIn("Repair agents: 0 active / 3 requested", text)
+        self.assertIn("Repair agents: 3 active / 3 requested", text)
         self.assertIn("3 returned for coordinator", text)
+
+    def test_new_repairs_are_discovered_during_bulk_conversion(self):
+        self.seed_journal()
+        self.runner.current_command = object()
+        self.runner.data["current_operation_bulk"] = True
+        with patch("substancenet_master.time.monotonic", return_value=100):
+            self.runner._service_repair_agents()
+        self.assertEqual(self.runner.data["repair_agents"]["active"], 3)
+
+    def test_census_only_gaps_are_delegated_and_unscheduled_work_waits_for_broad_dispatch(self):
+        candidate = {"family": "census-row-34-reader", "state": "held", "tables": 12,
+                     "message": "Retained census table needs a reader", "sample_task_id": "census-table",
+                     "failure_signature": "Retained census table needs a reader", "original_jobs": []}
+        self.runner.data["file_coverage"] = {"state": "measured"}
+        self.runner._capture_file_coverage = Mock()
+        with patch("substancenet_master_coverage.census_repair_candidates", return_value=[candidate]) as discover:
+            with patch("substancenet_master.time.monotonic", return_value=100):
+                self.runner._service_repair_agents()
+            discover.assert_called_with(self.root, include_unadmitted=False)
+            self.assertEqual(self.runner.repair_pool.started[0]["evidence"]["sample_task_id"], "census-table")
+            self.runner.data["last_census_dispatch"] = {"state": "completed", "source_rows": [], "table_ids": []}
+            self.runner.data["conversion_job"] = {"state": "running", "source_rows": [34], "table_ids": []}
+            process = SimpleNamespace(poll=Mock(return_value=None))
+            self.runner._background_conversion = {"process": process}
+            self.runner._repair_candidates()
+            discover.assert_called_with(self.root, include_unadmitted=False)
+            process.poll.return_value = 0
+            self.runner._repair_candidates()
+            discover.assert_called_with(self.root, include_unadmitted=True)
+            self.runner._capture_file_coverage.assert_called_with(force=True)
+            self.runner.current_command = object()
+            self.runner.data["current_operation_bulk"] = True
+            self.runner._repair_candidates()
+            discover.assert_called_with(self.root, include_unadmitted=False)
 
     def test_heartbeat_services_repairs_before_thirty_second_display_throttle(self):
         self.runner.last_heartbeat = 90

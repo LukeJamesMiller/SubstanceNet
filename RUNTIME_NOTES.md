@@ -15,7 +15,8 @@
 | Bulk workspace | `/mnt/substancenet_data/parquet-master/<task-key>` |
 | Private runtime base | `/home/substancenet/.substancenet-runtime/e9ec1268e482f85d` |
 | Existing master epoch | `parquet-master-v1` |
-| Recorded model before rework | `gpt-6.2-sol`; saved reasoning effort `low` |
+| Version 8 supervisor preference | `gpt-6.2-astra`, medium effort; visible Sol fallback only if installed accounting cannot price Astra |
+| Version 8 ordinary repair model | `gpt-6.2-sol`, low effort; supervisor may grant task-specific escalation within the same ledger |
 | Recorded concurrency before rework | Eight requested conversion workers; three repair-agent ceiling |
 
 Settings describe the recorded installation. They are not evidence of active workers or a requirement to keep an implementation choice forever. Current spending, controls and observed work are reported in [STATUS.md](STATUS.md).

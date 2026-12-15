@@ -1355,16 +1355,30 @@ class MasterCommitCoordinator:
         self._index_missing = False
         return True
 
-    def recover_ready(self, progress: Any = None) -> list[dict[str, Any]]:
+    def recover_ready(self, progress: Any = None, *, validated_manifests: set[str] | None = None) -> list[dict[str, Any]]:
         """One restart pass of private receipts; preserve and report any bad item.
 
         Returns small accepted records for reconciling the job journal. Incomplete
         staging pointers are left pending. recovery_errors contains scoped errors
-        without preventing other valid receipts from being accepted.
+        without preventing other valid receipts from being accepted. A caller
+        holding the workspace coordinator lock may supply immutable manifests
+        already validated in its journal for this exact output root. Skip their
+        READY pointers only when this registry also records their acceptance.
         """
         recovered = []
         self.recovery_errors = []
+        accepted_requests = ({row['request_fingerprint'] for row in self._connection.execute(
+            'SELECT request_fingerprint,table_manifest FROM materializations')
+            if row['table_manifest'] in validated_manifests} if validated_manifests else set())
+        self.recovery_skipped = 0
+        last_progress = time.monotonic()
         for path in sorted((self.root / "_ready").glob("*.json")):
+            if path.stem in accepted_requests:
+                self.recovery_skipped += 1
+                if progress is not None and time.monotonic() - last_progress >= 1:
+                    progress({'state': 'already_validated', 'skipped_receipts': self.recovery_skipped})
+                    last_progress = time.monotonic()
+                continue
             event = {"ready_receipt": str(path.relative_to(self.root)), "state": "pending_promotion"}
             try:
                 loaded = _load_ready(self.root, path)
@@ -1472,6 +1486,10 @@ def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resum
         if "ordinal_runs" in converted:
             record_identity.update(ordinal_runs=converted["ordinal_runs"], worksheet_member=converted["worksheet_member"])
         gaps = _lineage_gaps(normalized)
+        # Direct row/field traceability reaches the exact retained artifact.
+        # Its publisher/derivation status is separate and remains unresolved
+        # when the frozen census did not establish the upstream relationship.
+        gaps.extend(str(gap) for gap in normalized.get('metadata', {}).get('upstream_lineage_gaps', []))
         package_gaps = [key for key in ("package_id", "member_path") if not normalized["artifact"].get(key)]
         data_file = {"sha256": converted["sha256"], "size": converted["size"],
                      "row_count": converted["row_count"], "artifact_id": normalized["artifact"]["artifact_id"]}
@@ -1711,6 +1729,8 @@ class MasterInterface:
                   "lineage_level": table["lineage_level"], "lineage_gaps": table["lineage_gaps"],
                   "artifact": descriptor["artifact"], "native_selector": selector,
                   "package_mapping_gaps": table["package_mapping_gaps"]}
+        if descriptor.get("metadata", {}).get("source_provenance"):
+            result["source_provenance"] = descriptor["metadata"]["source_provenance"]
         if table["lineage_level"] == "input_tables_and_transformation":
             result["transformation"] = descriptor["lineage"].get("transformation")
             result["contributing_raw_rows_materialized"] = False

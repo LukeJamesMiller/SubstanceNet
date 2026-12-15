@@ -161,13 +161,13 @@ class MasterParallelBatchTests(unittest.TestCase):
         self.assertEqual(identities, {str(path): (path.stat().st_size, path.stat().st_mtime_ns, path.stat().st_ino) for path in files})
         self.assertEqual(json.loads((self.work / 'progress.json').read_text())['workers'], [])
 
-    def test_held_and_failed_tasks_do_not_block_independent_success_or_disappear(self):
+    def test_derived_role_does_not_block_independent_success_or_hide_failures(self):
         self.fixture(count=4, rows=20, held=True, failed=True)
         outcome = self.run_batch()
-        self.assertEqual((outcome['converted_tables'], outcome['held_tables'], outcome['failed_tables']), (2, 1, 1))
+        self.assertEqual((outcome['converted_tables'], outcome['held_tables'], outcome['failed_tables']), (3, 0, 1))
         self.assertEqual(outcome['exit_code'], 1)
         resumed = self.run_batch(pending_only=True)
-        self.assertEqual((resumed['converted_tables'], resumed['held_tables'], resumed['failed_tables']), (2, 1, 1))
+        self.assertEqual((resumed['converted_tables'], resumed['held_tables'], resumed['failed_tables']), (3, 0, 1))
         self.assertEqual(resumed['parallel']['workers_spawned'], 0)
         progress = json.loads((self.work / 'progress.json').read_text())
         self.assertEqual(progress['counts']['concrete_conversion_exceptions'], 0)
