@@ -5,18 +5,18 @@
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
-  "step": 3,
-  "activity": "Find existing deterministic integration for largest coverage gap",
-  "remaining": "Reconcile remaining canonical coverage and lineage; assemble linked component inventories and test the read-only interface against the actual package.",
-  "issue": "ValueError: Use deterministic conversion workers; do not launch a competing master supervisor.",
-  "updated_utc": "2026-12-15T18:32:43.524818+00:00",
-  "model_calls": 3081,
+  "step": 4,
+  "activity": "Reconciled retained output and reference evidence",
+  "remaining": "Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.",
+  "issue": "37,068 catalog tables lack a matching output in reconciliation; this is not a count of missing usable tables. No linked release entry point exists.",
+  "updated_utc": "2026-12-15T18:36:48.874693+00:00",
+  "model_calls": 3250,
   "spending": {
-    "run_usd": 51.1874865,
-    "project_usd": 51.1874865,
-    "remaining_usd": 7.520673500000001,
-    "run_reserved_usd": 1.29184,
-    "project_reserved_usd": 1.29184
+    "run_usd": 56.3402879,
+    "project_usd": 56.3402879,
+    "remaining_usd": 2.6377421,
+    "run_reserved_usd": 1.02197,
+    "project_reserved_usd": 1.02197
   },
   "settings": {
     "action": "run",
@@ -37,52 +37,52 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7458492416,
+    "available_bytes": 7455752192,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 6568648704,
+    "cgroup_memory_current_bytes": 6433611776,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 1,
+    "completed_groups": 0,
     "configured_workers": 8,
-    "disk_free_bytes": 8141582336,
+    "disk_free_bytes": 8098619392,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 138811471,
+    "disk_reserved_bytes": 0,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7392096256,
+    "host_available_bytes": 7389048832,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 402653184,
+    "memory_reserved_bytes": 0,
     "parallel_capable": true,
-    "peak_active_workers": 1,
+    "peak_active_workers": 0,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 159633408,
+    "process_tree_rss_bytes": 178089984,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 1,
+    "submitted_groups": 0,
     "throttling_reason": "No foreground conversion command is running",
     "worker_rss_bytes": {},
-    "workers_spawned": 1,
+    "workers_spawned": 0,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "3fb5024b8f8f7a529df630ef78437a9020edcd0e",
-    "time": "2026-12-15T18:27:44.831185+00:00"
+    "commit": "13d3cc0791e4237736912900b7281515eeb1f48f",
+    "time": "2026-12-15T18:32:45.662722+00:00"
   },
   "repair_agents": {
-    "active": 1,
-    "reasoning": 1,
+    "active": 2,
+    "reasoning": 2,
     "executing_checks": 0,
     "requested": 3,
     "ceiling": 3,
     "queued": 0,
-    "ready": 2,
-    "blocked": 28,
+    "ready": 1,
+    "blocked": 29,
     "tasks": [
       {
         "task_id": "auto-dbc2a22b5fcbd4df0dfc",
@@ -339,11 +339,11 @@
       {
         "task_id": "auto-8779768b4f78b405c4fd-capability-3",
         "activity": "Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs",
-        "state": "ready",
-        "reason": "Repair result is ready for supervisor application/review",
+        "state": "blocked",
+        "reason": "Reviewed private CSV staging proposal. It does not recover PDF extraction lineage, broadens admission beyond the one evidenced ID, and the existing parallel tests were not green. No patch or canonical closure recorded.",
         "model_calls": 10,
         "follows_task_id": null,
-        "original_outcomes": null
+        "original_outcomes": []
       },
       {
         "task_id": "linked-inventory-assembly",
@@ -355,11 +355,20 @@
         "original_outcomes": []
       },
       {
-        "task_id": "auto-ae7f05fbf47675cbb7bb",
-        "activity": "Resolve CMS Provider of Services file (row-29-csv) failed jobs",
+        "task_id": "auto-552c05dd462005927062",
+        "activity": "Resolve Census county population estimates (row-02-gzip) failed jobs",
         "state": "running",
         "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 16,
+        "model_calls": 25,
+        "follows_task_id": null,
+        "original_outcomes": null
+      },
+      {
+        "task_id": "auto-d0c46806a7db6a03e361",
+        "activity": "Resolve HUD Continuum of Care boundary files (row-05-gzip-private-unresolved) failed jobs",
+        "state": "running",
+        "reason": "Reasoning over the assigned repair evidence",
+        "model_calls": 15,
         "follows_task_id": null,
         "original_outcomes": null
       }
@@ -449,23 +458,23 @@
     "59": "FHWA National Highway System",
     "61": "NOAA county climate series (nClimDiv)"
   },
-  "current_operation_id": "11967cb5a8124928b2217755eb38275f",
+  "current_operation_id": "febb4674582c44a78d1807969d915508",
   "current_operation_bulk": false,
-  "current_operation_finished_utc": "2026-12-15T18:32:42.557586+00:00",
+  "current_operation_finished_utc": "2026-12-15T18:36:43.448267+00:00",
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T18:27:42.679233+00:00",
-    "until_utc": "2026-12-15T18:32:43.597223+00:00",
-    "original_tasks_resolved": 8,
-    "outputs_adopted": 10,
+    "since_utc": "2026-12-15T18:32:43.597223+00:00",
+    "until_utc": "2026-12-15T18:36:48.941165+00:00",
+    "original_tasks_resolved": 5,
+    "outputs_adopted": 2,
     "milestones_completed": [],
     "intermediate_progress": [],
     "evidence_paths": [
       "master/first-2025-12/progress.json"
     ],
     "basis": "Set differences of canonical original task IDs in retained job metadata; private pilot families excluded.",
-    "last_advancement_utc": "2026-12-15T18:32:01.703158+00:00"
+    "last_advancement_utc": "2026-12-15T18:35:41.427858+00:00"
   },
   "owner_action": null,
   "owner_inputs": {
@@ -480,20 +489,20 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": "2026-12-15T18:28:40.189895+00:00",
+  "issue_since_utc": "2026-12-15T18:36:48.874665+00:00",
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
-    "physically_complete_original_tables": 83320,
-    "failed_original_tables": 218,
+    "physically_complete_original_tables": 83325,
+    "failed_original_tables": 213,
     "held_original_tables": 761,
     "pending_original_tables": 0,
-    "adopted_original_tables": 21,
-    "as_of": "2026-12-15T18:32:05.133157+00:00",
+    "adopted_original_tables": 23,
+    "as_of": "2026-12-15T18:36:16.579629+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
-  "last_advancement_utc": "2026-12-15T18:32:01.703158+00:00",
+  "last_advancement_utc": "2026-12-15T18:35:41.427858+00:00",
   "master_owner_controls": {
     "controls": {
       "version": 1,
@@ -551,16 +560,16 @@
   "owner_control_interface_version": 1,
   "owner_controls_revision": "d74c84908166fd4a402cc82a69546ddf5c161d10fcc472a1300f46b50d0b372d",
   "counts": {
-    "bytes_written": 62002258384,
+    "bytes_written": 62041106699,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 83428,
-    "failed_tables": 218,
-    "held_tables": 764,
-    "known_batch_tables": 84410,
+    "converted_tables": 83437,
+    "failed_tables": 213,
+    "held_tables": 762,
+    "known_batch_tables": 84412,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 5486249913,
+    "records_written": 5486762629,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -623,13 +632,6 @@
       "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte",
       "state": "failed",
       "task_id": "row-29-table-3b209a0dbb29f16ef7bff6fc"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-29-csv",
-      "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 3136: invalid start byte",
-      "state": "failed",
-      "task_id": "row-29-table-24df36c19e51be1622616800"
     },
     {
       "disposition": "repair_pending",
@@ -777,8 +779,15 @@
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-29-table-ae9d55963ed8ac1d2da9ab78"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-0d122387896d25d36151abcf"
     }
   ],
-  "engine_last_activity": "Frozen Census row-27-csv-private-unresolved batch drained",
+  "engine_last_activity": "Frozen Census row-46-csv-private-unresolved batch drained",
   "publication_preparation": "Private batch; package not assembled"
 }

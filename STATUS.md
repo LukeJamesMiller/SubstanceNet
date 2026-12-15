@@ -5,23 +5,23 @@
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Recorded state:** running. **Stage:** Convert native tables.
+**Recorded state:** running. **Stage:** Account for tables and provenance.
 
-**Checkpoint:** 2026-12-15 12:32:43 CST (2026-12-15 18:32:43 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 12:36:48 CST (2026-12-15 18:36:48 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Find existing deterministic integration for largest coverage gap
+**Work at checkpoint:** Reconciled retained output and reference evidence
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 28 blocked task records. Repair agents are investigating engineering blockers |
-| Recent advancement | 8 original tasks resolved; 10 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:32:01 CST (2026-12-15 18:32:01 UTC); 41s elapsed through this checkpoint. |
-| Blocker | ValueError: Use deterministic conversion workers; do not launch a competing master supervisor. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Engineering agents | 2 active / 3 requested; ceiling 3; 0 queued, 1 returned for coordinator, 29 blocked task records. Repair agents are investigating engineering blockers |
+| Recent advancement | 5 original tasks resolved; 2 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:35:41 CST (2026-12-15 18:35:41 UTC); 1m 7s elapsed through this checkpoint. |
+| Blocker | 37,068 catalog tables lack a matching output in reconciliation; this is not a count of missing usable tables. No linked release entry point exists. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $51.19 / $60.00; $7.52 available this run; reserved $1.29. Project $51.19 / $200.00; $147.52 remaining after reservations; reserved $1.29 |
+| Budget | Run $56.34 / $60.00; $2.64 available this run; reserved $1.02. Project $56.34 / $200.00; $142.64 remaining after reservations; reserved $1.02 |
 
-**Last recorded plan:** Reconcile remaining canonical coverage and lineage; assemble linked component inventories and test the read-only interface against the actual package.
+**Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
 
 [Milestones](MASTER_PROGRESS.md#deliverable-milestones) · [Worker assignments](MASTER_PROGRESS.md#worker-assignments) · [Source-family outcomes](MASTER_PROGRESS.md#source-family-outcomes) · [Failures and holds](MASTER_PROGRESS.md#blockers-and-owner-action) · [Supporting counts](MASTER_PROGRESS.md#supporting-counts) · [Owner commands](MASTER.md#owner-commands)
 <!-- substancenet-master:end -->

@@ -1,14 +1,14 @@
 # SubstanceNet Parquet master progress
 
-Recorded state: **running**. Stage: **Convert native tables**.
+Recorded state: **running**. Stage: **Account for tables and provenance**.
 
-Checkpoint: **2026-12-15 12:32:43 CST (2026-12-15 18:32:43 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 12:36:48 CST (2026-12-15 18:36:48 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Current work at checkpoint:** Find existing deterministic integration for largest coverage gap
+**Current work at checkpoint:** Reconciled retained output and reference evidence
 
-**Last recorded plan:** Reconcile remaining canonical coverage and lineage; assemble linked component inventories and test the read-only interface against the actual package.
+**Last recorded plan:** Resolve canonical coverage, assemble linked inventories, test access against the actual package, and verify before publication.
 
 [Dashboard](STATUS.md) · [Open questions](QUESTIONS.md#open-questions) · [Owner directions](OVERRIDES.md#current-owner-directions)
 
@@ -36,11 +36,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 12:27:42 CST (2026-12-15 18:27:42 UTC) to 2026-12-15 12:32:43 CST (2026-12-15 18:32:43 UTC).
+**Interval:** 2026-12-15 12:32:43 CST (2026-12-15 18:32:43 UTC) to 2026-12-15 12:36:48 CST (2026-12-15 18:36:48 UTC).
 
-8 original tasks resolved; 10 existing outputs adopted
+5 original tasks resolved; 2 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 12:32:01 CST (2026-12-15 18:32:01 UTC); 41s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 12:35:41 CST (2026-12-15 18:35:41 UTC); 1m 7s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -51,17 +51,18 @@ Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.jso
 | Measure | Status |
 |---|---|
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 28 blocked task records. Repair agents are investigating engineering blockers |
+| Engineering agents | 2 active / 3 requested; ceiling 3; 0 queued, 1 returned for coordinator, 29 blocked task records. Repair agents are investigating engineering blockers |
 
 Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
 
-- Repair: auto-ae7f05fbf47675cbb7bb — Resolve CMS Provider of Services file (row-29-csv) failed jobs
+- Repair: auto-552c05dd462005927062 — Resolve Census county population estimates (row-02-gzip) failed jobs
+- Repair: auto-d0c46806a7db6a03e361 — Resolve HUD Continuum of Care boundary files (row-05-gzip-private-unresolved) failed jobs
 
 ## Blockers and owner action
 
-**Current blocker:** ValueError: Use deterministic conversion workers; do not launch a competing master supervisor.
+**Current blocker:** 37,068 catalog tables lack a matching output in reconciliation; this is not a count of missing usable tables. No linked release entry point exists.
 
-Recorded since 2026-12-15 12:28:40 CST (2026-12-15 18:28:40 UTC); unchanged for 4m 3s at this checkpoint.
+Recorded since 2026-12-15 12:36:48 CST (2026-12-15 18:36:48 UTC); unchanged for 0s at this checkpoint.
 
 **Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
@@ -78,7 +79,6 @@ Applied at 2026-12-15 12:12:44 CST (2026-12-15 18:12:44 UTC). Local owner settin
 ### Returned engineering results
 
 - Resolve CMS Provider of Services file (row-29-gzip) held jobs: Repair result is ready for supervisor application/review
-- Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs: Repair result is ready for supervisor application/review
 
 ### Blocked engineering task records
 
@@ -111,6 +111,7 @@ Attempts can overlap; these are not independently established source exclusions.
 - Design ASR fixed-width adapter: Routing alone cannot establish width- and edition-specific field spans; no decoder integrated or original job retried.
 - Resolve HUD Continuum of Care boundary files (row-05-gzip) held jobs: Reviewed exact HUD selector and private staging proposal. No upstream derivation established; creating a separate pilot would not close the canonical hold. Defer patch and preserve selector evidence.
 - Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs: No exact frozen identity for the private part-004.jsonl.gz occurrence; no retry or reader patch authorized. Evidence-scope rejection is not proof the manifest is missing.
+- Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs: Reviewed private CSV staging proposal. It does not recover PDF extraction lineage, broadens admission beyond the one evidenced ID, and the existing parallel tests were not green. No patch or canonical closure recorded.
 - Build deterministic linked inventory assembly: Reviewed: access prerequisites identified, but no patch or proof of staged membership. Do not infer coverage or lineage from directories.
 
 ### Reported conversion failures and holds
@@ -122,7 +123,6 @@ Distinct messages in the published issue sample; this is not a complete classifi
 - CMS Provider of Services file (row-29-gzip): KeyError: 'delimiter'
 - CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8d in position 1927: invalid start byte
 - CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 7743: invalid start byte
-- CMS Provider of Services file (row-29-csv): UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 3136: invalid start byte
 - CMS Provider of Services file (row-29-csv): SourceReferenceError: Pinned Git object is unavailable: 6dd302787fbf6995ac15d32c2b5fc8e37192d8e3:snapshots/first-2025-12/row_29/native-originals/Hospital_and_other.DATA.Q4_2025.csv.sidecar.json; fetch the recorded commit or use its preservation receipt
 - CMS Provider of Services file (row-29-gzip): ValueError: Source selector is not a scoped source artifact path
 
@@ -132,9 +132,9 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 ## Original task outcomes
 
-83,320 physically complete / 84,299 known original task IDs; 21 adopted outputs included in the completed count. 218 failed, 761 held, 0 pending
+83,325 physically complete / 84,299 known original task IDs; 23 adopted outputs included in the completed count. 213 failed, 761 held, 0 pending
 
-**Measured at:** 2026-12-15 12:32:05 CST (2026-12-15 18:32:05 UTC).
+**Measured at:** 2026-12-15 12:36:16 CST (2026-12-15 18:36:16 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -142,16 +142,16 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 | Measure | Status |
 |---|---|
-| Tracked batch jobs | 83,428 / 84,410 (98.8%) validated; 83,428 converted, 0 reused in batch journals |
-| Batch remaining | 982 need attention: 218 failed, 764 held; 0 pending, 0 running, 0 awaiting validation |
+| Tracked batch jobs | 83,437 / 84,412 (98.8%) validated; 83,437 converted, 0 reused in batch journals |
+| Batch remaining | 975 need attention: 213 failed, 762 held; 0 pending, 0 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
-| Batch outputs | 5,486,249,913 records; 57.74 GiB in batch outputs |
+| Batch outputs | 5,486,762,629 records; 57.78 GiB in batch outputs |
 
 Batch totals describe journal jobs, including private pilots; they do not establish unique source-table coverage. Their percentage is not final-product completion. Physical conversion, provenance completeness, canonical coverage and public release disposition remain separate.
 
 ## Budget and publication
 
-Run $51.19 / $60.00; $7.52 available this run; reserved $1.29. Project $51.19 / $200.00; $147.52 remaining after reservations; reserved $1.29.
+Run $56.34 / $60.00; $2.64 available this run; reserved $1.02. Project $56.34 / $200.00; $142.64 remaining after reservations; reserved $1.02.
 
 GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 
