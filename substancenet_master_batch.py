@@ -99,6 +99,31 @@ def commuting_derivative(catalog, store, task, source):
                            measure_columns=measures, input_revision=store.revision)))
 
 
+def dispensing_map_derivative(catalog, store, task, source):
+    original = str(Path(source).with_name('county-opioid-dispensing.original.json'))
+    manifest = store.json(str(Path(source).with_name('manifest.json')))
+    digest = manifest['files'][Path(original).name]
+    matches = catalog.execute("""
+        SELECT t.identity, a.identity FROM records t JOIN records a
+          ON a.identity=json_extract(t.payload,'$.asset_id') AND a.catalog='assets'
+        WHERE t.catalog='tables' AND t.source_row=14 AND a.source_row=14
+          AND json_extract(t.payload,'$.name')='data'
+          AND json_extract(a.payload,'$.evidence_reference')=?
+          AND json_extract(a.payload,'$.sha256')=?
+    """, (original, digest)).fetchall()
+    if len(matches) != 1:
+        raise ValueError('Expected one exact dispensing JSON data input')
+    table_id, asset_id = matches[0]
+    return dict(level='input_tables_and_transformation', transformation=dict(
+        transformation_id=f'{task}-dispensing-map-unpivot-v1',
+        code_commit=store.revision, code_path='collectors/dispensing_county_map.py',
+        grouping_keys=['YEAR', 'STATE_COUNTY_FIP_U', 'variable'],
+        operation='Recorded derive function emits rate then legend cell per source county-year; no aggregation.',
+        inputs=[dict(artifact_id=asset_id, table_id=table_id, sha256=digest, json_path=['data'])],
+        configuration=dict(entry_point='derive', variables=['opioid_dispensing_rate',
+                           'Opioid Dispensing Rate (per 100 persons)'], unavailable_token='Data unavailable')))
+
+
 def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False):
     inputs = work / 'inputs'
     cache = VerifiedFileCache(inputs / 'cache')
@@ -203,7 +228,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     raise ValueError('Source selector is not a scoped source artifact path')
                 if not asset.get('acquired') or asset.get('format') != fmt or not digest:
                     raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
-                if not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
+                dispensing_map = source_row == 14 and asset['path'] == 'county-map-2019-2024.csv'
+                if not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
                     record(task, 'held', message='Requires source role or derivation reconciliation')
                     continue
                 if fmt != 'xlsx' and table['name'] != asset['path']:
@@ -257,6 +283,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 if task in empty_record_tasks:
                     reader['preserve_empty_records'] = True
                 lineage = dict(level='direct_record_field')
+                if dispensing_map:
+                    lineage = dispensing_map_derivative(catalog, store, task, source)
                 schema_id = table['schema_id']
                 if fmt == 'xlsx' and source_row == 55:
                     layout_path = 'snapshots/first-2025-12/row_55/flow-layouts.json'
