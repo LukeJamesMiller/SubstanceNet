@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Generated frozen FBI DDL table–field reference index: 17,688 schema-only tables and 118,670 field occurrences across 470 distinct schema-field identities.",
-  "remaining": "Resolve the 28,373 remaining table dispositions, bind verified package members, and assemble and validate the linked release.",
-  "issue": "DDL references are not observation coverage; archive package membership remains unverified.",
-  "updated_utc": "2026-12-15T10:53:55.115535+00:00",
-  "model_calls": 1372,
+  "activity": "Validated and reconciled 132 additional row 56 compressed tables; 74,865 frozen table candidates now have selected builds.",
+  "remaining": "Resolve 28,241 table dispositions and verify package membership, including the separate 17,688 schema-reference candidates, before release assembly.",
+  "issue": "Row 58 has 100 new source-role holds. Row 29 has 80 scoped-selector failures and 20 source-role holds. These remain repair work, not permanent exceptions.",
+  "updated_utc": "2026-12-15T10:57:20.200725+00:00",
+  "model_calls": 1388,
   "spending": {
-    "run_usd": 9.7494398,
-    "project_usd": 9.7494398,
-    "remaining_usd": 20.250560200000002,
+    "run_usd": 9.8672826,
+    "project_usd": 9.8672826,
+    "remaining_usd": 20.1327174,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -36,37 +36,37 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": 4,
-    "available_bytes": 7660945408,
+    "available_bytes": 7627603968,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7509590016,
+    "cgroup_memory_current_bytes": 7406010368,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 107,
+    "completed_groups": 100,
     "configured_workers": 8,
-    "disk_free_bytes": 113629519872,
+    "disk_free_bytes": 112204365824,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 536870912,
+    "disk_reserved_bytes": 2160408562,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7338741760,
+    "host_available_bytes": 7558991872,
     "idle_eligible_workers": 0,
-    "input_queue_exhausted": true,
+    "input_queue_exhausted": false,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 277512192,
+    "memory_reserved_bytes": 1350205440,
     "parallel_capable": true,
     "peak_active_workers": 4,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 75296768,
-    "queued_chunks": 0,
+    "process_tree_rss_bytes": 75321344,
+    "queued_chunks": 12,
     "requested_workers": 4,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 107,
+    "submitted_groups": 100,
     "throttling_reason": null,
     "worker_rss_bytes": {
-      "1895044": 125140992,
-      "1895046": 114524160,
-      "1895048": 112529408,
-      "1895050": 115740672
+      "1896344": 64811008,
+      "1896346": 65327104,
+      "1896348": 64720896,
+      "1896350": 65548288
     },
     "workers_spawned": 4,
     "total_bytes": 8326934528,
@@ -75,20 +75,20 @@
   },
   "publication": {
     "state": "published",
-    "commit": "2db982030eaf0c21fe7d8db01f5f2228046abf4e",
-    "time": "2026-12-15T10:53:49.653134+00:00"
+    "commit": "aa2b1422f4fd1cc510be2e231f4386b34f43c468",
+    "time": "2026-12-15T10:53:57.229777+00:00"
   },
   "counts": {
-    "bytes_written": 30425304199,
+    "bytes_written": 31253952871,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 74684,
-    "failed_tables": 150,
-    "held_tables": 696,
-    "known_batch_tables": 75530,
+    "converted_tables": 74816,
+    "failed_tables": 230,
+    "held_tables": 816,
+    "known_batch_tables": 75862,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 2003397621,
+    "records_written": 2100186774,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -98,273 +98,213 @@
   "issues": [
     {
       "disposition": "repair_pending",
-      "family": "row-18-csv",
+      "family": "row-29-gzip",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
-      "task_id": "row-18-table-279272d75ed4a4a6cb36a0b9"
+      "task_id": "row-29-table-7e4d4685c634914f1a0110a2"
     },
     {
       "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-c31dfe48c673a114de53af1a"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
+      "family": "row-29-gzip",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
-      "task_id": "row-18-table-c4ccdcd2fb48679b3bc72755"
+      "task_id": "row-29-table-080d679ea7cbe0d3393a8980"
     },
     {
       "disposition": "repair_pending",
-      "family": "row-18-csv",
+      "family": "row-29-gzip",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
-      "task_id": "row-18-table-49fb47c2764430b4afe2bb36"
+      "task_id": "row-29-table-e561ac750105e7dc6f90d02e"
     },
     {
       "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-c8e81c02840f5b4e62237095"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
+      "family": "row-29-gzip",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
-      "task_id": "row-18-table-bbfe67cb705edc4a73e23d1f"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-fba7c0eefed20980ce02a5bb"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-1c6ae1d8190e72b4c9ad36f7"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-e1d77d6376de37ea93ea2411"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-8f0e675afbc61ae23bdda360"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-a35cd8c6189ab27c933c0690"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-ea8e66bde19ce70d2f1d2242"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-08f39652a59c7648e5038bad"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-acd59eb10df0fe982e50639f"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-c8b64542a7ab6ac5a89e29ad"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-04a3180d569ad09280d69c27"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-95de47c3ffabf12453c50377"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-445e0cfcdf0c0fd185bfe942"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-1351abc9143b2d35a79faa01"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-971dd3e64b27be4ae5008537"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-ce027411f4d02e763b831a10"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-c673998cf9f4bf8891e1eaa4"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-a878f3e3a81a286f55f51ab1"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-843b06bd0441e12392583601"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-af1fdd9b8316bdbff5bea0bf"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: Source selector is not a scoped source artifact path",
-      "state": "failed",
-      "task_id": "row-18-table-936cc6f32a3eff3dcfe615a3"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-452115efdc6cf7463ae0b700"
-    },
-    {
-      "disposition": "repair_pending",
-      "family": "row-18-csv",
-      "message": "ValueError: CSV selector is not the whole asset",
-      "state": "failed",
-      "task_id": "row-18-table-ece812b9fb631f2d7bf83bd1"
+      "task_id": "row-29-table-a7ee9aa84c8320e20c4054e6"
     },
     {
       "disposition": "held",
-      "family": "row-38-gzip",
+      "family": "row-29-gzip",
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-38-table-b8613f99514c36a467e72aee"
+      "task_id": "row-29-table-970bef3f15b1a99c03798746"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-acfa1ce5ad30488486dff83f"
     },
     {
       "disposition": "held",
-      "family": "row-38-gzip",
+      "family": "row-29-gzip",
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
-      "task_id": "row-38-table-045355ff89c1bf44836b1372"
+      "task_id": "row-29-table-fb175ac6f70505e0f32ab0de"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0194d6f0fe04113a7f40a56a38d83369c0cec18be5d9f39b4047ea172ce32686.json",
-      "state": "recovery_error"
+      "disposition": "held",
+      "family": "row-29-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-29-table-997caa101a072e40a22ff0e2"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0356e0133127b1804865c93ab06268f582a59fca56526efb4049801d1fd9a3ab.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-098ba34fcfa9543605f5c18d"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/038a6ae96101770bd79af61ca45576dd89b80249779de879bfa888efd704b76c.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-2f47a5800f3a029a9aa9c495"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/057ead7d98beb41396dce009d8be127f84baeb6e1cbcc6e41c3bdb73a8efba16.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-0f6181d71d1dd8b4407cea56"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/05f8eefa7c57218295b650f60f21cf8d27b14eed605e29bda8db9d3046848b3b.json",
-      "state": "recovery_error"
+      "disposition": "held",
+      "family": "row-29-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-29-table-227233699d55b978fac71d44"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/067c7eeb74cad8bbe71516287908c7674735b71828b2a09aded518aa20733bd9.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-9629c8b1562bcba68f76baa2"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0980747a44d30edfe311e74a1f27c0135df1382b303de82048545ba466d094a7.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-3d3df51d0b6448d525807518"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0fb61d168c6f13dff8dcece5cc8e8b8494f1410094d542e1ace8adb13074ae01.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-3e9513cf5c040dbaf2ab3b35"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/100e5ade1283ff356247eeb99e5ad6c676f80be183054f8befadfdc8b8df53c4.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-5c782c7b5aa7a58356ffebe6"
     },
     {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/114148dd2741e8e61145f41c6a6520131e260c3d8a197651adabd0c038ff2947.json",
-      "state": "recovery_error"
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-7fdca19785f3646872f631c1"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-3a351519145bb9b27df50c05"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-fa56fb3972560381ac296eff"
+    },
+    {
+      "disposition": "held",
+      "family": "row-29-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-29-table-134f7dbcd11ad00946cd45e9"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-73617972a7faf7af7a06dddf"
+    },
+    {
+      "disposition": "held",
+      "family": "row-29-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-29-table-dbe6310f2bcdfbb428dc799c"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-8843a3d54aa08f76335aec8f"
+    },
+    {
+      "disposition": "held",
+      "family": "row-29-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-29-table-e12a8873a543c19dcf768c5d"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-efc6054c0f40da5e1289d275"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-07d1527b0c428602206e57d0"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-ae9d55963ed8ac1d2da9ab78"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-0d122387896d25d36151abcf"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-9c6b7e49be74f224f3170b29"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-29-gzip",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-29-table-94b5b83b6b0091dec1f33bc9"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
