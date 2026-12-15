@@ -1,27 +1,27 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T00:31:11.783239+00:00
+Updated UTC: 2026-12-15T00:32:05.570535+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-35-zip-csv batch
+Current operation: Frozen Census row-46-zip-csv batch
 
-Remaining: Continue pending native conversions and reader implementation, then reconcile coverage, assemble linked packages, and validate the release.
+Remaining: Continue native conversions, verify archive/schema dispositions and aggregate inputs, reconcile coverage, assemble packages, and validate release.
 
-Issue: Other archive layouts, including SQL table selectors, still require reader routing.
+Issue: The catalog labels 17,688 FBI SQL selectors DDL-only; that scope requires confirmation against the archived members before final disposition.
 
 | Measure | Count |
 |---|---:|
-| bytes written | 3189912 |
+| bytes written | 23609955 |
 | concrete conversion exceptions | 0 |
 | converted tables | 30 |
 | reader work remaining | unknown |
-| records written | 76284 |
+| records written | 1826218 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $3.7364 / $30; project $3.7364 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $3.7889 / $30; project $3.7889 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
