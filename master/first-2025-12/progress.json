@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Bound native population and geography validation receipts and refreshed the pending table inventory.",
+  "activity": "Drain the next 48 row 02 compressed-text candidates with durable receipts",
   "remaining": "Resolve remaining table dispositions and convert usable tables; bind aggregate lineage, assemble packages and run the release gate.",
   "issue": "74,454 frozen tables have selected validated builds. Of 46,340 without selected builds, 17,688 are bound FBI DDL schema references and 28,652 still need disposition. These are not release coverage counts.",
-  "updated_utc": "2026-12-15T10:28:50.371676+00:00",
-  "model_calls": 1290,
+  "updated_utc": "2026-12-15T10:34:19.952066+00:00",
+  "model_calls": 1317,
   "spending": {
-    "run_usd": 9.1326142,
-    "project_usd": 9.1326142,
-    "remaining_usd": 20.8673858,
+    "run_usd": 9.3474582,
+    "project_usd": 9.3474582,
+    "remaining_usd": 20.6525418,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -34,65 +34,93 @@
   "budget_epoch": "parquet-master-v1",
   "resources": {
     "action": "run",
-    "active_workers": 0,
-    "admitted_workers": 2,
-    "available_bytes": 7664926720,
+    "active_workers": 3,
+    "admitted_workers": 3,
+    "available_bytes": 7387140096,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7531433984,
+    "cgroup_memory_current_bytes": 7621296128,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 28,
     "configured_workers": 8,
-    "disk_free_bytes": 119006584832,
+    "disk_free_bytes": 117906104320,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 1128495420,
+    "disk_reserved_bytes": 1610612736,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7608160256,
+    "host_available_bytes": 7385628672,
     "idle_eligible_workers": 0,
-    "input_queue_exhausted": true,
-    "interrupted_groups": 0,
+    "input_queue_exhausted": false,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 682618880,
+    "memory_reserved_bytes": 852353024,
     "parallel_capable": true,
-    "peak_active_workers": 2,
-    "process_pool_workers": 0,
-    "process_tree_rss_bytes": 75149312,
-    "queued_chunks": 2,
-    "requested_workers": 2,
-    "runnable_tasks": 0,
-    "stopped": false,
-    "submitted_groups": 28,
+    "peak_active_workers": 3,
+    "process_pool_workers": 3,
+    "process_tree_rss_bytes": 552296448,
+    "queued_chunks": 16,
+    "requested_workers": 3,
+    "runnable_tasks": 16,
     "throttling_reason": null,
     "worker_rss_bytes": {
-      "1892302": 61276160,
-      "1892304": 61411328
+      "1893745": 123015168,
+      "1893747": 110125056,
+      "1893749": 122466304
     },
-    "workers_spawned": 2,
+    "workers_spawned": 3,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "2f87025625e569ebf6c423fb48cd43b3ea0dbc45",
-    "time": "2026-12-15T10:28:35.217781+00:00"
+    "commit": "d562c88ed1ae93aa7c46a771ba380a0c5452d74d",
+    "time": "2026-12-15T10:30:27.722151+00:00"
   },
   "counts": {
-    "bytes_written": 27759145430,
+    "bytes_written": 28291525876,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 74405,
+    "converted_tables": 74460,
     "failed_tables": 150,
     "held_tables": 696,
-    "known_batch_tables": 75251,
+    "known_batch_tables": 75309,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 1531552723,
+    "records_written": 1625098658,
     "reused_parquet_tables": 0,
-    "running_tables": 0,
+    "running_tables": 3,
     "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000029",
+      "chunk_tables": 1,
+      "pid": 1893745,
+      "rss_bytes": 123015168,
+      "source_row": 2,
+      "state": "running",
+      "task_id": "row-02-table-367d5079410ae223bff3fc89"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000030",
+      "chunk_tables": 1,
+      "pid": 1893747,
+      "rss_bytes": 110125056,
+      "source_row": 2,
+      "state": "running",
+      "task_id": "row-02-table-1d90d5a217feba7e1d31e01d"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000028",
+      "chunk_tables": 1,
+      "pid": 1893749,
+      "rss_bytes": 122466304,
+      "source_row": 2,
+      "state": "running",
+      "task_id": "row-02-table-f196e03c2450e44b5f51f9d3"
+    }
+  ],
   "issues": [
     {
       "disposition": "repair_pending",
@@ -303,6 +331,66 @@
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
       "task_id": "row-38-table-045355ff89c1bf44836b1372"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/0194d6f0fe04113a7f40a56a38d83369c0cec18be5d9f39b4047ea172ce32686.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/0356e0133127b1804865c93ab06268f582a59fca56526efb4049801d1fd9a3ab.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/038a6ae96101770bd79af61ca45576dd89b80249779de879bfa888efd704b76c.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/057ead7d98beb41396dce009d8be127f84baeb6e1cbcc6e41c3bdb73a8efba16.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/05f8eefa7c57218295b650f60f21cf8d27b14eed605e29bda8db9d3046848b3b.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/067c7eeb74cad8bbe71516287908c7674735b71828b2a09aded518aa20733bd9.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/0980747a44d30edfe311e74a1f27c0135df1382b303de82048545ba466d094a7.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/0fb61d168c6f13dff8dcece5cc8e8b8494f1410094d542e1ace8adb13074ae01.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/100e5ade1283ff356247eeb99e5ad6c676f80be183054f8befadfdc8b8df53c4.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/114148dd2741e8e61145f41c6a6520131e260c3d8a197651adabd0c038ff2947.json",
+      "state": "recovery_error"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
