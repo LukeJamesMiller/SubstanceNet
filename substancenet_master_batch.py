@@ -44,6 +44,19 @@ def restore_lodes_original(resolver, manifest, source, digest, size):
                                  destination=dict(kind='github_release', asset_id=asset_id)))
 
 
+
+def restore_qcew_original(resolver, manifest, source, digest, size):
+    """Restore the exact pre-cleanup Drive object listed in the frozen manifest."""
+    path = Path(source)
+    if path.parent.as_posix() != 'snapshots/first-2025-12/row_35':
+        raise SourceReferenceError('Unexpected QCEW original path')
+    entry = manifest['external_originals'].get(path.name, {})
+    if (entry.get('sha256'), entry.get('file_bytes')) != (digest, size):
+        raise SourceReferenceError('No exact frozen QCEW external original receipt')
+    return resolver.restore(dict(sha256=digest, size_bytes=size,
+                                 destination=dict(kind='drive', file_id=entry.get('drive_file_id'))))
+
+
 GEOGRAPHY_CODE = '1c61e41433379132e35f1d7050e132b60235fd87'
 GEOGRAPHY_LAYOUT = 'snapshots/first-2025-12/row_01/annual-geographies-layouts.json'
 GEOGRAPHY_LAYOUT_SHA = 'eb374e01d9b25f838da06fc8eeaa15785947b88b5c33bdf64c17a3749fb8b81f'
@@ -195,7 +208,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         with journal.open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(dict(task_id=task, state=state, **detail), ensure_ascii=False) + '\n')
 
-    lodes_manifest = None
+    lodes_manifest = qcew_manifest = None
 
     def lookup(kind, identity):
         matches = catalog.execute('SELECT payload FROM records WHERE catalog=? AND identity=? LIMIT 2',
@@ -276,6 +289,10 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                         raise
                     if source_row == 2:
                         path = restore_population_split(resolver, source, digest, size)
+                    elif source_row == 35:
+                        if qcew_manifest is None:
+                            qcew_manifest = store.json('snapshots/first-2025-12/row_35/manifest.json')
+                        path = restore_qcew_original(resolver, qcew_manifest, source, digest, size)
                     elif source_row == 56:
                         if lodes_manifest is None:
                             lodes_manifest = store.json('snapshots/first-2025-12/row_56/manifest.json')
