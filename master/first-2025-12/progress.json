@@ -6,17 +6,17 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated and associated five canonical HIDTA tables as private outputs",
+  "activity": "Frozen Census row-35-gzip-private-unresolved parallel batch",
   "remaining": "Reconcile remaining canonical coverage and lineage; assemble linked component inventories and test the read-only interface against the actual package.",
-  "issue": "HIDTA upstream lineage remains unresolved; staged release lacks a root manifest and is not upload-ready.",
-  "updated_utc": "2026-12-15T18:22:40.038449+00:00",
-  "model_calls": 2849,
+  "issue": "TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.",
+  "updated_utc": "2026-12-15T18:27:42.606089+00:00",
+  "model_calls": 2982,
   "spending": {
-    "run_usd": 43.5414877,
-    "project_usd": 43.5414877,
-    "remaining_usd": 16.2353023,
-    "run_reserved_usd": 0.22321,
-    "project_reserved_usd": 0.22321
+    "run_usd": 47.4592168,
+    "project_usd": 47.4592168,
+    "remaining_usd": 12.5407832,
+    "run_reserved_usd": 0.0,
+    "project_reserved_usd": 0.0
   },
   "settings": {
     "action": "run",
@@ -35,35 +35,33 @@
   "budget_epoch": "parquet-master-v1",
   "resources": {
     "action": "run",
-    "active_workers": 0,
-    "admitted_workers": null,
-    "available_bytes": 7482867712,
+    "active_workers": 1,
+    "admitted_workers": 1,
+    "available_bytes": 7349604352,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 6454476800,
+    "cgroup_memory_current_bytes": 6595887104,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 1,
     "configured_workers": 8,
-    "disk_free_bytes": 8405557248,
+    "disk_free_bytes": 8208920576,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 134307400,
+    "disk_reserved_bytes": 536870912,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7367557120,
+    "host_available_bytes": 7342727168,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
-    "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 402653184,
+    "memory_reserved_bytes": 292892672,
     "parallel_capable": true,
     "peak_active_workers": 1,
-    "process_pool_workers": 0,
-    "process_tree_rss_bytes": 169140224,
+    "process_pool_workers": 1,
+    "process_tree_rss_bytes": 372584448,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
-    "stopped": false,
-    "submitted_groups": 1,
-    "throttling_reason": "No foreground conversion command is running",
-    "worker_rss_bytes": {},
+    "throttling_reason": null,
+    "worker_rss_bytes": {
+      "1941569": 109760512
+    },
     "workers_spawned": 1,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -71,17 +69,17 @@
   },
   "publication": {
     "state": "published",
-    "commit": "1682413664114aee6364c7d531384782114be90a",
-    "time": "2026-12-15T18:21:14.198696+00:00"
+    "commit": "a5b3a25b8751639ea147b13767bb59c3a0c11b8a",
+    "time": "2026-12-15T18:24:13.862112+00:00"
   },
   "repair_agents": {
-    "active": 1,
-    "reasoning": 1,
+    "active": 0,
+    "reasoning": 0,
     "executing_checks": 0,
     "requested": 3,
     "ceiling": 3,
     "queued": 0,
-    "ready": 2,
+    "ready": 3,
     "blocked": 28,
     "tasks": [
       {
@@ -355,16 +353,16 @@
         "original_outcomes": []
       },
       {
-        "task_id": "auto-7d59370720a0188a715d",
-        "activity": "Resolve Eviction Lab (row-45-csv) failed jobs",
-        "state": "running",
-        "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 8,
+        "task_id": "auto-ee4c1d82023fd82049be",
+        "activity": "Resolve CDC opioid dispensing rates (row-14-csv) held jobs",
+        "state": "ready",
+        "reason": "Repair result is ready for supervisor application/review",
+        "model_calls": 19,
         "follows_task_id": null,
         "original_outcomes": null
       }
     ],
-    "reason": "Repair agents are investigating engineering blockers"
+    "reason": "Repair results await supervisor application/review"
   },
   "expected_census_counts": {
     "asset_records": 66605,
@@ -449,23 +447,23 @@
     "59": "FHWA National Highway System",
     "61": "NOAA county climate series (nClimDiv)"
   },
-  "current_operation_id": "82962322610c488586e106dc5dec6d28",
-  "current_operation_bulk": false,
-  "current_operation_finished_utc": "2026-12-15T18:22:37.316339+00:00",
+  "current_operation_id": "bbbbc8683a4c4fc4963483aa3a116a6f",
+  "current_operation_bulk": true,
+  "current_operation_finished_utc": "2026-12-15T18:26:17.317264+00:00",
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T18:21:06.593624+00:00",
-    "until_utc": "2026-12-15T18:22:40.092956+00:00",
-    "original_tasks_resolved": 5,
-    "outputs_adopted": 5,
+    "since_utc": "2026-12-15T18:22:40.092956+00:00",
+    "until_utc": "2026-12-15T18:27:42.679233+00:00",
+    "original_tasks_resolved": 2,
+    "outputs_adopted": 0,
     "milestones_completed": [],
     "intermediate_progress": [],
     "evidence_paths": [
       "master/first-2025-12/progress.json"
     ],
     "basis": "Set differences of canonical original task IDs in retained job metadata; private pilot families excluded.",
-    "last_advancement_utc": "2026-12-15T18:22:22.324089+00:00"
+    "last_advancement_utc": "2026-12-15T18:27:42.588250+00:00"
   },
   "owner_action": null,
   "owner_inputs": {
@@ -480,20 +478,20 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": "2026-12-15T18:22:40.038425+00:00",
+  "issue_since_utc": "2026-12-15T18:24:49.990360+00:00",
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
-    "physically_complete_original_tables": 83310,
+    "physically_complete_original_tables": 83312,
     "failed_original_tables": 218,
-    "held_original_tables": 771,
+    "held_original_tables": 769,
     "pending_original_tables": 0,
     "adopted_original_tables": 11,
-    "as_of": "2026-12-15T18:22:22.258865+00:00",
+    "as_of": "2026-12-15T18:27:42.514301+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
-  "last_advancement_utc": "2026-12-15T18:22:22.324089+00:00",
+  "last_advancement_utc": "2026-12-15T18:27:42.588250+00:00",
   "master_owner_controls": {
     "controls": {
       "version": 1,
@@ -551,22 +549,33 @@
   "owner_control_interface_version": 1,
   "owner_controls_revision": "d74c84908166fd4a402cc82a69546ddf5c161d10fcc472a1300f46b50d0b372d",
   "counts": {
-    "bytes_written": 61841243423,
+    "bytes_written": 61880940497,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 83406,
+    "converted_tables": 83412,
     "failed_tables": 218,
-    "held_tables": 776,
-    "known_batch_tables": 84400,
+    "held_tables": 772,
+    "known_batch_tables": 84403,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 5452972687,
+    "records_written": 5461537740,
     "reused_parquet_tables": 0,
-    "running_tables": 0,
+    "running_tables": 1,
     "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000001",
+      "chunk_tables": 1,
+      "pid": 1941569,
+      "rss_bytes": 104185856,
+      "source_row": 35,
+      "state": "running",
+      "task_id": "row-35-table-03d01a79fee463158ea1fca8"
+    }
+  ],
   "issues": [
     {
       "disposition": "held",
@@ -779,6 +788,6 @@
       "task_id": "row-29-table-ae9d55963ed8ac1d2da9ab78"
     }
   ],
-  "engine_last_activity": "Frozen Census row-08-csv-private-unresolved batch drained",
+  "engine_last_activity": "Frozen Census row-35-gzip-private-unresolved parallel batch",
   "publication_preparation": "Private batch; package not assembled"
 }

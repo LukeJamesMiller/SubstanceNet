@@ -7,19 +7,19 @@
 
 **Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 12:22:40 CST (2026-12-15 18:22:40 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 12:27:42 CST (2026-12-15 18:27:42 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Validated and associated five canonical HIDTA tables as private outputs
+**Work at checkpoint:** Frozen Census row-35-gzip-private-unresolved parallel batch
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
-| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 28 blocked task records. Repair agents are investigating engineering blockers |
-| Recent advancement | 5 original tasks resolved; 5 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:22:22 CST (2026-12-15 18:22:22 UTC); 17s elapsed through this checkpoint. |
-| Blocker | HIDTA upstream lineage remains unresolved; staged release lacks a root manifest and is not upload-ready. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Conversion workers | 1 active / 8 requested; ceiling 8, admitted 1 |
+| Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 3 returned for coordinator, 28 blocked task records. Repair results await supervisor application/review |
+| Recent advancement | 2 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:27:42 CST (2026-12-15 18:27:42 UTC); 0s elapsed through this checkpoint. |
+| Blocker | TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $43.54 / $60.00; $16.24 available this run; reserved $0.22. Project $43.54 / $200.00; $156.24 remaining after reservations; reserved $0.22 |
+| Budget | Run $47.46 / $60.00; $12.54 available this run; reserved $0.00. Project $47.46 / $200.00; $152.54 remaining after reservations; reserved $0.00 |
 
 **Last recorded plan:** Reconcile remaining canonical coverage and lineage; assemble linked component inventories and test the read-only interface against the actual package.
 

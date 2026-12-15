@@ -2,11 +2,11 @@
 
 Recorded state: **running**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 12:22:40 CST (2026-12-15 18:22:40 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 12:27:42 CST (2026-12-15 18:27:42 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Current work at checkpoint:** Validated and associated five canonical HIDTA tables as private outputs
+**Current work at checkpoint:** Frozen Census row-35-gzip-private-unresolved parallel batch
 
 **Last recorded plan:** Reconcile remaining canonical coverage and lineage; assemble linked component inventories and test the read-only interface against the actual package.
 
@@ -36,11 +36,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 12:21:06 CST (2026-12-15 18:21:06 UTC) to 2026-12-15 12:22:40 CST (2026-12-15 18:22:40 UTC).
+**Interval:** 2026-12-15 12:22:40 CST (2026-12-15 18:22:40 UTC) to 2026-12-15 12:27:42 CST (2026-12-15 18:27:42 UTC).
 
-5 original tasks resolved; 5 existing outputs adopted
+2 original tasks resolved; 0 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 12:22:22 CST (2026-12-15 18:22:22 UTC); 17s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 12:27:42 CST (2026-12-15 18:27:42 UTC); 0s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -50,18 +50,18 @@ Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.jso
 
 | Measure | Status |
 |---|---|
-| Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 28 blocked task records. Repair agents are investigating engineering blockers |
+| Conversion workers | 1 active / 8 requested; ceiling 8, admitted 1 |
+| Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 3 returned for coordinator, 28 blocked task records. Repair results await supervisor application/review |
 
 Worker counts describe the checkpoint. Requested capacity is configuration. Returned reports still require integration.
 
-- Repair: auto-7d59370720a0188a715d — Resolve Eviction Lab (row-45-csv) failed jobs
+- Conversion: row-35-table-03d01a79fee463158ea1fca8 — Resolve exact input and convert native table
 
 ## Blockers and owner action
 
-**Current blocker:** HIDTA upstream lineage remains unresolved; staged release lacks a root manifest and is not upload-ready.
+**Current blocker:** TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.
 
-Recorded since 2026-12-15 12:22:40 CST (2026-12-15 18:22:40 UTC); unchanged for 0s at this checkpoint.
+Recorded since 2026-12-15 12:24:49 CST (2026-12-15 18:24:49 UTC); unchanged for 2m 52s at this checkpoint.
 
 **Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
@@ -79,6 +79,7 @@ Applied at 2026-12-15 12:12:44 CST (2026-12-15 18:12:44 UTC). Local owner settin
 
 - Resolve CMS Provider of Services file (row-29-gzip) held jobs: Repair result is ready for supervisor application/review
 - Resolve DEA ARCOS retail drug summary reports (row-22-csv) held jobs: Repair result is ready for supervisor application/review
+- Resolve CDC opioid dispensing rates (row-14-csv) held jobs: Repair result is ready for supervisor application/review
 
 ### Blocked engineering task records
 
@@ -132,9 +133,9 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 ## Original task outcomes
 
-83,310 physically complete / 84,299 known original task IDs; 11 adopted outputs included in the completed count. 218 failed, 771 held, 0 pending
+83,312 physically complete / 84,299 known original task IDs; 11 adopted outputs included in the completed count. 218 failed, 769 held, 0 pending
 
-**Measured at:** 2026-12-15 12:22:22 CST (2026-12-15 18:22:22 UTC).
+**Measured at:** 2026-12-15 12:27:42 CST (2026-12-15 18:27:42 UTC).
 
 **Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
@@ -142,16 +143,16 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 | Measure | Status |
 |---|---|
-| Tracked batch jobs | 83,406 / 84,400 (98.8%) validated; 83,406 converted, 0 reused in batch journals |
-| Batch remaining | 994 need attention: 218 failed, 776 held; 0 pending, 0 running, 0 awaiting validation |
+| Tracked batch jobs | 83,412 / 84,403 (98.8%) validated; 83,412 converted, 0 reused in batch journals |
+| Batch remaining | 990 need attention: 218 failed, 772 held; 0 pending, 1 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
-| Batch outputs | 5,452,972,687 records; 57.59 GiB in batch outputs |
+| Batch outputs | 5,461,537,740 records; 57.63 GiB in batch outputs |
 
 Batch totals describe journal jobs, including private pilots; they do not establish unique source-table coverage. Their percentage is not final-product completion. Physical conversion, provenance completeness, canonical coverage and public release disposition remain separate.
 
 ## Budget and publication
 
-Run $43.54 / $60.00; $16.24 available this run; reserved $0.22. Project $43.54 / $200.00; $156.24 remaining after reservations; reserved $0.22.
+Run $47.46 / $60.00; $12.54 available this run; reserved $0.00. Project $47.46 / $200.00; $152.54 remaining after reservations; reserved $0.00.
 
 GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 
