@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:16:14.575323+00:00
+Updated UTC: 2026-12-15T12:17:04.232933+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Verify frozen LEHD wide payloads and footer contracts
 
-Remaining: Verify and integrate LEHD payloads and original locations; reconcile other pending families and assemble release.
+Remaining: Integrate verified LEHD parts and lineage, resolve original package members, and reconcile other pending families before release assembly.
 
-Issue: TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.
+Issue: Verified payloads are not yet adopted into the release; coverage and packaging remain incomplete.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: TimeoutError: The selected command timeout elapsed; existing outputs and 
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $10.4550 / $30; project $10.4550 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $10.4671 / $30; project $10.4671 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
