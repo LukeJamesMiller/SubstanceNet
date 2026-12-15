@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Resumed the frozen QCEW and FBI archive conversions. Latest job receipts show 3,942 validated QCEW selectors and 2,592 validated FBI selectors.",
+  "activity": "Drain both archive queues without a command cutoff, reusing validated receipts",
   "remaining": "Resume the two interrupted selectors and drain pending work; reconcile held inputs, complete remaining native readers, and assemble and validate the release.",
   "issue": "Two bounded commands reached their time limits. Each archive journal has one interrupted running receipt; FBI also has 17 held selectors. None count as validated.",
-  "updated_utc": "2026-12-15T00:55:57.195042+00:00",
-  "model_calls": 619,
+  "updated_utc": "2026-12-15T01:01:05.630264+00:00",
+  "model_calls": 621,
   "spending": {
-    "run_usd": 3.9781285,
-    "project_usd": 3.9781285,
-    "remaining_usd": 26.0218715,
+    "run_usd": 3.9864851,
+    "project_usd": 3.9864851,
+    "remaining_usd": 26.0135149,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,36 +33,36 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7694422016,
+    "available_bytes": 7629295616,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 171221184512,
-    "process_tree_rss_bytes": 72388608,
-    "worker_peak_rss_bytes": 132882432,
+    "disk_free_bytes": 170799079424,
+    "process_tree_rss_bytes": 192598016,
+    "worker_peak_rss_bytes": 127053824,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "3aa0fb06cb9613af8cdcf3232608f0fd7793e3b7",
-    "time": "2026-12-15T00:52:15.986810+00:00"
+    "commit": "0f68e92d94dcefe37d7449e288fbfa63a35fccdb",
+    "time": "2026-12-15T00:55:59.357624+00:00"
   },
   "counts": {
-    "bytes_written": 320431284,
+    "bytes_written": 158616555,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 458,
+    "converted_tables": 1187,
     "reader_work_remaining": null,
-    "records_written": 24448406,
+    "records_written": 3828124,
     "usable_structured_tables": null
   },
   "workers": [
     {
       "activity": "Restore and convert",
-      "rss_bytes": 132882432,
-      "source_row": 46,
+      "rss_bytes": 127053824,
+      "source_row": 35,
       "state": "running",
-      "task_id": "row-46-table-248601b144228d49ea8d95b4"
+      "task_id": "row-35-table-213537938e6700b29d96e62b"
     }
   ],
   "issues": [],
