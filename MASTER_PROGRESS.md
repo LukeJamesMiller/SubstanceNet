@@ -1,27 +1,27 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T00:52:13.863231+00:00
+Updated UTC: 2026-12-15T00:55:57.206821+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-35-zip-csv batch
+Current operation: Frozen Census row-46-zip-csv batch
 
-Remaining: Reconcile remaining archive selectors, implement and run outstanding native reader routes, and assemble coverage, provenance and release packages.
+Remaining: Resume the two interrupted selectors and drain pending work; reconcile held inputs, complete remaining native readers, and assemble and validate the release.
 
-Issue: The 12 private FBI legacy-regression selectors remain held for exact preservation and scope review; these are not final exceptions.
+Issue: Two bounded commands reached their time limits. Each archive journal has one interrupted running receipt; FBI also has 17 held selectors. None count as validated.
 
 | Measure | Count |
 |---|---:|
-| bytes written | 131826802 |
+| bytes written | 320431284 |
 | concrete conversion exceptions | 0 |
-| converted tables | 979 |
+| converted tables | 458 |
 | reader work remaining | unknown |
-| records written | 3197228 |
+| records written | 24448406 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $3.9582 / $30; project $3.9582 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $3.9781 / $30; project $3.9781 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
