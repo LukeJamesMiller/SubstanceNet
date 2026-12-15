@@ -50,6 +50,20 @@ def bind(work):
                 raise ValueError('Unsafe coordinator receipt path')
             key = (task, str(PurePosixPath(family + '-batch') / relative))
             receipts[key] = (family, rows, disposition)
+    native = {}
+    for family in ('population', 'geography'):
+        latest = {}
+        with (work / f'{family}-jobs.jsonl').open() as stream:
+            for line in stream:
+                row = json.loads(line)
+                latest[row['task_id']] = row
+        for task, row in latest.items():
+            if row['state'] != 'validated':
+                continue
+            relative = PurePosixPath(row['manifest'])
+            if relative.is_absolute() or '..' in relative.parts:
+                raise ValueError('Unsafe native journal manifest path')
+            native[task, str(PurePosixPath(family + '-batch') / relative)] = row
     output = work / 'validated-receipt-bindings.jsonl'
     seen = set()
     checkpoints = {}
@@ -64,6 +78,15 @@ def bind(work):
                 receipt = receipts.get(key)
                 if receipt is None:
                     state = checkpoint_receipt(work, record, checkpoints)
+                    journal = native.get(key)
+                    if state == 'no_validation_receipt' and journal is not None:
+                        if (journal['rows'] != record['rows']
+                                or journal.get('disposition', record['disposition']) != record['disposition']
+                                or journal.get('build_fingerprint', record['fingerprint']) != record['fingerprint']):
+                            state = 'receipt_conflict'
+                        else:
+                            state = 'receipt_bound'
+                            record['family'] = PurePosixPath(record['manifest']).parts[0].removesuffix('-batch')
                 elif receipt[1:] != (record['rows'], record['disposition']):
                     state = 'receipt_conflict'
                 else:
