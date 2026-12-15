@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Bound all 15 incomplete selected artifact identities to exact cleanup receipts",
-  "remaining": "Complete pending native readers and coverage reconciliation, verify snapshot package membership, and establish CMS 2021–2024 transformation evidence.",
-  "issue": "Receipt matches establish artifact identity, not public redistribution eligibility or package membership.",
-  "updated_utc": "2026-12-15T09:57:26.887937+00:00",
-  "model_calls": 1055,
+  "activity": "Verify 48 locally adopted LEHD county-flow tables and their exact input-table traces (25,584,200 native rows).",
+  "remaining": "Complete pending readers, reconcile release coverage, bind originals to eligible package members, and verify CMS 2021–2024 lineage.",
+  "issue": "LEHD traces bind frozen receipts and exact census tables; the historical executable recipe has not been identified. Local validation is not release coverage.",
+  "updated_utc": "2026-12-15T09:58:05.908814+00:00",
+  "model_calls": 1066,
   "spending": {
-    "run_usd": 7.3283201,
-    "project_usd": 7.3283201,
-    "remaining_usd": 22.6716799,
+    "run_usd": 7.4120152,
+    "project_usd": 7.4120152,
+    "remaining_usd": 22.5879848,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -36,7 +36,7 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": 2,
-    "available_bytes": 7655407616,
+    "available_bytes": 7665512448,
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_current_bytes": 7520681984,
     "cgroup_memory_limit_bytes": null,
@@ -70,8 +70,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "5fcae9f6c03a7bf57176a5ae6c957e94ddc81232",
-    "time": "2026-12-15T09:57:21.917114+00:00"
+    "commit": "df409cf6d98408803e7d2b2c35b4a6448107f582",
+    "time": "2026-12-15T09:57:29.001018+00:00"
   },
   "counts": {
     "bytes_written": 24629911981,

@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:57:26.903582+00:00
+Updated UTC: 2026-12-15T09:58:05.949428+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-43-json batch drained
 
-Remaining: Complete pending native readers and coverage reconciliation, verify snapshot package membership, and establish CMS 2021–2024 transformation evidence.
+Remaining: Complete pending readers, reconcile release coverage, bind originals to eligible package members, and verify CMS 2021–2024 lineage.
 
-Issue: Receipt matches establish artifact identity, not public redistribution eligibility or package membership.
+Issue: LEHD traces bind frozen receipts and exact census tables; the historical executable recipe has not been identified. Local validation is not release coverage.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Receipt matches establish artifact identity, not public redistribution el
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $7.3283 / $30; project $7.3283 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $7.4120 / $30; project $7.4120 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
