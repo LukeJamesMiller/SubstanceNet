@@ -7,7 +7,7 @@
 
 **Recorded state:** running. **Stage:** Account for tables and provenance.
 
-**Checkpoint:** 2026-12-15 13:25:54 CST (2026-12-15 19:25:54 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 13:25:56 CST (2026-12-15 19:25:56 UTC). Saved observation; live process state is unverified.
 
 **Work at checkpoint:** Loading retained work and the current objective
 
@@ -18,7 +18,7 @@
 | Read-only access | No completed read-only access demonstration recorded |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No conversion coordinator is running |
 | Engineering agents | 3 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 29 blocked task records. Independent repairs are executing |
-| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 1m 39s elapsed through this checkpoint. |
+| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 1m 42s elapsed through this checkpoint. |
 | Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
 | Budget | Run $0.00 / $60.00; $59.53 available this run; reserved $0.47. Project $58.53 / $200.00; $141.00 remaining after reservations; reserved $0.47 |
