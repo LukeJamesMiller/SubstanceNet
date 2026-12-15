@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Ran two resumed ACS gzip batches with four workers; 1,595 tables validated in this execution.",
+  "activity": "Convert another bounded ACS partition independently of FCC reader work",
   "remaining": "Drain remaining batches, resolve held source inputs and reader gaps, reconcile provenance and assemble the release.",
   "issue": "Five tasks were held in the second batch; there were no new conversion failures in either invocation. These are batch results, not final coverage.",
-  "updated_utc": "2026-12-15T09:30:28.461279+00:00",
-  "model_calls": 915,
+  "updated_utc": "2026-12-15T09:35:44.991765+00:00",
+  "model_calls": 920,
   "spending": {
-    "run_usd": 6.313668,
-    "project_usd": 6.313668,
-    "remaining_usd": 23.686332,
+    "run_usd": 6.336804,
+    "project_usd": 6.336804,
+    "remaining_usd": 23.663196,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -34,39 +34,35 @@
   "budget_epoch": "parquet-master-v1",
   "resources": {
     "action": "run",
-    "active_workers": 0,
+    "active_workers": 4,
     "admitted_workers": 4,
-    "available_bytes": 7644508160,
+    "available_bytes": 7356596224,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7566737408,
+    "cgroup_memory_current_bytes": 7514091520,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 1500,
     "configured_workers": 8,
-    "disk_free_bytes": 138521554944,
+    "disk_free_bytes": 134161276928,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 2147516726,
+    "disk_reserved_bytes": 2147563108,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7375134720,
+    "host_available_bytes": 7356669952,
     "idle_eligible_workers": 0,
-    "input_queue_exhausted": true,
-    "interrupted_groups": 0,
+    "input_queue_exhausted": false,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 1145896960,
+    "memory_reserved_bytes": 1140580352,
     "parallel_capable": true,
     "peak_active_workers": 4,
-    "process_pool_workers": 0,
-    "process_tree_rss_bytes": 73957376,
-    "queued_chunks": 10,
+    "process_pool_workers": 4,
+    "process_tree_rss_bytes": 668463104,
+    "queued_chunks": 12,
     "requested_workers": 4,
-    "runnable_tasks": 0,
-    "stopped": false,
-    "submitted_groups": 1500,
+    "runnable_tasks": 12,
     "throttling_reason": null,
     "worker_rss_bytes": {
-      "1862271": 115716096,
-      "1862273": 116535296,
-      "1862275": 116039680,
-      "1862277": 116424704
+      "1869848": 118235136,
+      "1869850": 118038528,
+      "1869852": 115695616,
+      "1869854": 118063104
     },
     "workers_spawned": 4,
     "total_bytes": 8326934528,
@@ -75,27 +71,201 @@
   },
   "publication": {
     "state": "published",
-    "commit": "64eb65dc1c45ce92a1db5049959ca572d838c1a5",
-    "time": "2026-12-15T09:28:43.203446+00:00"
+    "commit": "d8c770dfa1d6b21e74128023fb3b53b1a374a29b",
+    "time": "2026-12-15T09:30:30.592870+00:00"
   },
   "counts": {
-    "bytes_written": 23454166419,
+    "bytes_written": 23960564453,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 63346,
+    "converted_tables": 68051,
     "failed_tables": 136,
-    "held_tables": 538,
-    "known_batch_tables": 64020,
+    "held_tables": 557,
+    "known_batch_tables": 68748,
     "output_written_tables": 0,
-    "pending_batch_tables": 0,
+    "pending_batch_tables": 4,
     "reader_work_remaining": null,
-    "records_written": 1513935219,
+    "records_written": 1514226761,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Admitted coherent table chunk",
+      "chunk_id": "chunk-00002225",
+      "chunk_tables": 1,
+      "pid": 1869848,
+      "rss_bytes": 118235136,
+      "source_row": 47,
+      "state": "running",
+      "task_id": "row-47-table-0212b9abcc854a94b4c09762"
+    },
+    {
+      "activity": "Admitted coherent table chunk",
+      "chunk_id": "chunk-00002226",
+      "chunk_tables": 1,
+      "pid": 1869850,
+      "rss_bytes": 118038528,
+      "source_row": 47,
+      "state": "running",
+      "task_id": "row-47-table-8269b61556c280536448becd"
+    },
+    {
+      "activity": "Admitted coherent table chunk",
+      "chunk_id": "chunk-00002227",
+      "chunk_tables": 1,
+      "pid": 1869852,
+      "rss_bytes": 115695616,
+      "source_row": 47,
+      "state": "running",
+      "task_id": "row-47-table-40fdfbbeebf9e4f96d2a9dd2"
+    },
+    {
+      "activity": "Admitted coherent table chunk",
+      "chunk_id": "chunk-00002228",
+      "chunk_tables": 1,
+      "pid": 1869854,
+      "rss_bytes": 118063104,
+      "source_row": 47,
+      "state": "running",
+      "task_id": "row-47-table-3b0b49f0f48a4c6dd6f92073"
+    }
+  ],
   "issues": [
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-26c05276cf450e35632a2ac6"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-7cb6c740cc5329928cdc2428"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-69f15ea2599733233054143c"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-d31c3ebc97fe799883d0ef6b"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-e359e9e9ed7a6365c24eb8f2"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-cc8216f046a554c9303f0354"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-822b74c301b468098e22110f"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-18d1d04be8bae9264c73b71e"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-36a2acb594e0c445c9235270"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-07de4f9e8ec7760e7f6cb937"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-d72147c08b8179b4cf1b209d"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-b7ffcd1e77e2eb497e278c75"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-637d1127f6b5f6efcb42c767"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-9148a251f1e52c88ec466a6e"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-3ac0feb3481bd0895d68132a"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-8b1480c43b7616f308de7233"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-665402fce58a4dda6412565b"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-8f7d9bfc12f57862bdecb2eb"
+    },
+    {
+      "disposition": "held",
+      "family": "row-47-gzip",
+      "message": "Requires source role or derivation reconciliation",
+      "state": "held",
+      "task_id": "row-47-table-443772a142e3cffa2e4fd495"
+    },
     {
       "disposition": "held",
       "family": "row-47-gzip",
@@ -172,139 +342,6 @@
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
       "task_id": "row-36-table-e0b08ca1bef42016c3308e99"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-f9de4bdd2a699cbe522501c6"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-3991e4bc20dcdbbdcaab0549"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-9291b72a390a39b997373a39"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-3c051fe9be4c873bdfd97c7e"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-14e08d1ee29ae832fb53dc3e"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-ec62d8daad52b80ae3028b41"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-34eed0f14b18d67a2bd36be4"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-0876ae08c0b087204389e263"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-af1ee39d736ab62038069c1b"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-59abc7a73a5d61808829895b"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-85d71a29ea48e996479b5ccb"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-6c6865695c61c9e8554c3701"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-d24dfa7b1cab68a1ad72ed98"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-19f4767d72ddfd3da20d3af5"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-41b36f9c4c0a2020fbfc1f2c"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-7b120037f0c771ae6b038c8a"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-a9bf55352f511669006f1a9c"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-ba7e79f0eee6290dbd79d251"
-    },
-    {
-      "disposition": "held",
-      "family": "row-36-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-36-table-ca666f10d78cf0491b81cc6c"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
