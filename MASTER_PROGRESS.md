@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:09:12.208703+00:00
+Updated UTC: 2026-12-15T12:11:08.881158+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-56-gzip batch drained
 
-Remaining: Resolve 24,066 remaining table dispositions and verify original-package references before release assembly.
+Remaining: Verify and integrate LEHD payloads and original locations; reconcile other pending families and assemble release.
 
-Issue: The DDL check verifies catalog evidence, not package availability. Reader, lineage and package capacity work remains.
+Issue: Metadata verification is not payload adoption or package validation.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: The DDL check verifies catalog evidence, not package availability. Reader
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $10.1047 / $30; project $10.1047 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $10.2674 / $30; project $10.2674 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
