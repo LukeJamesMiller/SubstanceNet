@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Bound 279 frozen demographic partition receipts to validated native wide builds; original artifact identity, field order and full row counts agree.",
+  "activity": "Drain pending CMS production parts using bounded workers and durable batch receipts",
   "remaining": "Resolve package references and remaining reader and lineage work; reconcile release coverage and validate the linked package.",
   "issue": "Recipe data ordinals are not asserted equivalent to master record selectors. No upload-ready release or public deposit verified.",
-  "updated_utc": "2026-12-15T10:10:11.586594+00:00",
-  "model_calls": 1192,
+  "updated_utc": "2026-12-15T10:15:34.737856+00:00",
+  "model_calls": 1229,
   "spending": {
-    "run_usd": 8.3739068,
-    "project_usd": 8.3739068,
-    "remaining_usd": 21.6260932,
+    "run_usd": 8.6877338,
+    "project_usd": 8.6877338,
+    "remaining_usd": 21.3122662,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -34,63 +34,227 @@
   "budget_epoch": "parquet-master-v1",
   "resources": {
     "action": "run",
-    "active_workers": 0,
-    "admitted_workers": 4,
-    "available_bytes": 7626891264,
+    "active_workers": 3,
+    "admitted_workers": 3,
+    "available_bytes": 7358222336,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7481778176,
+    "cgroup_memory_current_bytes": 7497797632,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 0,
     "configured_workers": 8,
-    "disk_free_bytes": 128191107072,
+    "disk_free_bytes": 124295344128,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 0,
+    "disk_reserved_bytes": 1610612736,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7615918080,
+    "host_available_bytes": 7353126912,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
-    "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 0,
+    "memory_reserved_bytes": 865759232,
     "parallel_capable": true,
-    "peak_active_workers": 0,
-    "process_pool_workers": 0,
-    "process_tree_rss_bytes": 74981376,
-    "queued_chunks": 0,
-    "requested_workers": 4,
-    "runnable_tasks": 0,
-    "stopped": false,
-    "submitted_groups": 0,
+    "peak_active_workers": 3,
+    "process_pool_workers": 3,
+    "process_tree_rss_bytes": 521498624,
+    "queued_chunks": 6,
+    "requested_workers": 3,
+    "runnable_tasks": 6,
     "throttling_reason": null,
-    "worker_rss_bytes": {},
-    "workers_spawned": 0,
+    "worker_rss_bytes": {
+      "1891165": 114003968,
+      "1891167": 114831360,
+      "1891169": 113364992
+    },
+    "workers_spawned": 3,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "a7373f7981d6291fc8580109c4441f43b67b72ae",
-    "time": "2026-12-15T10:10:09.492596+00:00"
+    "commit": "338d785c7d44c88fac7eac48fb7d6e7d79686317",
+    "time": "2026-12-15T10:12:08.782739+00:00"
   },
   "counts": {
-    "bytes_written": 24629923946,
+    "bytes_written": 26346049542,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 74313,
-    "failed_tables": 135,
+    "converted_tables": 74392,
+    "failed_tables": 154,
     "held_tables": 696,
-    "known_batch_tables": 75144,
+    "known_batch_tables": 75245,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 1514613903,
+    "records_written": 1523894817,
     "reused_parquet_tables": 0,
-    "running_tables": 0,
+    "running_tables": 3,
     "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000097",
+      "chunk_tables": 1,
+      "pid": 1891165,
+      "rss_bytes": 114003968,
+      "source_row": 18,
+      "state": "running",
+      "task_id": "row-18-table-7f3aabf3515c5e3dfc4fedff"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000100",
+      "chunk_tables": 1,
+      "pid": 1891167,
+      "rss_bytes": 114831360,
+      "source_row": 18,
+      "state": "running",
+      "task_id": "row-18-table-f68c33caa6c7cfac3cdc16be"
+    },
+    {
+      "activity": "Resolve exact input and convert native table",
+      "chunk_id": "chunk-00000099",
+      "chunk_tables": 1,
+      "pid": 1891169,
+      "rss_bytes": 113364992,
+      "source_row": 18,
+      "state": "running",
+      "task_id": "row-18-table-fe64c263f2cc65b61c216aaf"
+    }
+  ],
   "issues": [
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-c4ccdcd2fb48679b3bc72755"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-49fb47c2764430b4afe2bb36"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-bbfe67cb705edc4a73e23d1f"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-fba7c0eefed20980ce02a5bb"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-1c6ae1d8190e72b4c9ad36f7"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-e1d77d6376de37ea93ea2411"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-ea8e66bde19ce70d2f1d2242"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-08f39652a59c7648e5038bad"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-c8b64542a7ab6ac5a89e29ad"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-04a3180d569ad09280d69c27"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-95de47c3ffabf12453c50377"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-445e0cfcdf0c0fd185bfe942"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-1351abc9143b2d35a79faa01"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-971dd3e64b27be4ae5008537"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-ce027411f4d02e763b831a10"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-a878f3e3a81a286f55f51ab1"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-843b06bd0441e12392583601"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-936cc6f32a3eff3dcfe615a3"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: Source selector is not a scoped source artifact path",
+      "state": "failed",
+      "task_id": "row-18-table-af1fdd9b8316bdbff5bea0bf"
+    },
     {
       "disposition": "held",
       "family": "row-38-gzip",
@@ -167,199 +331,6 @@
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
       "task_id": "row-34-table-9049e3d56f4a8205a534607d"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-661aafe85a698def9bc26ce3"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-425357937269caf9fe895336"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-ff24632f764cfe1d44477445"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-2de0b0d72a5cd44f192f7cfe"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-518be75f5f15b8f40cae320c"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-ad47ec090105c667f4433365"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-ef6c2b9d26ce8e24e6571e37"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-5b03cc734027a6076baeb486"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-7383d200f6f5cfe9a1703d40"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-dc4a3427aa7520ca556c6ce0"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-1ec5dcb31d7b516a9c66eeda"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-5ae04999317fe8301fa107f5"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-d748b9b6b84dde68057b082a"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-c7fbb46b5d88e0002d271524"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-f0f7a13fde8552056710db12"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-e24d81a004fa7ae45f770e3b"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-0f5692f487fea9388926831f"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-32e6a531f670fd96af684b28"
-    },
-    {
-      "disposition": "held",
-      "family": "row-34-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-34-table-25159a4647cc3cc8d70f61cc"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0194d6f0fe04113a7f40a56a38d83369c0cec18be5d9f39b4047ea172ce32686.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0356e0133127b1804865c93ab06268f582a59fca56526efb4049801d1fd9a3ab.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/038a6ae96101770bd79af61ca45576dd89b80249779de879bfa888efd704b76c.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/057ead7d98beb41396dce009d8be127f84baeb6e1cbcc6e41c3bdb73a8efba16.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/05f8eefa7c57218295b650f60f21cf8d27b14eed605e29bda8db9d3046848b3b.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/067c7eeb74cad8bbe71516287908c7674735b71828b2a09aded518aa20733bd9.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0980747a44d30edfe311e74a1f27c0135df1382b303de82048545ba466d094a7.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/0fb61d168c6f13dff8dcece5cc8e8b8494f1410094d542e1ace8adb13074ae01.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/100e5ade1283ff356247eeb99e5ad6c676f80be183054f8befadfdc8b8df53c4.json",
-      "state": "recovery_error"
-    },
-    {
-      "disposition": "recovery_review_pending",
-      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
-      "ready_receipt": "_ready/114148dd2741e8e61145f41c6a6520131e260c3d8a197651adabd0c038ff2947.json",
-      "state": "recovery_error"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"

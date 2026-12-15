@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T10:10:11.606631+00:00
+Updated UTC: 2026-12-15T10:15:34.783270+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-02-gzip batch drained
+Current operation: Frozen Census row-18-csv parallel batch
 
 Remaining: Resolve package references and remaining reader and lineage work; reconcile release coverage and validate the linked package.
 
@@ -14,22 +14,22 @@ Issue: Recipe data ordinals are not asserted equivalent to master record selecto
 
 | Measure | Count |
 |---|---:|
-| bytes written | 24629923946 |
+| bytes written | 26346049542 |
 | concrete conversion exceptions | 0 |
-| converted tables | 74313 |
-| failed tables | 135 |
+| converted tables | 74392 |
+| failed tables | 154 |
 | held tables | 696 |
-| known batch tables | 75144 |
+| known batch tables | 75245 |
 | output written tables | 0 |
 | pending batch tables | 0 |
 | reader work remaining | unknown |
-| records written | 1514613903 |
+| records written | 1523894817 |
 | reused parquet tables | 0 |
-| running tables | 0 |
+| running tables | 3 |
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $8.3739 / $30; project $8.3739 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $8.6877 / $30; project $8.6877 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
