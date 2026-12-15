@@ -1,27 +1,27 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T00:28:23.229175+00:00
+Updated UTC: 2026-12-15T00:31:11.783239+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-56-gzip batch
+Current operation: Frozen Census row-35-zip-csv batch
 
-Remaining: Continue pending conversions, implement archive and other reader routes, reconcile coverage, and assemble and validate the linked release.
+Remaining: Continue pending native conversions and reader implementation, then reconcile coverage, assemble linked packages, and validate the release.
 
-Issue: Archive selector inventory confirmed ZIP members and SQL table selectors; reader routing remains open.
+Issue: Other archive layouts, including SQL table selectors, still require reader routing.
 
 | Measure | Count |
 |---|---:|
-| bytes written | 251548787 |
+| bytes written | 3189912 |
 | concrete conversion exceptions | 0 |
 | converted tables | 30 |
 | reader work remaining | unknown |
-| records written | 29349527 |
+| records written | 76284 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $3.6264 / $30; project $3.6264 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $3.7364 / $30; project $3.7364 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
