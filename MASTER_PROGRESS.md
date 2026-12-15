@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T08:42:32.220094+00:00
+Updated UTC: 2026-12-15T08:47:34.112163+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -14,16 +14,16 @@ Issue: Two bounded commands reached their time limits. Each archive journal has 
 
 | Measure | Count |
 |---|---:|
-| bytes written | 15473606673 |
+| bytes written | 19636750565 |
 | concrete conversion exceptions | 0 |
-| converted tables | 52852 |
+| converted tables | 58554 |
 | failed tables | 49 |
-| held tables | 126 |
-| known batch tables | 53066 |
+| held tables | 197 |
+| known batch tables | 58837 |
 | output written tables | 0 |
-| pending batch tables | 32 |
+| pending batch tables | 30 |
 | reader work remaining | unknown |
-| records written | 862104535 |
+| records written | 1172992615 |
 | reused parquet tables | 0 |
 | running tables | 7 |
 | unknown size receipts | 0 |
