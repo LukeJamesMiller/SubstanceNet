@@ -224,7 +224,7 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("reader.delimiter must be an explicit single character")
         if type(reader.get("preserve_empty_records", False)) is not bool:
             raise MasterDataError("preserve_empty_records must be boolean")
-        if reader.get("section_boundary") not in (None, "cdc_wonder_notes") or (reader.get("section_boundary") and reader["format"] != "tsv"):
+        if (reader.get("section_boundary"), reader["format"]) not in {(None, "csv"), (None, "tsv"), ("cdc_wonder_notes", "tsv"), ("ct_crosswalk_glossary", "csv")}:
             raise MasterDataError("Unsupported text section boundary")
         reader.setdefault("quotechar", '"')
         reader.setdefault("escapechar", None)
@@ -965,7 +965,9 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                                 if values != native_names:
                                     raise MasterDataError("CSV header does not match the explicit native field names/positions")
                                 continue
-                            if reader.get("section_boundary") == "cdc_wonder_notes" and values == ["---"]:
+                            if (reader.get("section_boundary"), tuple(values)) in {
+                                ("cdc_wonder_notes", ("---",)), ("ct_crosswalk_glossary", ("GLOSSARY",))
+                            }:
                                 notes_ordinal = ordinal
                                 # Retain notes in the exact original; consume all bytes for its digest.
                                 while text.read(65536):

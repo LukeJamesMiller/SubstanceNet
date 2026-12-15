@@ -357,6 +357,22 @@ class BatchWorkerContext:
                       for pos, name in enumerate(prefix, 1)] + fields
         reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
                   dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
+        if source_row == 1 and fmt == 'txt':
+            reader['delimiter'] = '|'
+            if asset['path'] == 'national_county.txt':
+                # The census profiler used the first observation as a header.
+                # Keep all rows and mark these field names as positional.
+                reader.update(delimiter=',', header_records=0)
+                fields = [dict(f, census_profile_name=f['native_name'],
+                               native_name=f'column_{i}', native_name_basis='position; no source header')
+                          for i, f in enumerate(fields, 1)]
+            elif asset['path'] == 'ct_cou_to_cousub_crosswalk.txt':
+                reader['section_boundary'] = 'ct_crosswalk_glossary'
+                fields = [dict(f, census_profile_name=f['native_name'],
+                               native_name=f['native_name'].replace(r'\n', '\n')) for f in fields]
+            elif asset['path'] != 'national_county2020.txt' and not re.fullmatch(
+                    r'national_gcn_\d{4}(?:_\d{4})?\.txt', asset['path']):
+                raise HeldTable('Unverified geography text layout')
         if fmt == 'xlsx' and table['name'] == asset['path']:
             from substancenet_master_xlsx import sole_worksheet_name
             reader['sheet'] = sole_worksheet_name(path)
@@ -413,7 +429,8 @@ class BatchWorkerContext:
             # Latin-1; grouped ages explicitly documents the F1 spelling.
             reader['encoding'] = 'latin-1'
             reader['encoding_evidence'] = 'frozen row-02 collectors; derive_county_grouped_ages.py'
-        if source_row == 57 and zip_csv_only and hints.get('latin1'):
+        if ((source_row == 57 and zip_csv_only)
+                or (source_row == 1 and task == 'row-01-table-c9806b0a4560e4e28fab8acc')) and hints.get('latin1'):
             reader.update(encoding='latin-1', encoding_evidence=
                           'Reversible byte-preserving fallback after strict UTF-8 failure; publisher encoding unverified')
         if hints.get('preserve_empty_records'):
@@ -535,7 +552,7 @@ def selected_table(table, configuration):
     elif configuration['workbook_only']:
         if fmt != 'xlsx':
             return False
-    elif fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv', 'tsv'} if source_row == 9 else {'csv'}):
+    elif fmt not in ({'csv.gz', 'xlsx', 'txt'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv', 'tsv'} if source_row == 9 else {'csv'}):
         return False
     return bool(table.get('schema_complete'))
 
