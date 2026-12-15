@@ -310,12 +310,15 @@ class BatchWorkerContext:
         digest = asset.get('sha256')
         size = asset['size_bytes']
         restore_source = source
-        if (zip_csv_only and source_row == 46 and source == asset['path']
+        legacy_occurrence = (zip_csv_only and source_row == 46 and source == asset['path']
                 and source.startswith('private-production/production-jobs/')
                 and '/legacy-regression/first-2025-12/row_46/' in source
-                and '..' not in Path(source).parts):
+                and '..' not in Path(source).parts)
+        if legacy_occurrence and not self.configuration.get('fbi_private_pilot'):
             raise HeldTable('Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals')
-        private_occurrence = (task == 'row-02-table-66b473cee7510d92c0142078' or
+        if self.configuration.get('fbi_private_pilot') and not legacy_occurrence:
+            raise HeldTable('Private FBI input no longer matches exact occurrence scope')
+        private_occurrence = (legacy_occurrence or task == 'row-02-table-66b473cee7510d92c0142078' or
                               (fmt == 'xlsx' and source_row in (27, 40) and
                                source.startswith('private-production/')))
         if private_occurrence:
@@ -357,7 +360,8 @@ class BatchWorkerContext:
                    table.get('archive_member') == 'native-segments.csv' and
                    re.fullmatch(r'native-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+\.zip', asset['path']))
         acs = acs_lineage(store, asset, table) if source_row == 47 and fmt == 'csv.gz' else None
-        if not cms_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
+        private_pilot = self.configuration.get('arcos_private_pilot') and task == 'row-22-table-04c2f907dfa1e8a507489ff8' and digest == '48c7a96b4231fa8cd46f238a3fec70f7bfd954364aeb7e03551c13cbb231b585' and size == 166618
+        if not private_pilot and not cms_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
             raise HeldTable('Requires source role or derivation reconciliation')
         profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
         if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only and not feature_page:
@@ -539,7 +543,7 @@ class BatchWorkerContext:
             source_path=source, sha256=digest, identity_basis='verified_sha256',
             verification=cache.verification(path)), fields=fields, reader=reader,
             native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
-            lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
+            lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40, 46) else {})))
         if cms_part:
             descriptor['metadata']['cms_part_receipt'] = cms_part
         return descriptor
@@ -609,6 +613,10 @@ def batch_family(source_row, workbook_only=False, json_only=False, gzip_only=Fal
 def selected_table(table, configuration):
     fmt = table.get('format')
     source_row = configuration['source_row']
+    if configuration.get('fbi_private_pilot') and table['table_id'] not in configuration['fbi_private_ids']:
+        return False
+    if configuration.get('arcos_private_pilot') and table['table_id'] != 'row-22-table-04c2f907dfa1e8a507489ff8':
+        return False
     if configuration['crosswalk_only'] and table['table_id'] != 'row-01-table-2d8adfbb77fcedb73b000bde':
         return False
     if configuration['zip_csv_only']:
@@ -699,7 +707,7 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
 
 def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False,
         limit=None, pending_only=False, json_only=False, gzip_only=False, zip_csv_only=False,
-        workers=None, chunk_tables=8, retry_held=False, *, max_workers=None,
+        workers=None, chunk_tables=8, retry_held=False, *, arcos_private_pilot=False, fbi_private_pilot=False, max_workers=None,
         resource_sampler=None, progress_observer=None, heartbeat_seconds=1.0, stop_grace_seconds=10.0):
     """Convert native tables with one coordinator and reusable process workers."""
     from substancenet_master_data import MasterCommitCoordinator
@@ -713,10 +721,26 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
     repo, work = Path(repo).resolve(), Path(work).resolve()
     work.mkdir(parents=True, exist_ok=True)
     family = batch_family(source_row, workbook_only, json_only, gzip_only, zip_csv_only)
-    output = work / (family + '-batch')
+    if arcos_private_pilot:
+        if source_row != 22 or not gzip_only:
+            raise ValueError('ARCOS pilot requires row 22 gzip')
+        family += '-private-pilot'
+    if fbi_private_pilot:
+        if source_row != 46 or not zip_csv_only or arcos_private_pilot:
+            raise ValueError('FBI pilot requires row 46 ZIP CSV')
+        family += '-private-pilot'
+    output = (work / 'private-staging' if arcos_private_pilot or fbi_private_pilot else work) / (family + '-batch')
     configuration = dict(repo=str(repo), work=str(work), output=str(output), source_row=source_row,
         crosswalk_only=crosswalk_only, workbook_only=workbook_only, json_only=json_only,
-        gzip_only=gzip_only, zip_csv_only=zip_csv_only)
+        gzip_only=gzip_only, zip_csv_only=zip_csv_only, arcos_private_pilot=arcos_private_pilot, fbi_private_pilot=fbi_private_pilot)
+    if fbi_private_pilot:
+        with (work / 'row-46-zip-csv-jobs.jsonl').open() as journal_file:
+            configuration['fbi_private_ids'] = frozenset(
+                item['task_id'] for item in map(json.loads, journal_file)
+                if item.get('state') == 'held' and item.get('message', '').startswith(
+                    'Private legacy-regression archive occurrence;'))
+        if not configuration['fbi_private_ids']:
+            raise ValueError('No exact private FBI hold entries found')
     operation_id = os.environ.get('SUBSTANCENET_MASTER_OPERATION_ID')
     sample = resource_sampler or sample_resources
     controls = ParallelControls(work, workers, max_workers)
@@ -862,8 +886,10 @@ if __name__ == '__main__':
     parser.add_argument('--zip-csv-only', action='store_true')
     parser.add_argument('--workers', type=int, help='Agent-selected process target within configured ceiling; independent of CPU cores')
     parser.add_argument('--chunk-tables', type=int, default=8, help='Maximum tables per coherent same-asset chunk (1-64)')
+    parser.add_argument('--arcos-private-pilot', action='store_true')
+    parser.add_argument('--fbi-private-pilot', action='store_true')
     args = parser.parse_args()
     outcome = run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row,
         args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only, args.zip_csv_only,
-        args.workers, args.chunk_tables, args.retry_held)
+        args.workers, args.chunk_tables, args.retry_held, arcos_private_pilot=args.arcos_private_pilot, fbi_private_pilot=args.fbi_private_pilot)
     sys.exit(outcome['exit_code'])
