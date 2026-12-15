@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:20:01.072194+00:00
+Updated UTC: 2026-12-15T12:22:20.915039+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Indexed verified LEHD original CSV logical record offsets
 
-Remaining: Resolve original package members, integrate staged payloads and lineage, and reconcile pending source families.
+Remaining: Integrate staged LEHD data and lineage into the release, reconcile other source families, and complete coverage, packaging, and validation.
 
-Issue: Portable staging is not a release; original-member links and complete coverage remain outstanding.
+Issue: The LEHD bundle is staged only; the full release is not assembled or validated.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Portable staging is not a release; original-member links and complete cov
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $10.6463 / $30; project $10.6463 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $10.8878 / $30; project $10.8878 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
