@@ -239,7 +239,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 if not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
                     record(task, 'held', message='Requires source role or derivation reconciliation')
                     continue
-                if fmt not in ('xlsx', 'json') and table['name'] != asset['path']:
+                profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
+                if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias:
                     raise ValueError('CSV selector is not the whole asset')
                 try:
                     path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
@@ -278,7 +279,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                                       'latin-1 (reversible fallback; publisher encoding unverified)' else encoding,
                                       delimiter=sampling.get('delimiter', ','),
                                       encoding_evidence=encoding)
-                    elif source_row == 45 and not sampling and fmt == 'csv':
+                    elif source_row in (18, 29, 45) and not sampling and fmt == 'csv':
                         # Retained metadata lacks a sampling receipt. Try strict
                         # UTF-8 comma-separated parsing; the core verifies the
                         # exact native header and every logical record width.
@@ -323,7 +324,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
                     source_path=source, sha256=digest, identity_basis='verified_sha256',
                     verification=cache.verification(path)), fields=fields, reader=reader,
-                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else table['name']),
+                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
                     lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
                 result = build_table(descriptor, work / f'{family}-batch')
                 record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
