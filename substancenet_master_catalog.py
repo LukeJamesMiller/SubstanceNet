@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from collections import OrderedDict
 from contextlib import contextmanager
+import fcntl
 import hashlib
 import importlib
 import json
@@ -98,9 +99,12 @@ class VerifiedFileCache:
         self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.minimum_free_bytes = minimum_free_bytes
         self.progress = progress or (lambda event: None)
+        self._held_content_locks = {}
         self.database = sqlite3.connect(self.directory / "cache.sqlite3", timeout=60)
         self.database.execute("PRAGMA journal_mode=WAL")
         self.database.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, path TEXT, identity TEXT, sha256 TEXT, size_bytes INTEGER)")
+        self.database.execute("CREATE INDEX IF NOT EXISTS cache_by_path ON cache(path)")
+        self.database.execute("CREATE INDEX IF NOT EXISTS cache_by_content ON cache(sha256,size_bytes)")
         self.database.commit()
 
     def close(self):
@@ -109,10 +113,59 @@ class VerifiedFileCache:
     def verification(self, path):
         """Supply a trusted local digest receipt to an adopting data reader."""
         path = Path(path).resolve()
-        row = self.database.execute("SELECT key,sha256,size_bytes FROM cache WHERE path=? LIMIT 1", (str(path),)).fetchone()
-        if row is None or self.lookup(row[0], row[1], row[2]) is None:
-            raise SourceReferenceError("No unchanged verified cache entry matches this input")
-        return {"sha256": row[1], "stat_identity": stat_identity(path)}
+        rows = self.database.execute("SELECT key,sha256,size_bytes FROM cache WHERE path=?", (str(path),)).fetchall()
+        for row in rows:
+            if self.lookup(row[0], row[1], row[2]) is not None:
+                return {"sha256": row[1], "stat_identity": stat_identity(path)}
+        raise SourceReferenceError("No unchanged verified cache entry matches this input")
+
+    @contextmanager
+    def _content_lock(self, key, expected_sha256):
+        """Serialize one content restoration across persistent worker processes."""
+        identity = expected_sha256 or hashlib.sha256(key.encode("utf-8")).hexdigest()
+        if identity in self._held_content_locks:
+            # Ordered transport reassembly may contain a single complete part.
+            # Its nested request may have the same content identity.
+            yield
+            return
+        directory = self.directory / "locks"
+        directory.mkdir(exist_ok=True, mode=0o700)
+        descriptor = os.open(directory / (identity + ".lock"), os.O_RDWR | os.O_CREAT, 0o600)
+        waiting_since = time.monotonic()
+        try:
+            while True:
+                try:
+                    fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() - waiting_since >= 1:
+                        self.progress({"operation": "waiting_for_shared_input", "sha256": expected_sha256})
+                        waiting_since = time.monotonic()
+                    time.sleep(0.1)
+            self._held_content_locks[identity] = descriptor
+            yield
+        finally:
+            self._held_content_locks.pop(identity, None)
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+            os.close(descriptor)
+
+    def _remember(self, key, path, checksum, size):
+        self.database.execute("INSERT OR REPLACE INTO cache VALUES (?,?,?,?,?)", (key, str(path), canonical(stat_identity(path)), checksum, size))
+        self.database.commit()
+
+    def _matching_content(self, checksum, size):
+        if checksum is None:
+            return None
+        sql = "SELECT key,sha256,size_bytes FROM cache WHERE sha256=?"
+        values = [checksum]
+        if size is not None:
+            sql += " AND size_bytes=?"
+            values.append(size)
+        for row in self.database.execute(sql, values).fetchall():
+            path = self.lookup(row[0], row[1], row[2])
+            if path is not None:
+                return path, row[2]
+        return None
 
     def lookup(self, key, expected_sha256=None, expected_size=None):
         row = self.database.execute("SELECT path, identity, sha256, size_bytes FROM cache WHERE key=?", (key,)).fetchone()
@@ -129,12 +182,26 @@ class VerifiedFileCache:
         return None
 
     def ingest(self, key, open_source, *, expected_sha256=None, expected_size=None):
-        """open_source is a context manager yielding a binary readable stream."""
+        """Restore once across processes; each worker owns its SQLite connection."""
         if expected_sha256 is not None:
             require_digest(expected_sha256)
         cached = self.lookup(key, expected_sha256, expected_size)
         if cached is not None:
             return cached
+        with self._content_lock(key, expected_sha256):
+            # A peer may have completed the same object while this worker waited.
+            cached = self.lookup(key, expected_sha256, expected_size)
+            if cached is not None:
+                return cached
+            shared = self._matching_content(expected_sha256, expected_size)
+            if shared is not None:
+                path, size = shared
+                self._remember(key, path, expected_sha256, size)
+                return path
+            return self._ingest_locked(key, open_source, expected_sha256=expected_sha256, expected_size=expected_size)
+
+    def _ingest_locked(self, key, open_source, *, expected_sha256=None, expected_size=None):
+        """open_source is a context manager yielding a binary readable stream."""
         if expected_size is not None and (type(expected_size) is not int or expected_size < 0):
             raise SourceReferenceError("Invalid expected byte size")
         free = shutil.disk_usage(self.directory).free
@@ -178,8 +245,7 @@ class VerifiedFileCache:
                     os.replace(temporary, destination)
             else:
                 os.replace(temporary, destination)
-            self.database.execute("INSERT OR REPLACE INTO cache VALUES (?,?,?,?,?)", (key, str(destination), canonical(stat_identity(destination)), checksum, count))
-            self.database.commit()
+            self._remember(key, destination, checksum, count)
             return destination
         finally:
             Path(temporary).unlink(missing_ok=True)
@@ -690,3 +756,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+

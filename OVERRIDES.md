@@ -12,6 +12,8 @@
 
 The owner directs construction of the master interface and authorizes GitHub access. Follow [MASTER.md](MASTER.md) and the complete [master handoff](protocols/parquet_master_handoff.md). Collection, census, and cleanup are complete. Use evidence revision `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3` and its final restoration audit. Do not restart completed tasks.
 
+The owner explicitly directed correction of serial conversion and retained agent management of worker counts. Use the implemented bounded process pool; allow more workers than CPU cores when useful and within memory/disk admission. The agent selects desired concurrency under the existing worker ceiling and reports every active worker and any admission reduction. Preserve all completed outputs, the current run identity, and its remaining $30 allowance within the $200 master-project cap. A concurrency update never starts a new spending period.
+
 Include all usable structured collected data. Implement missing readers and document concrete exceptions. Preserve source-native tables and scientific distinctions. Provide direct record/field provenance and exact input-table/transformation provenance for existing aggregates. Prepare one linked release collection containing originals, Parquet, provenance and code. Later dataset builders make scientific choices explicitly.
 
 The owner separately directs: **start spending over, with a $200 project limit and $30 per run**. Create the stable `parquet-master-v1` accounting epoch starting at zero. Preserve all earlier ledgers unchanged. The $200 limit applies across every master run; `--new-run` must not reset it. The $30 run allowance is retained when resuming an existing run. Do not copy the cleanup's one-time budget increment or its historical accumulated spending into this epoch. [master_controls.json](master_controls.json) records these controls.
@@ -79,5 +81,6 @@ Keep bulk processing on the production volume and large data in approved permane
 ### Historical instructions
 
 The [pre-census control archive](docs/history/pre-census-20261212/README.md) preserves the earlier instructions and questions. Completed access, collection, manual-handoff, one-time recovery, and old launcher tasks there are historical, not the current queue. Their substantive rulings continue as stated above. This consolidation supersedes conflicting routine workflow and validation requirements in earlier documents.
+
 
 
