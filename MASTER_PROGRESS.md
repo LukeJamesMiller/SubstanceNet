@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Recorded state: **blocked_budget**. Stage: **Convert native tables**.
+Recorded state: **running**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 09:36:18 CST (2026-12-15 15:36:18 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Current work at checkpoint:** Identify export interface for integrating classified archive references
+**Current work at checkpoint:** Loading retained work and the current objective
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
@@ -36,13 +36,15 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** Not recorded.
+**Interval:** 2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC) to 2026-12-15 11:56:00 CST (2026-12-15 17:56:00 UTC).
 
-No measured advancement interval was retained in this checkpoint.
+0 original tasks resolved; 0 existing outputs adopted
 
 **Last recorded advancement:** unknown.
 
-Original task resolutions, adopted outputs and completed milestones need a prior checkpoint; batch attempts and heartbeats are not a substitute.
+Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
+
+Evidence: [master/first-2025-12/progress.json](master/first-2025-12/progress.json).
 
 ## Worker assignments
 
@@ -57,19 +59,19 @@ No active assignments were recorded.
 
 ## Blockers and owner action
 
-**Current blocker:** BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819.
+**Current blocker:** None reported
 
 Duration not recorded; this checkpoint does not establish when the blocker began.
 
-**Owner action:** Change the total allowance with `substancenet budget`, then resume the same run with `substancenet resume`, or explicitly start a new run. Saving a budget does not start work. Routine development and deterministic work remain authorized. [Owner commands](MASTER.md#owner-commands).
+**Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
 ### Owner instruction receipt
 
-No instruction receipt was recorded in this checkpoint; runtime application is unverified.
+Fetched revision: `bc6db010f8bdbf04590a017f0a018a1f4c10ea49f0d19253693a4ec39314902b`. Received: 2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC). Settings: applied. Instructions: received. Runtime settings applied; prose directions await a scoped application receipt.. Application evidence: [OVERRIDES.md](OVERRIDES.md) · [QUESTIONS.md](QUESTIONS.md). Receipt and review alone do not establish applied behavior.
 
 ### Control application receipt
 
-No command-control application receipt was recorded in this checkpoint.
+Applied at 2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC). Local owner settings: action, budget_usd, project_budget_usd. Use `substancenet controls` to compare current requests with this receipt.
 
 [Owner commands](MASTER.md#owner-commands) · [GitHub settings](OVERRIDES.md#supervisor-settings).
 
@@ -123,11 +125,11 @@ A reconciled source-family outcome table was not retained in this checkpoint. Th
 
 ## Original task outcomes
 
-No original-task measurement was retained in this checkpoint.
+83,261 physically complete / 84,299 known original task IDs; 0 adopted outputs included in the completed count. 222 failed, 816 held, 0 pending
 
-**Measured at:** unknown.
+**Measured at:** 2026-12-15 11:56:00 CST (2026-12-15 17:56:00 UTC).
 
-**Scope:** Batch totals do not establish canonical original-task outcomes.
+**Scope:** Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage.
 
 ## Supporting counts
 
@@ -142,7 +144,7 @@ Batch totals describe journal jobs, including private pilots; they do not establ
 
 ## Budget and publication
 
-Run $29.34 / $30.00; $0.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00.
+Run $29.34 / $60.00; $30.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00.
 
 GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 

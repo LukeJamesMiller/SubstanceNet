@@ -5,21 +5,21 @@
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Recorded state:** blocked_budget. **Stage:** Convert native tables.
+**Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 09:36:18 CST (2026-12-15 15:36:18 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 11:55:59 CST (2026-12-15 17:55:59 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Identify export interface for integrating classified archive references
+**Work at checkpoint:** Loading retained work and the current objective
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
 | Engineering agents | 0 active / 3 requested; ceiling 3; 0 queued, 4 returned for coordinator, 21 blocked task records. Repair results await supervisor application/review |
-| Recent advancement | No measured advancement interval was retained in this checkpoint. [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). |
-| Blocker | BudgetExceeded: Request reservation $0.707720 exceeds the remaining allowance $0.661819. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
-| Owner action | Change the total allowance with `substancenet budget`, then resume the same run with `substancenet resume`, or explicitly start a new run. Saving a budget does not start work. Routine development and deterministic work remain authorized. [Owner commands](MASTER.md#owner-commands). |
-| Budget | Run $29.34 / $30.00; $0.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00 |
+| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). |
+| Blocker | None reported [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
+| Budget | Run $29.34 / $60.00; $30.66 available this run; reserved $0.00. Project $29.34 / $200.00; $170.66 remaining after reservations; reserved $0.00 |
 
 **Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
