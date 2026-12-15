@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Verified all 2,400 frozen LEHD wide reconstruction receipts against the pinned converter; part record counts reconcile in every receipt.",
-  "remaining": "Complete pending readers, reconcile coverage, bind originals to eligible package members, and verify CMS 2021–2024 lineage.",
-  "issue": "The wide converter is not the historical county-flow aggregation executable. County-flow recipe identity remains unresolved; receipt verification does not establish release coverage.",
-  "updated_utc": "2026-12-15T10:02:32.564843+00:00",
-  "model_calls": 1099,
+  "activity": "Refreshed frozen table reconciliation after the geography retry: 74,362 of 120,794 table identities have output candidates.",
+  "remaining": "Review 17,688 schema-reference candidates and 28,744 other unmatched records; bind origins and verify outstanding aggregate lineage before release assembly.",
+  "issue": "Output candidates are not release coverage. The county-flow executable and CMS 2021–2024 parser identities remain unverified.",
+  "updated_utc": "2026-12-15T10:06:24.893727+00:00",
+  "model_calls": 1131,
   "spending": {
-    "run_usd": 7.6971677,
-    "project_usd": 7.6971677,
-    "remaining_usd": 22.3028323,
+    "run_usd": 7.9123411,
+    "project_usd": 7.9123411,
+    "remaining_usd": 22.0876589,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -35,55 +35,55 @@
   "resources": {
     "action": "run",
     "active_workers": 0,
-    "admitted_workers": 2,
-    "available_bytes": 7680880640,
+    "admitted_workers": 1,
+    "available_bytes": 7648522240,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7520681984,
+    "cgroup_memory_current_bytes": 7465431040,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 0,
+    "completed_groups": 1,
     "configured_workers": 8,
-    "disk_free_bytes": 128194555904,
+    "disk_free_bytes": 128194535424,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 0,
+    "disk_reserved_bytes": 536870912,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7646396416,
+    "host_available_bytes": 7621144576,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 0,
+    "memory_reserved_bytes": 402653184,
     "parallel_capable": true,
-    "peak_active_workers": 0,
+    "peak_active_workers": 1,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 74715136,
+    "process_tree_rss_bytes": 74752000,
     "queued_chunks": 0,
-    "requested_workers": 2,
+    "requested_workers": 1,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 0,
+    "submitted_groups": 1,
     "throttling_reason": null,
     "worker_rss_bytes": {},
-    "workers_spawned": 0,
+    "workers_spawned": 1,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "d0d2068baa1a9b8002e43962195f831240910f34",
-    "time": "2026-12-15T09:58:49.106466+00:00"
+    "commit": "06948569a904c68f4ac8ef66fa41c7300f2cf464",
+    "time": "2026-12-15T10:03:44.426194+00:00"
   },
   "counts": {
-    "bytes_written": 24629911981,
+    "bytes_written": 24629923946,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 74312,
-    "failed_tables": 136,
+    "converted_tables": 74313,
+    "failed_tables": 135,
     "held_tables": 696,
     "known_batch_tables": 75144,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 1514613727,
+    "records_written": 1514613903,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -300,6 +300,60 @@
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
       "task_id": "row-34-table-25159a4647cc3cc8d70f61cc"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/3a6ed1c7a53b6ef29f26f15e7dacd1540e0f651fe06c6ed3210bfa91394e6919.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/46162df62f9cd64c5b2b799b758b7de4514a26d4d6483d577d2eb91ba0b5c5f3.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/563457d5d07b749904c3331a0836c57470ae54c186448d2b42464050ed96ddaa.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/7b4cdeb5f382636ec46ff8f664b4b13f13b1f83ede73698e5cfc214c800548c0.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/87e21620e3276f4b3263a708514a8cdd76080f9d497e8e22dcc68640fa408642.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/8e1f2ec85cbe19926138aff89f6e2658a9194b45745bef39042f6de1ced6eb9e.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/9a375eee4211ceabdfbfa4adc0799f7cf0f405e929663a56b7a763967f406eff.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/b8bbf43c4fb5ea0706a6ff7d60b36b95c9dc889ea26754f276a910f7263ec0b0.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/edf3eedef7b423867c56b7175477eb7e48d2e340bb3d35c0595b41fb6135f44b.json",
+      "state": "recovery_error"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
