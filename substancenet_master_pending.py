@@ -22,6 +22,16 @@ def run(work):
         if key in ddl:
             raise ValueError(f'Duplicate DDL reference: {key}')
         ddl[key] = item
+    fcc_path = work / 'fcc-terminal-bindings.jsonl'
+    fcc = {}
+    if fcc_path.exists():
+        for item in lines(fcc_path):
+            if item['state'] != 'terminal_metadata_bound':
+                continue
+            key = item['table_id']
+            if key in fcc:
+                raise ValueError(f'Duplicate FCC binding: {key}')
+            fcc[key] = item
     inputs = (work / 'inputs/catalog.sqlite3').resolve()
     target = work / 'remaining-table-work.jsonl'
     groups = Counter()
@@ -47,6 +57,16 @@ def run(work):
                         raise ValueError(f'DDL binding mismatch: {key}')
                     counts['schema_reference_candidate'] += 1
                     continue
+                binding = fcc.get(key)
+                if binding is not None:
+                    from substancenet_master_fcc_terminal import REV, SELECTOR
+                    match = SELECTOR.fullmatch(table.get('name') or '')
+                    if (source != 50 or not match or binding['revision'] != REV or
+                            (asset, schema) != (binding['asset_id'], binding['schema_id']) or
+                            binding['json_pointer'] != f'/partitions/{match[1]}/terminal/{match[2]}'):
+                        raise ValueError(f'FCC binding mismatch: {key}')
+                    # Still work remaining: this receipt binds the source, not a Parquet output.
+                    counts['fcc_source_bound_reader_pending'] += 1
                 state = 'needs_disposition'
                 fmt = table.get('format')
                 groups[source, str(fmt)] += 1
