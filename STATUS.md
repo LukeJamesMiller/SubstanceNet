@@ -32,7 +32,7 @@ The [previous status](docs/history/pre-master-20261214/STATUS.md) retains the fi
 <!-- substancenet-master:start -->
 ## Parquet master
 
-State: **running**. Frozen Census row-40-xlsx batch
+State: **running**. Frozen Census row-55-xlsx batch
 
 [Current operation, coverage, resources and master-stage spending](MASTER_PROGRESS.md)
 <!-- substancenet-master:end -->
