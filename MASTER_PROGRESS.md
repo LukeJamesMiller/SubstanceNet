@@ -1,12 +1,12 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T11:37:32.811044+00:00
+Updated UTC: 2026-12-15T11:42:43.631711+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-56-gzip batch drained
+Current operation: Frozen Census row-56-gzip parallel batch
 
 Remaining: Resolve 26,041 table dispositions and verify 17,688 schema-reference candidates and package membership; assemble and validate the linked release.
 
@@ -14,22 +14,22 @@ Issue: Outstanding source-role holds and selector failures remain. No upload-rea
 
 | Measure | Count |
 |---|---:|
-| bytes written | 47033338877 |
+| bytes written | 49025463651 |
 | concrete conversion exceptions | 0 |
-| converted tables | 77016 |
+| converted tables | 77343 |
 | failed tables | 230 |
 | held tables | 816 |
-| known batch tables | 78062 |
+| known batch tables | 78393 |
 | output written tables | 0 |
 | pending batch tables | 0 |
 | reader work remaining | unknown |
-| records written | 3934639122 |
+| records written | 4168127590 |
 | reused parquet tables | 0 |
-| running tables | 0 |
+| running tables | 4 |
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $10.0066 / $30; project $10.0066 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $10.0167 / $30; project $10.0167 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
