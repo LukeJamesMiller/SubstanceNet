@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:50:08.515096+00:00
+Updated UTC: 2026-12-15T09:50:57.707237+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-43-json batch drained
 
-Remaining: Validate the 178 candidates against their source-specific receipts, reconcile multiple candidates per table, verify original package membership, and continue the 28,745 other unmatched table cases.
+Remaining: Inspect the one table with two receipt-backed candidates; verify original package membership and aggregate lineage; continue reader and disposition work for 28,745 unmatched cases.
 
-Issue: Receipt binding is private selection evidence, not release coverage or confirmation of aggregate lineage.
+Issue: Of 178 candidates without parallel receipts, 50 matched committed checkpoint receipts and 128 had no validation receipt. Across 128 duplicate groups, 127 have one receipt-backed candidate and one has two. Receipt binding does not establish release coverage.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Receipt binding is private selection evidence, not release coverage or co
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $6.6934 / $30; project $6.6934 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $6.7899 / $30; project $6.7899 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
