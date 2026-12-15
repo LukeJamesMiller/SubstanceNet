@@ -85,6 +85,27 @@ def restore_release_original(resolver, manifest, source, digest, size, *, source
 
 
 
+def row29_prepared_part(store, source, asset, table, schema):
+    """Bind the snapshot part, without promoting its upstream source claim."""
+    match = re.fullmatch(r'address-tables/(qies|iqies)/[0-9]{4}-[0-9]{2}-[0-9]{2}/(part-[0-9]+\.csv\.gz)', asset['path'])
+    if not match:
+        return None
+    if table['name'] != asset['path']:
+        raise HeldTable('Prepared POS selector is not the whole frozen part')
+    manifest_path = source.rsplit('/', 1)[0] + '/manifest.json'
+    manifest = store.json(manifest_path)
+    parts = [p for p in manifest['parts'] if p['file'] == match[2]]
+    if (manifest['family'] != match[1] or len(parts) != 1
+            or (parts[0]['sha256'], parts[0]['bytes'], parts[0]['rows']) !=
+               (asset['sha256'], asset['size_bytes'], table['row_count'])
+            or manifest['fields'] != [f['name'] for f in schema['fields']]
+            or manifest['serialization'] !=
+               'UTF-8 CSV, CRLF record delimiters, header in every gzip part; all cells text'):
+        raise HeldTable('Prepared POS frozen identity, schema, count or serialization disagrees')
+    return dict(manifest_path=manifest_path, part=parts[0],
+                serialization=manifest['serialization'], recorded_source=manifest['source'])
+
+
 def restore_row29_native_csv(resolver, store, source, digest, size):
     """Use only digest-qualified, pinned native CSV sidecars."""
     path = Path(source)
@@ -318,7 +339,11 @@ class BatchWorkerContext:
             raise HeldTable('Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals')
         if self.configuration.get('fbi_private_pilot') and not legacy_occurrence:
             raise HeldTable('Private FBI input no longer matches exact occurrence scope')
-        private_occurrence = (legacy_occurrence or task == 'row-02-table-66b473cee7510d92c0142078' or
+        # Bind retained POS parts to the exact production occurrence, not to
+        # the similar snapshot suffix or to a publisher-original asset.
+        pos_private = (source_row == 29 and gzip_only and fmt == 'csv.gz' and
+                       source.startswith('private-production/production-jobs/'))
+        private_occurrence = (pos_private or legacy_occurrence or task == 'row-02-table-66b473cee7510d92c0142078' or
                               (fmt == 'xlsx' and source_row in (27, 40) and
                                source.startswith('private-production/')))
         if private_occurrence:
@@ -338,6 +363,8 @@ class BatchWorkerContext:
             raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
         if nested:
             fmt = 'xlsx'
+        pos_part = (row29_prepared_part(store, source, asset, table, schema)
+                    if source_row == 29 and gzip_only and fmt == 'csv.gz' and not private_occurrence else None)
         cms_part = None
         if source_row == 18 and fmt == 'jsonl.gz':
             match = re.fullmatch(r'address-(20(?:1[7-9]|2[0-4]))/(part-[0-9]+\.jsonl\.gz)', asset['path'])
@@ -361,7 +388,16 @@ class BatchWorkerContext:
                    re.fullmatch(r'native-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+\.zip', asset['path']))
         acs = acs_lineage(store, asset, table) if source_row == 47 and fmt == 'csv.gz' else None
         private_pilot = self.configuration.get('arcos_private_pilot') and task == 'row-22-table-04c2f907dfa1e8a507489ff8' and digest == '48c7a96b4231fa8cd46f238a3fec70f7bfd954364aeb7e03551c13cbb231b585' and size == 166618
-        if not private_pilot and not cms_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
+        private_unresolved = self.configuration.get('private_unresolved_table') == task
+        if private_unresolved and (asset.get('role') != 'unclassified' or asset.get('logical_original') is not False
+                                   or not asset.get('registered') or fmt != ('csv.gz' if gzip_only else 'csv') or table.get('archive_member')
+                                   or private_occurrence or acs or table['name'] != asset['path']):
+            raise HeldTable('Private staging requires a registered unclassified whole CSV asset in the selected format')
+        if private_unresolved:
+            manifest = store.json(source.rsplit('/', 1)[0] + '/manifest.json')
+            if manifest.get('files', {}).get(asset['path']) != digest:
+                raise HeldTable('Private CSV input does not match frozen manifest SHA-256')
+        if not private_unresolved and not private_pilot and not cms_part and not pos_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
             raise HeldTable('Requires source role or derivation reconciliation')
         profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
         if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only and not feature_page:
@@ -468,7 +504,10 @@ class BatchWorkerContext:
                           positional_string_arrays=True, header_records=1)
         if fmt not in ('xlsx', 'json', 'jsonl.gz') and source_row not in (1, 2, 55):
             sampling = table.get('sampling') or {}
-            if source_row in (7, 32) and sampling.get('encoding'):
+            if pos_part:
+                reader.update(encoding='utf-8', delimiter=',',
+                              encoding_evidence=pos_part['manifest_path'])
+            elif (source_row in (7, 32) or (source_row == 34 and private_unresolved)) and sampling.get('encoding'):
                 # Frozen census inventory CSV profiler uses comma for CSV
                 # and records the reversible decoding fallback verbatim.
                 encoding = sampling['encoding']
@@ -483,6 +522,9 @@ class BatchWorkerContext:
             elif source_row == 18 and fmt == 'csv' and not sampling.get('encoding'):
                 reader.update(encoding='utf-8-sig', delimiter=',',
                               encoding_evidence='frozen collectors/cms_part_d_prescribers.py')
+            elif (private_unresolved or task == "row-29-table-7918b6a1dc9b5209221f9e2e") and gzip_only and fmt == "csv.gz" and not sampling.get("delimiter"):
+                # Exact private trials only; the core checks header and logical widths.
+                reader["encoding_evidence"] = "strict UTF-8 decode; no publisher encoding claim"
             elif not sampling and (gzip_only or (source_row in (29, 45) and fmt == 'csv')):
                 # Retained metadata lacks a sampling receipt. Try strict
                 # UTF-8 comma-separated parsing; the core verifies the
@@ -543,7 +585,14 @@ class BatchWorkerContext:
             source_path=source, sha256=digest, identity_basis='verified_sha256',
             verification=cache.verification(path)), fields=fields, reader=reader,
             native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
-            lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40, 46) else {})))
+            lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 29, 40, 46) else {})))
+        if private_unresolved:
+            descriptor['metadata'].update(private_input_review_pending=True, release_eligible=False,
+                source_role=asset['role'], upstream_lineage_status='unresolved', logical_original=False)
+        if pos_part:
+            descriptor['metadata'].update(private_input_review_pending=True, release_eligible=False,
+                source_role='prepared_derivative', upstream_lineage_status='recorded_not_reconciled',
+                logical_original=False, pos_part_receipt=pos_part)
         if cms_part:
             descriptor['metadata']['cms_part_receipt'] = cms_part
         return descriptor
@@ -611,6 +660,9 @@ def batch_family(source_row, workbook_only=False, json_only=False, gzip_only=Fal
 
 
 def selected_table(table, configuration):
+    target = configuration.get('private_unresolved_table')
+    if target is not None and table['table_id'] != target:
+        return False
     fmt = table.get('format')
     source_row = configuration['source_row']
     if configuration.get('fbi_private_pilot') and table['table_id'] not in configuration['fbi_private_ids']:
@@ -708,7 +760,8 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
 def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False,
         limit=None, pending_only=False, json_only=False, gzip_only=False, zip_csv_only=False,
         workers=None, chunk_tables=8, retry_held=False, *, arcos_private_pilot=False, fbi_private_pilot=False, max_workers=None,
-        resource_sampler=None, progress_observer=None, heartbeat_seconds=1.0, stop_grace_seconds=10.0):
+        resource_sampler=None, progress_observer=None, heartbeat_seconds=1.0, stop_grace_seconds=10.0,
+        private_unresolved_table=None):
     """Convert native tables with one coordinator and reusable process workers."""
     from substancenet_master_data import MasterCommitCoordinator
 
@@ -729,10 +782,20 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         if source_row != 46 or not zip_csv_only or arcos_private_pilot:
             raise ValueError('FBI pilot requires row 46 ZIP CSV')
         family += '-private-pilot'
-    output = (work / 'private-staging' if arcos_private_pilot or fbi_private_pilot else work) / (family + '-batch')
+    private_output = arcos_private_pilot or fbi_private_pilot or (source_row == 29 and gzip_only)
+    if private_unresolved_table is not None:
+        plain_private = not gzip_only and (source_row, private_unresolved_table) in {(22, 'row-22-table-06d2e8880f5047a9960ee644'), (44, 'row-44-table-16763e92ce1c7f99aa04c676')}
+        if ((not plain_private and not gzip_only) or json_only or workbook_only or zip_csv_only
+                or crosswalk_only or arcos_private_pilot or fbi_private_pilot
+                or not re.fullmatch(fr'row-{source_row:02d}-table-[0-9a-f]+', private_unresolved_table)):
+            raise ValueError('Private unresolved staging requires one exact table ID in a CSV batch')
+        family += '-private-unresolved'
+    output = (work / 'private-staging' if private_output or private_unresolved_table else work) / (family + '-batch')
     configuration = dict(repo=str(repo), work=str(work), output=str(output), source_row=source_row,
         crosswalk_only=crosswalk_only, workbook_only=workbook_only, json_only=json_only,
         gzip_only=gzip_only, zip_csv_only=zip_csv_only, arcos_private_pilot=arcos_private_pilot, fbi_private_pilot=fbi_private_pilot)
+    configuration['private_unresolved_table'] = private_unresolved_table
+    packaging = 'private_review_pending' if private_unresolved_table or (source_row == 29 and gzip_only) else 'pending'
     if fbi_private_pilot:
         with (work / 'row-46-zip-csv-jobs.jsonl').open() as journal_file:
             configuration['fbi_private_ids'] = frozenset(
@@ -794,10 +857,11 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                     if old and old.get('state') == 'validated' and old.get('manifest') == record['manifest_path']:
                         continue
                     journal.record(family, task, 'validated', manifest=record['manifest_path'],
+                        output_root=str(output.relative_to(work)),
                         ready_receipt=record['ready_receipt'], rows=record['row_count'],
                         bytes_written=record['bytes_written'], disposition=record['disposition'],
                         request_fingerprint=record['request_fingerprint'], resumed=True,
-                        packaging='pending', message=None, hold_kind=None)
+                        packaging=packaging, message=None, hold_kind=None)
                     invocation['recovered_tables'] += 1
                 for issue in coordinator.recovery_errors:
                     recovery_issues.append(dict(issue, disposition='recovery_review_pending'))
@@ -836,7 +900,8 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                         journal.record(family, task, state, **details)
                         if state == 'output_written':
                             committed = coordinator.commit(event['ready_receipt'])
-                            journal.record(family, task, 'validated', **details, packaging='pending',
+                            journal.record(family, task, 'validated', **details, packaging=packaging,
+                                output_root=str(output.relative_to(work)),
                                 build_fingerprint=committed['build_fingerprint'], message=None, hold_kind=None)
                             invocation['validated_tables'] += 1
                             invocation['resumed_tables'] += int(event.get('resumed', False))
@@ -888,8 +953,10 @@ if __name__ == '__main__':
     parser.add_argument('--chunk-tables', type=int, default=8, help='Maximum tables per coherent same-asset chunk (1-64)')
     parser.add_argument('--arcos-private-pilot', action='store_true')
     parser.add_argument('--fbi-private-pilot', action='store_true')
+    parser.add_argument('--private-unresolved-table')
     args = parser.parse_args()
     outcome = run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row,
         args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only, args.zip_csv_only,
-        args.workers, args.chunk_tables, args.retry_held, arcos_private_pilot=args.arcos_private_pilot, fbi_private_pilot=args.fbi_private_pilot)
+        args.workers, args.chunk_tables, args.retry_held, arcos_private_pilot=args.arcos_private_pilot, fbi_private_pilot=args.fbi_private_pilot,
+        private_unresolved_table=args.private_unresolved_table)
     sys.exit(outcome['exit_code'])
