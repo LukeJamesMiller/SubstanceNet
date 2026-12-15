@@ -9,12 +9,14 @@ The current task is the Parquet master interface for the closed `first-2025-12` 
 5. Preserve source values, lexical identifiers, duplicate occurrences, statuses, uncertainty, units, time and geography distinctions. Keep direct record/field locators. Existing aggregates require exact input files/tables and their recorded operation, not enormous raw-row contribution lists.
 6. Leave scientific choices explicit for later builders. Do not silently create a common county/month panel, impute, normalize, allocate, select sources, collapse editions, substitute observations, or reinterpret native geography.
 7. Use deterministic coherent batches with measured memory, CPU and disk admission. Reuse restored archives, valid hashes, compatible outputs and existing Parquet. Use model reasoning for reader implementation and concrete repairs. Do not require model calls between successful batches.
+   The owner explicitly reaffirmed parallel execution and agent management of workers. Use the implemented process pool for substantial conversions. Select desired concurrency within the existing configured ceiling; workers may outnumber CPU cores. A serial loop with a reported `max_workers` setting does not satisfy this instruction. Preserve one coordinator for journals, provenance and manifest publication, and report the measured reason for reduced admission.
 8. Keep terminal and GitHub reports synchronized from the stage journal. Show converted tables, adopted Parquet, reader work remaining, concrete exceptions, packaged originals, active work, admission, spending and publication status. Unknown totals stay unknown.
 9. Verify representative reader and provenance cases, count records during conversion, and check metadata references. Do not repeat whole-source scans, original reconstruction, whole-build comparisons, or historical comparisons without a concrete defect requiring them.
 10. Commit completed code, instructions and reports to `main`; preserve local edits and history. Bulk work stays on the production volume. Preserve private evidence and source conditions. Never include credentials or unrelated cleanup bundles in the public package.
 11. Finish only when actual data, provenance, coverage, validation and package evidence agree. Preparing this launcher is not completion of the master. Public deposit follows separate review of the concrete release; do not invent an approval gate for authorized development.
 
 Earlier controls are retained in [the pre-master archive](docs/history/pre-master-20261214/README.md). Do not restart completed collection, census, or cleanup tasks.
+
 
 
 

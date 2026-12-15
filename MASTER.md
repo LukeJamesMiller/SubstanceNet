@@ -27,6 +27,20 @@ The same command resumes the current master run and its remaining $30 allowance.
 
 The launcher is a foreground supervisor. Run it in the existing persistent terminal/tmux arrangement when the SSH session may close. One supervisor owns the shared repository lock. Successful conversion receipts survive an orderly stop or another run.
 
+### Activate the parallel conversion update
+
+For a master run already using the original serial batch, execute the following in another droplet terminal:
+
+```bash
+git -C ~/SubstanceNet fetch origin main
+git -C ~/SubstanceNet show origin/main:substancenet_master_resume_parallel.py | \
+  ~/substancenet-runtime/.venv/bin/python - --repo ~/SubstanceNet
+```
+
+The helper requests the existing master's orderly stop, waits for the actual supervisor lock, updates the checkout with a fast-forward, and resumes the same run. It preserves completed table receipts and the current remaining allowance. It never passes `--new-run`, resets spending, or discards local edits. A checkout conflict remains intact and prevents restart.
+
+The agent controls the desired conversion-worker count. The existing configured ceiling is eight; CPU count is a measurement, not a one-worker-per-core limit. The pool admits work using measured memory and free disk space, and reports the reason whenever fewer workers are admitted. The agent may adjust the desired count with its `set_workers` tool; `--workers N` is an explicit launch override within the same ceiling.
+
 The stage-specific `action` in `master_controls.json` is `run`. It supersedes a stop/pause left by completed census or cleanup work. Current master controls may be changed to `pause` or `stop` through the established owner workflow.
 
 ### Status, stop and local check
@@ -92,6 +106,10 @@ Retain source grain, pooled/rolling intervals, geographic systems/vintages, orig
 
 Use a small coordinator, bounded transfer workers and independent conversion workers. The droplet's baseline is four effective CPU cores and approximately 8 GB RAM; admit work using current memory/cgroup limits, process-tree RSS, disk headroom and staging backlog. Limit worker-level Arrow/BLAS threads. Large workbook/archive inputs need measured admission or streaming.
 
+Use the implemented persistent process pool in `substancenet_master_batch.py` for substantial conversion work. A worker limit in a status document is not an implementation of concurrency. Independent eligible table groups must be submitted concurrently up to the agent-requested count and measured admission limit; workers may outnumber CPU cores. The supervisor supplies live worker controls and checks for unexplained serial execution when runnable work and admitted capacity remain.
+
+Workers retain process-local readers and write independent immutable table outputs with durable ready receipts. One coordinator records validated results, updates the provenance registry, and checkpoints the global manifest in bounded groups. It also publishes all active worker PIDs, requested/configured/admitted counts, queue state, and throttling reasons. Content locks prevent simultaneous workers from downloading or hashing the same preserved archive independently. Existing validated table receipts and matching output-ready receipts are resumed without another payload scan.
+
 Paid model reasoning implements readers, resolves concrete engineering gaps and repairs failures. Successful routine batches run deterministically without intervening model calls. Group related jobs; do not schedule a model task per file or cell. Reuse restored archives for multiple members and retain suitable existing Parquet without gratuitous rewriting.
 
 Workers write independent staging output and completion receipts. One coordinator updates the journal and committed manifest lists. Use input/reader/configuration fingerprints to resume matching completed work. Keep explicit `planned`, `running`, `output_written`, `validated`, `packaged`, and `complete` states, with concrete failed/held reasons.
@@ -155,3 +173,4 @@ The completion gate inspects the small manifests, metadata, counts and evidence 
 Every original artifact and required dictionary/notice must resolve to an exact package/member or established private/reference-only disposition. Public package assembly must not expose private cleanup archives or credentials. Preserve release locations separately from artifact identity.
 
 Public deposit is a separate action after the measured package and metadata are ready for review. No publication account or license decision blocks the authorized reader development and master build.
+

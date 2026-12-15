@@ -1,14 +1,19 @@
-"""Pilot deterministic batch for frozen Census geography and population whole-file layouts."""
+"""Bounded parallel conversion of exact frozen Census native table families."""
 import argparse
 import json
-import resource
-import shutil
+from functools import lru_cache
+import os
+import sys
+import time
 import sqlite3
 from pathlib import Path
 
 from substancenet_master_catalog import (ExactArtifactResolver, GitMetadataStore,
                                          RestorationIndex, SourceReferenceError, VerifiedFileCache)
 from substancenet_master_data import _write_json, build_table
+from substancenet_master_parallel import (BatchJournal, GIB, MIB, ParallelControls,
+    WorkerInterrupted, coordinator_lock, emit_worker_event, run_process_pool,
+    sample_resources, utc_now, worker_stopping)
 
 
 def restore_population_split(resolver, source, digest, size):
@@ -152,13 +157,246 @@ def dispensing_map_derivative(catalog, store, task, source):
                            'Opioid Dispensing Rate (per 100 persons)'], unavailable_token='Data unavailable')))
 
 
-def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False, limit=None, pending_only=False, json_only=False, gzip_only=False, zip_csv_only=False):
-    inputs = work / 'inputs'
-    cache = VerifiedFileCache(inputs / 'cache')
-    index = RestorationIndex(inputs / 'restoration.sqlite3')
-    store = GitMetadataStore(repo, cache)
-    resolver = ExactArtifactResolver(store, index, allow_network=True)
-    catalog = sqlite3.connect(f'file:{inputs / "catalog.sqlite3"}?mode=ro', uri=True)
+
+class HeldTable(RuntimeError):
+    """A concrete source or resource condition is retained for later review."""
+
+
+class BatchWorkerContext:
+    """Private SQLite handles and reused exact-archive caches for one process."""
+
+    def __init__(self, configuration):
+        self.configuration = configuration
+        self.source_row = configuration['source_row']
+        self.work = Path(configuration['work'])
+        self.output = Path(configuration['output'])
+        inputs = self.work / 'inputs'
+        self.cache = VerifiedFileCache(inputs / 'cache', progress=self.report_activity)
+        self.index = RestorationIndex(inputs / 'restoration.sqlite3')
+        self.store = GitMetadataStore(Path(configuration['repo']), self.cache)
+        self.resolver = ExactArtifactResolver(self.store, self.index, allow_network=True)
+        self.catalog = sqlite3.connect(f'file:{inputs / "catalog.sqlite3"}?mode=ro', uri=True)
+        self.layouts = (GitMetadataStore(Path(configuration['repo']), self.cache,
+                       revision='92e2758a1d402022440d8b0efa69c7801fc4a27d')
+                       .json(GEOGRAPHY_LAYOUT, sha256=GEOGRAPHY_LAYOUT_SHA)) if self.source_row == 1 else {}
+        self.lodes_manifest = self.qcew_manifest = None
+
+    @staticmethod
+    def report_activity(event):
+        emit_worker_event('activity', **event)
+
+    @lru_cache(maxsize=256)
+    def lookup(self, kind, identity):
+        matches = self.catalog.execute('SELECT payload FROM records WHERE catalog=? AND identity=? LIMIT 2',
+                                       (kind, identity)).fetchall()
+        if len(matches) != 1:
+            raise ValueError(f'Expected one {kind} record for {identity}; got {len(matches)}')
+        return json.loads(matches[0][0])
+
+    def close(self):
+        self.lookup.cache_clear()
+        self.catalog.close()
+        self.resolver.close()
+        self.index.close()
+        self.cache.close()
+
+    def descriptor(self, table, hints):
+        source_row = self.source_row
+        gzip_only = self.configuration['gzip_only']
+        zip_csv_only = self.configuration['zip_csv_only']
+        task, fmt = table['table_id'], table['format']
+        lookup = self.lookup
+        catalog, cache, index = self.catalog, self.cache, self.index
+        store, resolver, layouts = self.store, self.resolver, self.layouts
+        asset = lookup('assets', table['asset_id'])
+        schema = lookup('schemas', table['schema_id'])
+        source = asset['evidence_reference']
+        digest = asset.get('sha256')
+        size = asset['size_bytes']
+        restore_source = source
+        if (zip_csv_only and source_row == 46 and source == asset['path']
+                and source.startswith('private-production/production-jobs/')
+                and '/legacy-regression/first-2025-12/row_46/' in source
+                and '..' not in Path(source).parts):
+            raise HeldTable('Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals')
+        private_occurrence = (task == 'row-02-table-66b473cee7510d92c0142078' or
+                              (fmt == 'xlsx' and source_row in (27, 40) and
+                               source.startswith('private-production/')))
+        if private_occurrence:
+            root = 'execution' if source_row == 27 else 'production-jobs'
+            prefix = f'private-production/{root}/'
+            if source != asset['path'] or not source.startswith(prefix) or '..' in Path(source).parts:
+                raise ValueError('Unexpected private production selector')
+            restore_source = f'/mnt/substancenet_data/{root}/' + source.removeprefix(prefix)
+            candidates = list(index.candidates(path=restore_source, size_bytes=size))
+            digests = {r['sha256'] for r in candidates if r['path'] == restore_source}
+            if len(digests) != 1 or (digest and digest not in digests):
+                raise ValueError('Private production path has no unique exact preservation digest')
+            digest = next(iter(digests))
+        elif source != f'snapshots/first-2025-12/row_{source_row:02d}/' + asset['path']:
+            raise ValueError('Source selector is not a scoped source artifact path')
+        if not asset.get('acquired') or asset.get('format') != fmt or not digest:
+            raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
+        dispensing_map = source_row == 14 and asset['path'] == 'county-map-2019-2024.csv'
+        if not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
+            raise HeldTable('Requires source role or derivation reconciliation')
+        profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
+        if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only:
+            raise ValueError('CSV selector is not the whole asset')
+        try:
+            path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
+        except SourceReferenceError as error:
+            if private_occurrence or not str(error).startswith('No cleanup preservation receipt'):
+                raise
+            if source_row == 2:
+                path = restore_population_split(resolver, source, digest, size)
+            elif source_row == 35:
+                if self.qcew_manifest is None:
+                    self.qcew_manifest = store.json('snapshots/first-2025-12/row_35/manifest.json')
+                path = restore_qcew_original(resolver, self.qcew_manifest, source, digest, size)
+            elif source_row == 56:
+                if self.lodes_manifest is None:
+                    self.lodes_manifest = store.json('snapshots/first-2025-12/row_56/manifest.json')
+                path = restore_lodes_original(resolver, self.lodes_manifest, source, digest, size)
+            else:
+                raise
+        emit_worker_event('input_ready', input_identity=digest, asset_id=asset['asset_id'])
+        fields = [dict(f, native_name=f['name'], native_position=f['position'] + 1,
+                       census_native_position=f['position'], census_position_convention='zero_based')
+                  for f in schema['fields']]
+        if task == 'row-02-table-caaa2de780c8291cc82b9fbd':
+            # This frozen dictionary enumerates only population measures.
+            # Its positions are dictionary positions, not CSV selectors.
+            prefix = ('SUMLEV', 'REGION', 'DIVISION', 'STATE', 'COUNTY', 'STNAME', 'CTYNAME')
+            fields = [dict(f, native_position=f['native_position'] + len(prefix),
+                           census_position_scope='dictionary_measure_list', census_position_convention='zero_based_dictionary') for f in fields]
+            fields = [dict(native_name=name, native_position=pos,
+                           field_id=f'{task}-native-position-{pos}',
+                           census_position_scope='not_listed_in_dictionary')
+                      for pos, name in enumerate(prefix, 1)] + fields
+        reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
+                  dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
+        if fmt == 'xlsx' and table['name'] == asset['path']:
+            from substancenet_master_xlsx import sole_worksheet_name
+            reader['sheet'] = sole_worksheet_name(path)
+        if fmt == 'json':
+            reader = dict(format='json_array', encoding=table['sampling']['encoding'],
+                          json_path=[table['json_container']])
+        if fmt not in ('xlsx', 'json') and source_row not in (1, 2, 55):
+            sampling = table.get('sampling') or {}
+            if source_row in (7, 32) and sampling.get('encoding'):
+                # Frozen census inventory CSV profiler uses comma for CSV
+                # and records the reversible decoding fallback verbatim.
+                encoding = sampling['encoding']
+                reader.update(encoding='latin-1' if encoding ==
+                              'latin-1 (reversible fallback; publisher encoding unverified)' else encoding,
+                              delimiter=sampling.get('delimiter', ','),
+                              encoding_evidence=encoding)
+            elif not sampling and (gzip_only or (source_row in (18, 29, 45) and fmt == 'csv')):
+                # Retained metadata lacks a sampling receipt. Try strict
+                # UTF-8 comma-separated parsing; the core verifies the
+                # exact native header and every logical record width.
+                reader['encoding_evidence'] = 'strict UTF-8 decode; no publisher encoding claim'
+            else:
+                reader.update(encoding=sampling['encoding'], delimiter=sampling['delimiter'])
+        if zip_csv_only:
+            reader['zip_member'] = table['archive_member']
+            encoding = reader['encoding']
+            if encoding in ('latin-1 (byte-preserving fallback; publisher encoding unverified)',
+                            'latin-1 (reversible fallback; publisher encoding unverified)'):
+                reader.update(encoding='latin-1', encoding_evidence=encoding)
+        if source_row == 2 and (private_occurrence or hints.get('latin1') or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
+            # Frozen row-02 collectors decode original population CSVs as
+            # Latin-1; grouped ages explicitly documents the F1 spelling.
+            reader['encoding'] = 'latin-1'
+            reader['encoding_evidence'] = 'frozen row-02 collectors; derive_county_grouped_ages.py'
+        if hints.get('preserve_empty_records'):
+            reader['preserve_empty_records'] = True
+        lineage = dict(level='direct_record_field')
+        if dispensing_map:
+            lineage = dispensing_map_derivative(catalog, store, task, source)
+        schema_id = table['schema_id']
+        if fmt == 'xlsx' and source_row == 55:
+            layout_path = 'snapshots/first-2025-12/row_55/flow-layouts.json'
+            layout = store.json(layout_path)[Path(source).name]
+            if layout['input_sha256'] != digest:
+                raise ValueError('Commuting layout does not identify these workbook bytes')
+            width_columns = layout['schema'][0]
+            if width_columns != 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(width_columns)]:
+                raise ValueError('Unexpected commuting layout column coordinates')
+            from substancenet_master_xlsx import worksheet_declared_last_column
+            last_column = worksheet_declared_last_column(path, reader['sheet'])
+            if len(last_column) != 1:
+                raise ValueError('Unexpected commuting worksheet dimension')
+            width_columns = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:max(len(width_columns), ord(last_column) - 64)]
+            schema_id = task + '-physical-worksheet-v1'
+            fields = [dict(native_name=letter, native_position=i,
+                           field_id=f'{task}-worksheet-{letter}')
+                      for i, letter in enumerate(width_columns, 1)]
+        if fmt == 'csv.gz' and source_row == 55:
+            fields, lineage = commuting_derivative(catalog, store, task, source)
+            schema_id = task + '-commuting-unpivot-schema-v1'
+        if fmt == 'csv.gz' and table['name'] in layouts:
+            fields, lineage = geography_derivative(catalog, layouts[table['name']], task, table['name'])
+            schema_id = task + '-historical-unpivot-schema-v1'
+        descriptor = dict(source_row=source_row, source_occurrence_id=asset['asset_id'], table_id=task,
+            schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
+            source_path=source, sha256=digest, identity_basis='verified_sha256',
+            verification=cache.verification(path)), fields=fields, reader=reader,
+            native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
+            lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
+        return descriptor
+
+
+_BATCH_WORKER = None
+
+
+def initialize_batch_worker(configuration):
+    global _BATCH_WORKER
+    _BATCH_WORKER = BatchWorkerContext(configuration)
+    # Arrow conversion remains single threaded inside each independently
+    # admitted process; this is unrelated to the agent's process target.
+    import pyarrow
+    pyarrow.set_cpu_count(1)
+    pyarrow.set_io_thread_count(1)
+
+
+def close_batch_worker():
+    global _BATCH_WORKER
+    if _BATCH_WORKER is not None:
+        _BATCH_WORKER.close()
+        _BATCH_WORKER = None
+
+
+def execute_table_chunk(chunk):
+    for job in chunk['jobs']:
+        if worker_stopping():
+            raise WorkerInterrupted()
+        task = job['task_id']
+        emit_worker_event('task_started', task_id=task, activity='Resolve exact input and convert native table')
+        try:
+            table = _BATCH_WORKER.lookup('tables', task)
+            descriptor = _BATCH_WORKER.descriptor(table, job.get('repair_hints', {}))
+            result = build_table(descriptor, _BATCH_WORKER.output, commit=False)
+            emit_worker_event('task_result', task_id=task, state='output_written',
+                ready_receipt=result['ready_receipt'], manifest=result['manifest_path'],
+                rows=result['row_count'], bytes_written=sum(item['size'] for item in result['data_files']),
+                disposition=result['disposition'], request_fingerprint=result['request_fingerprint'],
+                resumed=result.get('resumed', False),
+                preserve_empty_records=descriptor['reader'].get('preserve_empty_records', False))
+        except WorkerInterrupted:
+            emit_worker_event('task_result', task_id=task, state='interrupted',
+                              message='Orderly worker stop; any promoted ready receipt is recovered on resume')
+            raise
+        except HeldTable as error:
+            emit_worker_event('task_result', task_id=task, state='held', message=str(error), hold_kind='source_review')
+        except (ValueError, LookupError, RuntimeError, OSError) as error:
+            resource_hold = str(error).startswith('Restoration admission held:')
+            emit_worker_event('task_result', task_id=task, state='held' if resource_hold else 'failed',
+                hold_kind='resource' if resource_hold else None, message=type(error).__name__ + ': ' + str(error))
+
+
+def batch_family(source_row, workbook_only=False, json_only=False, gzip_only=False, zip_csv_only=False):
     family = {1: 'geography', 2: 'population'}.get(source_row, f'row-{source_row:02d}-csv')
     if workbook_only and source_row != 1:
         family = f'row-{source_row:02d}-xlsx'
@@ -168,261 +406,263 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         family = f'row-{source_row:02d}-gzip'
     if zip_csv_only:
         family = f'row-{source_row:02d}-zip-csv'
-    journal = work / f'{family}-jobs.jsonl'
-    latest = {}
-    latin1_tasks = set()
-    empty_record_tasks = set()
-    if journal.exists():
-        with journal.open(encoding="utf-8") as previous:
-            for line in previous:
-                event = json.loads(line)
-                if "'utf-8' codec can't decode byte 0xf1" in event.get('message', ''):
-                    latin1_tasks.add(event['task_id'])
-                if 'has 0 fields; expected' in event.get('message', '') or event.get('preserve_empty_records'):
-                    empty_record_tasks.add(event['task_id'])
-                if event["state"] in {"failed", "validated", "held"}:
-                    latest[event["task_id"]] = event
-    layouts = (GitMetadataStore(repo, cache, revision='92e2758a1d402022440d8b0efa69c7801fc4a27d')
-               .json(GEOGRAPHY_LAYOUT, sha256=GEOGRAPHY_LAYOUT_SHA)) if source_row == 1 else {}
-    totals = dict(converted_tables=0, records_written=0, bytes_written=0)
-    issues = []
+    return family
 
-    def progress(task=None):
-        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
-        cgroup = Path('/sys/fs/cgroup')
-        def metric(name):
-            path = cgroup / name
-            return path.read_text().strip() if path.exists() else None
-        available = next(int(line.split()[1]) * 1024 for line in
-                         Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
-        _write_json(work / 'progress.json', dict(stage=3, activity=f'Frozen Census {family} batch',
-            counts=dict(totals, usable_structured_tables=None, reader_work_remaining=None,
-                        concrete_conversion_exceptions=0),
-            workers=[dict(task_id=task, source_row=source_row, activity='Restore and convert', state='running', rss_bytes=rss)] if task else [],
-            resources=dict(available_bytes=available, process_tree_rss_bytes=None, worker_peak_rss_bytes=rss,
-                           cgroup_cpu_max=metric('cpu.max'), cgroup_memory_max=metric('memory.max'),
-                           disk_free_bytes=shutil.disk_usage(work).free), issues=issues,
-            publication_preparation='Private batch; package not assembled'))
 
-    def record(task, state, **detail):
-        with journal.open('a', encoding='utf-8') as handle:
-            handle.write(json.dumps(dict(task_id=task, state=state, **detail), ensure_ascii=False) + '\n')
+def selected_table(table, configuration):
+    fmt = table.get('format')
+    source_row = configuration['source_row']
+    if configuration['crosswalk_only'] and table['table_id'] != 'row-01-table-2d8adfbb77fcedb73b000bde':
+        return False
+    if configuration['zip_csv_only']:
+        if fmt != 'zip' or not str(table.get('archive_member')).lower().endswith('.csv'):
+            return False
+    elif configuration['json_only']:
+        if source_row != 14 or fmt != 'json' or table.get('json_container') not in ('data', 'filters'):
+            return False
+    elif configuration['gzip_only']:
+        if fmt != 'csv.gz':
+            return False
+    elif configuration['workbook_only']:
+        if fmt != 'xlsx':
+            return False
+    elif fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv'}):
+        return False
+    return bool(table.get('schema_complete'))
 
-    lodes_manifest = qcew_manifest = None
 
-    def lookup(kind, identity):
-        matches = catalog.execute('SELECT payload FROM records WHERE catalog=? AND identity=? LIMIT 2',
-                                  (kind, identity)).fetchall()
-        if len(matches) != 1:
-            raise ValueError(f'Expected one {kind} record for {identity}; got {len(matches)}')
-        return json.loads(matches[0][0])
+def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_tables,
+                      retry_failed=False, retry_held=False, pending_only=False, limit=None,
+                      planning_progress=None):
+    """Read the frozen catalog once and queue bounded groups sharing one asset."""
+    selected, scanned, current_asset, jobs, asset = 0, 0, None, [], None
+    last_report = time.monotonic()
 
-    attempted = 0
-    try:
-        for payload, in catalog.execute("SELECT payload FROM records WHERE catalog='tables' AND source_row=? ORDER BY ordinal", (source_row,)):
-            table = json.loads(payload)
-            fmt = table.get('format')
-            if table["table_id"] != "row-01-table-2d8adfbb77fcedb73b000bde" and crosswalk_only:
+    def group():
+        fmt = jobs[0]['format']
+        size = max(0, int(asset.get('size_bytes') or 0))
+        # CSV/worksheet readers bound their decoded batches. JSON arrays are
+        # materialized by the existing exact reader, so reserve expansion space.
+        memory = max(512 * MIB, size * 6) if fmt == 'json' else 768 * MIB if fmt == 'xlsx' else 384 * MIB
+        output = max(128 * MIB, size * 2) if fmt == 'csv' else 128 * MIB if fmt == 'zip' else 512 * MIB
+        checksum = asset.get('sha256')
+        cached = cache.lookup('artifact:' + checksum, checksum, size) if checksum else None
+        return {'jobs': list(jobs), 'asset_id': current_asset,
+                'memory_bytes': memory, 'disk_bytes': output * len(jobs),
+                'input_identity': checksum or current_asset,
+                'input_bytes': 0 if cached is not None else size}
+
+    cursor = catalog.execute("SELECT payload FROM records WHERE catalog='tables' AND source_row=? ORDER BY asset_id,ordinal",
+                             (configuration['source_row'],))
+    for payload, in cursor:
+        scanned += 1
+        now = time.monotonic()
+        if planning_progress and now - last_report >= 1.0:
+            planning_progress(scanned)
+            last_report = now
+        table = json.loads(payload)
+        if not selected_table(table, configuration):
+            continue
+        task = table['table_id']
+        previous = journal.get(family, task) or {}
+        state = previous.get('state')
+        if state == 'validated':
+            continue
+        resource_hold = state == 'held' and previous.get('hold_kind') == 'resource'
+        if retry_failed:
+            if state != 'failed':
                 continue
-            if zip_csv_only:
-                if fmt != 'zip' or not str(table.get('archive_member')).lower().endswith('.csv'):
-                    continue
-            elif json_only:
-                if source_row != 14 or fmt != 'json' or table.get('json_container') not in ('data', 'filters'):
-                    continue
-            elif gzip_only:
-                if fmt != 'csv.gz':
-                    continue
-            elif workbook_only and fmt != 'xlsx':
+        elif retry_held:
+            if state != 'held':
                 continue
-            elif not workbook_only and fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv'}):
-                continue
-            if not table.get('schema_complete'):
-                continue
-            task = table['table_id']
-            if pending_only and task in latest:
-                continue
-            if retry_failed and latest.get(task, {}).get('state') != 'failed':
-                continue
-            if limit is not None and attempted >= limit:
-                break
-            attempted += 1
-            record(task, 'planned')
-            record(task, 'running')
-            progress(task)
-            try:
-                asset = lookup('assets', table['asset_id'])
-                schema = lookup('schemas', table['schema_id'])
-                source = asset['evidence_reference']
-                digest = asset.get('sha256')
-                size = asset['size_bytes']
-                restore_source = source
-                if (zip_csv_only and source_row == 46 and source == asset['path']
-                        and source.startswith('private-production/production-jobs/')
-                        and '/legacy-regression/first-2025-12/row_46/' in source
-                        and '..' not in Path(source).parts):
-                    record(task, 'held', message='Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals')
-                    continue
-                private_occurrence = (task == 'row-02-table-66b473cee7510d92c0142078' or
-                                      (fmt == 'xlsx' and source_row in (27, 40) and
-                                       source.startswith('private-production/')))
-                if private_occurrence:
-                    root = 'execution' if source_row == 27 else 'production-jobs'
-                    prefix = f'private-production/{root}/'
-                    if source != asset['path'] or not source.startswith(prefix) or '..' in Path(source).parts:
-                        raise ValueError('Unexpected private production selector')
-                    restore_source = f'/mnt/substancenet_data/{root}/' + source.removeprefix(prefix)
-                    candidates = list(index.candidates(path=restore_source, size_bytes=size))
-                    digests = {r['sha256'] for r in candidates if r['path'] == restore_source}
-                    if len(digests) != 1 or (digest and digest not in digests):
-                        raise ValueError('Private production path has no unique exact preservation digest')
-                    digest = next(iter(digests))
-                elif source != f'snapshots/first-2025-12/row_{source_row:02d}/' + asset['path']:
-                    raise ValueError('Source selector is not a scoped source artifact path')
-                if not asset.get('acquired') or asset.get('format') != fmt or not digest:
-                    raise ValueError('No matching acquired whole-file artifact with verified SHA-256')
-                dispensing_map = source_row == 14 and asset['path'] == 'county-map-2019-2024.csv'
-                if not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
-                    record(task, 'held', message='Requires source role or derivation reconciliation')
-                    continue
-                profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
-                if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only:
-                    raise ValueError('CSV selector is not the whole asset')
-                try:
-                    path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
-                except SourceReferenceError as error:
-                    if private_occurrence or not str(error).startswith('No cleanup preservation receipt'):
-                        raise
-                    if source_row == 2:
-                        path = restore_population_split(resolver, source, digest, size)
-                    elif source_row == 35:
-                        if qcew_manifest is None:
-                            qcew_manifest = store.json('snapshots/first-2025-12/row_35/manifest.json')
-                        path = restore_qcew_original(resolver, qcew_manifest, source, digest, size)
-                    elif source_row == 56:
-                        if lodes_manifest is None:
-                            lodes_manifest = store.json('snapshots/first-2025-12/row_56/manifest.json')
-                        path = restore_lodes_original(resolver, lodes_manifest, source, digest, size)
-                    else:
-                        raise
-                fields = [dict(f, native_name=f['name'], native_position=f['position'] + 1,
-                               census_native_position=f['position'], census_position_convention='zero_based')
-                          for f in schema['fields']]
-                if task == 'row-02-table-caaa2de780c8291cc82b9fbd':
-                    # This frozen dictionary enumerates only population measures.
-                    # Its positions are dictionary positions, not CSV selectors.
-                    prefix = ('SUMLEV', 'REGION', 'DIVISION', 'STATE', 'COUNTY', 'STNAME', 'CTYNAME')
-                    fields = [dict(f, native_position=f['native_position'] + len(prefix),
-                                   census_position_scope='dictionary_measure_list', census_position_convention='zero_based_dictionary') for f in fields]
-                    fields = [dict(native_name=name, native_position=pos,
-                                   field_id=f'{task}-native-position-{pos}',
-                                   census_position_scope='not_listed_in_dictionary')
-                              for pos, name in enumerate(prefix, 1)] + fields
-                reader = (dict(format='xlsx', sheet=('CT (09) COU-COUSUB Crosswalk' if task == 'row-01-table-2d8adfbb77fcedb73b000bde' else table['name'])) if fmt == 'xlsx' else
-                          dict(format='csv', encoding='utf-8-sig', delimiter=',', header_records=1, input_compression='gzip' if fmt == 'csv.gz' else None))
-                if fmt == 'xlsx' and table['name'] == asset['path']:
-                    from substancenet_master_xlsx import sole_worksheet_name
-                    reader['sheet'] = sole_worksheet_name(path)
-                if fmt == 'json':
-                    reader = dict(format='json_array', encoding=table['sampling']['encoding'],
-                                  json_path=[table['json_container']])
-                if fmt not in ('xlsx', 'json') and source_row not in (1, 2, 55):
-                    sampling = table.get('sampling') or {}
-                    if source_row in (7, 32) and sampling.get('encoding'):
-                        # Frozen census inventory CSV profiler uses comma for CSV
-                        # and records the reversible decoding fallback verbatim.
-                        encoding = sampling['encoding']
-                        reader.update(encoding='latin-1' if encoding ==
-                                      'latin-1 (reversible fallback; publisher encoding unverified)' else encoding,
-                                      delimiter=sampling.get('delimiter', ','),
-                                      encoding_evidence=encoding)
-                    elif not sampling and (gzip_only or (source_row in (18, 29, 45) and fmt == 'csv')):
-                        # Retained metadata lacks a sampling receipt. Try strict
-                        # UTF-8 comma-separated parsing; the core verifies the
-                        # exact native header and every logical record width.
-                        reader['encoding_evidence'] = 'strict UTF-8 decode; no publisher encoding claim'
-                    else:
-                        reader.update(encoding=sampling['encoding'], delimiter=sampling['delimiter'])
-                if zip_csv_only:
-                    reader['zip_member'] = table['archive_member']
-                    encoding = reader['encoding']
-                    if encoding in ('latin-1 (byte-preserving fallback; publisher encoding unverified)',
-                                    'latin-1 (reversible fallback; publisher encoding unverified)'):
-                        reader.update(encoding='latin-1', encoding_evidence=encoding)
-                if source_row == 2 and (private_occurrence or task in latin1_tasks or task == 'row-02-table-caaa2de780c8291cc82b9fbd'):
-                    # Frozen row-02 collectors decode original population CSVs as
-                    # Latin-1; grouped ages explicitly documents the F1 spelling.
-                    reader['encoding'] = 'latin-1'
-                    reader['encoding_evidence'] = 'frozen row-02 collectors; derive_county_grouped_ages.py'
-                if task in empty_record_tasks:
-                    reader['preserve_empty_records'] = True
-                lineage = dict(level='direct_record_field')
-                if dispensing_map:
-                    lineage = dispensing_map_derivative(catalog, store, task, source)
-                schema_id = table['schema_id']
-                if fmt == 'xlsx' and source_row == 55:
-                    layout_path = 'snapshots/first-2025-12/row_55/flow-layouts.json'
-                    layout = store.json(layout_path)[Path(source).name]
-                    if layout['input_sha256'] != digest:
-                        raise ValueError('Commuting layout does not identify these workbook bytes')
-                    width_columns = layout['schema'][0]
-                    if width_columns != 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(width_columns)]:
-                        raise ValueError('Unexpected commuting layout column coordinates')
-                    from substancenet_master_xlsx import worksheet_declared_last_column
-                    last_column = worksheet_declared_last_column(path, reader['sheet'])
-                    if len(last_column) != 1:
-                        raise ValueError('Unexpected commuting worksheet dimension')
-                    width_columns = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:max(len(width_columns), ord(last_column) - 64)]
-                    schema_id = task + '-physical-worksheet-v1'
-                    fields = [dict(native_name=letter, native_position=i,
-                                   field_id=f'{task}-worksheet-{letter}')
-                              for i, letter in enumerate(width_columns, 1)]
-                if fmt == 'csv.gz' and source_row == 55:
-                    fields, lineage = commuting_derivative(catalog, store, task, source)
-                    schema_id = task + '-commuting-unpivot-schema-v1'
-                if fmt == 'csv.gz' and table['name'] in layouts:
-                    fields, lineage = geography_derivative(catalog, layouts[table['name']], task, table['name'])
-                    schema_id = task + '-historical-unpivot-schema-v1'
-                descriptor = dict(source_row=source_row, source_occurrence_id=asset['asset_id'], table_id=task,
-                    schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
-                    source_path=source, sha256=digest, identity_basis='verified_sha256',
-                    verification=cache.verification(path)), fields=fields, reader=reader,
-                    native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
-                    lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 40) else {})))
-                result = build_table(descriptor, work / f'{family}-batch')
-                record(task, 'validated', manifest=result['manifest_path'], resumed=result.get('resumed', False),
-                       rows=result['row_count'], packaging='pending',
-                       request_fingerprint=result['request_fingerprint'],
-                       preserve_empty_records=reader.get('preserve_empty_records', False))
-                totals['converted_tables'] += 1
-                totals['records_written'] += result['row_count']
-                totals['bytes_written'] += sum(f['size'] for f in result['data_files'])
-            except (ValueError, LookupError, RuntimeError, OSError) as exc:
-                issue = dict(task_id=task, message=str(exc), disposition='repair_pending')
-                issues.append(issue)
-                record(task, 'failed', message=str(exc))
-            progress()
-    finally:
-        catalog.close()
-        resolver.close()
-        index.close()
-        cache.close()
-    print(json.dumps(dict(totals, failed=len(issues))))
+        elif state in {'failed', 'held'} and not resource_hold:
+            continue
+        if pending_only and state in {'failed', 'held'} and not resource_hold:
+            continue
+        if limit is not None and selected >= limit:
+            break
+        if jobs and (table['asset_id'] != current_asset or len(jobs) >= chunk_tables):
+            yield group()
+            jobs = []
+        if table['asset_id'] != current_asset:
+            current_asset = table['asset_id']
+            records = catalog.execute("SELECT payload FROM records WHERE catalog='assets' AND identity=? LIMIT 2",
+                                      (current_asset,)).fetchall()
+            # Let the worker retain the exact lookup defect as a failed table.
+            asset = json.loads(records[0][0]) if len(records) == 1 else {}
+        jobs.append({'task_id': task, 'format': table['format'], 'repair_hints': previous.get('repair_hints', {})})
+        selected += 1
+    if jobs:
+        yield group()
+
+
+def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, retry_failed=False,
+        limit=None, pending_only=False, json_only=False, gzip_only=False, zip_csv_only=False,
+        workers=None, chunk_tables=8, retry_held=False, *, max_workers=None,
+        resource_sampler=None, progress_observer=None, heartbeat_seconds=1.0, stop_grace_seconds=10.0):
+    """Convert native tables with one coordinator and reusable process workers."""
+    from substancenet_master_data import MasterCommitCoordinator
+
+    if type(chunk_tables) is not int or not 1 <= chunk_tables <= 64:
+        raise ValueError('chunk_tables must be between 1 and 64')
+    if limit is not None and (type(limit) is not int or limit < 0):
+        raise ValueError('limit must be a nonnegative integer')
+    if sum(bool(value) for value in (retry_failed, retry_held, pending_only)) > 1:
+        raise ValueError('Choose only one of retry_failed, retry_held, or pending_only')
+    repo, work = Path(repo).resolve(), Path(work).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    family = batch_family(source_row, workbook_only, json_only, gzip_only, zip_csv_only)
+    output = work / (family + '-batch')
+    configuration = dict(repo=str(repo), work=str(work), output=str(output), source_row=source_row,
+        crosswalk_only=crosswalk_only, workbook_only=workbook_only, json_only=json_only,
+        gzip_only=gzip_only, zip_csv_only=zip_csv_only)
+    operation_id = os.environ.get('SUBSTANCENET_MASTER_OPERATION_ID')
+    sample = resource_sampler or sample_resources
+    controls = ParallelControls(work, workers, max_workers)
+    current_resources = {}
+    current_workers = []
+    last_progress = 0.0
+    journal = None
+    recovery_issues = []
+    invocation = dict(validated_tables=0, resumed_tables=0, failed_tables=0, held_tables=0,
+                      interrupted_tables=0, recovered_tables=0)
+
+    def write_progress(resources, active_workers, activity=None):
+        nonlocal current_resources, current_workers, last_progress
+        current_resources, current_workers = dict(resources), list(active_workers)
+        totals = journal.totals() if journal is not None else {}
+        counts = dict(totals, usable_structured_tables=None, reader_work_remaining=None,
+                      concrete_conversion_exceptions=0)
+        report = dict(stage=3, activity=activity or f'Frozen Census {family} parallel batch',
+            updated_utc=utc_now(), operation_id=operation_id, coordinator_pid=os.getpid(),
+            family=family, source_row=source_row, counts=counts, invocation=dict(invocation),
+            workers=current_workers, resources=current_resources,
+            issues=(journal.issues() if journal is not None else []) + recovery_issues[:10],
+            publication_preparation='Private batch; package not assembled')
+        _write_json(work / 'progress.json', report)
+        last_progress = time.monotonic()
+        if progress_observer is not None:
+            progress_observer(report)
+
+    def startup_progress(activity, force=False):
+        if not force and time.monotonic() - last_progress < heartbeat_seconds:
+            return
+        limits = controls.read()
+        resources = dict(sample(work, []), **limits, parallel_capable=True, active_workers=0,
+            admitted_workers=0, runnable_tasks=0, idle_eligible_workers=0,
+            process_pool_workers=0, throttling_reason=activity)
+        write_progress(resources, [], activity)
+
+    with coordinator_lock(work):
+        startup_progress('Importing validated batch receipts', force=True)
+        journal = BatchJournal(work)
+        cache = catalog = None
+        try:
+            journal.import_existing(lambda name, count: startup_progress('Importing validated batch receipts: ' + name))
+            startup_progress('Recovering durable completed table receipts', force=True)
+            with MasterCommitCoordinator(output) as coordinator:
+                recovered = coordinator.recover_ready(progress=lambda event:
+                    startup_progress('Recovering durable completed table receipts'))
+                for record in recovered:
+                    task = record['table_id']
+                    old = journal.get(family, task)
+                    if old and old.get('state') == 'validated' and old.get('manifest') == record['manifest_path']:
+                        continue
+                    journal.record(family, task, 'validated', manifest=record['manifest_path'],
+                        ready_receipt=record['ready_receipt'], rows=record['row_count'],
+                        bytes_written=record['bytes_written'], disposition=record['disposition'],
+                        request_fingerprint=record['request_fingerprint'], resumed=True,
+                        packaging='pending', message=None, hold_kind=None)
+                    invocation['recovered_tables'] += 1
+                for issue in coordinator.recovery_errors:
+                    recovery_issues.append(dict(issue, disposition='recovery_review_pending'))
+
+                inputs = work / 'inputs'
+                cache = VerifiedFileCache(inputs / 'cache')
+                catalog = sqlite3.connect(f'file:{inputs / "catalog.sqlite3"}?mode=ro', uri=True)
+
+                def planning_progress(scanned):
+                    # Planning streams ahead of the bounded queue. A large run
+                    # may only scan completed receipts, so it still heartbeats.
+                    resources = dict(current_resources)
+                    resources['throttling_reason'] = 'Planning frozen catalog; already validated receipts are skipped'
+                    write_progress(resources, current_workers)
+
+                chunks = plan_table_chunks(catalog, cache, journal, family, configuration,
+                    chunk_tables=chunk_tables, retry_failed=retry_failed, retry_held=retry_held,
+                    pending_only=pending_only, limit=limit, planning_progress=planning_progress)
+
+                def event_received(event):
+                    kind = event['event']
+                    if kind == 'chunk_admitted':
+                        for task in event['tasks']:
+                            journal.record(family, task, 'planned', pid=event['pid'], chunk_id=event['chunk_id'])
+                    elif kind == 'task_started':
+                        journal.record(family, event['task_id'], 'running', pid=event['pid'], chunk_id=event['chunk_id'])
+                    elif kind == 'task_result':
+                        state, task = event['state'], event['task_id']
+                        details = {key: value for key, value in event.items()
+                                   if key not in {'event', 'state', 'task_id', 'monotonic'}}
+                        # A late stop notification cannot supersede a receipt
+                        # already finalized by this sole coordinator.
+                        old = journal.get(family, task) or {}
+                        if old.get('state') == 'validated' and state != 'output_written':
+                            return
+                        journal.record(family, task, state, **details)
+                        if state == 'output_written':
+                            committed = coordinator.commit(event['ready_receipt'])
+                            journal.record(family, task, 'validated', **details, packaging='pending',
+                                build_fingerprint=committed['build_fingerprint'], message=None, hold_kind=None)
+                            invocation['validated_tables'] += 1
+                            invocation['resumed_tables'] += int(event.get('resumed', False))
+                        elif state in {'failed', 'held', 'interrupted'}:
+                            invocation[state + '_tables'] += 1
+
+                stats = run_process_pool(chunks, work=work, initializer=initialize_batch_worker,
+                    worker=execute_table_chunk, finalizer=close_batch_worker, configuration=configuration,
+                    on_event=event_received, on_progress=write_progress, workers=workers,
+                    max_workers=max_workers, resource_sampler=resource_sampler,
+                    idle_callback=coordinator.checkpoint, heartbeat_seconds=heartbeat_seconds,
+                    stop_grace_seconds=stop_grace_seconds)
+                coordinator.checkpoint(force=True)
+                final_resources = dict(current_resources, active_workers=0, process_pool_workers=0,
+                    runnable_tasks=0, idle_eligible_workers=0,
+                    throttling_reason='Interrupted; durable completed receipts retained for resume' if stats['stopped'] else None,
+                    **stats)
+                write_progress(final_resources, [],
+                    f'Frozen Census {family} batch interrupted' if stats['stopped'] else f'Frozen Census {family} batch drained')
+                result = dict(journal.totals(), invocation=invocation, parallel=stats,
+                    status='interrupted' if stats['stopped'] else 'completed_with_failures' if invocation['failed_tables'] else 'drained',
+                    exit_code=2 if stats['stopped'] or invocation['interrupted_tables'] else 1 if invocation['failed_tables'] else 0)
+                print(json.dumps(result))
+                return result
+        finally:
+            if catalog is not None:
+                catalog.close()
+            if cache is not None:
+                cache.close()
+            journal.close()
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--workspace', type=Path, required=True)
-    parser.add_argument("--crosswalk-only", action="store_true")
-    parser.add_argument("--workbook-only", action="store_true")
-    parser.add_argument("--limit", type=int)
-    parser.add_argument("--pending-only", action="store_true", help="Select jobs without a prior validated or failed receipt")
-    parser.add_argument("--source-row", type=int, default=1)
-    parser.add_argument("--retry-failed", action="store_true",
-                        help="Select only previously failed jobs; counts describe this invocation")
-    parser.add_argument("--json-only", action="store_true")
-    parser.add_argument("--gzip-only", action="store_true")
-    parser.add_argument("--zip-csv-only", action="store_true")
+    parser.add_argument('--crosswalk-only', action='store_true')
+    parser.add_argument('--workbook-only', action='store_true')
+    parser.add_argument('--limit', type=int)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--pending-only', action='store_true', help='Select pending/interrupted tasks and retry resource holds')
+    selection.add_argument('--retry-failed', action='store_true', help='Select only previously failed tasks; retain cumulative counts')
+    selection.add_argument('--retry-held', action='store_true', help='Explicitly retry held source or resource conditions')
+    parser.add_argument('--source-row', type=int, default=1)
+    parser.add_argument('--json-only', action='store_true')
+    parser.add_argument('--gzip-only', action='store_true')
+    parser.add_argument('--zip-csv-only', action='store_true')
+    parser.add_argument('--workers', type=int, help='Agent-selected process target within configured ceiling; independent of CPU cores')
+    parser.add_argument('--chunk-tables', type=int, default=8, help='Maximum tables per coherent same-asset chunk (1-64)')
     args = parser.parse_args()
-    run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row, args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only, args.zip_csv_only)
+    outcome = run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row,
+        args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only, args.zip_csv_only,
+        args.workers, args.chunk_tables, args.retry_held)
+    sys.exit(outcome['exit_code'])

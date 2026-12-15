@@ -5,10 +5,13 @@ This module implements CSV/TSV tables and exact adoption of existing Parquet.
 Other formats, worksheet sections, semantic interpretation, release packaging,
 and network restoration belong to their respective adapters/coordinator.
 
-``build_table(descriptor, output_root)`` is a coordinator operation. Workers may
-build into separate roots; only one coordinator should append to a shared root.
-Only MANIFEST.json entries are committed tables. Unlisted staging files and
-registry rows do not constitute completed output.
+Workers call ``build_table(descriptor, output_root, commit=False)`` and write
+independent TABLE/data output and durable ready receipts. One
+``MasterCommitCoordinator`` accepts those receipts into SQLite and checkpoints
+MANIFEST.json after bounded batches/time and on exit. The default commit=True
+keeps the original immediately visible single-table API. Read-only queries see
+the last complete MANIFEST checkpoint; SQLite preserves accepted work between
+checkpoints. Ready receipts and unlisted staging files are not release entries.
 
 CSV fields stay strings: an empty field is "", not null; "NULL" is also text.
 Field positions and native record ordinals are one-based. The census uses
@@ -25,7 +28,8 @@ See ``example_descriptor()`` or ``--help`` for the explicit input contract.
 No scientific meanings are inferred from field names, paths, values or years.
 
 The registry is a WORKSPACE companion, including a private materializations
-cache. A release exporter must omit that cache and replace external_path values
+cache. A release exporter must omit that cache, _ready/, and READY.json sidecars,
+and replace external_path values
 with verified portable package/member mappings. It must carry existing access
 dispositions and exclude private metadata; this module does not publish files.
 release_ready remains false until the release coordinator performs that work.
@@ -39,8 +43,10 @@ The receipt and input path are omitted from the scientific descriptor/fingerprin
 from __future__ import annotations
 
 import argparse
+import ast
 import contextlib
 import csv
+import functools
 import gzip
 import zipfile
 import tarfile
@@ -54,6 +60,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+import time
 from typing import Any, Iterator, Mapping, Sequence
 
 
@@ -64,6 +71,38 @@ RECORD_ORDINAL_COLUMN = "__substancenet_native_record_ordinal"
 REGISTRY_FILENAME = "provenance.sqlite"
 _RESERVED_COLUMNS = {RECORD_ID_COLUMN, RECORD_ORDINAL_COLUMN}
 _SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+READER_FINGERPRINT_SCHEMA = "substancenet-reader-ast-v1"
+READY_RECEIPT_SCHEMA = "substancenet-table-ready-v1"
+
+# Exact production file at upstream 5f7991872a5e1a5dcac90d0e7b03f41edc96aadf.
+# The reviewed conversion/identity definitions below were not changed by this
+# scheduling/finalization patch. Unknown historic module hashes are not aliases.
+_KNOWN_LEGACY_MODULE_SHA256 = "acc5daccf14a4f0f9f291c5af65ebf47c314b83d3093e0ecf3be3a939b7dc312"
+_KNOWN_LEGACY_READER_SIGNATURES = {
+    "csv": "d990309285be0ad11b3058a016e6560af88924ed82a5b95011f5a74141b01205",
+    "tsv": "d990309285be0ad11b3058a016e6560af88924ed82a5b95011f5a74141b01205",
+    "fixed_width": "122d5cf7f1dcf97984126cdc54083df6be3e772deaa137ba96ca660fca3543b7",
+    "json_object": "2d2fd84e24d9c70328adbdf3f6963af9c5cd62143548a53ed7bd7cc1442a4c3f",
+    "json_array": "2d2fd84e24d9c70328adbdf3f6963af9c5cd62143548a53ed7bd7cc1442a4c3f",
+    "jsonl": "d228e0bfe0b29f32bad5eb4f95a183502c449764ec43c53eb2c6c37d777e48b2",
+    "xlsx": "c3f234a4b409091a61324ab1bc0cf74e8ded3a9e2598232533255ee4c0e5943b",
+    "parquet": "c779a486b056d8c64677f4f6ebcc86324f5b284fe44e66b7d7acca0e683bd17c",
+}
+_COMMON_READER_DEFINITIONS = (
+    "_canonical_json", "_digest", "_file_digest", "_stat_identity", "_verified_input_digest",
+    "_arrow", "_write_json", "_require_text", "_normalize_descriptor", "_lineage_gaps",
+    "_record_locator_convention", "_record_identity",
+)
+_FORMAT_READER_DEFINITIONS = {
+    "csv": ("_DigestReader", "_open_text_payload", "_convert_text_table"),
+    "tsv": ("_DigestReader", "_open_text_payload", "_convert_text_table"),
+    "fixed_width": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_fixed_width_records"),
+    "json_object": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_json_object_records"),
+    "json_array": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_json_object_records"),
+    "jsonl": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_json_object_records", "_json_line_records"),
+    "xlsx": ("_convert_workbook",),
+    "parquet": ("_adopt_parquet_table",),
+}
 
 
 class MasterDataError(ValueError):
@@ -320,6 +359,100 @@ def _lineage_gaps(descriptor: Mapping[str, Any]) -> list[str]:
     return gaps
 
 
+def _normalize_ast(node: Any) -> Any:
+    if isinstance(node, ast.AST):
+        return {"node": type(node).__name__, "fields": {
+            key: _normalize_ast(value) for key, value in ast.iter_fields(node)
+            if not (key == "type_params" and not value)}}
+    if isinstance(node, list):
+        return [_normalize_ast(value) for value in node]
+    if isinstance(node, bytes):
+        return {"literal_bytes_hex": node.hex()}
+    if node is Ellipsis:
+        return {"literal": "Ellipsis"}
+    return node
+
+
+@functools.lru_cache(maxsize=1)
+def _reader_definitions() -> dict[str, Any]:
+    parsed = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    return {node.name: _normalize_ast(node) for node in parsed.body
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
+
+
+@functools.lru_cache(maxsize=16)
+def _reader_ast_signature(reader_format: str) -> str:
+    if reader_format not in _FORMAT_READER_DEFINITIONS:
+        raise MasterDataError(f"No declared reader fingerprint for {reader_format!r}")
+    definitions = _reader_definitions()
+    selected = {name: definitions[name]
+                for name in _COMMON_READER_DEFINITIONS + _FORMAT_READER_DEFINITIONS[reader_format]}
+    return _digest({"schema": READER_FINGERPRINT_SCHEMA, "definitions": selected, "constants": {
+        "CORE_VERSION": CORE_VERSION, "SCHEMA_VERSION": SCHEMA_VERSION,
+        "RECORD_ID_COLUMN": RECORD_ID_COLUMN, "RECORD_ORDINAL_COLUMN": RECORD_ORDINAL_COLUMN,
+        "_SHA256_PATTERN": _SHA256_PATTERN.pattern, "_RESERVED_COLUMNS": sorted(_RESERVED_COLUMNS)}})
+
+
+@functools.lru_cache(maxsize=16)
+def _small_code_digest(path: str, size: int, mtime_ns: int) -> str:
+    return _file_digest(Path(path))
+
+
+def _code_digest(path: Path) -> str:
+    stat = path.stat()
+    return _small_code_digest(str(path), stat.st_size, stat.st_mtime_ns)
+
+
+def _reader_implementation(reader_format: str) -> dict[str, Any]:
+    arrow, _, _ = _arrow()
+    implementation = {"core_version": CORE_VERSION, "reader_fingerprint_schema": READER_FINGERPRINT_SCHEMA,
+                      "reader_code_sha256": _reader_ast_signature(reader_format),
+                      "pyarrow_version": arrow.__version__, "python_version": sys.version.split()[0]}
+    if reader_format == "xlsx":
+        implementation["xlsx_code_sha256"] = _code_digest(Path(__file__).with_name("substancenet_master_xlsx.py"))
+    return implementation
+
+
+def _compatible_implementations(reader_format: str) -> list[dict[str, Any]]:
+    current = _reader_implementation(reader_format)
+    candidates = [current]
+    if current["reader_code_sha256"] == _KNOWN_LEGACY_READER_SIGNATURES.get(reader_format):
+        # A running pre-patch process hashed __file__ for every table, even after
+        # the publisher replaced that file. Accept its old-shaped receipt with
+        # our exact current file hash only while the reviewed readers are intact.
+        for code_hash in dict.fromkeys((_KNOWN_LEGACY_MODULE_SHA256, _code_digest(Path(__file__)))):
+            legacy = {key: value for key, value in current.items() if key != "reader_fingerprint_schema"}
+            legacy["reader_code_sha256"] = code_hash
+            candidates.append(legacy)
+    return candidates
+
+
+def reader_compatibility_key(reader_format: str) -> str:
+    """Stable per-format reader/dependency marker for the coordinator job journal."""
+    return _digest(_reader_implementation(reader_format))
+
+
+def implementation_compatible(manifest_or_implementation: Mapping[str, Any], *,
+                              reader_format: str | None = None) -> bool:
+    """Check exact current/explicitly reviewed legacy code and dependency identity.
+
+    This reads small code metadata only. Unknown hashes and changed reader or
+    dependency signatures are not treated as compatible. It does not invalidate
+    a retained output or initiate a rebuild; the scheduler records that decision.
+    """
+    implementation = manifest_or_implementation.get("implementation", manifest_or_implementation)
+    if reader_format is None:
+        reader_format = manifest_or_implementation.get("descriptor", {}).get("reader", {}).get("format")
+    if reader_format not in _FORMAT_READER_DEFINITIONS or not isinstance(implementation, Mapping):
+        return False
+    return any(dict(implementation) == candidate for candidate in _compatible_implementations(reader_format))
+
+
+def _request_candidates(public_descriptor: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    return {_digest({"descriptor": public_descriptor, "implementation": implementation}): implementation
+            for implementation in _compatible_implementations(public_descriptor["reader"]["format"])}
+
+
 def _connect_registry(root: Path, *, read_only: bool = False) -> sqlite3.Connection:
     path = root / REGISTRY_FILENAME
     if read_only:
@@ -346,6 +479,10 @@ def _connect_registry(root: Path, *, read_only: bool = False) -> sqlite3.Connect
             CREATE TABLE IF NOT EXISTS materializations (
                 request_fingerprint TEXT PRIMARY KEY, input_path TEXT NOT NULL,
                 stat_json TEXT NOT NULL, table_manifest TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS active_table_builds (
+                master_table_id TEXT PRIMARY KEY, build_fingerprint TEXT NOT NULL,
+                entry_json TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS coordinator_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         """)
         connection.commit()
     connection.row_factory = sqlite3.Row
@@ -366,23 +503,242 @@ def _files_present(root: Path, manifest: Mapping[str, Any]) -> bool:
                for file in manifest["data_files"])
 
 
-def _cached_manifest(root: Path, request_fingerprint: str, input_path: Path,
-                     input_stat: Mapping[str, int]) -> dict[str, Any] | None:
+def _within_root(root: Path, value: str | Path) -> Path:
+    path = Path(value)
+    path = (path if path.is_absolute() else root / path).resolve()
+    if not path.is_relative_to(root):
+        raise MasterDataError("Master metadata path escapes its output root")
+    return path
+
+
+def _read_json_digest(path: Path) -> tuple[dict[str, Any], str]:
+    encoded = path.read_bytes()
+    return json.loads(encoded), hashlib.sha256(encoded).hexdigest()
+
+
+def _validate_manifest_metadata(manifest: Mapping[str, Any]) -> None:
+    if manifest.get("schema_version") != SCHEMA_VERSION or manifest.get("state") not in {"complete", "complete_with_limitations"}:
+        raise MasterDataError("Table output is not a complete compatible manifest")
+    descriptor = manifest["descriptor"]
+    if descriptor["master_table_id"] != manifest["master_table_id"]:
+        raise MasterDataError("Table and descriptor identities disagree")
+    digest = descriptor["artifact"]["sha256"]
+    if not _SHA256_PATTERN.fullmatch(digest):
+        raise MasterDataError("Table artifact lacks a recorded SHA-256")
+    expected = _digest({"request_fingerprint": manifest["request_fingerprint"], "input_sha256": digest})
+    if expected != manifest["build_fingerprint"]:
+        raise MasterDataError("Table build fingerprint does not match its recorded request/input")
+    if _record_identity(descriptor)["namespace"] != manifest["record_identity"]["namespace"]:
+        raise MasterDataError("Table record identity does not match its native occurrence/locator")
+    if type(manifest.get("row_count")) is not int or manifest["row_count"] < 0:
+        raise MasterDataError("Table record count is invalid")
+    if manifest["field_count"] != len(descriptor["fields"]):
+        raise MasterDataError("Table field count disagrees with its explicit field map")
+    files = manifest.get("data_files")
+    if not isinstance(files, list) or not files or sum(item["row_count"] for item in files) != manifest["row_count"]:
+        raise MasterDataError("Table data-file counts do not reconcile")
+    for item in files:
+        if type(item.get("size")) is not int or item["size"] < 0 or not _SHA256_PATTERN.fullmatch(str(item.get("sha256", ""))):
+            raise MasterDataError("Table data-file size/hash metadata is invalid")
+
+
+def _matches_request(manifest: Mapping[str, Any], candidates: Mapping[str, Mapping[str, Any]],
+                     master_table_id: str, frozen_sha256: str | None) -> bool:
+    _validate_manifest_metadata(manifest)
+    request = manifest["request_fingerprint"]
+    return (manifest["master_table_id"] == master_table_id and request in candidates
+            and manifest["implementation"] == candidates[request]
+            and (frozen_sha256 is None or manifest["descriptor"]["artifact"]["sha256"] == frozen_sha256))
+
+
+def _cached_manifest(root: Path, candidates: Mapping[str, Mapping[str, Any]], input_path: Path,
+                     input_stat: Mapping[str, int], master_table_id: str,
+                     frozen_sha256: str | None) -> dict[str, Any] | None:
     if not (root / REGISTRY_FILENAME).is_file():
         return None
     with contextlib.closing(_connect_registry(root, read_only=True)) as connection:
-        record = connection.execute("SELECT * FROM materializations WHERE request_fingerprint=?",
-                                    (request_fingerprint,)).fetchone()
-    if record is None or record["input_path"] != str(input_path) or json.loads(record["stat_json"]) != input_stat:
+        placeholders = ",".join("?" for _ in candidates)
+        records = connection.execute(f"SELECT * FROM materializations WHERE request_fingerprint IN ({placeholders})",
+                                     tuple(candidates)).fetchall()
+    for record in records:
+        if record["input_path"] != str(input_path) or json.loads(record["stat_json"]) != input_stat:
+            continue
+        path = _within_root(root, record["table_manifest"])
+        if not path.is_file():
+            continue
+        manifest, _ = _read_json_digest(path)
+        if (_matches_request(manifest, candidates, master_table_id, frozen_sha256)
+                and manifest["manifest_path"] == str(path.relative_to(root)) and _files_present(root, manifest)):
+            return manifest
+    return None
+
+
+def _fsync_directory(path: Path) -> None:
+    descriptor = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def _data_path_at(root: Path, manifest: Mapping[str, Any], data_file: Mapping[str, Any],
+                  staging: Path | None = None) -> Path:
+    path = _input_path_for_file(root, data_file)
+    if staging is not None and data_file.get("relative_path"):
+        final_directory = _within_root(root, manifest["manifest_path"]).parent
+        if not path.is_relative_to(final_directory):
+            raise MasterDataError("A staged table points at another table's data")
+        return staging / path.relative_to(final_directory)
+    return path
+
+
+def _ready_payload(root: Path, manifest: Mapping[str, Any], input_path: Path,
+                   input_stat: Mapping[str, int], request_fingerprints: Sequence[str], *,
+                   staging: Path | None = None) -> dict[str, Any]:
+    manifest_file = (staging / "TABLE.json") if staging is not None else _within_root(root, manifest["manifest_path"])
+    _, manifest_sha256 = _read_json_digest(manifest_file)
+    files = []
+    for item in manifest["data_files"]:
+        path = _data_path_at(root, manifest, item, staging)
+        stat = _stat_identity(path)
+        if stat["size"] != item["size"]:
+            raise MasterDataError("Ready table size differs from its completed output metadata")
+        files.append({"relative_path": item.get("relative_path"), "external_path": item.get("external_path"),
+                      "sha256": item["sha256"], "size": item["size"], "stat_identity": stat})
+    return {"receipt_schema_version": READY_RECEIPT_SCHEMA, "state": "output_written",
+            "master_table_id": manifest["master_table_id"], "table_id": manifest["descriptor"]["table_id"],
+            "build_fingerprint": manifest["build_fingerprint"], "manifest_path": manifest["manifest_path"],
+            "manifest_sha256": manifest_sha256, "input_path": str(input_path), "input_stat": dict(input_stat),
+            "request_fingerprints": list(dict.fromkeys(request_fingerprints)), "data_files": files,
+            "reader_compatibility_key": reader_compatibility_key(manifest["descriptor"]["reader"]["format"]),
+            "scope": "Private worker completion receipt; exclude from a public release."}
+
+
+def _write_ready(root: Path, manifest: Mapping[str, Any], input_path: Path, input_stat: Mapping[str, int],
+                 request_fingerprints: Sequence[str], *, staging: Path | None = None) -> str:
+    final_ready = _within_root(root, manifest["manifest_path"]).with_name("READY.json")
+    actual_ready = staging / "READY.json" if staging is not None else final_ready
+    payload = _ready_payload(root, manifest, input_path, input_stat, request_fingerprints, staging=staging)
+    if staging is not None:
+        for item in manifest["data_files"]:
+            if item.get("relative_path"):
+                descriptor = os.open(_data_path_at(root, manifest, item, staging), os.O_RDONLY)
+                try:
+                    os.fsync(descriptor)
+                finally:
+                    os.close(descriptor)
+    ready_pointer = root / "_ready" / f"{request_fingerprints[0]}.json"
+    _write_json(ready_pointer, {"pointer_schema_version": "substancenet-ready-pointer-v1",
+                "ready_receipt": str(final_ready.relative_to(root)),
+                "staging_receipt": str(actual_ready.relative_to(root)) if staging is not None else None})
+    _fsync_directory(ready_pointer.parent)
+    _write_json(actual_ready, payload)
+    _fsync_directory(actual_ready.parent)
+    return str(ready_pointer.relative_to(root))
+
+
+def _read_ready(root: Path, ready_path: Path, *, staging: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    receipt = json.loads(ready_path.read_text(encoding="utf-8"))
+    if receipt.get("receipt_schema_version") != READY_RECEIPT_SCHEMA:
+        raise MasterDataError("Unsupported worker-ready receipt")
+    manifest_path = staging / "TABLE.json" if staging is not None else _within_root(root, receipt["manifest_path"])
+    manifest, manifest_sha256 = _read_json_digest(manifest_path)
+    _validate_manifest_metadata(manifest)
+    if (receipt["manifest_sha256"] != manifest_sha256 or receipt["master_table_id"] != manifest["master_table_id"]
+            or receipt["build_fingerprint"] != manifest["build_fingerprint"]
+            or receipt["manifest_path"] != manifest["manifest_path"]):
+        raise MasterDataError("Worker-ready receipt does not match its immutable table manifest")
+    if not implementation_compatible(manifest):
+        raise MasterDataError("Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision")
+    if len(receipt["data_files"]) != len(manifest["data_files"]):
+        raise MasterDataError("Worker-ready file list does not match its table manifest")
+    for recorded, item in zip(receipt["data_files"], manifest["data_files"]):
+        if any(recorded.get(key) != item.get(key) for key in ("relative_path", "external_path", "sha256", "size")):
+            raise MasterDataError("Worker-ready file identity disagrees with its table manifest")
+        if _stat_identity(_data_path_at(root, manifest, item, staging)) != recorded["stat_identity"]:
+            raise MasterDataError("Ready output file metadata changed; verify this specific output before finalization")
+    return receipt, manifest
+
+
+def _load_ready(root: Path, value: str | Path | Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any], str] | None:
+    if isinstance(value, Mapping):
+        value = value["ready_receipt"]
+    pointer_path = _within_root(root, value)
+    pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
+    if pointer.get("receipt_schema_version") == READY_RECEIPT_SCHEMA:
+        receipt, manifest = _read_ready(root, pointer_path)
+        return receipt, manifest, str(pointer_path.relative_to(root))
+    if pointer.get("pointer_schema_version") != "substancenet-ready-pointer-v1":
+        raise MasterDataError("Expected a worker-ready pointer or receipt")
+    ready_path = _within_root(root, pointer["ready_receipt"])
+    if not ready_path.exists():
+        staged_value = pointer.get("staging_receipt")
+        staged_ready = _within_root(root, staged_value) if staged_value else None
+        if staged_ready is None or not staged_ready.is_file():
+            return None
+        staging = staged_ready.parent
+        if not staging.is_relative_to(root / "_staging"):
+            raise MasterDataError("Ready staging pointer does not refer to worker staging")
+        _, staged_manifest = _read_ready(root, staged_ready, staging=staging)
+        final_directory = _within_root(root, staged_manifest["manifest_path"]).parent
+        if ready_path.parent != final_directory:
+            raise MasterDataError("Ready promotion destination does not match the table identity")
+        final_directory.parent.mkdir(parents=True, exist_ok=True)
+        if not final_directory.exists():
+            os.replace(staging, final_directory)
+            _fsync_directory(final_directory.parent)
+        elif not ready_path.is_file():
+            raise MasterDataError("A pre-existing table lacks its ready receipt; resume that table before finalization")
+    receipt, manifest = _read_ready(root, ready_path)
+    return receipt, manifest, str(pointer_path.relative_to(root))
+
+
+def _find_reusable_output(root: Path, normalized: Mapping[str, Any], candidates: Mapping[str, Mapping[str, Any]],
+                          input_path: Path, input_stat: Mapping[str, int]) -> dict[str, Any] | None:
+    frozen_sha256 = normalized["artifact"].get("sha256") or _verified_input_digest(normalized, input_stat)
+    master_table_id = normalized["master_table_id"]
+    for request in candidates:
+        pointer = root / "_ready" / f"{request}.json"
+        if pointer.is_file():
+            loaded = _load_ready(root, pointer)
+            if loaded is not None:
+                receipt, manifest, _ = loaded
+                unchanged_input = receipt["input_path"] == str(input_path) and receipt["input_stat"] == input_stat
+                if ((unchanged_input or frozen_sha256 is not None)
+                        and _matches_request(manifest, candidates, master_table_id, frozen_sha256)):
+                    return manifest
+    cached = _cached_manifest(root, candidates, input_path, input_stat, master_table_id, frozen_sha256)
+    if cached is not None:
+        return cached
+    table_directory = root / "tables" / _digest(master_table_id)[:24]
+    if not table_directory.is_dir():
         return None
-    path = root / record["table_manifest"]
-    if not path.is_file():
-        return None
-    manifest = json.loads(path.read_text(encoding="utf-8"))
-    if manifest.get("request_fingerprint") != request_fingerprint or not _files_present(root, manifest):
-        return None
-    manifest["manifest_path"] = record["table_manifest"]
-    return manifest
+    if frozen_sha256 is not None:
+        # Legacy output may have been promoted just before its registry write.
+        # Exact frozen input/config/code identities locate that TABLE directly.
+        directories = [table_directory / _digest({"request_fingerprint": request, "input_sha256": frozen_sha256})
+                       for request in candidates]
+    else:
+        # A new ready receipt has the local input stamp even when its original
+        # descriptor lacked a digest. Inspect only versions of this one table.
+        directories = list(table_directory.iterdir())
+    for directory in directories:
+        path = directory / "TABLE.json"
+        if not path.is_file():
+            continue
+        if frozen_sha256 is None:
+            ready = directory / "READY.json"
+            if not ready.is_file():
+                continue
+            receipt, manifest = _read_ready(root, ready)
+            if receipt["input_path"] != str(input_path) or receipt["input_stat"] != input_stat:
+                continue
+        else:
+            manifest, _ = _read_json_digest(path)
+        if (_matches_request(manifest, candidates, master_table_id, frozen_sha256)
+                and manifest["manifest_path"] == str(path.relative_to(root)) and _files_present(root, manifest)):
+            return manifest
+    return None
 
 
 class _DigestReader(io.RawIOBase):
@@ -770,74 +1126,228 @@ def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             "stored_ordinal_column": None if reader["format"] == "parquet" else RECORD_ORDINAL_COLUMN}
 
 
-def _commit_manifest_unlocked(root: Path, manifest: dict[str, Any], input_path: Path,
-                              input_stat: Mapping[str, int]) -> None:
-    descriptor = manifest["descriptor"]
-    fingerprint = manifest["build_fingerprint"]
-    master_table_id = manifest["master_table_id"]
-    with contextlib.closing(_connect_registry(root)) as connection:
-        with connection:
-            connection.execute("INSERT OR IGNORE INTO table_builds VALUES(?,?,?,?,?)", (
-                master_table_id, fingerprint, manifest["record_identity"]["namespace"],
-                _canonical_json(descriptor), manifest["manifest_path"]))
-            for field in descriptor["fields"]:
-                connection.execute("INSERT OR IGNORE INTO fields VALUES(?,?,?,?,?,?)", (
-                    master_table_id, fingerprint, field["field_id"], field["master_column"],
-                    field["native_position"], _canonical_json(field)))
-            artifact = descriptor["artifact"]
-            connection.execute("INSERT OR IGNORE INTO artifacts VALUES(?,?,?)", (
-                artifact["artifact_id"], artifact["sha256"], _canonical_json(artifact)))
-            transformation = descriptor["lineage"].get("transformation")
-            if isinstance(transformation, dict) and transformation.get("transformation_id"):
-                connection.execute("INSERT OR IGNORE INTO transformations VALUES(?,?,?)", (
-                    transformation["transformation_id"], fingerprint, _canonical_json(transformation)))
-            connection.execute("INSERT OR REPLACE INTO materializations VALUES(?,?,?,?)", (
-                manifest["request_fingerprint"], str(input_path), _canonical_json(input_stat), manifest["manifest_path"]))
+class MasterCommitCoordinator:
+    """Single writer for provenance/active-table SQLite and batched index export.
 
-    index_path = root / "MANIFEST.json"
-    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {
-        "schema_version": SCHEMA_VERSION, "registry": REGISTRY_FILENAME, "tables": []}
-    if index.get("schema_version") != SCHEMA_VERSION:
-        raise MasterDataError("Existing master manifest uses an incompatible schema")
-    entries = {entry["master_table_id"]: entry for entry in index["tables"]}
-    entries[master_table_id] = {"master_table_id": master_table_id, "table_id": descriptor["table_id"],
-                               "artifact_id": descriptor["artifact"]["artifact_id"],
-                               "source_row": descriptor["source_row"], "build_fingerprint": fingerprint,
-                               "record_namespace": manifest["record_identity"]["namespace"],
-                               "row_count": manifest["row_count"], "state": manifest["state"],
-                               "disposition": manifest["disposition"], "manifest": manifest["manifest_path"],
-                               "manifest_sha256": _file_digest(root / manifest["manifest_path"])}
-    index["tables"] = [entries[key] for key in sorted(entries)]
-    index["committed_table_count"] = len(entries)
-    index["committed_record_count"] = sum(entry["row_count"] for entry in entries.values())
-    index["scope"] = "Only listed table builds are committed. This reader core is not full collection coverage or a public release."
-    index["registry_scope"] = "Workspace companion includes a private materializations cache. Export only after removing that cache and remapping external paths/access dispositions."
-    _write_json(index_path, index)
+    Worker processes must pass commit=False to build_table. Each commit here is
+    durable in SQLite. MANIFEST.json is a complete read-only checkpoint, emitted
+    after checkpoint_tables changes, checkpoint_seconds, or close/context exit.
+    Existing MANIFEST membership is imported once without opening payloads or
+    re-reading every TABLE. One instance holds the finalization lock until close.
+    """
+
+    def __init__(self, output_root: str | Path, *, checkpoint_tables: int = 128,
+                 checkpoint_seconds: float = 15.0):
+        if type(checkpoint_tables) is not int or checkpoint_tables < 1 or checkpoint_seconds <= 0:
+            raise MasterDataError("Checkpoint batch/time limits must be positive")
+        try:
+            import fcntl
+        except ImportError as error:
+            raise MasterDataError("Shared-root finalization requires the Linux coordinator locking API") from error
+        self.root = Path(output_root).expanduser().resolve()
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.checkpoint_tables = checkpoint_tables
+        self.checkpoint_seconds = float(checkpoint_seconds)
+        self._fcntl = fcntl
+        self._lock = (self.root / "_coordinator.lock").open("a+b")
+        self._connection = None
+        self._closed = False
+        self.recovery_errors: list[dict[str, str]] = []
+        try:
+            fcntl.flock(self._lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self._connection = _connect_registry(self.root)
+            state = {row["key"]: row["value"] for row in self._connection.execute("SELECT key,value FROM coordinator_state")}
+            if state.get("manifest_bootstrapped") != "1":
+                self._bootstrap_legacy_index()
+                state = {row["key"]: row["value"] for row in self._connection.execute("SELECT key,value FROM coordinator_state")}
+            self._index_metadata = json.loads(state["index_metadata"])
+            self._entries = {row["master_table_id"]: json.loads(row["entry_json"])
+                             for row in self._connection.execute("SELECT master_table_id,entry_json FROM active_table_builds")}
+            self._generation = int(state.get("registry_generation", "0"))
+            self._checkpoint_generation = int(state.get("checkpoint_generation", "0"))
+            self._last_checkpoint = time.monotonic()
+            self._index_missing = not (self.root / "MANIFEST.json").is_file()
+        except BaseException:
+            if self._connection is not None:
+                self._connection.close()
+            self._lock.close()
+            self._closed = True
+            raise
+
+    def _bootstrap_legacy_index(self) -> None:
+        path = self.root / "MANIFEST.json"
+        index = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {
+            "schema_version": SCHEMA_VERSION, "registry": REGISTRY_FILENAME, "tables": []}
+        if index.get("schema_version") != SCHEMA_VERSION:
+            raise MasterDataError("Existing master manifest uses an incompatible schema")
+        entries = index.pop("tables")
+        with self._connection:
+            for entry in entries:
+                self._connection.execute("INSERT OR IGNORE INTO active_table_builds VALUES(?,?,?)", (
+                    entry["master_table_id"], entry["build_fingerprint"], _canonical_json(entry)))
+            for key, value in {"manifest_bootstrapped": "1", "registry_generation": "0", "checkpoint_generation": "0",
+                               "index_metadata": _canonical_json(index)}.items():
+                self._connection.execute("INSERT OR REPLACE INTO coordinator_state VALUES(?,?)", (key, value))
+
+    def commit(self, ready_receipt: str | Path | Mapping[str, Any]) -> dict[str, Any]:
+        """Accept one ready output; never hash or parse its data payload again."""
+        if self._closed:
+            raise MasterDataError("Master coordinator is already closed")
+        loaded = _load_ready(self.root, ready_receipt)
+        if loaded is None:
+            raise MissingPackageError("Ready pointer has no complete promoted/staged output; retry that conversion task")
+        return self._commit_loaded(loaded)
+
+    def _commit_loaded(self, loaded: tuple[dict[str, Any], dict[str, Any], str]) -> dict[str, Any]:
+        receipt, manifest, ready_path = loaded
+        descriptor = manifest["descriptor"]
+        fingerprint = manifest["build_fingerprint"]
+        table_id = manifest["master_table_id"]
+        aliases = receipt["request_fingerprints"]
+        if (not isinstance(aliases, list) or not aliases
+                or any(not _SHA256_PATTERN.fullmatch(str(value)) for value in aliases)
+                or manifest["request_fingerprint"] not in aliases):
+            raise MasterDataError("Ready receipt lacks valid exact request identities")
+        entry = {"master_table_id": table_id, "table_id": descriptor["table_id"],
+                 "artifact_id": descriptor["artifact"]["artifact_id"], "source_row": descriptor["source_row"],
+                 "build_fingerprint": fingerprint, "record_namespace": manifest["record_identity"]["namespace"],
+                 "row_count": manifest["row_count"], "state": manifest["state"],
+                 "disposition": manifest["disposition"], "manifest": manifest["manifest_path"],
+                 "manifest_sha256": receipt["manifest_sha256"]}
+        newly_committed = self._entries.get(table_id) != entry
+        next_generation = self._generation + int(newly_committed)
+        with self._connection:
+            existing = self._connection.execute(
+                "SELECT 1 FROM table_builds WHERE master_table_id=? AND build_fingerprint=?", (table_id, fingerprint)).fetchone()
+            if existing is None:
+                self._connection.execute("INSERT INTO table_builds VALUES(?,?,?,?,?)", (
+                    table_id, fingerprint, manifest["record_identity"]["namespace"],
+                    _canonical_json(descriptor), manifest["manifest_path"]))
+                for field in descriptor["fields"]:
+                    self._connection.execute("INSERT INTO fields VALUES(?,?,?,?,?,?)", (
+                        table_id, fingerprint, field["field_id"], field["master_column"],
+                        field["native_position"], _canonical_json(field)))
+                artifact = descriptor["artifact"]
+                self._connection.execute("INSERT OR IGNORE INTO artifacts VALUES(?,?,?)", (
+                    artifact["artifact_id"], artifact["sha256"], _canonical_json(artifact)))
+                transformation = descriptor["lineage"].get("transformation")
+                if isinstance(transformation, dict) and transformation.get("transformation_id"):
+                    self._connection.execute("INSERT OR IGNORE INTO transformations VALUES(?,?,?)", (
+                        transformation["transformation_id"], fingerprint, _canonical_json(transformation)))
+            for request in aliases:
+                current_materialization = self._connection.execute(
+                    "SELECT input_path,stat_json,table_manifest FROM materializations WHERE request_fingerprint=?", (request,)).fetchone()
+                desired_materialization = (receipt["input_path"], _canonical_json(receipt["input_stat"]), manifest["manifest_path"])
+                if current_materialization is not None and tuple(current_materialization) == desired_materialization:
+                    continue
+                self._connection.execute("INSERT OR REPLACE INTO materializations VALUES(?,?,?,?)", (
+                    request, *desired_materialization))
+            if newly_committed:
+                self._connection.execute("INSERT OR REPLACE INTO active_table_builds VALUES(?,?,?)", (
+                    table_id, fingerprint, _canonical_json(entry)))
+                self._connection.execute("INSERT OR REPLACE INTO coordinator_state VALUES('registry_generation',?)",
+                                         (str(next_generation),))
+        self._entries[table_id] = entry
+        self._generation = next_generation
+        checkpointed = self.checkpoint()
+        return {"master_table_id": table_id, "table_id": descriptor["table_id"], "source_row": descriptor["source_row"],
+                "build_fingerprint": fingerprint, "manifest_path": manifest["manifest_path"],
+                "ready_receipt": ready_path, "row_count": manifest["row_count"], "disposition": manifest["disposition"],
+                "state": manifest["state"], "newly_committed": newly_committed, "manifest_checkpointed": checkpointed,
+                "bytes_written": sum(item["size"] for item in manifest["data_files"] if item.get("relative_path")),
+                "request_fingerprint": aliases[0], "source_request_fingerprint": manifest["request_fingerprint"],
+                "reader_compatibility_key": receipt["reader_compatibility_key"]}
+
+    def checkpoint(self, *, force: bool = False) -> bool:
+        """Atomically export the full active index only at a bounded checkpoint."""
+        if self._closed:
+            return False
+        pending = self._generation - self._checkpoint_generation
+        if pending == 0 and not self._index_missing:
+            return False
+        elapsed = time.monotonic() - self._last_checkpoint
+        if not force and pending < self.checkpoint_tables and elapsed < self.checkpoint_seconds:
+            return False
+        index = dict(self._index_metadata)
+        index.update(schema_version=SCHEMA_VERSION, registry=REGISTRY_FILENAME,
+                     tables=[self._entries[key] for key in sorted(self._entries)],
+                     committed_table_count=len(self._entries),
+                     committed_record_count=sum(entry["row_count"] for entry in self._entries.values()),
+                     registry_generation=self._generation,
+                     scope="Only listed table builds are published in this checkpoint. SQLite retains newer accepted receipts until the next checkpoint. This is not full collection coverage or a public release.",
+                     registry_scope="Workspace companion includes private materializations and ready receipts. Remove them and remap external paths/access dispositions before release.")
+        _write_json(self.root / "MANIFEST.json", index)
+        _fsync_directory(self.root)
+        with self._connection:
+            self._connection.execute("INSERT OR REPLACE INTO coordinator_state VALUES('checkpoint_generation',?)",
+                                     (str(self._generation),))
+        self._checkpoint_generation = self._generation
+        self._last_checkpoint = time.monotonic()
+        self._index_missing = False
+        return True
+
+    def recover_ready(self, progress: Any = None) -> list[dict[str, Any]]:
+        """One restart pass of private receipts; preserve and report any bad item.
+
+        Returns small accepted records for reconciling the job journal. Incomplete
+        staging pointers are left pending. recovery_errors contains scoped errors
+        without preventing other valid receipts from being accepted.
+        """
+        recovered = []
+        self.recovery_errors = []
+        for path in sorted((self.root / "_ready").glob("*.json")):
+            event = {"ready_receipt": str(path.relative_to(self.root)), "state": "pending_promotion"}
+            try:
+                loaded = _load_ready(self.root, path)
+                if loaded is not None:
+                    event = self._commit_loaded(loaded)
+                    recovered.append(event)
+            except (MasterDataError, OSError, KeyError, TypeError, json.JSONDecodeError) as error:
+                event = {"ready_receipt": str(path.relative_to(self.root)), "state": "recovery_error", "error": str(error)}
+                self.recovery_errors.append(event)
+            if progress is not None:
+                progress(event)
+        return recovered
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        try:
+            self.checkpoint(force=True)
+        finally:
+            self._connection.close()
+            self._fcntl.flock(self._lock.fileno(), self._fcntl.LOCK_UN)
+            self._lock.close()
+            self._closed = True
+
+    def __enter__(self) -> "MasterCommitCoordinator":
+        return self
+
+    def __exit__(self, exception_type: Any, exception: Any, traceback: Any) -> bool:
+        self.close()
+        return False
 
 
 def _commit_manifest(root: Path, manifest: dict[str, Any], input_path: Path,
-                     input_stat: Mapping[str, int]) -> None:
-    # The production runtime is Linux. A final-write lock prevents a mistaken
-    # concurrent caller from losing another committed table's manifest entry.
-    try:
-        import fcntl
-    except ImportError as error:
-        raise MasterDataError("Shared-root commits require the Linux coordinator locking API") from error
-    with (root / "_coordinator.lock").open("a+b") as lock:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-        try:
-            _commit_manifest_unlocked(root, manifest, input_path, input_stat)
-        finally:
-            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+                     input_stat: Mapping[str, int], *, ready_receipt: str | None = None) -> None:
+    # Backward-compatible single-table finalization. Parallel callers retain one
+    # coordinator and pass commit=False to build_table instead of using this path.
+    if ready_receipt is None:
+        ready_receipt = _write_ready(root, manifest, input_path, input_stat, [manifest["request_fingerprint"]])
+    with MasterCommitCoordinator(root) as coordinator:
+        coordinator.commit(ready_receipt)
 
 
-def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resume: bool = True) -> dict[str, Any]:
-    """Convert/adopt one explicitly described table and append its committed manifest.
+def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resume: bool = True,
+                commit: bool = True) -> dict[str, Any]:
+    """Convert/adopt one table, or recover its exact completed output.
 
     Supplied artifact hashes are checked against the conversion/adoption read.
     Completed input/reader/configuration matches are reused using recorded local
     stat identity, without repeating the source hash. The first necessary read
-    supplies a digest when no trustworthy one was retained.
+    supplies a digest when no trustworthy one was retained. commit=False writes
+    only independent output/ready files; it never writes SQLite or MANIFEST.json.
+    A coordinator accepts ready_receipt and checkpoints the shared index.
     """
     arrow, _, _ = _arrow()
     normalized = _normalize_descriptor(descriptor)
@@ -850,16 +1360,18 @@ def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resum
     public_descriptor = json.loads(_canonical_json(normalized))
     public_descriptor["artifact"].pop("path")
     public_descriptor["artifact"].pop("verification", None)
-    implementation = {"core_version": CORE_VERSION, "reader_code_sha256": _file_digest(Path(__file__)),
-                      "pyarrow_version": arrow.__version__, "python_version": sys.version.split()[0]}
-    if normalized["reader"]["format"] == "xlsx":
-        implementation["xlsx_code_sha256"] = _file_digest(Path(__file__).with_name("substancenet_master_xlsx.py"))
+    implementation = _reader_implementation(normalized["reader"]["format"])
+    candidates = _request_candidates(public_descriptor)
     request_fingerprint = _digest({"descriptor": public_descriptor, "implementation": implementation})
     if resume:
-        cached = _cached_manifest(root, request_fingerprint, input_path, input_stat)
+        cached = _find_reusable_output(root, normalized, candidates, input_path, input_stat)
         if cached is not None:
-            _commit_manifest(root, cached, input_path, input_stat)
-            return dict(cached, resumed=True)
+            ready_receipt = _write_ready(root, cached, input_path, input_stat,
+                                         [request_fingerprint, cached["request_fingerprint"]])
+            if commit:
+                _commit_manifest(root, cached, input_path, input_stat, ready_receipt=ready_receipt)
+            return dict(cached, resumed=True, ready_receipt=ready_receipt, commit_deferred=not commit,
+                        reader_compatibility_key=reader_compatibility_key(normalized["reader"]["format"]))
 
     staging_parent = root / "_staging"
     staging_parent.mkdir(exist_ok=True)
@@ -924,12 +1436,38 @@ def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resum
                 # Removing our redundant staging hardlink updates ctime again.
                 input_stat = _stat_identity(input_path)
             manifest = existing
+            ready_receipt = _write_ready(root, manifest, input_path, input_stat,
+                                         [request_fingerprint, manifest["request_fingerprint"]])
         else:
-            os.replace(staging, final_directory)
-        _commit_manifest(root, manifest, input_path, input_stat)
-        return dict(manifest, resumed=False)
+            ready_receipt = _write_ready(root, manifest, input_path, input_stat,
+                                         [request_fingerprint], staging=staging)
+            try:
+                os.replace(staging, final_directory)
+                _fsync_directory(final_directory.parent)
+            except OSError:
+                # Duplicate scheduling of one exact request may finish first.
+                # Preserve that immutable result; never replace a populated build.
+                existing_path = final_directory / "TABLE.json"
+                if not existing_path.is_file():
+                    raise
+                existing, _ = _read_json_digest(existing_path)
+                if (not _matches_request(existing, candidates, normalized["master_table_id"], converted["input_sha256"])
+                        or not _files_present(root, existing)):
+                    raise MasterDataError("Concurrent output does not match this exact table request")
+                shutil.rmtree(staging)
+                if converted.get("source_stat_before_link") is not None:
+                    input_stat = _stat_identity(input_path)
+                manifest = existing
+                ready_receipt = _write_ready(root, manifest, input_path, input_stat,
+                                             [request_fingerprint, manifest["request_fingerprint"]])
+        if commit:
+            _commit_manifest(root, manifest, input_path, input_stat, ready_receipt=ready_receipt)
+        return dict(manifest, resumed=False, ready_receipt=ready_receipt, commit_deferred=not commit,
+                    reader_compatibility_key=reader_compatibility_key(normalized["reader"]["format"]))
     except BaseException:
-        if staging.exists():
+        # Complete worker receipts survive interruption before coordinator commit.
+        # Incomplete conversion scratch remains safely discardable.
+        if staging.exists() and not (staging / "READY.json").is_file():
             shutil.rmtree(staging)
         raise
 
@@ -1186,3 +1724,4 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

@@ -31,9 +31,10 @@ import uuid
 import substancenet_census_closeout as existing_runner
 
 
-VERSION = "2026-12-14-parquet-master-1"
+VERSION = "2026-12-14-parquet-master-2"
 INPUT_REVISION = "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3"
 BUDGET_EPOCH = "parquet-master-v1"
+DEFAULT_WORKER_CEILING = 8
 MASTER_RUN_ID = re.compile(r"\d{8}T\d{6}Z-parquet-master-[0-9a-f]{8}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 STAGES = {
@@ -85,6 +86,14 @@ restoration, hashing, bookkeeping and packaging require no paid decision per
 file. Independent source-family batches continue when one source fails. Measure
 RAM, process-tree RSS, cgroup CPU and disk headroom. Bound thread counts per
 worker; do not start competing supervisors. Reuse matching completed fingerprints.
+Use the parallel batch coordinator for bulk conversion and declare bulk_conversion
+on run_shell calls. The installed ceiling is a concurrency limit, not a CPU-count
+limit. Select the requested target with set_workers when useful; deterministic
+memory/disk admission chooses how many workers can run now. The default target
+is the authorized ceiling. A CPU can support several concurrent workers. Do not
+replace the pool with a serial loop or launch background jobs outside its journal.
+The runner supplies a live parallel_controls.json and rejects bulk commands that
+omit the parallel admission protocol or remain serial despite available slots.
 
 Use paid reasoning to implement readers and resolve concrete exceptions. A
 successful batch does not need model polling. The current master budget is a
@@ -121,6 +130,7 @@ def argument_parser():
     parser.add_argument("--budget-usd", type=float, help="Optional lower allowance for this run; cannot exceed fetched owner master controls (initially $30).")
     parser.add_argument("--project-budget-usd", type=float, help="Optional lower cap for the existing master epoch; cannot exceed fetched owner controls (initially $200). Never resets spending.")
     parser.add_argument("--max-model-calls", type=int, help="Optional explicit call limit; otherwise retain existing controls.")
+    parser.add_argument("--workers", type=int, help="Requested concurrent conversion workers, up to the current owner ceiling. Default: saved agent target or the ceiling; CPU count does not cap it.")
     parser.add_argument("--minutes", type=float, default=0, help="Optional elapsed-time cutoff; 0 means no cutoff.")
     parser.add_argument("--new-run", action="store_true", help="Intentionally start a new run allowance while retaining all work and cumulative master spending. Ordinary relaunch resumes the same run.")
     parser.add_argument("--status", action="store_true")
@@ -135,6 +145,66 @@ def argument_parser():
 def master_task_key(snapshot, input_revision):
     document = {"snapshot": snapshot, "input_revision": input_revision, "stage_contract": 1}
     return hashlib.sha256(json.dumps(document, sort_keys=True).encode()).hexdigest()[:20]
+
+
+class ParallelBatchError(RuntimeError):
+    """A declared bulk job has no working parallel coordinator/admission loop."""
+
+
+def worker_count(value, name):
+    if type(value) is not int or value < 1:
+        raise ValueError(name + " must be a positive integer.")
+    return value
+
+
+class ParallelBatchGuard:
+    """Detect a missing pool without interpreting CPU count as a worker limit."""
+
+    def __init__(self, operation_id, started, *, startup_seconds=120, stalled_seconds=30):
+        self.operation_id = operation_id
+        self.started = started
+        self.startup_seconds = startup_seconds
+        self.stalled_seconds = stalled_seconds
+        self.shortfall_started = None
+        self.shortfall_reports = set()
+        self.last_report_identity = None
+        self.last_report_at = started
+
+    def observe(self, progress, observed_at, *, report_identity=None):
+        if not isinstance(progress, dict) or progress.get("operation_id") != self.operation_id:
+            if observed_at - self.started >= self.startup_seconds:
+                raise ParallelBatchError("Bulk conversion supplied no current parallel-coordinator progress within " + str(self.startup_seconds) + " seconds; completed outputs are retained. Use the parallel batch engine and its operation/control environment.")
+            return
+        resources = progress.get("resources", {})
+        required = ("requested_workers", "configured_workers", "admitted_workers", "active_workers",
+                    "runnable_tasks", "idle_eligible_workers")
+        protocol_ready = (isinstance(resources, dict) and resources.get("parallel_capable") is True and all(
+            type(resources.get(name)) is int and resources[name] >= 0 for name in required))
+        if not protocol_ready:
+            if observed_at - self.started >= self.startup_seconds:
+                raise ParallelBatchError("Bulk conversion lacks the parallel admission protocol/counters; a serial loop is not an admitted one-worker pool. Repair the coordinator and resume matching completed work.")
+            return
+        identity = report_identity if report_identity is not None else observed_at
+        if identity != self.last_report_identity:
+            self.last_report_identity, self.last_report_at = identity, observed_at
+        elif observed_at - self.last_report_at >= self.startup_seconds:
+            raise ParallelBatchError("Bulk conversion stopped updating its coordinator progress; reconcile active workers and repair the heartbeat before resuming. Completed outputs and spending are retained.")
+        shortfall = (resources["requested_workers"] > 1 and resources["configured_workers"] > 1
+                     and resources["admitted_workers"] >= 2 and resources["active_workers"] <= 1
+                     and resources["runnable_tasks"] >= 2 and resources["idle_eligible_workers"] > 0
+                     and not resources.get("throttling_reason"))
+        if not shortfall:
+            self.shortfall_started = None
+            self.shortfall_reports.clear()
+            return
+        if self.shortfall_started is None:
+            self.shortfall_started = observed_at
+        self.shortfall_reports.add(identity)
+        if observed_at - self.shortfall_started >= self.stalled_seconds and len(self.shortfall_reports) >= 3:
+            raise ParallelBatchError(
+                "Bulk conversion remained at " + str(resources["active_workers"]) + " active worker(s) despite " +
+                str(resources["admitted_workers"]) + " admitted slots and " + str(resources["runnable_tasks"]) +
+                " independent runnable tasks. No resource throttle was reported. Repair dispatch; completed work and spending remain intact.")
 
 
 def verify_master_lock(state_directory, run_id, supervisor_lock):
@@ -347,8 +417,13 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.work_directory = args.production_root.expanduser().resolve() / "parquet-master" / self.task_key
         self.release_directory = self.work_directory / "release"
         self.engine_progress_path = self.work_directory / "progress.json"
+        self.parallel_controls_path = self.work_directory / "parallel_controls.json"
         self.epoch_directory = self.directory / "accounting" / BUDGET_EPOCH
         self.stage_budget_controls = {}
+        self.worker_preference = None
+        self._worker_cli_pending = getattr(args, "workers", None) is not None
+        self.last_parallel_probe = 0.0
+        self.last_remote_control_fetch = 0.0
         self.last_publication = 0.0
         self._publishing = False
         self.tools = [dict(tool) for tool in existing_runner.TOOLS]
@@ -357,9 +432,16 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             if tool["name"] == "update_progress":
                 tool["parameters"] = json.loads(json.dumps(tool["parameters"]))
                 tool["parameters"]["properties"]["step"]["maximum"] = 6
+            elif tool["name"] == "run_shell":
+                tool["parameters"] = json.loads(json.dumps(tool["parameters"]))
+                tool["parameters"]["properties"]["bulk_conversion"] = {
+                    "type": "boolean", "description": "True for a bulk conversion job. Requires the parallel coordinator progress protocol; ordinary inspection/reader development uses false."}
+                tool["parameters"]["required"].append("bulk_conversion")
             elif tool["name"] == "finish":
                 tool["description"] = "Verify the actual upload-ready release, full coverage and evidence files, publish its completion report, and exit. A scaffold cannot pass."
         self.tools += [
+            existing_runner.function_tool("set_workers", "Select the desired parallel conversion worker count within the owner ceiling. The coordinator still applies measured memory/disk admission; CPU count is not a cap.",
+                {"workers": {"type": "integer", "minimum": 1}, "reason": {"type": "string"}}),
             existing_runner.function_tool("ask_question", "Record only a concrete missing scientific decision, missing access, or release metadata question; continue independent work.",
                 {"key": {"type": "string"}, "title": {"type": "string"}, "detail": {"type": "string"},
                  "decision_kind": {"type": "string", "enum": ["scientific_choice", "missing_access", "release_metadata"]},
@@ -391,6 +473,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
 
     def refresh_controls(self, fetch=False):
         result = self.controls.poll(fetch=fetch)
+        if fetch:
+            self.last_remote_control_fetch = time.monotonic()
         settings = dict(result["settings"])
         # Read the fetched owner's master controls, never mutable task output or
         # the old cleanup's one-time budget increase.
@@ -418,6 +502,34 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             if name in self.cli_settings and self.cli_settings[name] > controls[name]:
                 raise ValueError("The requested " + name + " exceeds fetched owner master controls; the cap was not increased.")
         settings.update(self.cli_settings)
+        ceiling = worker_count(controls.get("max_workers", settings.get("max_workers", DEFAULT_WORKER_CEILING)), "max_workers")
+        owner_requested = controls.get("requested_workers")
+        if owner_requested is not None:
+            worker_count(owner_requested, "requested_workers")
+            if owner_requested > ceiling:
+                raise ValueError("The owner's requested_workers exceeds max_workers.")
+        preference = getattr(self, "worker_preference", None)
+        if getattr(self, "_worker_cli_pending", False):
+            requested = worker_count(self.args.workers, "--workers")
+            if requested > ceiling:
+                raise ValueError("--workers exceeds the current owner ceiling of " + str(ceiling))
+            preference = {"workers": requested, "reason": "Explicit launch worker target", "source": "launch",
+                          "owner_requested_workers": owner_requested}
+            self._worker_cli_pending = False
+        elif (owner_requested is not None and (preference is None or
+                preference.get("owner_requested_workers") != owner_requested)):
+            preference = {"workers": owner_requested, "reason": "Current owner worker target", "source": "owner",
+                          "owner_requested_workers": owner_requested}
+        elif preference is not None:
+            preference = {**preference, "owner_requested_workers": owner_requested}
+        requested = worker_count(preference["workers"], "Saved worker target") if preference else ceiling
+        settings["max_workers"] = ceiling
+        settings["requested_workers"] = min(requested, ceiling)
+        self.worker_preference = preference
+        self.data["worker_preference"] = preference
+        self.data["worker_reason"] = (preference["reason"] if preference else "Use the authorized ceiling; measured admission governs active workers")
+        if requested > ceiling:
+            self.data["worker_reason"] += "; current owner ceiling limits the saved target"
         self.settings = settings
         if self.ledger is not None:
             self.ledger.run_budget_usd = float(settings["budget_usd"])
@@ -425,15 +537,54 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.data["settings"] = {name: settings.get(name) for name in (
             "action", "budget_usd", "project_budget_usd", "max_model_calls", "reasoning_effort",
             "repair_request_seconds", "repair_max_output_tokens", "repair_max_input_bytes",
-            "max_workers", "shell_seconds", "github_seconds")}
+            "max_workers", "requested_workers", "shell_seconds", "github_seconds")}
         self.data["budget_epoch"] = BUDGET_EPOCH
         self.data["owner_controls_revision"] = result["revision"]
         self.data["owner_controls_errors"] = result.get("errors", [])
         self.last_controls = time.monotonic()
+        if (getattr(self, "parallel_controls_path", None) is not None and self.work_directory.is_dir()
+                and not getattr(self.args, "check", False)):
+            self._write_parallel_controls()
         if result["changed"] and hasattr(self, "messages"):
             self.pending_owner_update = (result["planning_instructions"] +
                 "\nCurrent master-stage budget controls supersede historical budget text:\n" + json.dumps(controls))
         return result
+
+    def _write_parallel_controls(self):
+        previous = read_json(self.parallel_controls_path)
+        document = {"version": 1, "requested_workers": self.settings["requested_workers"],
+                    "max_workers": self.settings["max_workers"], "action": self.settings["action"],
+                    "reason": self.data.get("worker_reason", ""),
+                    "owner_controls_revision": self.data.get("owner_controls_revision")}
+        for name in ("memory_reserve_bytes", "disk_reserve_bytes"):
+            if type(previous.get(name)) is int and previous[name] >= 0:
+                document[name] = previous[name]
+        if {key: value for key, value in previous.items() if key != "updated_utc"} != document:
+            atomic_json(self.parallel_controls_path, {**document, "updated_utc": now()})
+        return document
+
+    def set_workers(self, workers, reason):
+        worker_count(workers, "workers")
+        if workers > self.settings["max_workers"]:
+            raise ValueError("Requested workers exceed the owner ceiling of " + str(self.settings["max_workers"]))
+        if not reason.strip():
+            raise ValueError("State the operational reason for the requested worker target.")
+        self.worker_preference = {"workers": workers, "reason": reason, "source": "agent",
+                                  "owner_requested_workers": self.stage_budget_controls.get("requested_workers")}
+        self.data.update(worker_preference=self.worker_preference, worker_reason=reason)
+        self.settings["requested_workers"] = workers
+        self.data.setdefault("settings", {})["requested_workers"] = workers
+        document = self._write_parallel_controls()
+        self.save()
+        return {"state": "applied", **document,
+                "admission": "The coordinator admits workers using measured memory and disk; it is not capped by CPU count."}
+
+    def parallel_environment(self, operation_id):
+        self._write_parallel_controls()
+        return {"SUBSTANCENET_MASTER_PARALLEL_CONTROLS": str(self.parallel_controls_path),
+                "SUBSTANCENET_MASTER_MAX_WORKERS": str(self.settings["max_workers"]),
+                "SUBSTANCENET_MASTER_REQUESTED_WORKERS": str(self.settings["requested_workers"]),
+                "SUBSTANCENET_MASTER_OPERATION_ID": operation_id}
 
     def _load_contracts(self):
         task_path = self.repository / "MASTER.md"
@@ -479,6 +630,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
     def initialize(self):
         self._acquire_lock()
         prior = read_json(self.receipt_path)
+        self.worker_preference = prior.get("worker_preference")
+        if self.worker_preference is not None and not isinstance(self.worker_preference, dict):
+            raise ValueError("The saved worker preference is malformed; no conversion was started.")
         if prior.get("cli_settings") and not self.args.new_run:
             self.cli_settings = {**prior["cli_settings"], **self.cli_settings}
         controls = self._load_controls(fetch=True)
@@ -527,6 +681,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "python": sys.executable, "parquet_python": str(Path.home() / "substancenet-parquet/bin/python"),
             "private_work": str(self.work_directory), "state_directory": str(self.state_directory),
             "progress_file": str(self.engine_progress_path), "release_directory": str(self.release_directory),
+            "parallel_controls": str(self.parallel_controls_path),
+            "worker_target": self.settings["requested_workers"], "worker_ceiling": self.settings["max_workers"],
             "task_key": self.task_key, "run_id": self.run_id, "source_run_id": self.source_run_id,
             "input_revision": self.args.input_revision, "expected_census_counts": self.expected_counts,
             "handoff_path": str(self.repository / "protocols/parquet_master_handoff.md"),
@@ -588,6 +744,29 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         sample["disk_free_bytes"] = shutil.disk_usage(self.work_directory).free
         return sample
 
+    def _worker_capacity(self, progress):
+        resources = progress.get("resources", {})
+        current_id = self.data.get("current_operation_id")
+        current = (not current_id or progress.get("operation_id") == current_id)
+        workers = progress.get("workers", [])
+        active = resources.get("active_workers")
+        if type(active) is not int:
+            active = sum(isinstance(item, dict) and item.get("state") == "running" for item in workers)
+        admitted = resources.get("admitted_workers")
+        if type(admitted) is not int:
+            admitted = None
+        reason = resources.get("throttling_reason")
+        if self.current_command is None or not self.data.get("current_operation_bulk"):
+            active, admitted = 0, None
+            reason = "No foreground conversion command is running"
+        elif not current:
+            active, admitted = 0, None
+            reason = "Awaiting current parallel coordinator metrics"
+        return {"requested_workers": self.settings.get("requested_workers"),
+                "configured_workers": self.settings.get("max_workers"),
+                "admitted_workers": admitted, "active_workers": active,
+                "throttling_reason": reason}
+
     def heartbeat(self, force=False):
         if not hasattr(self, "settings") or not self.data.get("run_id"):
             return
@@ -598,19 +777,22 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         engine_stage = progress.get("stage")
         if type(engine_stage) is int and engine_stage in STAGES:
             self.data["step"] = engine_stage
-        self.data["resources"] = {**progress.get("resources", {}), **self._sample_resources()}
+        self.data["resources"] = {**progress.get("resources", {}), **self._sample_resources(), **self._worker_capacity(progress)}
         self.save()
         counts = progress.get("counts", {})
         spending = self.data.get("spending", {})
         workers = progress.get("workers", [])
-        active_workers = [item for item in workers if isinstance(item, dict) and item.get("state") == "running"]
+        active_workers = [item for item in workers if isinstance(item, dict) and item.get("state") == "running"] if (
+            self.current_command is not None and self.data.get("current_operation_bulk")
+            and progress.get("operation_id") == self.data.get("current_operation_id")) else []
         operation = progress.get("activity") or self.data.get("activity", "")
         resources = self.data["resources"]
         print(f"MASTER {self.data.get('state', 'running')} | stage {self.data.get('step', 1)}/6 | {operation}\n"
               f"Tables: {counts.get('converted_tables', 'unknown')} converted; {counts.get('reused_parquet_tables', 'unknown')} reused; "
               f"{counts.get('reader_work_remaining', 'unknown')} reader work remaining; {counts.get('concrete_conversion_exceptions', 'unknown')} concrete exceptions\n"
               f"Originals packaged: {counts.get('raw_objects_packaged', 'unknown')} / {counts.get('raw_objects_total', 'unknown')}; "
-              f"active workers: {len(active_workers)}; available RAM {resources['available_bytes'] / 2**30:.2f} GiB; "
+              f"workers active {resources['active_workers']}, admitted {resources['admitted_workers'] if resources['admitted_workers'] is not None else 'unknown'}, "
+              f"target {resources['requested_workers']}, ceiling {resources['configured_workers']}; available RAM {resources['available_bytes'] / 2**30:.2f} GiB; "
               f"process tree {resources['process_tree_rss_bytes'] / 2**30:.2f} GiB; disk free {resources['disk_free_bytes'] / 2**30:.2f} GiB\n"
               f"Master epoch {BUDGET_EPOCH}: run ${spending.get('run_usd', 0):.4f}/${self.settings['budget_usd']:g}; "
               f"project ${spending.get('project_usd', 0):.4f}/${self.settings['project_budget_usd']:g}; "
@@ -628,7 +810,10 @@ class MasterTaskRunner(existing_runner.TaskRunner):
 
     def tick(self, allow_pause=False):
         if time.monotonic() - self.last_controls >= float(self.settings.get("controls_seconds", 15)):
-            self.refresh_controls(fetch=False)
+            # Fetched owner targets must reach a long foreground batch without
+            # waiting for its completion or a model decision between files.
+            fetch = time.monotonic() - self.last_remote_control_fetch >= 60
+            self.refresh_controls(fetch=fetch)
         if self.stop_path.exists() or self.settings.get("action") == "stop":
             self.stop_event.set()
         if self.args.minutes and time.monotonic() - self.started >= self.args.minutes * 60:
@@ -647,7 +832,11 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         record = {name: self.data.get(name) for name in (
             "version", "run_id", "task_key", "snapshot", "input_revision", "state", "step", "activity", "remaining",
             "issue", "updated_utc", "model_calls", "spending", "settings", "budget_epoch", "resources", "publication")}
-        record.update(counts=counts, workers=progress.get("workers", []), issues=progress.get("issues", []),
+        capacity = self._worker_capacity(progress)
+        record["resources"] = {**(record.get("resources") or {}), **capacity}
+        current_workers = progress.get("workers", []) if (self.current_command is not None
+            and self.data.get("current_operation_bulk") and progress.get("operation_id") == self.data.get("current_operation_id")) else []
+        record.update(counts=counts, workers=current_workers, issues=progress.get("issues", []),
                       publication_preparation=progress.get("publication_preparation", "not yet assembled"))
         prefix = "master/" + self.args.snapshot
         output = self.repository / prefix
@@ -662,6 +851,10 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             f"Current operation: {progress.get('activity') or self.data.get('activity', '')}\n\n" +
             f"Remaining: {self.data.get('remaining', '')}\n\nIssue: {self.data.get('issue') or 'None'}\n\n" +
             "| Measure | Count |\n|---|---:|\n" + table + "\n\n" +
+            f"Workers: **{capacity['active_workers']} active**, {capacity['admitted_workers'] if capacity['admitted_workers'] is not None else 'unknown'} admitted, " +
+            f"target {capacity['requested_workers']}, ceiling {capacity['configured_workers']}.\n\n" +
+            f"Admission reason: {capacity['throttling_reason'] or 'No resource throttle reported'}. " +
+            f"Target selection: {self.data.get('worker_reason', 'current owner/agent target')}.\n\n" +
             f"Master spending epoch: `{BUDGET_EPOCH}`. Run ${spending.get('run_usd', 0):.4f} / ${self.settings['budget_usd']:g}; " +
             f"project ${spending.get('project_usd', 0):.4f} / ${self.settings['project_budget_usd']:g}; " +
             f"pending reservations ${spending.get('project_reserved_usd', 0):.4f}.\n\n" +
@@ -719,9 +912,14 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                 raise ValueError("Owner controls and binding task documents are not model-generated publication paths; preserve the fetched owner version: " + str(name))
         return super().publish_files(paths, message)
 
-    def run_shell(self, command, description, timeout_seconds=None):
+    def run_shell(self, command, description, timeout_seconds=None, bulk_conversion=None):
         if not command.strip() or self.runtime.controls.safe_text(command) != command:
             raise ValueError("Use a nonempty command without credential values.")
+        known_batch = bool(re.search(r"\bsubstancenet_master_batch(?:\.py)?\b", command))
+        if known_batch:
+            bulk_conversion = True
+        elif type(bulk_conversion) is not bool:
+            raise ValueError("A saved pre-parallel shell request was not executed. Reconcile its outputs and reissue it with explicit bulk_conversion=true for bulk conversion or false for inspection/reader development.")
         if re.search(r"\bgit\s+(?:-C\s+\S+\s+)?push\b", command):
             raise ValueError("Use publish_files so existing publication guards run.")
         if re.search(r"\b(?:substancenet_execution_census|substancenet_supervisor|substancenet_run|substancenet_storage_finish|substancenet_census_closeout)\.py\b", command) and not re.search(r"--(?:status|help)\b", command):
@@ -730,7 +928,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             raise ValueError("Use deterministic conversion workers; do not launch a competing master supervisor.")
         if timeout_seconds is not None and (not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
             raise ValueError("A command timeout must be positive or null.")
-        self.data.update(activity=description, state="running")
+        operation_id = uuid.uuid4().hex
+        self.data.update(activity=description, state="running", current_operation_id=operation_id,
+                         current_operation_bulk=bulk_conversion)
         self.heartbeat(force=True)
         path = self.task_directory / ("shell-" + uuid.uuid4().hex[:12] + ".log")
         environment = dict(os.environ)
@@ -746,9 +946,12 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             SUBSTANCENET_MASTER_WORKSPACE=str(self.work_directory),
             SUBSTANCENET_MASTER_PROGRESS=str(self.engine_progress_path),
             SUBSTANCENET_MASTER_RELEASE=str(self.release_directory))
+        environment.update(self.parallel_environment(operation_id))
         for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "ARROW_NUM_THREADS"):
             environment[name] = "1"
         started = time.monotonic()
+        parallel_guard = ParallelBatchGuard(operation_id, started) if bulk_conversion else None
+        self.last_parallel_probe = 0.0
         with path.open("w+b") as stream:
             os.chmod(path, 0o600)
             process = subprocess.Popen(["bash", "-c", command], cwd=self.repository, env=environment,
@@ -757,6 +960,17 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             try:
                 while process.poll() is None:
                     self.tick()
+                    if parallel_guard is not None and time.monotonic() - self.last_parallel_probe >= 1:
+                        self.last_parallel_probe = time.monotonic()
+                        progress = self._read_engine_progress()
+                        report_identity = self.engine_progress_path.stat().st_mtime_ns if self.engine_progress_path.is_file() else None
+                        try:
+                            parallel_guard.observe(progress, self.last_parallel_probe, report_identity=report_identity)
+                        except ParallelBatchError as error:
+                            self.data["parallel_violation"] = {"operation_id": operation_id, "reason": str(error), "time": now()}
+                            self.data["issue"] = str(error)
+                            self.log("parallel_dispatch_failure", reason=str(error))
+                            raise
                     if timeout_seconds is not None and time.monotonic() - started > timeout_seconds:
                         raise TimeoutError("The selected command timeout elapsed; existing outputs and journal are retained.")
                     time.sleep(.25)
@@ -769,6 +983,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                         os.killpg(process.pid, signal.SIGKILL)
                         process.wait()
                 self.current_command = None
+                self.data["current_operation_finished_utc"] = now()
+                self.data["resources"] = {**self.data.get("resources", {}), **self._worker_capacity(self._read_engine_progress())}
             stream.seek(0, os.SEEK_END)
             total = stream.tell()
             stream.seek(max(0, total - 16000))
@@ -777,6 +993,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         if process.returncode == 0:
             self.data["operation_generation"] = int(self.data.get("operation_generation", 0)) + 1
         return {"exit_code": process.returncode, "output": output, "log": str(path), "output_bytes": total,
+                "operation_id": operation_id, "bulk_conversion": bulk_conversion,
                 "seconds": round(time.monotonic() - started, 3), "tail_only": total > 16000}
 
     def write_file(self, path, content):
@@ -793,9 +1010,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
 
     def operation_evidence(self):
         files = [self.repository / name for name in (
-            "substancenet_master.py", "substancenet_master_catalog.py", "substancenet_master_data.py",
+            "substancenet_master.py", "substancenet_master_catalog.py", "substancenet_master_data.py", "substancenet_master_batch.py",
             "MASTER.md", "master_controls.json")]
-        files += [self.engine_progress_path, self.release_directory / "release_manifest.json"]
+        files += [self.engine_progress_path, self.parallel_controls_path, self.release_directory / "release_manifest.json"]
         # Failed-command retries compare cheap task/code metadata, never a
         # recursive source scan or historical dataset versions.
         state = []
@@ -922,10 +1139,14 @@ def print_status(runner, as_json=False):
         print(json.dumps(saved, indent=2))
         return
     progress = saved.get("engine", {})
+    capacity = saved.get("resources", {})
     print(f"MASTER {saved.get('state', 'unknown')} | stage {saved.get('step', 1)}/6\n"
           f"Updated UTC: {saved.get('updated_utc', 'unknown')}\n"
           f"Current: {progress.get('activity') or saved.get('activity', '')}\n"
           f"Counts: {json.dumps(progress.get('counts', {}), sort_keys=True)}\n"
+          f"Workers: active {capacity.get('active_workers', 'unknown')}; admitted {capacity.get('admitted_workers', 'unknown')}; "
+          f"target {settings.get('requested_workers', 'unknown')}; ceiling {settings.get('max_workers', 'unknown')}; "
+          f"reason {capacity.get('throttling_reason') or 'none reported'}\n"
           f"Remaining: {saved.get('remaining', '')}\n"
           f"Issue: {saved.get('issue') or 'none'}\n"
           f"Master epoch {BUDGET_EPOCH}: run ${spending.get('run_usd', 0):.4f}/${settings.get('budget_usd', 30):g}; "
@@ -945,6 +1166,8 @@ def main(argv=None):
         value = getattr(args, name)
         if value is not None and (not math.isfinite(value) or value < 0 or name in {"budget_usd", "project_budget_usd"} and value == 0):
             parser.error(name.replace("_", "-") + " must be finite and nonnegative; monetary caps must be positive.")
+    if args.workers is not None and args.workers < 1:
+        parser.error("--workers must be a positive integer.")
     if sum(bool(value) for value in (args.status, args.stop, args.check)) > 1 or args.new_run and (args.status or args.stop or args.check):
         parser.error("Use one of --status, --stop, --check or a run invocation.")
     runtime = existing_runner.load_runtime(args.runtime)
@@ -987,3 +1210,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
