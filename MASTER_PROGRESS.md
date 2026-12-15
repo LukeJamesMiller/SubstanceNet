@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:00:39.387757+00:00
+Updated UTC: 2026-12-15T09:05:10.980858+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-43-zip-csv batch drained
 
-Remaining: Resolve population artifact binding and remaining reader/derivation gaps; reconcile independent receipts and assemble the release.
+Remaining: Classify unmatched identities by original/derivative/reference role, convert remaining usable tables, resolve output and lineage gaps, then assemble linked packages.
 
-Issue: Parallel journal reports 61,007 validated conversions, 50 failed jobs and 245 held jobs. These are batch counts, not complete release coverage.
+Issue: 61,029 of 120,794 catalog table identities have at least one size-checked output candidate. 59,765 have no matching candidate and 27 manifest outputs need reconciliation; these counts are not release dispositions.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Parallel journal reports 61,007 validated conversions, 50 failed jobs and
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $4.5663 / $30; project $4.5663 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $4.6824 / $30; project $4.6824 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
