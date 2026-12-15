@@ -1,6 +1,6 @@
 """Extract CMS row-18 part ranges and verify recorded parser identities.
 
-This is manifest evidence, not proof of restored input or field equivalence.
+This checks frozen collection receipts, without reopening the payloads.
 """
 import hashlib
 import json
@@ -30,6 +30,20 @@ def evidence():
             if not data or hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f'Parser identity mismatch for {year}')
             recipe = dict(commit=commit, path=path, sha256=digest)
+        verification_path = manifest_path.replace('/manifest.json', '/verification.json')
+        verification_bytes = blob(REV, verification_path)
+        v = json.loads(verification_bytes)
+        flags = ('all_gzip_part_hashes_and_ranges_match',
+                 'all_logical_fields_equal_original',
+                 'byte_reconstruction_matches_original',
+                 'original_provenance_and_hash_match')
+        if (not all(v.get(flag) is True for flag in flags)
+                or v['original_sha256'] != original['sha256']
+                or v['reconstructed_csv_sha256'] != original['sha256']
+                or v['records'] != m['records']
+                or v['fields'] != len(m['fields'])
+                or v['cells'] != v['fields'] * v['records']):
+            raise ValueError(f'Inconsistent original-equivalence receipt for {year}')
         next_record = 1
         seen = set()
         for part in m['parts']:
@@ -44,6 +58,10 @@ def evidence():
         yield dict(year=year, manifest=manifest_path, revision=REV,
                    original_sha256=original['sha256'], original_size=original['file_bytes'],
                    original_sidecar=s['original_sidecar'], records=m['records'], parts=m['parts'],
+                   collection_equivalence_receipt=dict(
+                       path=verification_path, revision=REV,
+                       sha256=hashlib.sha256(verification_bytes).hexdigest(),
+                       fields=v['fields'], cells=v['cells']),
                    recipe=recipe, recorded_program_sha256=digest,
                    recipe_state='hash_matched' if recipe else 'unresolved_empty_program_digest')
 
