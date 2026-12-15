@@ -257,6 +257,12 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
                 digest = asset.get('sha256')
                 size = asset['size_bytes']
                 restore_source = source
+                if (zip_csv_only and source_row == 46 and source == asset['path']
+                        and source.startswith('private-production/production-jobs/')
+                        and '/legacy-regression/first-2025-12/row_46/' in source
+                        and '..' not in Path(source).parts):
+                    record(task, 'held', message='Private legacy-regression archive occurrence; reconcile preservation and scope separately from snapshot originals')
+                    continue
                 private_occurrence = (task == 'row-02-table-66b473cee7510d92c0142078' or
                                       (fmt == 'xlsx' and source_row in (27, 40) and
                                        source.startswith('private-production/')))
