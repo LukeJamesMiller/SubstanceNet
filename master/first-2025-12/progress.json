@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Converted and reconciled all 87 frozen CMS address parts: 10,280,914 native records; reader code published to GitHub.",
+  "activity": "Refresh coverage gap inventory from production outputs",
   "remaining": "Resolve remaining CMS originals and selector conflicts, continue other table families, then reconcile coverage and build and validate the linked release.",
-  "issue": "CMS batch logged 15 whole-asset selector conflicts and five missing cleanup receipt matches requiring retained release receipt resolution. Converted outputs are local and not yet packaged.",
-  "updated_utc": "2026-12-15T10:16:08.652728+00:00",
-  "model_calls": 1235,
+  "issue": "TimeoutError: The selected command timeout elapsed; existing outputs and journal are retained.",
+  "updated_utc": "2026-12-15T10:22:54.410969+00:00",
+  "model_calls": 1272,
   "spending": {
-    "run_usd": 8.7175709,
-    "project_usd": 8.7175709,
-    "remaining_usd": 21.2824291,
+    "run_usd": 9.0036762,
+    "project_usd": 9.0036762,
+    "remaining_usd": 20.9963238,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -35,59 +35,58 @@
   "resources": {
     "action": "run",
     "active_workers": 0,
-    "admitted_workers": 3,
-    "available_bytes": 7627509760,
+    "admitted_workers": 2,
+    "available_bytes": 7614332928,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 7517478912,
+    "cgroup_memory_current_bytes": 7531433984,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 106,
+    "completed_groups": 28,
     "configured_workers": 8,
-    "disk_free_bytes": 124023726080,
+    "disk_free_bytes": 119098736640,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 536870912,
+    "disk_reserved_bytes": 1128495420,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7383367680,
+    "host_available_bytes": 7608160256,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 289546240,
+    "memory_reserved_bytes": 682618880,
     "parallel_capable": true,
-    "peak_active_workers": 3,
+    "peak_active_workers": 2,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 75046912,
-    "queued_chunks": 0,
-    "requested_workers": 3,
+    "process_tree_rss_bytes": 157368320,
+    "queued_chunks": 2,
+    "requested_workers": 2,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 106,
+    "submitted_groups": 28,
     "throttling_reason": null,
     "worker_rss_bytes": {
-      "1891165": 113106944,
-      "1891167": 113041408,
-      "1891169": 112672768
+      "1892302": 61276160,
+      "1892304": 61411328
     },
-    "workers_spawned": 3,
+    "workers_spawned": 2,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "2bfdf0eeef12cb666b45b7ff83e22d94a3d39912",
-    "time": "2026-12-15T10:16:05.546271+00:00"
+    "commit": "9978eb708a83406e10d07a9dbb269d82d79e95c8",
+    "time": "2026-12-15T10:22:02.396188+00:00"
   },
   "counts": {
-    "bytes_written": 26530949686,
+    "bytes_written": 27759145430,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 74400,
-    "failed_tables": 155,
+    "converted_tables": 74405,
+    "failed_tables": 150,
     "held_tables": 696,
     "known_batch_tables": 75251,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 1524894817,
+    "records_written": 1531552723,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -105,6 +104,13 @@
     {
       "disposition": "repair_pending",
       "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-c31dfe48c673a114de53af1a"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-18-table-c4ccdcd2fb48679b3bc72755"
@@ -115,6 +121,13 @@
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-18-table-49fb47c2764430b4afe2bb36"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-c8e81c02840f5b4e62237095"
     },
     {
       "disposition": "repair_pending",
@@ -147,6 +160,20 @@
     {
       "disposition": "repair_pending",
       "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-8f0e675afbc61ae23bdda360"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-a35cd8c6189ab27c933c0690"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-18-table-ea8e66bde19ce70d2f1d2242"
@@ -157,6 +184,13 @@
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-18-table-08f39652a59c7648e5038bad"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-acd59eb10df0fe982e50639f"
     },
     {
       "disposition": "repair_pending",
@@ -210,6 +244,13 @@
     {
       "disposition": "repair_pending",
       "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-c673998cf9f4bf8891e1eaa4"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-18-table-a878f3e3a81a286f55f51ab1"
@@ -226,14 +267,28 @@
       "family": "row-18-csv",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
-      "task_id": "row-18-table-936cc6f32a3eff3dcfe615a3"
+      "task_id": "row-18-table-af1fdd9b8316bdbff5bea0bf"
     },
     {
       "disposition": "repair_pending",
       "family": "row-18-csv",
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
-      "task_id": "row-18-table-af1fdd9b8316bdbff5bea0bf"
+      "task_id": "row-18-table-936cc6f32a3eff3dcfe615a3"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-452115efdc6cf7463ae0b700"
+    },
+    {
+      "disposition": "repair_pending",
+      "family": "row-18-csv",
+      "message": "ValueError: CSV selector is not the whole asset",
+      "state": "failed",
+      "task_id": "row-18-table-ece812b9fb631f2d7bf83bd1"
     },
     {
       "disposition": "held",
@@ -248,62 +303,6 @@
       "message": "Requires source role or derivation reconciliation",
       "state": "held",
       "task_id": "row-38-table-045355ff89c1bf44836b1372"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-6f31742abae200556ff93090"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-9bc615a89f26f93146cce137"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-936f19a23426a267b56b1cdc"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-466c8ea6885e3c3a7cfe43c7"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-facbd152875c8bc4f41f0a8d"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-c4b0aa0c0735041f7d3b04cb"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-26ef79cc096037981d33c46f"
-    },
-    {
-      "disposition": "held",
-      "family": "row-38-gzip",
-      "message": "Requires source role or derivation reconciliation",
-      "state": "held",
-      "task_id": "row-38-table-f0c7cdf06c6877cb9444e51d"
     }
   ],
   "publication_preparation": "Private batch; package not assembled"
