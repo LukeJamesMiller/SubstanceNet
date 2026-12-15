@@ -3,44 +3,44 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-15T23:47:15.685007+00:00
+**State:** running | **Observed UTC:** 2026-12-15T23:52:15.800976+00:00
 
-**File processing:** ~98.39% (34448/35010); measured 2026-12-15T23:43:34.865345+00:00.
+**File processing:** ~98.41% (34452/35010); measured 2026-12-15T23:47:23.653507+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 3 active, 0 returned; supervisor: working.
+**Workers:** 0 active / 8 requested. Engineering: 1 active, 3 returned; supervisor: working.
 
-**Activity:** Converting eligible retained census tables across source families
+**Activity:** Review storage repair and stage row-47 admission within measured headroom; integrate CMS and row-56 findings when returned.
 
 **Issue:** None reported
 
-**Budget:** $41.69 / $100 run; $100.22 / $200 project.
+**Budget:** $43.01 / $100 run; $101.54 / $200 project.
 
 **Final assembly:** prepared; private master verification separate.
 
 ## Advancement since previous report
 
-Since 2026-12-15T23:42:15.013644+00:00 (300.7s; previous GitHub report)
+Since 2026-12-15T23:47:15.685007+00:00 (300.1s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,448 | +30 | 2026-12-15T23:43:34.865345+00:00 |
-| Pending source files | 118 | +0 | 2026-12-15T23:43:34.865345+00:00 |
-| Partial source files | 218 | +0 | 2026-12-15T23:43:34.865345+00:00 |
-| Blocked source files | 226 | -30 | 2026-12-15T23:43:34.865345+00:00 |
-| File coverage | 98.39% | +0.0857 pp | 2026-12-15T23:43:34.865345+00:00 |
-| Validated batch tables | 99,778 | +835 | 2026-12-15T23:47:09.244722+00:00 |
-| Output records | 8,863,209,293 | +6,740,669 | 2026-12-15T23:47:09.244722+00:00 |
-| Accounted Parquet bytes | 84.73 GiB | +0.43 GiB | 2026-12-15T23:47:09.244722+00:00 |
-| Failed batch tables | 500 | -7 | 2026-12-15T23:47:09.244722+00:00 |
-| Held batch tables | 41 | +0 | 2026-12-15T23:47:09.244722+00:00 |
-| Active conversion workers | 0 | -8 | 2026-12-15T23:47:09.244722+00:00 |
-| Active repair agents | 3 | +1 | 2026-12-15T23:47:15.712822+00:00 |
-| Returned repairs | 0 | -1 | 2026-12-15T23:47:15.712822+00:00 |
-| Primary free space | 63.47 GiB | -0.81 GiB | 2026-12-15T23:47:15.685007+00:00 |
-| Data-volume free space | 2.87 GiB | -1.19 GiB | 2026-12-15T23:47:15.685007+00:00 |
-| Run charges | $41.6883 | +$2.4299 | 2026-12-15T23:47:15.693568+00:00 |
-| Project charges | $100.2188 | +$2.4299 | 2026-12-15T23:47:15.693568+00:00 |
-| Pending reservations | $1.0017 | +$0.6630 | 2026-12-15T23:47:15.693568+00:00 |
+| Completed source files | 34,452 | +4 | 2026-12-15T23:47:23.653507+00:00 |
+| Pending source files | 118 | +0 | 2026-12-15T23:47:23.653507+00:00 |
+| Partial source files | 214 | -4 | 2026-12-15T23:47:23.653507+00:00 |
+| Blocked source files | 226 | +0 | 2026-12-15T23:47:23.653507+00:00 |
+| File coverage | 98.41% | +0.0114 pp | 2026-12-15T23:47:23.653507+00:00 |
+| Validated batch tables | 99,778 | +0 | 2026-12-15T23:47:21.722658+00:00 |
+| Output records | 8,863,209,293 | +0 | 2026-12-15T23:47:21.722658+00:00 |
+| Accounted Parquet bytes | 84.73 GiB | +0.00 GiB | 2026-12-15T23:47:21.722658+00:00 |
+| Failed batch tables | 500 | +0 | 2026-12-15T23:47:21.722658+00:00 |
+| Held batch tables | 41 | +0 | 2026-12-15T23:47:21.722658+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-15T23:52:15.801101+00:00 |
+| Active repair agents | 1 | -2 | 2026-12-15T23:52:15.826899+00:00 |
+| Returned repairs | 3 | +3 | 2026-12-15T23:52:15.826899+00:00 |
+| Primary free space | 63.51 GiB | +0.04 GiB | 2026-12-15T23:52:15.800976+00:00 |
+| Data-volume free space | 1.31 GiB | -1.56 GiB | 2026-12-15T23:52:15.800976+00:00 |
+| Run charges | $43.0054 | +$1.3170 | 2026-12-15T23:52:15.808805+00:00 |
+| Project charges | $101.5358 | +$1.3170 | 2026-12-15T23:52:15.808805+00:00 |
+| Pending reservations | $0.6634 | -$0.3383 | 2026-12-15T23:52:15.808805+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
