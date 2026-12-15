@@ -41,6 +41,12 @@ The helper requests the existing master's orderly stop, waits for the actual sup
 
 The agent controls the desired conversion-worker count. The existing configured ceiling is eight; CPU count is a measurement, not a one-worker-per-core limit. The pool admits work using measured memory and free disk space, and reports the reason whenever fewer workers are admitted. The agent may adjust the desired count with its `set_workers` tool; `--workers N` is an explicit launch override within the same ceiling.
 
+The same resume helper activates the December 15 repair-agent and reporting update. This requires a process restart because an already running Python supervisor retains its imported code. Resume the same run; do not use `--new-run` or reset its ledger.
+
+The supervisor also manages up to three concurrent repair agents. They diagnose independent source-family failures and return scoped patches or exact next operations while the coordinator continues useful work. All requests use the current model and the same reservation-backed run/project ledger. Idle conversion automatically exposes failed/held job families to available repair agents. The coordinator may assign other independent work with `delegate_repairs`, read `repair_results`, and record each result with `resolve_repair`. Children have bounded read-only evidence tools; the coordinator applies changes and owns shared manifests.
+
+Use `record_plan` to retain concrete findings, interface names, evidence paths and next executable actions. Context compaction retains this plan and multiple complete recent tool exchanges. Batch related inspections; do not repeatedly locate the same adoption or provenance interfaces.
+
 The stage-specific `action` in `master_controls.json` is `run`. It supersedes a stop/pause left by completed census or cleanup work. Current master controls may be changed to `pause` or `stop` through the established owner workflow.
 
 ### Status, stop and local check
@@ -152,6 +158,10 @@ The launcher reports its working directory. The deterministic engine atomically 
 Worker entries identify `task_id`, `source_row`, `activity`, `state` and measured `rss_bytes`. Issues identify their affected task, message and disposition. Six stages are: freeze/index contracts; reader map and vertical slices; native conversion; coverage and metadata reconciliation; linked packaging; release preparation.
 
 Terminal and GitHub reporting must derive from the same records. Distinguish local success, GitHub publication, upload readiness and actual public deposit. Do not report a generic source counter as full master coverage.
+
+Human-readable reports distinguish tracked conversion jobs from the 120,794 frozen catalog entries. Report converted and reused jobs against the tracked batch denominator, plus failed, held and pending counts. Show a whole-master completion percentage only when distinct catalog dispositions establish it. Separately staged Parquet reuse and schema-only references cannot be inferred from a batch counter. Display active conversion workers and repair agents separately, with concrete assignments and idle reasons. While conversion is idle, report the coordinator's current action rather than the last drained batch.
+
+Reconciliation means joining the frozen inventory to saved output, reuse, schema-reference and exception dispositions. Reuse completed receipts and lineage mappings. Refresh only changed roots with the reconciliation helper's `--root` option. Revisit a completed payload only for a concrete defect affecting it; record counts during necessary conversion and avoid another full verification campaign.
 
 ## Completion evidence
 

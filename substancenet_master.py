@@ -29,9 +29,10 @@ import time
 import uuid
 
 import substancenet_census_closeout as existing_runner
+from substancenet_master_reporting import render_markdown, render_status_block, render_terminal
 
 
-VERSION = "2026-12-14-parquet-master-2"
+VERSION = "2026-12-15-parquet-master-3"
 INPUT_REVISION = "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3"
 BUDGET_EPOCH = "parquet-master-v1"
 DEFAULT_WORKER_CEILING = 8
@@ -102,6 +103,30 @@ runs unless an explicit later owner control changes those amounts. Historical
 census/cleanup charges remain in their original ledger; do not delete any ledger,
 alter pending charges, create another accounting epoch, or launch a new run to
 evade the active cap. Installed model selection and other owner limits remain.
+
+Delegate independent reader, selector, lineage and packaging repairs with
+delegate_repairs. The repair pool uses the same model, run and spending ledger;
+it is separate from conversion processes. Keep up to three useful repair agents
+working while the coordinator integrates results or runs deterministic work.
+Inspect repair_results and apply useful proposals; resolve_repair records their
+disposition. Children inspect bounded evidence and propose patches. Only this
+coordinator edits shared code, journals and release manifests. Idle conversion
+capacity is not a reason to serialize independent engineering work.
+
+Preserve concrete findings with record_plan before changing family or filling
+the context. Record exact interfaces, resolved questions, evidence paths and
+the next executable action. Batch related inspections into one shell request;
+after at most three consecutive inspection requests, implement or execute the
+identified change, delegate its specific blocker, or record the missing fact.
+Do not repeatedly rediscover the same interfaces or reread completed contracts.
+
+Reuse the frozen census, preservation receipts, validated conversion receipts
+and existing lineage evidence. Reconciliation is a metadata join and gap list,
+not another collection or census. Refresh only changed output roots. Do not
+rescan or hash completed payloads merely to re-establish an existing receipt.
+Perform necessary counts and hashes during conversion/copying; use one focused
+case for a changed reader and cheap final manifest/reference checks. An observed
+defect must identify the affected scope before validation is broadened.
 
 Use publish_files for explicit-path commits through the existing size/credential
 guards. Never force-push, reset owner edits, or disable scanners. Credentials stay
@@ -426,6 +451,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         self.last_remote_control_fetch = 0.0
         self.last_publication = 0.0
         self._publishing = False
+        self.repair_pool = None
+        self._servicing_repairs = False
+        self._last_repair_discovery = 0.0
         self.tools = [dict(tool) for tool in existing_runner.TOOLS]
         for tool in self.tools:
             tool["description"] = tool["description"].replace("closeout", "master-stage")
@@ -440,6 +468,22 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             elif tool["name"] == "finish":
                 tool["description"] = "Verify the actual upload-ready release, full coverage and evidence files, publish its completion report, and exit. A scaffold cannot pass."
         self.tools += [
+            existing_runner.function_tool("record_plan", "Persist established findings and the next executable actions across context compaction. Record concise exact interfaces and evidence; do not repeat settled inspection.",
+                {"objective": {"type": "string"},
+                 "decisions": {"type": "array", "items": {"type": "string"}},
+                 "next_actions": {"type": "array", "items": {"type": "string"}},
+                 "evidence_paths": {"type": "array", "items": {"type": "string"}}}),
+            existing_runner.function_tool("delegate_repairs", "Start independent bounded repair agents without waiting for them. They share the current run budget and return proposed patches; the coordinator integrates results.",
+                {"tasks": {"type": "array", "minItems": 1, "maxItems": 3,
+                    "items": {"type": "object", "properties": {
+                        "task_id": {"type": "string"}, "activity": {"type": "string"},
+                        "instructions": {"type": "string"}, "evidence": {"type": "string"}},
+                        "required": ["task_id", "activity", "instructions", "evidence"], "additionalProperties": False}}}),
+            existing_runner.function_tool("repair_results", "Read completed repair proposals and current assignments without blocking. Continue useful work while other agents run.", {}),
+            existing_runner.function_tool("resolve_repair", "Record how a repair proposal was integrated, resolved, concretely blocked or dismissed.",
+                {"task_id": {"type": "string"},
+                 "disposition": {"type": "string", "enum": ["accepted", "resolved", "blocked", "dismissed"]},
+                 "note": {"type": "string"}}),
             existing_runner.function_tool("set_workers", "Select the desired parallel conversion worker count within the owner ceiling. The coordinator still applies measured memory/disk admission; CPU count is not a cap.",
                 {"workers": {"type": "integer", "minimum": 1}, "reason": {"type": "string"}}),
             existing_runner.function_tool("ask_question", "Record only a concrete missing scientific decision, missing access, or release metadata question; continue independent work.",
@@ -667,7 +711,8 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "activity": "Loading the Parquet master journal and exact input contracts",
             "remaining": prior.get("remaining", "Readers, native conversion, provenance and upload-ready packages"),
             "model_calls": prior.get("model_calls", 0) if self.run_id == old_run else 0,
-            "cli_settings": dict(self.cli_settings), "issue": ""}
+            "cli_settings": dict(self.cli_settings), "issue": "",
+            "expected_census_counts": self.expected_counts}
         self.stop_path.unlink(missing_ok=True)
         atomic_json(self.state_directory / "execution" / "active.json", {
             "run_id": self.run_id, "pid": os.getpid(), "phase": self.phase,
@@ -701,10 +746,19 @@ class MasterTaskRunner(existing_runner.TaskRunner):
              "\n\nExecution context:\n" + json.dumps(context)}]
         journal = read_json(self.journal_path)
         previous_messages = journal.get("messages", [])
-        self.messages = list(self.base_messages) + previous_messages[journal.get("base_message_count", 2):]
+        # The refreshed base includes the complete current owner-control
+        # snapshot. Historical injected copies are superseded at this restart.
+        history = previous_messages[journal.get("base_message_count", 2):]
+        history = [message for message in history if not (
+            message.get("role") == "user" and isinstance(message.get("content"), str)
+            and message["content"].startswith("Updated owner instructions:\n"))]
+        self.messages = list(self.base_messages) + history
         self.pending_tools = journal.get("pending_tools", [])
         self.pending_owner_update = None
         self.previously_completed = prior.get("state") in {"complete", "complete_with_limitations"} and bool(prior.get("verification"))
+        if not self.previously_completed:
+            from substancenet_master_repairs import RepairAgentPool
+            self.repair_pool = RepairAgentPool(self, model=existing_runner.MODEL)
         self.refresh_controls(fetch=False)
         self.save_journal()
         self.save()
@@ -721,6 +775,148 @@ class MasterTaskRunner(existing_runner.TaskRunner):
     def save_journal(self):
         atomic_json(self.journal_path, {"messages": self.messages, "pending_tools": self.pending_tools,
                                        "base_message_count": len(self.base_messages), "version": VERSION})
+
+    def record_plan(self, objective, decisions, next_actions, evidence_paths):
+        memory = {"objective": objective, "decisions": decisions,
+                  "next_actions": next_actions, "evidence_paths": evidence_paths}
+        if not isinstance(objective, str) or not objective.strip() or any(
+                not isinstance(values, list) or not all(isinstance(item, str) for item in values)
+                for values in (decisions, next_actions, evidence_paths)):
+            raise ValueError("Record an objective and lists of concise findings, next actions and evidence paths.")
+        encoded = json.dumps(memory, ensure_ascii=False)
+        if len(encoded.encode()) > 12000 or self.runtime.controls.safe_text(encoded) != encoded:
+            raise ValueError("The durable plan must fit in 12 KB and contain no credentials.")
+        self.data["work_memory"] = {**memory, "updated_utc": now()}
+        self.save()
+        return {"state": "recorded", "next_actions": next_actions}
+
+    def compact_messages(self):
+        from substancenet_master_memory import compact_master_messages
+        context = {key: self.data.get(key) for key in (
+            "step", "activity", "remaining", "issue", "work_memory", "repair_agents")}
+        context["full_operation_history"] = str(self.event_path)
+        context["repair_results_directory"] = str(self.task_directory / "repair-agents")
+        before = len(self.messages)
+        self.messages = compact_master_messages(self.base_messages, self.messages, context,
+            int(self.settings.get("repair_max_input_bytes", 120000)))
+        if len(self.messages) < before:
+            self.log("context_compacted", message="Retained the concrete work plan, repair assignments and complete recent tool exchanges; older operation evidence remains in the private journal.")
+
+    def delegate_repairs(self, tasks):
+        if self.repair_pool is None or not isinstance(tasks, list) or not 1 <= len(tasks) <= 3:
+            raise ValueError("Assign one through three concrete repairs to the active pool.")
+        result = [self.repair_pool.start_task(**task) for task in tasks]
+        self._service_repair_agents(discover=False)
+        self.save()
+        return {"assignments": result, "repair_agents": self.data["repair_agents"]}
+
+    def repair_results(self):
+        self._service_repair_agents(discover=False)
+        return {"repair_agents": self.data.get("repair_agents", {}),
+                "results": self.repair_pool.results(consume=False) if self.repair_pool else []}
+
+    def resolve_repair(self, task_id, disposition, note):
+        if self.repair_pool is None:
+            raise ValueError("The repair pool is unavailable.")
+        result = self.repair_pool.acknowledge(task_id, disposition, note)
+        self.data["repair_agents"] = self.repair_pool.snapshot()
+        self.save()
+        return result
+
+    def _repair_candidates(self):
+        """Read the small failure journal, never rescan converted payloads."""
+        candidates = []
+        path = self.work_directory / "parallel_batches.sqlite3"
+        if path.is_file():
+            database = None
+            try:
+                database = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=.2)
+                deadline = time.monotonic() + .5
+                database.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
+                groups = database.execute("""SELECT family, state, count(*), min(task_id)
+                    FROM jobs WHERE state IN ('failed','held') GROUP BY family,state
+                    ORDER BY count(*) DESC LIMIT 12""").fetchall()
+                for family, state, count, sample in groups:
+                    payload = database.execute("SELECT payload FROM jobs WHERE family=? AND task_id=?",
+                                               (family, sample)).fetchone()
+                    event = json.loads(payload[0]) if payload else {}
+                    candidates.append({"family": family, "state": state, "tables": count,
+                                       "sample_task_id": sample, "message": event.get("message", "")})
+            except (OSError, ValueError, sqlite3.Error) as error:
+                self.data["repair_discovery_issue"] = self.runtime.controls.safe_text(str(error))
+            finally:
+                if database is not None:
+                    database.close()
+        if not candidates:
+            seen = set()
+            for issue in self.data.get("engine", {}).get("issues", [])[:30]:
+                key = (issue.get("family"), issue.get("state"), issue.get("message"))
+                if key not in seen and issue.get("state") in {"failed", "held"}:
+                    seen.add(key)
+                    candidates.append({"family": issue.get("family", "unclassified"),
+                                       "state": issue["state"], "sample_task_id": issue.get("task_id"),
+                                       "message": issue.get("message", ""), "count_scope": "published sample"})
+        return candidates
+
+    def _service_repair_agents(self, discover=True):
+        pool = self.repair_pool
+        if pool is None or self._servicing_repairs:
+            return
+        self._servicing_repairs = True
+        try:
+            admit = (not self.stop_event.is_set() and not self.stop_path.exists()
+                     and self.settings.get("action") == "run"
+                     and not self.completed and not self.exit_requested)
+            pool.tick(admit=admit)
+            snapshot = pool.snapshot()
+            unresolved = snapshot["active"] + snapshot["queued"] + snapshot["ready"]
+            if (admit and discover and unresolved < snapshot["ceiling"]
+                    and not (self.current_command is not None and self.data.get("current_operation_bulk"))
+                    and time.monotonic() - self._last_repair_discovery >= 30):
+                self._last_repair_discovery = time.monotonic()
+                for candidate in self._repair_candidates():
+                    key = json.dumps([candidate["family"], candidate["state"], candidate.get("message")])
+                    identifier = "auto-" + hashlib.sha256(key.encode()).hexdigest()[:20]
+                    if identifier in pool.tasks:
+                        continue
+                    pool.start_task(identifier,
+                        "Resolve " + candidate["family"] + " " + candidate["state"] + " jobs",
+                        "Diagnose this existing family failure from its journal and bounded catalog evidence. "
+                        "Inspect substancenet_master_batch.py, the affected reader and recorded preservation/lineage receipts. "
+                        "Return a minimal patch or the exact existing helper and scoped retry. Do not relax identity guards, "
+                        "repeat completed verification or reconstruct the census. The parent coordinates shared writes. "
+                        "Journal: work/parallel_batches.sqlite3; catalog: work/inputs/catalog.sqlite3.",
+                        evidence=candidate)
+                    unresolved += 1
+                    if unresolved >= snapshot["ceiling"]:
+                        break
+                pool.tick(admit=admit)
+            self.data["repair_agents"] = pool.snapshot()
+        finally:
+            self._servicing_repairs = False
+
+    def request(self):
+        self._service_repair_agents()
+        if self.repair_pool is not None:
+            results = self.repair_pool.results(consume=True)
+            if results:
+                self.messages.append({"role": "user", "content":
+                    "Completed repair-agent findings. Integrate useful proposals, run only the scoped check/retry, "
+                    "and record each disposition with resolve_repair. Full patches remain at the supplied private paths.\n" +
+                    json.dumps([{**result, "patch": (result.get("patch") or "")[:6000]} for result in results], ensure_ascii=False)})
+                self.save_journal()
+        return super().request()
+
+    def close(self):
+        if self.repair_pool is not None:
+            self.stop_event.set()
+            settling = self.repair_pool.snapshot()["active"]
+            self.repair_pool.close()
+            self.data["repair_agents"] = self.repair_pool.snapshot()
+            self.save()
+            if settling and self.publisher is not None:
+                self.publish_progress(required=False)
+        super().close()
 
     def _read_engine_progress(self):
         try:
@@ -762,7 +958,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         elif not current:
             active, admitted = 0, None
             reason = "Awaiting current parallel coordinator metrics"
-        return {"requested_workers": self.settings.get("requested_workers"),
+        current_metrics = {} if self.current_command is not None and self.data.get("current_operation_bulk") and current else {
+            "worker_rss_bytes": {}, "process_pool_workers": 0}
+        return {**current_metrics, "requested_workers": self.settings.get("requested_workers"),
                 "configured_workers": self.settings.get("max_workers"),
                 "admitted_workers": admitted, "active_workers": active,
                 "throttling_reason": reason}
@@ -770,40 +968,21 @@ class MasterTaskRunner(existing_runner.TaskRunner):
     def heartbeat(self, force=False):
         if not hasattr(self, "settings") or not self.data.get("run_id"):
             return
+        # The parent's API wait loop calls heartbeat frequently. Service child
+        # requests before the display throttle so independent work progresses.
+        self._service_repair_agents()
         if not force and time.monotonic() - self.last_heartbeat < float(self.settings.get("shell_seconds", 30)):
             return
         self.last_heartbeat = time.monotonic()
         progress = self._read_engine_progress()
+        current_bulk = (self.current_command is not None and self.data.get("current_operation_bulk")
+                        and progress.get("operation_id") == self.data.get("current_operation_id"))
         engine_stage = progress.get("stage")
-        if type(engine_stage) is int and engine_stage in STAGES:
+        if current_bulk and type(engine_stage) is int and engine_stage in STAGES:
             self.data["step"] = engine_stage
         self.data["resources"] = {**progress.get("resources", {}), **self._sample_resources(), **self._worker_capacity(progress)}
         self.save()
-        counts = progress.get("counts", {})
-        spending = self.data.get("spending", {})
-        workers = progress.get("workers", [])
-        active_workers = [item for item in workers if isinstance(item, dict) and item.get("state") == "running"] if (
-            self.current_command is not None and self.data.get("current_operation_bulk")
-            and progress.get("operation_id") == self.data.get("current_operation_id")) else []
-        operation = progress.get("activity") or self.data.get("activity", "")
-        resources = self.data["resources"]
-        print(f"MASTER {self.data.get('state', 'running')} | stage {self.data.get('step', 1)}/6 | {operation}\n"
-              f"Tables: {counts.get('converted_tables', 'unknown')} converted; {counts.get('reused_parquet_tables', 'unknown')} reused; "
-              f"{counts.get('reader_work_remaining', 'unknown')} reader work remaining; {counts.get('concrete_conversion_exceptions', 'unknown')} concrete exceptions\n"
-              f"Originals packaged: {counts.get('raw_objects_packaged', 'unknown')} / {counts.get('raw_objects_total', 'unknown')}; "
-              f"workers active {resources['active_workers']}, admitted {resources['admitted_workers'] if resources['admitted_workers'] is not None else 'unknown'}, "
-              f"target {resources['requested_workers']}, ceiling {resources['configured_workers']}; available RAM {resources['available_bytes'] / 2**30:.2f} GiB; "
-              f"process tree {resources['process_tree_rss_bytes'] / 2**30:.2f} GiB; disk free {resources['disk_free_bytes'] / 2**30:.2f} GiB\n"
-              f"Master epoch {BUDGET_EPOCH}: run ${spending.get('run_usd', 0):.4f}/${self.settings['budget_usd']:g}; "
-              f"project ${spending.get('project_usd', 0):.4f}/${self.settings['project_budget_usd']:g}; "
-              f"reserved ${spending.get('project_reserved_usd', 0):.4f}; model calls {self.data.get('model_calls', 0)}\n"
-              f"Issue: {self.data.get('issue') or self.data.get('progress_read_issue') or 'none'}; "
-              f"GitHub: {self.data.get('publication', {}).get('state', 'not yet confirmed')}", flush=True)
-        if resources.get("throttling_reason"):
-            print("Admission: " + str(resources["throttling_reason"]), flush=True)
-        for worker in active_workers[:8]:
-            print("Active: " + str(worker.get("task_id", "")) + " | source " + str(worker.get("source_row", "unknown")) +
-                  " | " + str(worker.get("activity", "")), flush=True)
+        print(render_terminal(self.data, self.expected_counts), flush=True)
         if (self.publisher is not None and not self._publishing and self.current_command is not None
                 and time.monotonic() - self.last_publication >= float(self.settings.get("github_seconds", 300))):
             self.publish_progress(required=False)
@@ -828,43 +1007,30 @@ class MasterTaskRunner(existing_runner.TaskRunner):
 
     def _write_progress(self):
         progress = self._read_engine_progress()
-        counts = progress.get("counts", {})
         record = {name: self.data.get(name) for name in (
             "version", "run_id", "task_key", "snapshot", "input_revision", "state", "step", "activity", "remaining",
-            "issue", "updated_utc", "model_calls", "spending", "settings", "budget_epoch", "resources", "publication")}
-        capacity = self._worker_capacity(progress)
-        record["resources"] = {**(record.get("resources") or {}), **capacity}
-        current_workers = progress.get("workers", []) if (self.current_command is not None
-            and self.data.get("current_operation_bulk") and progress.get("operation_id") == self.data.get("current_operation_id")) else []
-        record.update(counts=counts, workers=current_workers, issues=progress.get("issues", []),
+            "issue", "updated_utc", "model_calls", "spending", "settings", "budget_epoch", "resources", "publication",
+            "repair_agents", "expected_census_counts", "current_operation_id", "current_operation_bulk",
+            "current_operation_finished_utc")}
+        record["resources"] = {**(record.get("resources") or {}), **self._worker_capacity(progress)}
+        current_bulk = (self.current_command is not None and self.data.get("current_operation_bulk")
+                        and progress.get("operation_id") == self.data.get("current_operation_id"))
+        if current_bulk:
+            record["activity"] = progress.get("activity") or record["activity"]
+        record.update(counts=progress.get("counts", {}),
+                      workers=progress.get("workers", []) if current_bulk else [],
+                      issues=progress.get("issues", []),
+                      engine_last_activity=progress.get("activity"),
                       publication_preparation=progress.get("publication_preparation", "not yet assembled"))
+        if isinstance(progress.get("coverage"), dict):
+            record["coverage"] = progress["coverage"]
         prefix = "master/" + self.args.snapshot
         output = self.repository / prefix
         output.mkdir(parents=True, exist_ok=True)
         atomic_json(output / "progress.json", record)
-        spending = self.data.get("spending", {})
-        table = "\n".join("| " + name.replace("_", " ") + " | " + str(value if value is not None else "unknown") + " |"
-                          for name, value in counts.items()) or "| Work totals | unknown until active catalog planning |"
-        text = ("# SubstanceNet Parquet master progress\n\n" +
-            f"Updated UTC: {now()}\n\nState: **{self.data['state']}**. Stage **{self.data.get('step', 1)}/6**.\n\n" +
-            f"Run: `{self.run_id}`. Input revision: `{self.args.input_revision}`.\n\n" +
-            f"Current operation: {progress.get('activity') or self.data.get('activity', '')}\n\n" +
-            f"Remaining: {self.data.get('remaining', '')}\n\nIssue: {self.data.get('issue') or 'None'}\n\n" +
-            "| Measure | Count |\n|---|---:|\n" + table + "\n\n" +
-            f"Workers: **{capacity['active_workers']} active**, {capacity['admitted_workers'] if capacity['admitted_workers'] is not None else 'unknown'} admitted, " +
-            f"target {capacity['requested_workers']}, ceiling {capacity['configured_workers']}.\n\n" +
-            f"Admission reason: {capacity['throttling_reason'] or 'No resource throttle reported'}. " +
-            f"Target selection: {self.data.get('worker_reason', 'current owner/agent target')}.\n\n" +
-            f"Master spending epoch: `{BUDGET_EPOCH}`. Run ${spending.get('run_usd', 0):.4f} / ${self.settings['budget_usd']:g}; " +
-            f"project ${spending.get('project_usd', 0):.4f} / ${self.settings['project_budget_usd']:g}; " +
-            f"pending reservations ${spending.get('project_reserved_usd', 0):.4f}.\n\n" +
-            "Historical collection/census/cleanup spending is preserved in its original ledger.\n\n" +
-            f"[Machine-readable progress]({prefix}/progress.json). Public data deposit is a separate action.\n")
-        (self.repository / "MASTER_PROGRESS.md").write_text(text)
+        (self.repository / "MASTER_PROGRESS.md").write_text(render_markdown(record, self.expected_counts))
         start, end = "<!-- substancenet-master:start -->", "<!-- substancenet-master:end -->"
-        block = (start + "\n## Parquet master\n\n" + f"State: **{self.data['state']}**. " +
-                 (progress.get("activity") or self.data.get("activity", "")) +
-                 "\n\n[Current operation, coverage, resources and master-stage spending](MASTER_PROGRESS.md)\n" + end)
+        block = render_status_block(record, self.expected_counts)
         status_path = self.repository / "STATUS.md"
         original = status_path.read_text() if status_path.exists() else "# SubstanceNet status\n"
         if start in original and end in original:
@@ -1138,21 +1304,7 @@ def print_status(runner, as_json=False):
     if as_json:
         print(json.dumps(saved, indent=2))
         return
-    progress = saved.get("engine", {})
-    capacity = saved.get("resources", {})
-    print(f"MASTER {saved.get('state', 'unknown')} | stage {saved.get('step', 1)}/6\n"
-          f"Updated UTC: {saved.get('updated_utc', 'unknown')}\n"
-          f"Current: {progress.get('activity') or saved.get('activity', '')}\n"
-          f"Counts: {json.dumps(progress.get('counts', {}), sort_keys=True)}\n"
-          f"Workers: active {capacity.get('active_workers', 'unknown')}; admitted {capacity.get('admitted_workers', 'unknown')}; "
-          f"target {settings.get('requested_workers', 'unknown')}; ceiling {settings.get('max_workers', 'unknown')}; "
-          f"reason {capacity.get('throttling_reason') or 'none reported'}\n"
-          f"Remaining: {saved.get('remaining', '')}\n"
-          f"Issue: {saved.get('issue') or 'none'}\n"
-          f"Master epoch {BUDGET_EPOCH}: run ${spending.get('run_usd', 0):.4f}/${settings.get('budget_usd', 30):g}; "
-          f"project ${spending.get('project_usd', 0):.4f}/${settings.get('project_budget_usd', 200):g}; "
-          f"pending reservations ${spending.get('project_reserved_usd', 0):.4f}\n"
-          f"GitHub: {saved.get('publication', {}).get('state', 'not yet confirmed')}")
+    print(render_terminal(saved, saved.get("expected_census_counts")))
 
 
 def main(argv=None):

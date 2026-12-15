@@ -1,0 +1,151 @@
+"""Focused idle-repair dispatch and checkpoint integration regressions.
+
+The real supervisor methods run on __new__ objects. No installed runtime,
+credentials, API clients, paid calls, or helper initialization are needed.
+"""
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import threading
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from substancenet_master import MasterTaskRunner
+from substancenet_master_reporting import render_terminal
+
+
+class RepairPoolStandIn:
+    """Exercise supervisor admission decisions without model requests."""
+
+    def __init__(self):
+        self.tasks = {}
+        self.started = []
+        self.admissions = []
+
+    def snapshot(self):
+        counts = {state: sum(task["state"] == state for task in self.tasks.values())
+                  for state in ("running", "queued", "ready", "blocked")}
+        return {"active": counts["running"], "requested": 3, "ceiling": 3,
+                "queued": counts["queued"], "ready": counts["ready"], "blocked": counts["blocked"],
+                "tasks": list(self.tasks.values()), "reason": "Scoped repair assignments"}
+
+    def tick(self, admit=True):
+        self.admissions.append(admit)
+        for task in self.tasks.values():
+            if admit and task["state"] == "queued" and self.snapshot()["active"] < 3:
+                task["state"] = "running"
+
+    def start_task(self, task_id, activity, instructions, evidence=None):
+        self.started.append({"task_id": task_id, "evidence": evidence})
+        self.tasks[task_id] = {"task_id": task_id, "activity": activity, "state": "queued"}
+        return self.tasks[task_id]
+
+
+class MasterSupervisionTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.runner = MasterTaskRunner.__new__(MasterTaskRunner)
+        self.runner.work_directory = self.root
+        self.runner.stop_path = self.root / "stop-request"
+        self.runner.stop_event = threading.Event()
+        self.runner.settings = {"action": "run", "shell_seconds": 30,
+                                "requested_workers": 8, "max_workers": 8}
+        self.runner.completed = False
+        self.runner.exit_requested = False
+        self.runner.current_command = None
+        self.runner._servicing_repairs = False
+        self.runner._last_repair_discovery = 0
+        self.runner.repair_pool = RepairPoolStandIn()
+        self.runner.runtime = SimpleNamespace(controls=SimpleNamespace(safe_text=lambda value: value))
+        self.runner.data = {"run_id": "existing-master-run", "state": "running",
+                            "step": 4, "activity": "Building FBI provenance indexes"}
+
+    def seed_journal(self):
+        with sqlite3.connect(self.root / "parallel_batches.sqlite3") as database:
+            database.execute("CREATE TABLE jobs (family TEXT, state TEXT, task_id TEXT, payload TEXT)")
+            for family, state, count, message in (
+                    ("cms", "failed", 4, "Source selector mismatch"),
+                    ("cms", "held", 3, "Derivation binding missing"),
+                    ("arcgis", "failed", 2, "Feature reader error"),
+                    ("population", "held", 1, "Missing lineage"),
+                    ("finished", "validated", 1, "")):
+                database.executemany("INSERT INTO jobs VALUES (?,?,?,?)", [
+                    (family, state, f"{family}-{state}-{index}", json.dumps({"message": message}))
+                    for index in range(count)])
+
+    def test_idle_dispatch_groups_failures_and_starts_at_most_three_independent_repairs(self):
+        self.seed_journal()
+        with patch("substancenet_master.time.monotonic", return_value=100):
+            self.runner._service_repair_agents()
+        assignments = self.runner.repair_pool.started
+        self.assertEqual(len(assignments), 3)
+        self.assertEqual([(task["evidence"]["family"], task["evidence"]["state"],
+                           task["evidence"]["tables"]) for task in assignments],
+                         [("cms", "failed", 4), ("cms", "held", 3), ("arcgis", "failed", 2)])
+        self.assertEqual(len({task["task_id"] for task in assignments}), 3)
+        self.assertEqual(self.runner.data["repair_agents"]["active"], 3)
+        with patch("substancenet_master.time.monotonic", return_value=140):
+            self.runner._service_repair_agents()
+        self.assertEqual(len(self.runner.repair_pool.started), 3)
+
+    def test_ready_results_occupy_slots_until_coordinator_resolves_them(self):
+        pool = self.runner.repair_pool
+        pool.tasks = {str(index): {"task_id": str(index), "state": "ready", "activity": "Patch ready"}
+                      for index in range(3)}
+        self.runner._repair_candidates = Mock(side_effect=AssertionError("Must integrate ready results first"))
+        with patch("substancenet_master.time.monotonic", return_value=100):
+            self.runner._service_repair_agents()
+        self.assertFalse(pool.started)
+        self.runner._repair_candidates.assert_not_called()
+        self.assertEqual(self.runner.data["repair_agents"]["ready"], 3)
+        text = render_terminal(self.runner.data)
+        self.assertIn("Repair agents: 0 active / 3 requested", text)
+        self.assertIn("3 ready for coordinator", text)
+
+    def test_heartbeat_services_repairs_before_thirty_second_display_throttle(self):
+        self.runner.last_heartbeat = 90
+        self.runner._service_repair_agents = Mock()
+        self.runner._read_engine_progress = Mock()
+        self.runner.save = Mock()
+        with patch("substancenet_master.time.monotonic", return_value=100):
+            self.runner.heartbeat()
+        self.runner._service_repair_agents.assert_called_once_with()
+        self.runner._read_engine_progress.assert_not_called()
+        self.runner.save.assert_not_called()
+        self.assertEqual(self.runner.last_heartbeat, 90)
+
+    def test_idle_metadata_work_retains_parent_activity_and_stage_over_stale_batch(self):
+        progress = {"stage": 3, "operation_id": "old-batch", "activity": "Old batch drained",
+                    "resources": {"active_workers": 3, "admitted_workers": 3,
+                                  "worker_rss_bytes": {"old-pid": 100}, "process_pool_workers": 3},
+                    "counts": {"converted_tables": 100, "reused_parquet_tables": 0,
+                               "known_batch_tables": 110, "failed_tables": 4, "held_tables": 6}}
+        self.runner.data.update(engine=progress, current_operation_id="metadata", current_operation_bulk=False)
+        self.runner.last_heartbeat = 0
+        self.runner.expected_counts = {"tables": 120794}
+        self.runner.publisher = None
+        self.runner._service_repair_agents = Mock()
+        self.runner._read_engine_progress = Mock(return_value=progress)
+        self.runner._sample_resources = Mock(return_value={})
+        self.runner.save = Mock()
+        output = StringIO()
+        with patch("substancenet_master.time.monotonic", return_value=100), redirect_stdout(output):
+            self.runner.heartbeat(force=True)
+        self.assertEqual(self.runner.data["step"], 4)
+        self.assertEqual(self.runner.data["resources"]["active_workers"], 0)
+        self.assertEqual(self.runner.data["resources"]["worker_rss_bytes"], {})
+        self.assertIn("stage 4/6", output.getvalue())
+        self.assertIn("Current: Building FBI provenance indexes", output.getvalue())
+        self.assertNotIn("Old batch drained", output.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -14,6 +14,18 @@ The owner directs construction of the master interface and authorizes GitHub acc
 
 The owner explicitly directed correction of serial conversion and retained agent management of worker counts. Use the implemented bounded process pool; allow more workers than CPU cores when useful and within memory/disk admission. The agent selects desired concurrency under the existing worker ceiling and reports every active worker and any admission reduction. Preserve all completed outputs, the current run identity, and its remaining $30 allowance within the $200 master-project cap. A concurrency update never starts a new spending period.
 
+### Execution correction: repair delegation and retained findings (December 15, 2026)
+
+The owner requires parallel repair agents while conversion workers cannot proceed. The conversion pool alone does not satisfy this instruction. Use the current master runtime's repair-agent tools to assign independent source/reader/path/lineage blockers. Children share the existing model, current run and spending ledger. The coordinator integrates patches, runs scoped retries and retains sole ownership of shared journals and release manifests. Keep the eight-worker conversion ceiling and the existing $30/$200 limits.
+
+The droplet's recent command receipts show repeated ACS interface inspection: 30 commands in approximately 134 seconds, with approximately eight seconds of shell execution. Do not continue this rediscovery loop. Preserve concrete interfaces, established findings and the next executable action with `record_plan`. Group related reads. After three consecutive inspection requests, implement the identified action, delegate its specific blocker, or state the exact missing fact. Context compaction must retain this plan and several complete recent tool exchanges.
+
+Use the recorded collection, provenance, census and completed conversion evidence. Resolve actual gaps and join existing metadata. Do not rerun the census, reprofile completed sources, reconstruct originals, or repeatedly hash completed outputs to recreate existing evidence. Use incremental reconciliation for changed roots, counts collected during conversion, a representative check for an affected reader, and final manifest/reference checks. Any broader verification requires a recorded concrete defect and affected scope.
+
+Reports must state completed/total conversion jobs, failed/held counts, the separate frozen catalog total, current conversion-worker and repair-agent counts, their assignments, idle/admission reasons, current activity and remaining allowance. A drained conversion batch is not the current activity while the coordinator is doing other work. A batch completion percentage is not a whole-master percentage.
+
+### Remaining master scope
+
 Include all usable structured collected data. Implement missing readers and document concrete exceptions. Preserve source-native tables and scientific distinctions. Provide direct record/field provenance and exact input-table/transformation provenance for existing aggregates. Prepare one linked release collection containing originals, Parquet, provenance and code. Later dataset builders make scientific choices explicitly.
 
 The owner separately directs: **start spending over, with a $200 project limit and $30 per run**. Create the stable `parquet-master-v1` accounting epoch starting at zero. Preserve all earlier ledgers unchanged. The $200 limit applies across every master run; `--new-run` must not reset it. The $30 run allowance is retained when resuming an existing run. Do not copy the cleanup's one-time budget increment or its historical accumulated spending into this epoch. [master_controls.json](master_controls.json) records these controls.
