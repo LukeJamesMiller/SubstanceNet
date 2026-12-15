@@ -2,7 +2,7 @@
 
 Recorded state: **running**. Stage: **Account for tables and provenance**.
 
-Checkpoint: **2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 13:24:16 CST (2026-12-15 19:24:16 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, a sibling source-document map linking native records and fields to their retained inputs, and a read-only access interface. Original-file packaging and public upload readiness are tracked separately.
 
@@ -62,11 +62,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 12:36:48 CST (2026-12-15 18:36:48 UTC) to 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC).
+**Interval:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC) to 2026-12-15 13:24:16 CST (2026-12-15 19:24:16 UTC).
 
-3 original tasks resolved; 2 existing outputs adopted
+0 original tasks resolved; 0 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 0s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 13:24:14 CST (2026-12-15 19:24:14 UTC); 2s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
