@@ -1,0 +1,66 @@
+"""Reconcile immutable conversion outputs with frozen native table identities.
+
+This is a private packaging worklist, not release coverage or payload validation.
+"""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import sqlite3
+
+
+def reconcile(work):
+    catalog = sqlite3.connect(f'file:{work}/inputs/catalog.sqlite3?mode=ro', uri=True)
+    known = {row[0]: row[1:] for row in catalog.execute(
+        "SELECT identity, source_row, asset_id, schema_id FROM records WHERE catalog='tables'")}
+    if not known:
+        raise ValueError('Empty frozen table inventory')
+    seen = set()
+    stats = Counter()
+    output = work / 'output-reconciliation.jsonl'
+    pending = output.with_suffix('.tmp')
+    with pending.open('w', encoding='utf8') as stream:
+        def emit(**record):
+            stats[record['state']] += 1
+            stream.write(json.dumps(record, sort_keys=True) + '\n')
+
+        for root in sorted(work.iterdir()):
+            if not root.is_dir() or not (root / 'tables').is_dir():
+                continue
+            for manifest in (root / 'tables').glob('*/*/TABLE.json'):
+                info = {'manifest': str(manifest.relative_to(work))}
+                try:
+                    meta = json.loads(manifest.read_text(encoding='utf8'))
+                    desc = meta['descriptor']
+                    table = info['table_id'] = desc['table_id']
+                    if table not in known:
+                        emit(**info, state='outside_catalog_identity')
+                        continue
+                    source, asset, schema = known[table]
+                    if (desc['source_row'], desc['artifact']['asset_id'], desc['schema_id']) != (source, asset, schema):
+                        raise ValueError('source/asset/schema binding differs from catalog')
+                    files = meta['data_files']
+                    if not files:
+                        raise ValueError('missing data files')
+                    for item in files:
+                        relative = item.get('relative_path')
+                        target = (root / relative).resolve() if relative else Path(item['external_path'])
+                        if relative and not target.is_relative_to(root.resolve()):
+                            raise ValueError('data path escapes output root')
+                        if not target.is_file() or target.stat().st_size != item['size']:
+                            raise ValueError('missing or truncated data file')
+                    emit(**info, state='candidate', disposition=meta['disposition'],
+                         fingerprint=meta['build_fingerprint'], rows=meta['row_count'])
+                    seen.add(table)
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    emit(**info, state='unresolved_output', reason=str(exc))
+        for table in sorted(known.keys() - seen):
+            emit(table_id=table, source_row=known[table][0], state='no_matching_output')
+    pending.replace(output)
+    return dict(stats, catalog_tables=len(known), tables_with_candidate=len(seen))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('work', type=Path)
+    print(json.dumps(reconcile(parser.parse_args().work.resolve()), sort_keys=True))
