@@ -6,15 +6,15 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Reconciled row 58 worksheet receipts: 1,092 validated worksheets containing 6,037,152 rows; pending-only replay selected zero jobs.",
-  "remaining": "Complete remaining reader families and LEHD receipt binding, repair held and failed jobs, reconcile full coverage, and assemble and validate the linked release.",
-  "issue": "Row 58 counts cover only schema-complete XLSX candidates; the upload-ready release is not assembled.",
-  "updated_utc": "2026-12-15T00:08:40.305353+00:00",
-  "model_calls": 462,
+  "activity": "Validated the CDC county dispensing derivative: 37,728 records and 274,034 Parquet bytes, with lineage to the exact archived JSON table and recorded transformation.",
+  "remaining": "Finish remaining reader routes and LEHD receipt binding, reconcile held and failed jobs, and assemble and validate the linked release.",
+  "issue": "Two other row 14 CSV candidates remain held for source-role or derivation reconciliation. No upload-ready release has been assembled.",
+  "updated_utc": "2026-12-15T00:10:36.531585+00:00",
+  "model_calls": 487,
   "spending": {
-    "run_usd": 3.0340554,
-    "project_usd": 3.0340554,
-    "remaining_usd": 26.9659446,
+    "run_usd": 3.2071349,
+    "project_usd": 3.2071349,
+    "remaining_usd": 26.7928651,
     "run_reserved_usd": 0.0,
     "project_reserved_usd": 0.0
   },
@@ -33,30 +33,38 @@
   },
   "budget_epoch": "parquet-master-v1",
   "resources": {
-    "available_bytes": 7679893504,
+    "available_bytes": 7684935680,
     "cgroup_cpu_max": null,
     "cgroup_memory_max": null,
-    "disk_free_bytes": 189125283840,
-    "process_tree_rss_bytes": 72003584,
-    "worker_peak_rss_bytes": 105476096,
+    "disk_free_bytes": 188904325120,
+    "process_tree_rss_bytes": 72056832,
+    "worker_peak_rss_bytes": 99913728,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
     "headroom_bytes": 832693452
   },
   "publication": {
     "state": "published",
-    "commit": "410ffcd53552740412acf13ce9262ecbc29b3402",
-    "time": "2026-12-15T00:07:30.451111+00:00"
+    "commit": "1e757697552eb782c4d3a617009a20011e9878dc",
+    "time": "2026-12-15T00:10:28.283561+00:00"
   },
   "counts": {
-    "bytes_written": 28768683,
+    "bytes_written": 274034,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 8,
+    "converted_tables": 1,
     "reader_work_remaining": null,
-    "records_written": 2081580,
+    "records_written": 37728,
     "usable_structured_tables": null
   },
-  "workers": [],
+  "workers": [
+    {
+      "activity": "Restore and convert",
+      "rss_bytes": 99913728,
+      "source_row": 14,
+      "state": "running",
+      "task_id": "row-14-table-ad65c8997bcae85cc3266382"
+    }
+  ],
   "issues": [],
   "publication_preparation": "Private batch; package not assembled"
 }
