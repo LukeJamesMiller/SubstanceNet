@@ -1,16 +1,16 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:44:07.775272+00:00
+Updated UTC: 2026-12-15T09:47:44.926095+00:00
 
 State: **running**. Stage **3/6**.
 
 Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`.
 
-Current operation: Frozen Census row-47-gzip batch drained
+Current operation: Frozen Census row-38-gzip batch drained
 
-Remaining: Reconcile these receipts with the frozen catalog, resolve held inputs and remaining reader families, then package and validate the release.
+Remaining: Bind candidate outputs to release dispositions, verify 17,688 schema-reference candidates, and resolve 28,745 remaining disposition or reader cases before packaging.
 
-Issue: The last partition submitted 1,013 groups under a 2,500-table limit. This exhausts that invocation's eligible selection, not the frozen ACS inventory or release coverage.
+Issue: Two-worker follow-up batches for source rows 22, 34, and 38 added 111 holds and no conversions. The source-role guard requires derivation evidence; unchanged retries will not resolve it.
 
 | Measure | Count |
 |---|---:|
@@ -18,8 +18,8 @@ Issue: The last partition submitted 1,013 groups under a 2,500-table limit. This
 | concrete conversion exceptions | 0 |
 | converted tables | 74312 |
 | failed tables | 136 |
-| held tables | 585 |
-| known batch tables | 75033 |
+| held tables | 696 |
+| known batch tables | 75144 |
 | output written tables | 0 |
 | pending batch tables | 0 |
 | reader work remaining | unknown |
@@ -29,7 +29,7 @@ Issue: The last partition submitted 1,013 groups under a 2,500-table limit. This
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $6.3560 / $30; project $6.3560 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $6.4364 / $30; project $6.4364 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
