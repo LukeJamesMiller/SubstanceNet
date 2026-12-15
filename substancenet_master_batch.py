@@ -299,6 +299,8 @@ class BatchWorkerContext:
                 reader['encoding_evidence'] = 'strict UTF-8 decode; no publisher encoding claim'
             else:
                 reader.update(encoding=sampling['encoding'], delimiter=sampling['delimiter'])
+        if source_row == 9 and fmt == 'tsv':
+            reader.update(format='tsv', section_boundary='cdc_wonder_notes')
         if zip_csv_only:
             reader['zip_member'] = table['archive_member']
             encoding = reader['encoding']
@@ -426,7 +428,7 @@ def selected_table(table, configuration):
     elif configuration['workbook_only']:
         if fmt != 'xlsx':
             return False
-    elif fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv'}):
+    elif fmt not in ({'csv.gz', 'xlsx'} if source_row == 1 else {'csv.gz'} if source_row == 55 else {'csv', 'tsv'} if source_row == 9 else {'csv'}):
         return False
     return bool(table.get('schema_complete'))
 
@@ -444,7 +446,7 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
         # CSV/worksheet readers bound their decoded batches. JSON arrays are
         # materialized by the existing exact reader, so reserve expansion space.
         memory = max(512 * MIB, size * 6) if fmt == 'json' else 768 * MIB if fmt == 'xlsx' else 384 * MIB
-        output = max(128 * MIB, size * 2) if fmt == 'csv' else 128 * MIB if fmt == 'zip' else 512 * MIB
+        output = max(128 * MIB, size * 2) if fmt in {'csv', 'tsv'} else 128 * MIB if fmt == 'zip' else 512 * MIB
         checksum = asset.get('sha256')
         cached = cache.lookup('artifact:' + checksum, checksum, size) if checksum else None
         return {'jobs': list(jobs), 'asset_id': current_asset,

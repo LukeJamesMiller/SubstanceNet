@@ -224,6 +224,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("reader.delimiter must be an explicit single character")
         if type(reader.get("preserve_empty_records", False)) is not bool:
             raise MasterDataError("preserve_empty_records must be boolean")
+        if reader.get("section_boundary") not in (None, "cdc_wonder_notes") or (reader.get("section_boundary") and reader["format"] != "tsv"):
+            raise MasterDataError("Unsupported text section boundary")
         reader.setdefault("quotechar", '"')
         reader.setdefault("escapechar", None)
         reader.setdefault("doublequote", True)
@@ -926,11 +928,18 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
                 with parquet.ParquetWriter(output_path, schema, compression=reader["compression"],
                                            use_dictionary=True, version="2.6") as writer:
                     try:
+                        notes_ordinal = None
                         for ordinal, values in enumerate(records, start=1):
                             if ordinal <= reader["header_records"]:
                                 if values != native_names:
                                     raise MasterDataError("CSV header does not match the explicit native field names/positions")
                                 continue
+                            if reader.get("section_boundary") == "cdc_wonder_notes" and values == ["---"]:
+                                notes_ordinal = ordinal
+                                # Retain notes in the exact original; consume all bytes for its digest.
+                                while text.read(65536):
+                                    pass
+                                break
                             if not values and reader.get("preserve_empty_records"):
                                 values = [None] * len(fields)
                             if len(values) != len(fields):
@@ -966,6 +975,7 @@ def _convert_text_table(descriptor: dict[str, Any], staging: Path) -> dict[str, 
             "validation": {"record_count_from_conversion": row_count,
                            "record_count_from_parquet_footer": footer.metadata.num_rows,
                            "field_count": len(fields), "header_matches_descriptor": bool(reader["header_records"]),
+                           "notes_start_logical_record": notes_ordinal,
                            "unexpected_record_shapes": 0, "null_policy": "no_null_inference"}}
 
 
