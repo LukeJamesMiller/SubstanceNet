@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T12:35:30.989524+00:00
+Updated UTC: 2026-12-15T12:36:18.494603+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-59-json batch drained
 
-Remaining: Integrate separately verified LEHD outputs, reconcile the other unmatched tables, and assemble linked release packages.
+Remaining: Integrate the verified LEHD candidates into release manifests and reconcile 14,605 other non-DDL tables and 17,688 DDL references.
 
-Issue: 37,492 unmatched catalog tables include 17,688 DDL schema-reference candidates and 19,804 other entries; neither group has final release dispositions.
+Issue: The LEHD crosswalk verifies local staging, not final release coverage. Linked packaging and release validation remain incomplete.
 
 | Measure | Count |
 |---|---:|
@@ -33,7 +33,7 @@ Workers: **0 active**, unknown admitted, target 8, ceiling 8.
 
 Admission reason: No foreground conversion command is running. Target selection: Use the authorized ceiling; measured admission governs active workers.
 
-Master spending epoch: `parquet-master-v1`. Run $12.2049 / $30; project $12.2049 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $12.2925 / $30; project $12.2925 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
