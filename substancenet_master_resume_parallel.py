@@ -8,15 +8,18 @@ before the old checkout has been updated. No spending ledger is edited.
 from __future__ import annotations
 
 import argparse
+import ast
 import fcntl
 import importlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import time
+import uuid
 
 
 GENERATED_REPORT_PATHS = (
@@ -85,6 +88,163 @@ def preserve_generated_reports(repository, environment=None):
           f"Preserved paths: {', '.join(paths)}\n"
           "The report stash remains available for recovery; it is not applied automatically.", flush=True)
     return {"commit": saved, "name": name, "paths": paths}
+
+
+def write_repair_receipt(directory, receipt):
+    path = directory / "receipt.json"
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    temporary.chmod(0o600)
+    temporary.replace(path)
+
+
+def code_repair_path(path):
+    """Only runtime code/checks may be deferred; owner inputs stay in place."""
+    item = Path(path)
+    return (item.suffix == ".py" and ".." not in item.parts and not item.is_absolute()
+            and (len(item.parts) == 1 and item.name.startswith("substancenet_")
+                 or item.parts[0] == "checks"))
+
+
+def preserve_local_code_repairs(repository, state_directory, environment=None):
+    changed = set(run_git(repository, "diff", "--name-only", environment=environment).splitlines())
+    incoming = set(run_git(repository, "diff", "--name-only", "HEAD", "origin/main",
+                           environment=environment).splitlines())
+    paths = sorted(path for path in changed & incoming if code_repair_path(path))
+    if not paths:
+        return None
+    identifier = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + uuid.uuid4().hex[:10]
+    directory = state_directory / "parquet-master" / "update-repairs" / identifier
+    directory.mkdir(parents=True, mode=0o700)
+    receipt = {"version": 1, "id": identifier, "state": "preserving",
+               "base_commit": run_git(repository, "rev-parse", "HEAD", environment=environment),
+               "incoming_commit": run_git(repository, "rev-parse", "origin/main", environment=environment),
+               "files": []}
+    for path in paths:
+        source = repository / path
+        if source.is_symlink() or source.exists() and not source.is_file():
+            raise RuntimeError("Local repair is not an ordinary code file: " + path)
+        # Preserve exact bytes separately; run_git is for small textual metadata.
+        original = subprocess.run(["git", "-C", str(repository), "show", "HEAD:" + path],
+                                  env=environment, capture_output=True, check=True, timeout=30).stdout
+        patch = subprocess.run(["git", "-C", str(repository), "diff", "--binary", "HEAD", "--", path],
+                               env=environment, capture_output=True, check=True, timeout=30).stdout
+        entry = {"path": path, "state": "preserved", "base_file": "files/" + path + ".base",
+                 "local_file": "files/" + path + ".local" if source.exists() else None,
+                 "patch_file": "files/" + path + ".patch", "incoming_file": None,
+                 "local_mode": source.stat().st_mode & 0o777 if source.exists() else None,
+                 "base_mode": int(run_git(repository, "ls-tree", "HEAD", "--", path,
+                                          environment=environment).split()[0], 8) & 0o777}
+        for key, content in (("base_file", original), ("patch_file", patch),
+                             ("local_file", source.read_bytes() if source.exists() else None)):
+            if content is not None:
+                target = directory / entry[key]
+                target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                target.write_bytes(content)
+                target.chmod(0o600)
+        receipt["files"].append(entry)
+    write_repair_receipt(directory, receipt)
+    previous = run_git(repository, "stash", "list", "--format=%H", "--max-count=1", environment=environment)
+    name = "substancenet-master-local-repairs-" + identifier
+    run_git(repository, "stash", "push", "--message", name, "--", *paths, environment=environment)
+    saved = run_git(repository, "rev-parse", "refs/stash", environment=environment)
+    if saved == previous:
+        raise RuntimeError("Local code preservation did not create a new stash; update stopped.")
+    receipt.update(state="preserved", stash_commit=saved)
+    write_repair_receipt(directory, receipt)
+    print(f"Preserved local code repairs in Git object {saved}: {', '.join(paths)}", flush=True)
+    return {"directory": directory, "receipt": receipt}
+
+
+def reconcile_local_code_repairs(repository, saved):
+    if saved is None:
+        return
+    directory, receipt = saved["directory"], saved["receipt"]
+    proposed = {}
+    for entry in receipt["files"]:
+        path = repository / entry["path"]
+        local = directory / entry["local_file"] if entry["local_file"] else None
+        incoming = path.read_bytes() if path.is_file() and not path.is_symlink() else None
+        entry.update(state="deferred", reason="Local and published code require supervisor integration")
+        if incoming is not None:
+            entry["incoming_file"] = "files/" + entry["path"] + ".incoming"
+            snapshot = directory / entry["incoming_file"]
+            snapshot.write_bytes(incoming)
+            snapshot.chmod(0o600)
+        if (local is None and incoming is None or
+                local is not None and incoming is not None and local.read_bytes() == incoming):
+            entry.update(state="already_present", reason="Published code contains the retained local result")
+        elif local is None and incoming == (directory / entry["base_file"]).read_bytes():
+            proposed[entry["path"]] = (None, None)
+            entry.update(state="reapplied", reason="Retained local deletion applies to unchanged published code")
+        elif local is not None and incoming is not None:
+            result = subprocess.run(["git", "merge-file", "--stdout", str(directory / entry["incoming_file"]),
+                                     str(directory / entry["base_file"]), str(local)], capture_output=True, timeout=30)
+            if result.returncode == 0:
+                try:
+                    ast.parse(result.stdout, filename=entry["path"])
+                except (SyntaxError, ValueError, UnicodeError):
+                    entry["reason"] = "Merged code needs a syntax repair before application"
+                else:
+                    entry["merged_file"] = "files/" + entry["path"] + ".merged"
+                    merged = directory / entry["merged_file"]
+                    merged.write_bytes(result.stdout)
+                    merged.chmod(0o600)
+                    mode = entry["local_mode"] if entry["local_mode"] != entry["base_mode"] else path.stat().st_mode & 0o777
+                    proposed[entry["path"]] = (result.stdout, mode)
+                    entry.update(state="reapplied", reason="Local repair merged cleanly with published code")
+        if (entry["state"] == "already_present" and local is not None and path.is_file()
+                and entry["local_mode"] != entry["base_mode"] and path.stat().st_mode & 0o777 != entry["local_mode"]):
+            proposed[entry["path"]] = (incoming, entry["local_mode"])
+            entry.update(state="reapplied", reason="Retained executable-mode change accompanies published code")
+    if any(entry["state"] == "deferred" for entry in receipt["files"]):
+        # Related edits can span modules. Keep a complete published version
+        # runnable instead of installing only half of a conflicting repair.
+        for entry in receipt["files"]:
+            if entry["path"] in proposed:
+                entry.update(state="deferred", reason="Related saved edits require integration as one repair")
+    else:
+        for relative, (content, mode) in proposed.items():
+            target = repository / relative
+            if content is None:
+                target.unlink()
+            else:
+                target.write_bytes(content)
+                target.chmod(mode)
+    deferred = [entry["path"] for entry in receipt["files"] if entry["state"] == "deferred"]
+    receipt["state"] = "needs_supervisor_integration" if deferred else "reconciled"
+    write_repair_receipt(directory, receipt)
+    if deferred:
+        print("Installed published code. Saved conflicting repairs for supervisor integration: "
+              + ", ".join(deferred) + "\nPreserved evidence: " + str(directory / "receipt.json"), flush=True)
+    else:
+        print("Local code repairs reconciled; their Git stash and private evidence remain available.", flush=True)
+
+
+def pending_update_repair_candidates(state_directory, work_directory):
+    """Make preserved conflicts available to the ordinary repair workflow."""
+    result = []
+    root = Path(state_directory) / "parquet-master" / "update-repairs"
+    for path in sorted(root.glob("*/receipt.json")):
+        receipt = read_json(path)
+        pending = [entry for entry in receipt.get("files", []) if entry.get("state") in {"deferred", "preserved"}]
+        if not pending:
+            continue
+        destination = Path(work_directory) / "retained-code-repairs" / path.parent.name
+        if not (destination / "receipt.json").is_file():
+            destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            shutil.copytree(path.parent, destination, dirs_exist_ok=True)
+        relative = destination.relative_to(work_directory).as_posix()
+        message = "Integrate preserved local runtime repairs with the installed update"
+        result.append({"family": "runtime-update-" + path.parent.name, "state": "held", "tables": 0,
+            "priority": 0, "message": message, "failure_signature": message,
+            "original_jobs": [], "count_scope": "preserved local code changes, not conversion failures",
+            "repair_receipt": "work/" + relative + "/receipt.json",
+            "files": [entry["path"] for entry in pending],
+            "instructions": "Compare the saved base/local/incoming files and patch with current repository code. "
+                            "Integrate useful repairs or document that the published implementation supersedes them. "
+                            "Keep all saved evidence. Do not redo collection or change the run or spending ledger."})
+    return result
 
 
 def read_json(path):
@@ -179,8 +339,17 @@ def update_checkout(repository, state_directory, authentication, *, allow_paused
     environment = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     with authentication(repository, state_directory, environment=environment):
         run_git(repository, "fetch", "origin", "main", environment=environment)
+        run_git(repository, "merge-base", "--is-ancestor", "HEAD", "origin/main", environment=environment)
         preserve_generated_reports(repository, environment=environment)
-        run_git(repository, "merge", "--ff-only", "--no-autostash", "origin/main", environment=environment)
+        saved_repairs = preserve_local_code_repairs(repository, state_directory, environment=environment)
+        try:
+            run_git(repository, "merge", "--ff-only", "--no-autostash", "origin/main", environment=environment)
+        except BaseException:
+            # Restore the preserved edits against the unchanged checkout when
+            # an unrelated owner input or Git failure prevents installation.
+            reconcile_local_code_repairs(repository, saved_repairs)
+            raise
+        reconcile_local_code_repairs(repository, saved_repairs)
     if update_only:
         return run_git(repository, "rev-parse", "HEAD")
     controls = effective_owner_controls(repository, state_directory)

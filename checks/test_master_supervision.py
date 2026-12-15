@@ -121,6 +121,20 @@ class MasterSupervisionTests(unittest.TestCase):
             self.runner._service_repair_agents()
         self.assertEqual(self.runner.data["repair_agents"]["active"], 3)
 
+    def test_preserved_update_repairs_enter_the_pool_before_new_reader_investigations(self):
+        self.seed_journal()
+        candidate = {"family": "runtime-update-saved-repair", "state": "held", "tables": 0,
+                     "priority": 0, "message": "Integrate preserved local runtime repairs",
+                     "failure_signature": "Integrate preserved local runtime repairs", "original_jobs": [],
+                     "repair_receipt": "work/retained-code-repairs/saved-repair/receipt.json"}
+        self.runner._retained_update_repairs = Mock(return_value=[candidate])
+        with patch("substancenet_master.time.monotonic", return_value=100):
+            self.runner._service_repair_agents()
+        first = self.runner.repair_pool.started[0]
+        self.assertEqual(first["evidence"]["repair_receipt"], candidate["repair_receipt"])
+        self.assertEqual(self.runner.repair_pool.tasks[first["task_id"]]["activity"],
+                         "Integrate preserved local code repairs")
+
     def test_census_only_gaps_are_delegated_and_unscheduled_work_waits_for_broad_dispatch(self):
         candidate = {"family": "census-row-34-reader", "state": "held", "tables": 12,
                      "message": "Retained census table needs a reader", "sample_task_id": "census-table",

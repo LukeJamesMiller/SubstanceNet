@@ -90,7 +90,7 @@ Local command settings override the [Supervisor Settings table](OVERRIDES.md#sup
 
 `resume` and `start` run in the foreground when no master is active. `start --minutes 120` adds an elapsed two-hour cutoff; zero means no time cutoff. Use the established persistent terminal/tmux arrangement when needed. Ctrl+C on the foreground master requests an orderly stop. Ctrl+C on `status --watch` only stops monitoring.
 
-The [update helper](substancenet_master_resume_parallel.py) waits for the supervisor lock, preserves local changes and updates with a fast-forward. Code changes take effect when a new Python process loads them. Existing generated-report stashes remain available for recovery. The legacy direct `substancenet_master.py --status`, `--stop`, `--check` and run flags remain supported.
+The [update helper](substancenet_master_resume_parallel.py) waits for the supervisor lock, preserves local changes and updates with a fast-forward. Overlapping edits to runtime Python files and checks are retained by exact stash object ID with private base/local/patch copies. Clean three-way merges are reapplied. Conflicting repairs keep the published implementation active and enter the supervisor's repair queue with the saved evidence. Owner instructions, controls and source data are not treated as replaceable code repairs. Code changes take effect when a new Python process loads them. Existing generated-report stashes remain available for recovery. The legacy direct `substancenet_master.py --status`, `--stop`, `--check` and run flags remain supported.
 
 No command in this table deletes production data or resets the spending epoch. A new run exists only when explicitly requested with `start --new-run`.
 

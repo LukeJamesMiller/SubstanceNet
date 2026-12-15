@@ -980,6 +980,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "worker_target": self.settings["requested_workers"], "worker_ceiling": self.settings["max_workers"],
             "model_policy": self.data["model_policy"],
             "conversion_tool": "start_conversion(source_rows=[], table_ids=[])",
+            "retained_update_repairs": self._retained_update_repairs(),
             "task_key": self.task_key, "run_id": self.run_id, "source_run_id": self.source_run_id,
             "input_revision": self.args.input_revision, "expected_census_counts": self.expected_counts,
             "handoff_path": str(self.repository / "protocols/parquet_master_handoff.md"),
@@ -1267,6 +1268,16 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         # selectors and error classes so unrelated defects remain separate.
         return re.sub(r"\bposition \d+", "position <offset>", message)
 
+    def _retained_update_repairs(self):
+        from substancenet_master_resume_parallel import pending_update_repair_candidates
+        if getattr(self, "state_directory", None) is None:
+            return []
+        try:
+            return pending_update_repair_candidates(self.state_directory, self.work_directory)
+        except (OSError, ValueError) as error:
+            self.data["repair_discovery_issue"] = self.runtime.controls.safe_text(str(error))
+            return []
+
     def _repair_candidates(self):
         """Group retained journal and census gaps without inspecting payloads."""
         groups = {}
@@ -1320,9 +1331,12 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                     groups[(candidate["family"], candidate["state"], candidate["failure_signature"])] = candidate
             except (OSError, ValueError, sqlite3.Error) as error:
                 self.data["repair_discovery_issue"] = self.runtime.controls.safe_text(str(error))
+        for candidate in self._retained_update_repairs():
+            groups[(candidate["family"], candidate["state"], candidate["failure_signature"])] = candidate
         # Eligibility is checked by the dispatcher BEFORE its admission limit.
         # Large previously attempted groups cannot hide a smaller new defect.
-        return sorted(groups.values(), key=lambda item: (-item.get("tables", 0), item["family"], item["state"], item["failure_signature"]))
+        return sorted(groups.values(), key=lambda item: (item.get("priority", 1), -item.get("tables", 0),
+            item["family"], item["state"], item["failure_signature"]))
 
     def _previous_repair_attempt(self, pool, candidate, identifier):
         matches = []
@@ -1390,8 +1404,9 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                             "previous_findings": {field: str(previous["result"].get(field, ""))[:2500]
                                 for field in ("summary", "diagnosis", "next_action")}}
                     pool.start_task(identifier,
+                        "Integrate preserved local code repairs" if candidate.get("repair_receipt") else
                         "Resolve " + self._source_label(candidate["family"]) + " " + candidate["state"] + " jobs",
-                        "Resolve the assigned original-job defect using the completed census and retained findings. "
+                        "Resolve the assigned engineering defect using retained code, the completed census and prior findings. "
                         "Its recorded input file/source links are established evidence, not a request for a new census. "
                         "Fix shared scripts for matching failures instead of adding one-file exceptions. "
                         "Request a concrete supervisor resource/tool escalation when your tools cannot read the evidence. "

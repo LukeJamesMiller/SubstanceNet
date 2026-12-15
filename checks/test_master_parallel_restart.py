@@ -64,7 +64,8 @@ class ParallelRestartTests(unittest.TestCase):
                 ''')
             (seed / "substancenet_master.py").write_text("VERSION=1\n" + runner)
             (seed / "master_controls.json").write_text(json.dumps({
-                "action": "run", "budget_epoch": "parquet-master-v1", "budget_usd": 30, "project_budget_usd": 200}))
+                "version": 1, "action": "run", "budget_epoch": "parquet-master-v1", "budget_usd": 30, "project_budget_usd": 200}))
+            (seed / "OVERRIDES.md").write_text("## Supervisor Settings\n\n| Setting | Value |\n|---|---|\n\n## Instructions\n")
             (seed / "unrelated.txt").write_text("original\n")
             git(seed, "add", ".")
             git(seed, "commit", "-qm", "old runner")
@@ -83,6 +84,13 @@ class ParallelRestartTests(unittest.TestCase):
             (runtime / "substancenet_census_auth.py").write_text(
                 "from contextlib import contextmanager\n@contextmanager\n"
                 "def census_git_authentication(repository,state_directory,environment=None):\n    yield {}\n")
+            (runtime / "substancenet_census_controls.py").write_text(
+                "class CensusControls:\n"
+                "    def __init__(self, repository, state_directory): self.state = state_directory\n"
+                "    def poll(self, fetch=False):\n"
+                "        assert fetch is False\n"
+                "        (self.state / 'credentials-loaded').write_text('existing private loader')\n"
+                "        return {}\n")
             holder_code = textwrap.dedent('''\
                 import fcntl,os,time
                 from pathlib import Path
@@ -113,6 +121,7 @@ class ParallelRestartTests(unittest.TestCase):
                 self.assertEqual((checkout / "unrelated.txt").read_text(), "preserve this local edit\n")
                 self.assertEqual((state / "spending.sqlite3").read_bytes(), b"existing $3.99 ledger\n")
                 self.assertEqual((state / "validated.jsonl").read_bytes(), b"existing validated receipts\n")
+                self.assertEqual((state / "credentials-loaded").read_text(), "existing private loader")
             finally:
                 if holder.poll() is None:
                     holder.terminate()
