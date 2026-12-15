@@ -85,6 +85,22 @@ def restore_release_original(resolver, manifest, source, digest, size, *, source
 
 
 
+def restore_row29_native_csv(resolver, store, source, digest, size):
+    """Use only digest-qualified, pinned native CSV sidecars."""
+    path = Path(source)
+    if (path.parent.as_posix() != 'snapshots/first-2025-12/row_29/native-originals'
+            or path.suffix != '.csv'):
+        raise SourceReferenceError('Unexpected row-29 native CSV path')
+    receipt = store.json(f'{path}.sidecar.json')
+    if (receipt.get('file_name'), receipt.get('sha256'), receipt.get('file_bytes')) != (path.name, digest, size):
+        raise SourceReferenceError('Frozen row-29 sidecar identifies different bytes')
+    asset_id = receipt.get('release_asset_id')
+    if type(asset_id) is not int or asset_id <= 0:
+        raise SourceReferenceError('Frozen row-29 sidecar lacks a numeric Release asset ID')
+    return resolver.restore(dict(sha256=digest, size_bytes=size,
+                                 destination=dict(kind='github_release', asset_id=asset_id)))
+
+
 def restore_qcew_original(resolver, manifest, source, digest, size):
     """Restore the exact pre-cleanup Drive object listed in the frozen manifest."""
     path = Path(source)
@@ -357,6 +373,8 @@ class BatchWorkerContext:
                 if self.qcew_manifest is None:
                     self.qcew_manifest = store.json('snapshots/first-2025-12/row_35/manifest.json')
                 path = restore_qcew_original(resolver, self.qcew_manifest, source, digest, size)
+            elif profile_alias:
+                path = restore_row29_native_csv(resolver, store, source, digest, size)
             elif source_row in (18, 56):
                 if source_row not in self.release_manifests:
                     self.release_manifests[source_row] = store.json(f'snapshots/first-2025-12/row_{source_row}/manifest.json')
