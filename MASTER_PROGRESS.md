@@ -2,13 +2,13 @@
 
 Recorded state: **running**. Stage: **Convert native tables**.
 
-Checkpoint: **2026-12-15 12:16:02 CST (2026-12-15 18:16:02 UTC)**. This is a saved observation; live process state is unverified.
+Checkpoint: **2026-12-15 12:16:04 CST (2026-12-15 18:16:04 UTC)**. This is a saved observation; live process state is unverified.
 
 **Final product:** Source-native Parquet, indexed record/field provenance, a read-only access interface, and one linked, upload-ready collection of originals, data and code.
 
-**Current work at checkpoint:** Identify release assembly modules and existing package files
+**Current work at checkpoint:** Validated and canonically adopted two private CBP tables covering 965,481 records; last coordinator invocation drained after one worker.
 
-**Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
+**Last recorded plan:** Reconcile canonical dispositions and exact lineage, assemble root inventory and provenance index, then exercise access and verify the linked package.
 
 [Dashboard](STATUS.md) · [Open questions](QUESTIONS.md#open-questions) · [Owner directions](OVERRIDES.md#current-owner-directions)
 
@@ -36,11 +36,11 @@ The next estimate should use the existing census, conversion receipts, remaining
 
 ## Recent advancement
 
-**Interval:** 2026-12-15 12:10:46 CST (2026-12-15 18:10:46 UTC) to 2026-12-15 12:16:02 CST (2026-12-15 18:16:02 UTC).
+**Interval:** 2026-12-15 12:16:02 CST (2026-12-15 18:16:02 UTC) to 2026-12-15 12:16:04 CST (2026-12-15 18:16:04 UTC).
 
-38 original tasks resolved; 5 existing outputs adopted
+0 original tasks resolved; 0 existing outputs adopted
 
-**Last recorded advancement:** 2026-12-15 12:15:44 CST (2026-12-15 18:15:44 UTC); 17s elapsed through this checkpoint.
+**Last recorded advancement:** 2026-12-15 12:15:44 CST (2026-12-15 18:15:44 UTC); 19s elapsed through this checkpoint.
 
 Advancement counts refer to canonical task outcomes and retained receipts; retries and private pilots do not add unique coverage.
 
@@ -59,9 +59,9 @@ Worker counts describe the checkpoint. Requested capacity is configuration. Retu
 
 ## Blockers and owner action
 
-**Current blocker:** ValueError: Use deterministic conversion workers; do not launch a competing master supervisor.
+**Current blocker:** CBP upstream transformations remain unproved; private output cannot be promoted. Release root lacks the linked inventory needed for a real access test.
 
-Recorded since 2026-12-15 12:14:22 CST (2026-12-15 18:14:22 UTC); unchanged for 1m 39s at this checkpoint.
+Recorded since 2026-12-15 12:16:04 CST (2026-12-15 18:16:04 UTC); unchanged for 0s at this checkpoint.
 
 **Owner action:** No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions).
 
@@ -150,7 +150,7 @@ Batch totals describe journal jobs, including private pilots; they do not establ
 
 ## Budget and publication
 
-Run $40.67 / $60.00; $18.01 available this run; reserved $1.32. Project $40.67 / $200.00; $158.01 remaining after reservations; reserved $1.32.
+Run $40.74 / $60.00; $18.61 available this run; reserved $0.65. Project $40.74 / $200.00; $158.61 remaining after reservations; reserved $0.65.
 
 GitHub publication recorded: **published**. Package: Private batch; package not assembled.
 

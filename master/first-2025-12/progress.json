@@ -6,17 +6,17 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Identify release assembly modules and existing package files",
-  "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
-  "issue": "ValueError: Use deterministic conversion workers; do not launch a competing master supervisor.",
-  "updated_utc": "2026-12-15T18:16:02.010681+00:00",
+  "activity": "Validated and canonically adopted two private CBP tables covering 965,481 records; last coordinator invocation drained after one worker.",
+  "remaining": "Reconcile canonical dispositions and exact lineage, assemble root inventory and provenance index, then exercise access and verify the linked package.",
+  "issue": "CBP upstream transformations remain unproved; private output cannot be promoted. Release root lacks the linked inventory needed for a real access test.",
+  "updated_utc": "2026-12-15T18:16:04.670190+00:00",
   "model_calls": 2772,
   "spending": {
-    "run_usd": 40.6732846,
-    "project_usd": 40.6732846,
-    "remaining_usd": 18.0102004,
-    "run_reserved_usd": 1.3165149999999999,
-    "project_reserved_usd": 1.3165149999999999
+    "run_usd": 40.7358187,
+    "project_usd": 40.7358187,
+    "remaining_usd": 18.612416299999996,
+    "run_reserved_usd": 0.651765,
+    "project_reserved_usd": 0.651765
   },
   "settings": {
     "action": "run",
@@ -37,7 +37,7 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7563485184,
+    "available_bytes": 7534919680,
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_current_bytes": 5282717696,
     "cgroup_memory_limit_bytes": null,
@@ -56,7 +56,7 @@
     "parallel_capable": true,
     "peak_active_workers": 1,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 151916544,
+    "process_tree_rss_bytes": 151908352,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
@@ -71,8 +71,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "b80f2b2615b342085e1a33d1d401e07924925a53",
-    "time": "2026-12-15T18:15:31.363238+00:00"
+    "commit": "61c45db937eb4bebfcde778289bf8ff838f18392",
+    "time": "2026-12-15T18:16:04.394485+00:00"
   },
   "repair_agents": {
     "active": 1,
@@ -446,10 +446,10 @@
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T18:10:46.025587+00:00",
-    "until_utc": "2026-12-15T18:16:02.095893+00:00",
-    "original_tasks_resolved": 38,
-    "outputs_adopted": 5,
+    "since_utc": "2026-12-15T18:16:02.095893+00:00",
+    "until_utc": "2026-12-15T18:16:04.719185+00:00",
+    "original_tasks_resolved": 0,
+    "outputs_adopted": 0,
     "milestones_completed": [],
     "intermediate_progress": [],
     "evidence_paths": [
@@ -471,7 +471,7 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": "2026-12-15T18:14:22.585322+00:00",
+  "issue_since_utc": "2026-12-15T18:16:04.670164+00:00",
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,

@@ -7,21 +7,21 @@
 
 **Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 12:16:02 CST (2026-12-15 18:16:02 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 12:16:04 CST (2026-12-15 18:16:04 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Identify release assembly modules and existing package files
+**Work at checkpoint:** Validated and canonically adopted two private CBP tables covering 965,481 records; last coordinator invocation drained after one worker.
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
 | Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 27 blocked task records. Repair agents are investigating engineering blockers |
-| Recent advancement | 38 original tasks resolved; 5 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:15:44 CST (2026-12-15 18:15:44 UTC); 17s elapsed through this checkpoint. |
-| Blocker | ValueError: Use deterministic conversion workers; do not launch a competing master supervisor. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:15:44 CST (2026-12-15 18:15:44 UTC); 19s elapsed through this checkpoint. |
+| Blocker | CBP upstream transformations remain unproved; private output cannot be promoted. Release root lacks the linked inventory needed for a real access test. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $40.67 / $60.00; $18.01 available this run; reserved $1.32. Project $40.67 / $200.00; $158.01 remaining after reservations; reserved $1.32 |
+| Budget | Run $40.74 / $60.00; $18.61 available this run; reserved $0.65. Project $40.74 / $200.00; $158.61 remaining after reservations; reserved $0.65 |
 
-**Last recorded plan:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
+**Last recorded plan:** Reconcile canonical dispositions and exact lineage, assemble root inventory and provenance index, then exercise access and verify the linked package.
 
 [Milestones](MASTER_PROGRESS.md#deliverable-milestones) · [Worker assignments](MASTER_PROGRESS.md#worker-assignments) · [Source-family outcomes](MASTER_PROGRESS.md#source-family-outcomes) · [Failures and holds](MASTER_PROGRESS.md#blockers-and-owner-action) · [Supporting counts](MASTER_PROGRESS.md#supporting-counts) · [Owner commands](MASTER.md#owner-commands)
 <!-- substancenet-master:end -->
