@@ -400,7 +400,16 @@ class BatchWorkerContext:
         if not private_unresolved and not private_pilot and not cms_part and not pos_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
             raise HeldTable('Requires source role or derivation reconciliation')
         profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
-        if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only and not feature_page:
+        cms_profile = (source_row == 18 and fmt == 'csv' and table['name'] == 'csv_profile'
+                       and not table.get('archive_member') and asset.get('role') == 'original')
+        if cms_profile:
+            # Retained sidecar profile names are labels, not CSV subselectors.
+            if source_row not in self.release_manifests:
+                self.release_manifests[source_row] = store.json(f'snapshots/first-2025-12/row_{source_row}/manifest.json')
+            entry = self.release_manifests[source_row]['external_originals'].get(asset['path'], {})
+            if (entry.get('sha256'), entry.get('file_bytes')) != (digest, size):
+                raise ValueError('CMS profile does not identify a frozen external original')
+        if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not (profile_alias or cms_profile) and not zip_csv_only and not feature_page:
             raise ValueError('CSV selector is not the whole asset')
         try:
             path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
@@ -584,7 +593,7 @@ class BatchWorkerContext:
             schema_id=schema_id, artifact=dict(asset_id=asset['asset_id'], path=str(path),
             source_path=source, sha256=digest, identity_basis='verified_sha256',
             verification=cache.verification(path)), fields=fields, reader=reader,
-            native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if profile_alias else table['name']),
+            native_table=dict(kind='worksheet' if fmt == 'xlsx' else 'json_container' if fmt == 'json' else 'archive_member' if zip_csv_only else 'whole_file', name=reader['sheet'] if fmt == 'xlsx' else asset['path'] if (profile_alias or cms_profile) else table['name']),
             lineage=lineage, metadata=dict(census_table=table, **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}), **({'private_input_review_pending': True} if private_occurrence and source_row in (27, 29, 40, 46) else {})))
         if private_unresolved:
             descriptor['metadata'].update(private_input_review_pending=True, release_eligible=False,
@@ -660,6 +669,8 @@ def batch_family(source_row, workbook_only=False, json_only=False, gzip_only=Fal
 
 
 def selected_table(table, configuration):
+    if configuration.get('table_ids') and table['table_id'] not in configuration['table_ids']:
+        return False
     target = configuration.get('private_unresolved_table')
     if target is not None and table['table_id'] != target:
         return False
@@ -761,7 +772,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         limit=None, pending_only=False, json_only=False, gzip_only=False, zip_csv_only=False,
         workers=None, chunk_tables=8, retry_held=False, *, arcos_private_pilot=False, fbi_private_pilot=False, max_workers=None,
         resource_sampler=None, progress_observer=None, heartbeat_seconds=1.0, stop_grace_seconds=10.0,
-        private_unresolved_table=None):
+        private_unresolved_table=None, table_ids=()):
     """Convert native tables with one coordinator and reusable process workers."""
     from substancenet_master_data import MasterCommitCoordinator
 
@@ -795,6 +806,7 @@ def run(repo, work, crosswalk_only=False, workbook_only=False, source_row=1, ret
         crosswalk_only=crosswalk_only, workbook_only=workbook_only, json_only=json_only,
         gzip_only=gzip_only, zip_csv_only=zip_csv_only, arcos_private_pilot=arcos_private_pilot, fbi_private_pilot=fbi_private_pilot)
     configuration['private_unresolved_table'] = private_unresolved_table
+    configuration['table_ids'] = frozenset(table_ids)
     packaging = 'private_review_pending' if private_unresolved_table or (source_row == 29 and gzip_only) else 'pending'
     if fbi_private_pilot:
         with (work / 'row-46-zip-csv-jobs.jsonl').open() as journal_file:
@@ -954,9 +966,10 @@ if __name__ == '__main__':
     parser.add_argument('--arcos-private-pilot', action='store_true')
     parser.add_argument('--fbi-private-pilot', action='store_true')
     parser.add_argument('--private-unresolved-table')
+    parser.add_argument('--table-id', action='append', default=[], help='Restrict selection to exact table IDs')
     args = parser.parse_args()
     outcome = run(args.repo, args.workspace, args.crosswalk_only, args.workbook_only, args.source_row,
         args.retry_failed, args.limit, args.pending_only, args.json_only, args.gzip_only, args.zip_csv_only,
         args.workers, args.chunk_tables, args.retry_held, arcos_private_pilot=args.arcos_private_pilot, fbi_private_pilot=args.fbi_private_pilot,
-        private_unresolved_table=args.private_unresolved_table)
+        private_unresolved_table=args.private_unresolved_table, table_ids=args.table_id)
     sys.exit(outcome['exit_code'])
