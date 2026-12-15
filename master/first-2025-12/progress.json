@@ -6,17 +6,17 @@
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Validated and canonically adopted two private CBP tables covering 965,481 records; last coordinator invocation drained after one worker.",
+  "activity": "Confirm exact CMS canonical retry outcomes",
   "remaining": "Reconcile canonical dispositions and exact lineage, assemble root inventory and provenance index, then exercise access and verify the linked package.",
-  "issue": "CBP upstream transformations remain unproved; private output cannot be promoted. Release root lacks the linked inventory needed for a real access test.",
-  "updated_utc": "2026-12-15T18:16:04.670190+00:00",
-  "model_calls": 2772,
+  "issue": "ValueError: No saved result exists for this repair task.",
+  "updated_utc": "2026-12-15T18:21:06.532257+00:00",
+  "model_calls": 2808,
   "spending": {
-    "run_usd": 40.7358187,
-    "project_usd": 40.7358187,
-    "remaining_usd": 18.612416299999996,
-    "run_reserved_usd": 0.651765,
-    "project_reserved_usd": 0.651765
+    "run_usd": 41.8507627,
+    "project_usd": 41.8507627,
+    "remaining_usd": 17.286317300000004,
+    "run_reserved_usd": 0.86292,
+    "project_reserved_usd": 0.86292
   },
   "settings": {
     "action": "run",
@@ -37,31 +37,31 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7534919680,
+    "available_bytes": 7468552192,
     "cgroup_cpu_max": "max 100000",
-    "cgroup_memory_current_bytes": 5282717696,
+    "cgroup_memory_current_bytes": 6611959808,
     "cgroup_memory_limit_bytes": null,
-    "completed_groups": 1,
+    "completed_groups": 5,
     "configured_workers": 8,
-    "disk_free_bytes": 10870784000,
+    "disk_free_bytes": 8406605824,
     "disk_reserve_bytes": 2147483648,
-    "disk_reserved_bytes": 536870912,
+    "disk_reserved_bytes": 1343502694,
     "effective_cpu_cores": 4.0,
-    "host_available_bytes": 7462158336,
+    "host_available_bytes": 7389167616,
     "idle_eligible_workers": 0,
     "input_queue_exhausted": true,
     "interrupted_groups": 0,
     "memory_reserve_bytes": 805306368,
-    "memory_reserved_bytes": 295133184,
+    "memory_reserved_bytes": 264519680,
     "parallel_capable": true,
     "peak_active_workers": 1,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 151908352,
+    "process_tree_rss_bytes": 145362944,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
     "stopped": false,
-    "submitted_groups": 1,
+    "submitted_groups": 5,
     "throttling_reason": "No foreground conversion command is running",
     "worker_rss_bytes": {},
     "workers_spawned": 1,
@@ -71,8 +71,8 @@
   },
   "publication": {
     "state": "published",
-    "commit": "61c45db937eb4bebfcde778289bf8ff838f18392",
-    "time": "2026-12-15T18:16:04.394485+00:00"
+    "commit": "bd847c6829656bf2cda84e362038cf7586fdcfea",
+    "time": "2026-12-15T18:16:06.913032+00:00"
   },
   "repair_agents": {
     "active": 1,
@@ -82,7 +82,7 @@
     "ceiling": 3,
     "queued": 0,
     "ready": 2,
-    "blocked": 27,
+    "blocked": 28,
     "tasks": [
       {
         "task_id": "auto-dbc2a22b5fcbd4df0dfc",
@@ -346,11 +346,20 @@
         "original_outcomes": null
       },
       {
-        "task_id": "auto-604ef2f4fdb557b26173",
-        "activity": "Resolve CMS Medicare Part D prescribers (row-18-csv) failed jobs",
+        "task_id": "linked-inventory-assembly",
+        "activity": "Build deterministic linked inventory assembly",
+        "state": "blocked",
+        "reason": "Reviewed: access prerequisites identified, but no patch or proof of staged membership. Do not infer coverage or lineage from directories.",
+        "model_calls": 8,
+        "follows_task_id": null,
+        "original_outcomes": []
+      },
+      {
+        "task_id": "auto-33c84babd6f4ea78970d",
+        "activity": "Resolve HIDTA county designations (row-08-csv) held jobs",
         "state": "running",
         "reason": "Reasoning over the assigned repair evidence",
-        "model_calls": 24,
+        "model_calls": 10,
         "follows_task_id": null,
         "original_outcomes": null
       }
@@ -440,15 +449,15 @@
     "59": "FHWA National Highway System",
     "61": "NOAA county climate series (nClimDiv)"
   },
-  "current_operation_id": "848e3b6815f74344a2fc950020113ff9",
+  "current_operation_id": "b9686e4f9a78481a844ff492d00d6f98",
   "current_operation_bulk": false,
-  "current_operation_finished_utc": "2026-12-15T18:16:00.229347+00:00",
+  "current_operation_finished_utc": "2026-12-15T18:20:59.477881+00:00",
   "progress_estimate": null,
   "milestones": null,
   "advancement": {
-    "since_utc": "2026-12-15T18:16:02.095893+00:00",
-    "until_utc": "2026-12-15T18:16:04.719185+00:00",
-    "original_tasks_resolved": 0,
+    "since_utc": "2026-12-15T18:16:04.719185+00:00",
+    "until_utc": "2026-12-15T18:21:06.593624+00:00",
+    "original_tasks_resolved": 5,
     "outputs_adopted": 0,
     "milestones_completed": [],
     "intermediate_progress": [],
@@ -456,7 +465,7 @@
       "master/first-2025-12/progress.json"
     ],
     "basis": "Set differences of canonical original task IDs in retained job metadata; private pilot families excluded.",
-    "last_advancement_utc": "2026-12-15T18:15:44.828774+00:00"
+    "last_advancement_utc": "2026-12-15T18:21:04.400265+00:00"
   },
   "owner_action": null,
   "owner_inputs": {
@@ -471,20 +480,20 @@
     ]
   },
   "next_milestone": null,
-  "issue_since_utc": "2026-12-15T18:16:04.670164+00:00",
+  "issue_since_utc": "2026-12-15T18:16:20.240577+00:00",
   "family_outcomes": null,
   "original_task_counts": {
     "known_original_tables": 84299,
-    "physically_complete_original_tables": 83300,
-    "failed_original_tables": 223,
+    "physically_complete_original_tables": 83305,
+    "failed_original_tables": 218,
     "held_original_tables": 776,
     "pending_original_tables": 0,
     "adopted_original_tables": 6,
-    "as_of": "2026-12-15T18:15:48.342349+00:00",
+    "as_of": "2026-12-15T18:21:04.321026+00:00",
     "scope": "Distinct original task_id values in the retained journal; pilot families excluded. Not reconciled whole-master coverage."
   },
   "original_outcome_tracking_issue": null,
-  "last_advancement_utc": "2026-12-15T18:15:44.828774+00:00",
+  "last_advancement_utc": "2026-12-15T18:21:04.400265+00:00",
   "master_owner_controls": {
     "controls": {
       "version": 1,
@@ -542,16 +551,16 @@
   "owner_control_interface_version": 1,
   "owner_controls_revision": "d74c84908166fd4a402cc82a69546ddf5c161d10fcc472a1300f46b50d0b372d",
   "counts": {
-    "bytes_written": 60662201803,
+    "bytes_written": 61841157056,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 83394,
-    "failed_tables": 223,
-    "held_tables": 778,
+    "converted_tables": 83400,
+    "failed_tables": 218,
+    "held_tables": 777,
     "known_batch_tables": 84395,
     "output_written_tables": 0,
     "pending_batch_tables": 0,
     "reader_work_remaining": null,
-    "records_written": 5446338650,
+    "records_written": 5452970412,
     "reused_parquet_tables": 0,
     "running_tables": 0,
     "unknown_size_receipts": 0,
@@ -768,8 +777,68 @@
       "message": "ValueError: Source selector is not a scoped source artifact path",
       "state": "failed",
       "task_id": "row-29-table-ae9d55963ed8ac1d2da9ab78"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/07254e05f595027014d507056d87fd084c02045cdb577c5ed7fae7d6f622ea40.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/0c2974ae9c06a89016c8090d06f65f88ac904f600cc1e931027794e5ccf25428.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/0c3c62454f1905c224031d89f3895a6d6f8fb2813c0ab3866489af64d926a2d7.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/1177f120bdddb38a1cfedefcda8e02ddbb4a441fc0a8257a34bbd3bf346de2e1.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/162e2059ff009da12186b688fa2e3b496a36fef75f25bf310e912054041e2e41.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/162fb8f31e661c24fdfa0a95efc604521d17a8d6c5997621c930afb4fa6a8577.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/17554f68f013cf873ab79f7d14747cc2c51317ff6b80106e31c9285a1308e02a.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/1a632704ca02e3742223263f9dfb2124415f423ed38423c143370db976a6d7be.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/1aaee1fc599279caa484ca5c560e551cee4aeb2bb82f8e461344e2ed81bef375.json",
+      "state": "recovery_error"
+    },
+    {
+      "disposition": "recovery_review_pending",
+      "error": "Ready output has an unrecognized or changed reader/dependency fingerprint; preserve it for a scoped compatibility decision",
+      "ready_receipt": "_ready/1d1b70be116cff8fa9ee8da69b31ae0b4330c9cd381977f79f912b0b487f98fe.json",
+      "state": "recovery_error"
     }
   ],
-  "engine_last_activity": "Frozen Census row-38-gzip-private-unresolved batch drained",
+  "engine_last_activity": "Frozen Census row-18-csv batch drained",
   "publication_preparation": "Private batch; package not assembled"
 }

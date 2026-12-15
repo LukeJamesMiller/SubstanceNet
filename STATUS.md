@@ -7,19 +7,19 @@
 
 **Recorded state:** running. **Stage:** Convert native tables.
 
-**Checkpoint:** 2026-12-15 12:16:04 CST (2026-12-15 18:16:04 UTC). Saved observation; live process state is unverified.
+**Checkpoint:** 2026-12-15 12:21:06 CST (2026-12-15 18:21:06 UTC). Saved observation; live process state is unverified.
 
-**Work at checkpoint:** Validated and canonically adopted two private CBP tables covering 965,481 records; last coordinator invocation drained after one worker.
+**Work at checkpoint:** Confirm exact CMS canonical retry outcomes
 
 | Measure | Status |
 |---|---|
 | Overall completion | Not yet defensibly estimated. [Basis and missing evidence](MASTER_PROGRESS.md#overall-completion-estimate). |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 27 blocked task records. Repair agents are investigating engineering blockers |
-| Recent advancement | 0 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:15:44 CST (2026-12-15 18:15:44 UTC); 19s elapsed through this checkpoint. |
-| Blocker | CBP upstream transformations remain unproved; private output cannot be promoted. Release root lacks the linked inventory needed for a real access test. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
+| Engineering agents | 1 active / 3 requested; ceiling 3; 0 queued, 2 returned for coordinator, 28 blocked task records. Repair agents are investigating engineering blockers |
+| Recent advancement | 5 original tasks resolved; 0 existing outputs adopted [Interval and evidence](MASTER_PROGRESS.md#recent-advancement). Last recorded advancement: 2026-12-15 12:21:04 CST (2026-12-15 18:21:04 UTC); 2s elapsed through this checkpoint. |
+| Blocker | ValueError: No saved result exists for this repair task. [Duration and actions](MASTER_PROGRESS.md#blockers-and-owner-action). |
 | Owner action | No required owner decision is identified by this checkpoint. [Open questions](QUESTIONS.md#open-questions). |
-| Budget | Run $40.74 / $60.00; $18.61 available this run; reserved $0.65. Project $40.74 / $200.00; $158.61 remaining after reservations; reserved $0.65 |
+| Budget | Run $41.85 / $60.00; $17.29 available this run; reserved $0.86. Project $41.85 / $200.00; $157.29 remaining after reservations; reserved $0.86 |
 
 **Last recorded plan:** Reconcile canonical dispositions and exact lineage, assemble root inventory and provenance index, then exercise access and verify the linked package.
 
