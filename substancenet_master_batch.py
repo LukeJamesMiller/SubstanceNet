@@ -283,6 +283,7 @@ class BatchWorkerContext:
         gzip_only = self.configuration['gzip_only']
         zip_csv_only = self.configuration['zip_csv_only']
         task, fmt = table['table_id'], table['format']
+        feature_page = source_row == 59 and self.configuration['json_only'] and fmt == 'zip'
         nested = source_row == 57 and fmt == 'zip' and self.configuration['workbook_only']
         lookup = self.lookup
         catalog, cache, index = self.catalog, self.cache, self.index
@@ -343,7 +344,7 @@ class BatchWorkerContext:
         if not cms_part and not acs and not highway and not dispensing_map and not private_occurrence and source_row not in (1, 2, 12, 48, 55) and asset.get('role') != 'original':
             raise HeldTable('Requires source role or derivation reconciliation')
         profile_alias = source_row == 29 and fmt == 'csv' and table['name'] == 'csv_profile'
-        if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only:
+        if fmt not in ('xlsx', 'json') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only and not feature_page:
             raise ValueError('CSV selector is not the whole asset')
         try:
             path = resolver.resolve(path=restore_source, sha256=digest, size_bytes=size)
@@ -410,7 +411,18 @@ class BatchWorkerContext:
         if fmt == 'xlsx' and table['name'] == asset['path']:
             from substancenet_master_xlsx import sole_worksheet_name
             reader['sheet'] = sole_worksheet_name(path)
-        if fmt == 'json':
+        if feature_page:
+            response = asset['metadata']['original_response']
+            if (asset['role'] != 'original' or response['member'] != 'features.json'
+                    or not 0 < response['bytes'] <= 32 * 1024 * 1024
+                    or not re.fullmatch(r'[0-9a-f]{64}', response['sha256'])):
+                raise ValueError('Invalid frozen feature response receipt')
+            fmt = 'json'
+            reader = dict(format='json_array', encoding='utf-8-sig', zip_member=response['member'],
+                          json_path=['features'], max_document_characters=response['bytes'])
+            fields = [dict(f, native_path=['geometry'] if f['native_name'] == 'geometry'
+                           else ['attributes', f['native_name']]) for f in fields]
+        elif fmt == 'json':
             container = table['json_container']
             if source_row == 5:
                 if not re.fullmatch(r'cart-[0-9]{4}-offset-[0-9]+\.json', asset['path']) or asset['role'] != 'original':
@@ -586,6 +598,8 @@ def selected_table(table, configuration):
             return False
     elif configuration['json_only']:
         containers = {5: ('features', 'fields', 'object metadata'), 14: ('data', 'filters')}
+        if source_row == 59:
+            return fmt == 'zip' and table['name'] == 'features' and bool(table.get('schema_complete'))
         if fmt != 'json' or table.get('json_container') not in containers.get(source_row, ()):
             return False
     elif configuration['gzip_only']:
