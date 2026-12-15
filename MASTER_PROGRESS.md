@@ -1,12 +1,10 @@
 # SubstanceNet Parquet master progress
 
-**Runtime update awaiting activation:** The owner confirmed the droplet is stopped for the December 15 supervisor repair. The figures below are the last published execution checkpoint, before that stop. The next running supervisor will replace this notice and checkpoint.
-
 State: **running**. Stage **3/6: Convert native tables**.
 
-Checkpoint: 2026-12-15 06:50:42 CST (8m 8s ago)
+Checkpoint: 2026-12-15 07:04:44 CST (0s ago)
 
-**Current work:** Bound the 2020–2024 ACS derivatives to exact frozen original receipts and ordered Release-asset routes.
+**Current work:** Loading the Parquet master journal and exact input contracts
 
 | Measure | Status |
 |---|---|
@@ -14,15 +12,21 @@ Checkpoint: 2026-12-15 06:50:42 CST (8m 8s ago)
 | Batch remaining | 1,046 need attention: 230 failed, 816 held; 0 pending, 0 running, 0 awaiting validation |
 | Whole collection | 120,794 frozen catalog entries; whole-master coverage has not been reconciled |
 | Conversion workers | 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running |
-| Repair agents | Not reported; this checkpoint has no repair-agent telemetry |
+| Repair agents | 3 active / 3 requested; ceiling 3; 0 queued, 0 ready for coordinator, 0 blocked. Repair agents are investigating engineering blockers |
 | Outputs | 5,437,947,826 records; 56.09 GiB in batch outputs |
-| Budget | Run $14.04 / $30.00; $15.96 available this run. Project $14.04 / $200.00; reserved $0.00 |
+| Budget | Run $14.10 / $30.00; $15.63 available this run. Project $14.10 / $200.00; reserved $0.28 |
 
 Batch totals cover the tracked conversion jobs. Separately staged reuse and schema-only references require their own catalog dispositions. The batch percentage is not the whole-master percentage.
 
 **Next:** Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.
 
-**Issue:** Receipt routing is verified; remote payload integrity, package membership, and release coverage are not yet established.
+**Issue:** None reported
+
+## Active assignments
+
+- Repair: auto-dbc2a22b5fcbd4df0dfc — Resolve row-58-gzip held jobs
+- Repair: auto-7209eb24ef9785477ae1 — Resolve row-29-gzip failed jobs
+- Repair: auto-e0174fc05e434c3ce2a7 — Resolve row-05-gzip held jobs
 
 ## Reported blockers
 

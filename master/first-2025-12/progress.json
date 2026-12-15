@@ -1,22 +1,22 @@
 {
-  "version": "2026-12-14-parquet-master-2",
+  "version": "2026-12-15-parquet-master-3",
   "run_id": "20261214T230036Z-parquet-master-125380b1",
   "task_key": "517bfebe48b5ebafe1c6",
   "snapshot": "first-2025-12",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "running",
   "step": 3,
-  "activity": "Bound the 2020–2024 ACS derivatives to exact frozen original receipts and ordered Release-asset routes.",
+  "activity": "Loading the Parquet master journal and exact input contracts",
   "remaining": "Verify original payloads and derivative Parquet, adopt the verified tables, reconcile remaining source families, and assemble and validate the linked release.",
-  "issue": "Receipt routing is verified; remote payload integrity, package membership, and release coverage are not yet established.",
-  "updated_utc": "2026-12-15T12:50:42.109722+00:00",
-  "model_calls": 1844,
+  "issue": "",
+  "updated_utc": "2026-12-15T13:04:44.618244+00:00",
+  "model_calls": 1852,
   "spending": {
-    "run_usd": 14.0443696,
-    "project_usd": 14.0443696,
-    "remaining_usd": 15.9556304,
-    "run_reserved_usd": 0.0,
-    "project_reserved_usd": 0.0
+    "run_usd": 14.0967005,
+    "project_usd": 14.0967005,
+    "remaining_usd": 15.6275195,
+    "run_reserved_usd": 0.27578,
+    "project_reserved_usd": 0.27578
   },
   "settings": {
     "action": "run",
@@ -37,7 +37,7 @@
     "action": "run",
     "active_workers": 0,
     "admitted_workers": null,
-    "available_bytes": 7671959552,
+    "available_bytes": 7677202432,
     "cgroup_cpu_max": "max 100000",
     "cgroup_memory_current_bytes": 7610073088,
     "cgroup_memory_limit_bytes": null,
@@ -56,18 +56,14 @@
     "parallel_capable": true,
     "peak_active_workers": 3,
     "process_pool_workers": 0,
-    "process_tree_rss_bytes": 76910592,
+    "process_tree_rss_bytes": 70254592,
     "queued_chunks": 0,
     "requested_workers": 8,
     "runnable_tasks": 0,
     "stopped": false,
     "submitted_groups": 1242,
     "throttling_reason": "No foreground conversion command is running",
-    "worker_rss_bytes": {
-      "1919758": 116645888,
-      "1919760": 103116800,
-      "1919762": 114221056
-    },
+    "worker_rss_bytes": {},
     "workers_spawned": 3,
     "total_bytes": 8326934528,
     "cpu_capacity": 4,
@@ -75,9 +71,70 @@
   },
   "publication": {
     "state": "published",
-    "commit": "941c6cbcc29e8f714a2e55b7b9d69a34e5f045bf",
-    "time": "2026-12-15T12:49:29.582599+00:00"
+    "commit": "09afc81941d98b98c6dea98df80906a7e997646f",
+    "time": "2026-12-15T12:50:44.436600+00:00"
   },
+  "repair_agents": {
+    "active": 3,
+    "requested": 3,
+    "ceiling": 3,
+    "queued": 0,
+    "ready": 0,
+    "blocked": 0,
+    "tasks": [
+      {
+        "task_id": "auto-dbc2a22b5fcbd4df0dfc",
+        "activity": "Resolve row-58-gzip held jobs",
+        "state": "running",
+        "reason": "Reasoning over the assigned repair evidence",
+        "model_calls": 1
+      },
+      {
+        "task_id": "auto-7209eb24ef9785477ae1",
+        "activity": "Resolve row-29-gzip failed jobs",
+        "state": "running",
+        "reason": "Reasoning over the assigned repair evidence",
+        "model_calls": 1
+      },
+      {
+        "task_id": "auto-e0174fc05e434c3ce2a7",
+        "activity": "Resolve row-05-gzip held jobs",
+        "state": "running",
+        "reason": "Reasoning over the assigned repair evidence",
+        "model_calls": 1
+      }
+    ],
+    "reason": "Repair agents are investigating engineering blockers"
+  },
+  "expected_census_counts": {
+    "asset_records": 66605,
+    "data_bearing_sources": 54,
+    "decisions": 10,
+    "distinct_objects": 64379,
+    "execution_errors": 0,
+    "issues": 161,
+    "known_retained_bytes": 193380079131,
+    "measurement_groups_complete": 537,
+    "measurement_groups_pending": 0,
+    "measurement_groups_total": 537,
+    "missing_sources": 0,
+    "native_sources_complete": 55,
+    "native_sources_pending": 0,
+    "new_probe_measurements": 69,
+    "owner_decisions_pending": 0,
+    "products": 32546,
+    "relationships": 2799,
+    "schema_field_entries": 245467,
+    "schemas": 6056,
+    "selected_sources_total": 55,
+    "sources": 55,
+    "supplied_sources_total": 55,
+    "tables": 120794,
+    "unknown_object_sizes": 0
+  },
+  "current_operation_id": "8418ae108cdc4a5eabb54ff1b42d3b25",
+  "current_operation_bulk": false,
+  "current_operation_finished_utc": "2026-12-15T12:50:56.120337+00:00",
   "counts": {
     "bytes_written": 60222257104,
     "concrete_conversion_exceptions": 0,
@@ -307,5 +364,6 @@
       "task_id": "row-29-table-94b5b83b6b0091dec1f33bc9"
     }
   ],
+  "engine_last_activity": "Frozen Census row-59-json batch drained",
   "publication_preparation": "Private batch; package not assembled"
 }

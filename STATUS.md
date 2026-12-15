@@ -19,16 +19,14 @@ The [previous status](docs/history/pre-master-20261214/STATUS.md) retains the fi
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**Runtime update awaiting activation:** The owner confirmed the droplet is stopped for the December 15 supervisor repair. The figures below are the last published execution checkpoint, before that stop. The next running supervisor will replace this notice and checkpoint.
+State: **running**. Checkpoint: 2026-12-15 07:04:44 CST (0s ago)
 
-State: **running**. Checkpoint: 2026-12-15 06:50:42 CST (8m 8s ago)
-
-**Current:** Bound the 2020–2024 ACS derivatives to exact frozen original receipts and ordered Release-asset routes.
+**Current:** Loading the Parquet master journal and exact input contracts
 
 - **Tracked jobs:** 83,253 / 84,299 (98.8%) validated; 83,253 converted, 0 reused in batch journals.
 - **Whole collection:** 120,794 frozen catalog entries; whole-master coverage has not been reconciled.
 - **Conversion workers:** 0 active / 8 requested; ceiling 8, admitted unknown. No foreground conversion command is running.
-- **Repair agents:** Not reported; this checkpoint has no repair-agent telemetry.
+- **Repair agents:** 3 active / 3 requested; ceiling 3; 0 queued, 0 ready for coordinator, 0 blocked. Repair agents are investigating engineering blockers.
 
 [Work totals, blockers, assignments and spending](MASTER_PROGRESS.md)
 <!-- substancenet-master:end -->
