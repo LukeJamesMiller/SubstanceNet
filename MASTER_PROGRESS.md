@@ -1,6 +1,6 @@
 # SubstanceNet Parquet master progress
 
-Updated UTC: 2026-12-15T09:51:43.262180+00:00
+Updated UTC: 2026-12-15T09:56:30.990141+00:00
 
 State: **running**. Stage **3/6**.
 
@@ -8,9 +8,9 @@ Run: `20261214T230036Z-parquet-master-125380b1`. Input revision: `6dd302787fbf69
 
 Current operation: Frozen Census row-43-json batch drained
 
-Remaining: Verify package membership and aggregate lineage; implement remaining readers and reconcile pending dispositions.
+Remaining: Bind 15 incomplete identities to exact receipts, verify snapshot package membership, resolve CMS 2021–2024 transformation evidence, and complete pending reader and coverage work.
 
-Issue: Candidate selection is not release coverage. Original-package, provenance and final completeness checks have not passed.
+Issue: Original preflight matched 74,346 selected table identities by digest and size; 15 require receipts. CMS manifests have 87 validated logical ranges across eight editions; four editions have exact parser hash matches and four record the empty-file digest. Neither preflight is release coverage.
 
 | Measure | Count |
 |---|---:|
@@ -29,7 +29,7 @@ Issue: Candidate selection is not release coverage. Original-package, provenance
 | unknown size receipts | 0 |
 | usable structured tables | unknown |
 
-Master spending epoch: `parquet-master-v1`. Run $6.8718 / $30; project $6.8718 / $200; pending reservations $0.0000.
+Master spending epoch: `parquet-master-v1`. Run $7.2247 / $30; project $7.2247 / $200; pending reservations $0.0000.
 
 Historical collection/census/cleanup spending is preserved in its original ledger.
 
