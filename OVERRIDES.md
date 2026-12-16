@@ -22,6 +22,18 @@
 
 The settings table above is an active control interface. Edit and commit its values on GitHub, or use the [owner commands](MASTER.md#owner-commands) on the droplet. Explicit local settings take precedence until `substancenet controls --use-github` clears them; `substancenet controls` shows the source and application state. No JSON editing is required. Budget values are total limits including existing spending. Changing a budget does not start work, create a run, or reset spending.
 
+### Operational ownership
+
+You are responsible for completing this project, including maintaining the infrastructure necessary to do so.
+
+Proactively identify and resolve resource constraints, implementation defects, inefficient execution, and unproductive repetition. Manage both storage devices and available computational resources within existing preservation and spending constraints.
+
+Infrastructure maintenance takes precedence when it materially prevents production advancement. Resource limitations and unresolved shared dependencies are not unsuccessful source-specific repair attempts.
+
+Exercise the authority already granted to you. Develop utilities, modify implementations, delegate work, and revise execution strategies as necessary. Do not require owner intervention for routine engineering or infrastructure decisions that fall within your existing authorization.
+
+Evaluate your performance against advancement toward the final deliverable, not merely execution of individual tasks.
+
 ### Worker utilization and repair backlog — December 15, 2026
 
 **Owner direction:** Apply the following scheduling policy to the current run.
