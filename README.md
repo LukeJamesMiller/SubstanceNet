@@ -4,9 +4,9 @@ SubstanceNet preserves a closed collection of public data for later explicit sci
 
 ## Current work
 
-The `first-2025-12` collection, native-data census and storage cleanup are complete. The active deliverable is a source-native Parquet interface with indexed provenance, read-only access and one linked, upload-ready collection of originals, master, provenance and code.
+The `first-2025-12` collection, native-data census and storage cleanup are complete. The active deliverable is source-native Parquet and one indexed companion mapping output rows to the source document actually read. Public release packaging is separate.
 
-**Substantial conversion output exists; the master and release package remain unfinished.** [STATUS.md](STATUS.md) gives the latest recorded state, observation time, active-work evidence, remaining work and spending. Published status does not by itself establish that a process is running on the droplet.
+**Substantial conversion output exists; the private master remains unfinished. The current run is stopped.** [STATUS.md](STATUS.md) gives the latest recorded state, observation time, active-work evidence, remaining work and spending. Published status does not by itself establish that a process is running on the droplet.
 
 ## Project interfaces
 
@@ -25,7 +25,7 @@ The master preserves native grains, editions, values, time/geography definitions
 
 ## Data and reference contracts
 
-- [Representation, provenance and release requirements](protocols/parquet_master_handoff.md)
+- [Active Parquet representation and source-mapping requirements](protocols/parquet_master_handoff.md)
 - [Scientific requirements and source list](protocols/dataset_specification.md)
 - [Closed census manifest](census/first-2025-12/MANIFEST.json)
 - [Final cleanup restoration index](storage/cleanup/44f47fb56c17eb047092/AUDIT.json)

@@ -2,6 +2,12 @@
 
 This directory records the reviewed source for the existing master run. Paths below it mirror the owner's home directory. Fetching this tree leaves the installed launcher, saved session, controls, ledger and master data in place. **Do not copy this tree over the installation.** Reconcile later changes against the installed files before applying a patch.
 
+## Scope correction after the 22:45 UTC shutdown
+
+The active private product is source-native Parquet and the direct row-to-source-document map from conversion receipts. The controller contract and completion routine below have been corrected to eliminate independent provenance, field-trace, representative payload-read, archive/documentary classification and upstream-transformation validation work. Actual missing data or missing row/source associations still remain conversion work. Release packaging remains outside the current task. The existing five-attempt and 15/5 policies apply only to useful engineering work.
+
+The repository copy is a reviewed candidate, not evidence of installation on the droplet. The run is stopped. The installed package in `~/SubstanceNet_Next_Review_04` is separate from the checkout. The existing repo update alone does not replace it. Use the narrow [scope correction helper](tools/apply_scope_correction.sh) to check/apply only the four deployed source differences while both controller locks are free. The helper leaves the process stopped, does not touch data, controls, sessions or the ledger, and preserves overlapping local work by refusing a conflicting patch. Apply only on explicit owner direction. The source and tests at the repository root are also corrected; the private LEHD mapping is unchanged.
+
 ## Baseline of 16 December 2026
 
 The source snapshot was taken at 07:03:18 UTC, when the repository was at [ff900e34](https://github.com/LukeJamesMiller/SubstanceNet/tree/ff900e3445bd981a13067060b41cc77f40d58591). The baseline overlays the two recovery packages below. Each recorded preimage and replacement was checked against its manifest. [recovery.tsv](recovery.tsv) records their file hashes. Git history preserves this baseline separately from later changes.

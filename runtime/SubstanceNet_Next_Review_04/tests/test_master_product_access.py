@@ -98,77 +98,50 @@ class MasterReadChecks(unittest.TestCase):
         self.assertFalse(result["public_release_ready"])
         return result
 
-    def test_one_projected_row_per_root_with_sparse_native_ordinals_and_nulls(self):
+    def test_completion_does_not_read_parquet_or_trace_sources(self):
         self.add("A", sparse=True)
         self.add("B", sparse=True)
-        self.ordinal = 7
-        result = self.check("master_ready")
-        self.assertEqual(result["native_parquet_samples_read"], 1)
-        self.assertEqual(self.reads, [(1, [data.RECORD_ORDINAL_COLUMN, "code"])])
-        self.assertNotIn("001", json.dumps(result["issues"]))
+        with patch.object(sources.MasterSourceInterface, "trace", side_effect=AssertionError("Unexpected source trace")), \
+             patch.object(sources.MasterSourceInterface, "scan", side_effect=AssertionError("Unexpected payload read")):
+            result = self.check("master_ready")
+        self.assertEqual(result["native_parquet_samples_read"], 0)
+        self.assertEqual(result["native_trace_roots_demonstrated"], 0)
+        self.assertEqual(self.reads, [])
 
-    def test_unreadable_same_size_empty_and_wrong_native_row_are_incomplete(self):
+    def test_actual_missing_or_truncated_output_is_incomplete(self):
         member = self.add("A")
         self.add("B")
-        member.write_bytes(b"broken!")
-        for value in (OSError("sensitive payload"), None, 3):
-            with self.subTest(value=value):
-                self.reads.clear()
-                self.ordinal = value
-                result = self.check("incomplete")
-                self.assertEqual(result["unavailable_members"], 0)
-                self.assertEqual(result["native_trace_roots_demonstrated"], 0)
-                self.assertEqual(len(self.reads), 1)
-                self.assertNotIn("sensitive payload", json.dumps(result))
+        member.write_bytes(b"")
+        result = self.check("incomplete")
+        self.assertEqual(result["unavailable_members"], 1)
+        self.assertEqual(self.reads, [])
         self.assertEqual(self.fixture.journal.execute("SELECT COUNT(*) FROM jobs WHERE state='validated'").fetchone()[0], 2)
 
-    def test_alternate_uses_namespace_and_traces_actual_read(self):
-        self.add()
-        result = sources.build_source_document_map(self.work)
-        interface = sources.MasterSourceInterface(self.work / result["manifest"])
-        _, locator, _ = interface._select("T")
-        with patch.object(interface, "scan", side_effect=AssertionError("Would read the primary namespace")), \
-             patch.object(interface, "trace", wraps=interface.trace) as trace, \
-             patch.object(data, "_arrow", self.fake_arrow):
-            sources._verify_native_sample(interface, locator, alternate=True)
-            trace.assert_called_once_with("snmr-v1:" + locator["record_namespace"] + ":2", "F")
-
-    def test_changed_trace_field_rejected(self):
-        self.add()
-        original = sources.MasterSourceInterface.trace
-        def changed(interface, record, field):
-            traced = original(interface, record, field)
-            traced["field"]["field_id"] = "different"
-            return traced
-        with patch.object(sources.MasterSourceInterface, "trace", changed):
-            self.check("incomplete")
-
-    def test_missing_aggregate_details_reported_even_for_unsampled_tables(self):
+    def test_missing_upstream_transformation_details_do_not_block_source_map(self):
         self.add("A")
         self.add("B", {})
         self.add("C", {"operation": "sum", "inputs": [{"artifact_id": "a", "sha256": "invalid"}]})
-        outcome = self.check("incomplete")
-        self.assertEqual(outcome["incomplete_transformation_links"], 2)
-        self.assertIn("Transformation B: missing operation, exact inputs", outcome["issues"])
-        self.assertIn("Transformation C: missing exact artifact or manifest reference for input 1", outcome["issues"])
-        self.assertEqual(len(self.reads), 1)
+        outcome = self.check("master_ready")
+        self.assertEqual(outcome["counts"]["tables"], 3)
+        self.assertEqual(self.reads, [])
 
-    def test_known_historical_limitations_do_not_veto_precise_inputs_and_operation(self):
-        self.add("A", {"operation": {"sum": "count"}, "inputs": [
-            {"artifact_id": "input", "sha256": "a" * 64},
-            {"manifest_reference": "receipt.json", "manifest_sha256": "b" * 64}],
-            "known_gaps": ["Historical executable unavailable"]})
-        self.assertEqual(self.check("master_ready")["incomplete_transformation_links"], 0)
+    def test_census_schema_change_does_not_require_source_link_repair(self):
+        self.add("A")
+        with sources._readonly(self.work / "inputs/catalog.sqlite3") as catalog:
+            before = catalog.execute("SELECT schema_id FROM records WHERE catalog='tables' AND identity='A'").fetchone()[0]
+        import sqlite3
+        with sqlite3.connect(self.work / "inputs/catalog.sqlite3") as catalog:
+            catalog.execute("UPDATE records SET schema_id=? WHERE catalog='tables' AND identity='A'", (before + "-later",))
+        outcome = self.check("master_ready")
+        self.assertEqual(outcome["counts"]["tables"], 1)
+        self.assertEqual(self.reads, [])
 
     @unittest.skipUnless(importlib.util.find_spec("pyarrow"), "Run under the installed Parquet interpreter")
-    def test_real_parquet_then_same_size_invalid_bytes(self):
-        member = self.add(real=True)
-        self.assertEqual(sources.verify_master_product(self.work)["state"], "master_ready")
-        member.write_bytes(b"X" * member.stat().st_size)
-        report = sources.verify_master_product(self.work)
-        self.assertEqual(report["state"], "incomplete")
-        self.assertEqual(report["unavailable_members"], 0)
-        self.assertEqual(report["native_parquet_samples_read"], 0)
+    def test_real_parquet_completion_uses_receipts_without_reopening_payload(self):
+        self.add(real=True)
+        with patch.object(sources.MasterSourceInterface, "trace", side_effect=AssertionError("Unexpected trace")), \
+             patch.object(data, "_arrow", side_effect=AssertionError("Unexpected data read")):
+            self.assertEqual(sources.verify_master_product(self.work)["state"], "master_ready")
 
 
 if __name__ == "__main__":

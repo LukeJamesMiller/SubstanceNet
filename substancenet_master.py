@@ -71,10 +71,7 @@ requirements. Retrieve details when relevant. Historical repair narratives and
 completed-workflow instructions are reference material, not additional policy.
 
 Collection and census are finished. Reuse their file identities, source paths,
-schemas and source relationships. A missing metadata projection or tool-size
-limit is an implementation defect: repair the shared tool or grant more working
-space. Do not repeat collection, census or per-file provenance investigations
-when existing source documents already identify the retained input.
+schemas and source relationships. Only an actual missing output or missing row-to-source association requires repair. Optional metadata gaps are retained without investigation. Do not repeat collection, census, per-file provenance work, archive classifications or field traces.
 
 Use start_conversion with empty filters for the retained census worklist. It
 runs one resource-managed coordinator across source families in the background;
@@ -93,9 +90,7 @@ A pilot is reusable output, not an additional scientific observation.
 The immediate deliverable is usable source-native Parquet and one sibling source
 document map. Preserve native row ordinals and recorded source paths/identities.
 Unknown upstream transformation details remain explicit metadata and do not
-prevent literal conversion of identified retained bytes. Public release
-eligibility remains separate. Build the source map from existing output receipts
-with assemble_source_map; no row-by-row model reasoning or new corpus scan.
+prevent literal conversion of identified retained bytes. Release packaging is outside the current run. Build the source map from existing conversion receipts with assemble_source_map. No independent source association validation, row-by-row model reasoning, or payload rescan.
 
 The runtime preserves the supervisor lock, frozen input identities, spending
 ledger, unsettled reservations and interruption receipts. Preserve these when
@@ -108,11 +103,7 @@ repeating an investigation. Escalate a concrete engineering obstacle through
 better local tools or an independent repair assignment within the same allowance.
 Keep STATUS.md useful: original-task advancement, actual worker activity,
 remaining deliverables, blockers, spending and absolute observation times.
-Record a supported delivery assessment and owner-instruction application when
-those facts change. Continue independent work around a source-specific hold.
-Use finish_master_product when the usable Parquet and sibling source-document
-map pass their completion check. Full upload-ready packaging has its separate
-finish/release verifier and must not make the supervisor repeat collection work.
+Record current conversion progress and owner-instruction application when facts change. Keep independent eligible work moving. Use finish_master_product for the Parquet and row-to-source map based on conversion receipts. The separate release finish tool is outside the active task.
 """
 
 
@@ -481,7 +472,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                     "type": "boolean", "description": "True for a bulk conversion job. Requires the parallel coordinator progress protocol; ordinary inspection/reader development uses false."}
                 tool["parameters"]["required"].append("bulk_conversion")
             elif tool["name"] == "finish":
-                tool["description"] = "Verify the actual upload-ready release, full coverage and evidence files, publish its completion report, and exit. A scaffold cannot pass."
+                tool["description"] = "Historical release packaging completion tool, outside the current private master task. Use finish_master_product."
         self.tools += [
             existing_runner.function_tool("start_conversion", "Start the census-wide deterministic pool in the background. Empty filters select all eligible remaining inputs and reuse existing outputs. The supervisor remains available for repairs and GitHub publication.",
                 {"source_rows": {"type": "array", "items": {"type": "integer", "minimum": 1}},
@@ -490,7 +481,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             existing_runner.function_tool("wait_for_work", "Wait locally for conversion or repair advancement while maintaining heartbeats and owner controls. Use when no engineering action is needed.",
                 {"seconds": {"type": "integer", "minimum": 1, "maximum": 60}}),
             existing_runner.function_tool("assemble_source_map", "Build the sibling source-document map from retained Parquet manifests and native row-ordinal namespaces. Reuses metadata without scanning or rehashing data payloads.", {}),
-            existing_runner.function_tool("finish_master_product", "Verify all required census files have usable Parquet with native row/source locators, publish the completed master/source-map report and stop this task. Full originals/upload packaging is reported separately.",
+            existing_runner.function_tool("finish_master_product", "Report private Parquet and row-to-source map completion from existing conversion receipts, publish the result and stop. No independent provenance validation or release packaging.",
                 {"summary": {"type": "string"}}),
             existing_runner.function_tool("set_supervisor_model", "Choose a priced supervisor model and reasoning effort for a concrete escalation within the existing ledger and owner budget. Does not change the cheaper repair-agent default.",
                 {"model": {"type": "string"}, "reasoning_effort": {"type": "string", "enum": ["low", "medium", "high", "xhigh"]},
@@ -949,7 +940,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "started_utc": prior.get("started_utc", now()), "launch_utc": now(),
             "state": launch_state, "step": prior.get("step", 1),
             "activity": launch_activity,
-            "remaining": prior.get("remaining", "Readers, native conversion, provenance and upload-ready packages"),
+            "remaining": prior.get("remaining", "Native Parquet conversion and row-to-source mapping"),
             "model_calls": prior.get("model_calls", 0) if self.run_id == old_run else 0,
             "cli_settings": dict(self.cli_settings), "issue": prior.get("issue", "") if self.retained_budget_stop else "",
             "owner_inputs": owner_inputs,
@@ -990,7 +981,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
             "stages": STAGES,
             "catalog_module": "substancenet_master_catalog.py",
             "data_module": "substancenet_master_data.py",
-            "completion_verifier": "substancenet_master.verify_release",
+            "completion_verifier": "substancenet_master_sources.verify_master_product",
             "retained_progress": {key: prior.get(key) for key in ("step", "activity", "remaining", "issue")}}
         self.base_messages = [{"role": "developer", "content": RULES},
             {"role": "user", "content": "CURRENT MASTER TASK:\n" + task +
@@ -1090,7 +1081,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
                     or not 0 <= lower_percent <= upper_percent <= 100 or not evidence):
                 raise ValueError("A whole-product range needs valid bounds, a basis and retained evidence.")
             if lower_percent == 100 and not self.data.get("verification"):
-                raise ValueError("Only the verified release can be reported as fully complete.")
+                raise ValueError("A completed private master and row-to-source map are required.")
         assessment = {"scope": "final_product", "lower_percent": lower_percent,
                       "upper_percent": upper_percent, "basis": basis, "assumptions": assumptions,
                       "evidence_paths": evidence, "updated_utc": now()}
@@ -1976,7 +1967,7 @@ class MasterTaskRunner(existing_runner.TaskRunner):
         result_path = self.repository / result_relative
         result_path.parent.mkdir(parents=True, exist_ok=True)
         result_path.write_text("# Native Parquet master and source documents\n\n" + summary + "\n\n" +
-            "The retained Parquet tables and sibling source-document map passed the master product check. "
+            "The retained Parquet tables and row-to-source map are accounted for by their conversion receipts. "
             "The private entry point is `master-entrypoint.json` in the recorded master work directory. "
             "Native record namespaces and ordinals resolve to the exact retained input file/table. "
             "Upstream metadata limitations remain explicit.\n\n"

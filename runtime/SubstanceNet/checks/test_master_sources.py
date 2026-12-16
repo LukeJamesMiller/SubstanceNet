@@ -188,10 +188,10 @@ class SourceDocumentTests(unittest.TestCase):
             self.assertEqual(build_source_document_map(self.work)["counts"]["alternate_namespaces"], 1)
             aggregate_path.write_bytes(aggregate_path.read_bytes() + b" ")
             result = build_source_document_map(self.work)
-        self.assertEqual(result["state"], "partial")
+        self.assertEqual(result["state"], "prepared")
         self.assertEqual(result["counts"]["alternate_namespaces"], 0)
         self.assertEqual(result["counts"]["tables"], 3)
-        self.assertIn("Manifest digest differs", (self.work / result["unresolved"]).read_text())
+        self.assertEqual(result["counts"]["unresolved_tables"], 0)
         interface = MasterSourceInterface(self.work / result["manifest"])
         self.assertEqual(interface.trace(self._first_record(generic), "S000")["lineage_level"], "direct_record_field")
 
@@ -230,9 +230,11 @@ class SourceDocumentTests(unittest.TestCase):
                 self.assertEqual(trace["source_document"]["census_asset_id"], f"row-{number}-asset")
                 self.assertEqual(trace["source_document"]["artifact"]["source_path"], f"snapshots/first-2025-12/row_{number:02d}/source.csv")
                 self.assertTrue(trace["source_document"]["logical_original"])
-            verified = verify_master_product(self.work)
+            with patch.object(MasterSourceInterface, "trace", side_effect=AssertionError("Completion must not independently trace source links")), \
+                 patch.object(MasterSourceInterface, "scan", side_effect=AssertionError("Completion must not read Parquet")):
+                verified = verify_master_product(self.work)
         self.assertEqual(verified["state"], "master_ready", verified)
-        self.assertEqual(verified["native_trace_roots_demonstrated"], 2)
+        self.assertEqual(verified["native_trace_roots_demonstrated"], 0)
         self.assertFalse(verified["public_release_ready"])
         self.assertFalse(verified["originals_package_assembled"])
         self.assertEqual(os.stat(self.work / result["documents"]).st_mode & 0o777, 0o600)
