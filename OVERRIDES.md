@@ -92,6 +92,22 @@ MASTER_PROGRESS.md:
 If an existing scheduling rule prevents this policy from operating, identify
 and correct that rule within the existing authorization and limits.
 
+
+#### Implementation priority
+
+Apply this scheduling policy before initiating additional source-specific engineering work.
+
+Implement the repair-mode transitions, pending-fix accounting, and worker admission as persistent, deterministic controller behavior rather than relying on repeated model decisions.
+
+Keep eligible conversion work running during implementation. Restore full worker utilization within the authorized resource limits.
+
+Check owner directions periodically and prioritize newly received operational instructions at the next safe execution boundary.
+
+If controller changes require a restart, perform an orderly same-run restart, preserving completed work, active receipts, pending fixes, and accounting records.
+
+Report actual implementation and observed behavior in STATUS.md. Acknowledgement alone does not constitute application.
+
+
 ### Reuse the census and finish the master — December 15, 2026
 
 **Latest owner direction:** Reuse the source material and completed census. Produce the master Parquet interface and a sibling document mapping rows to source documents. The supervisor owns escalation, overall workflow, deployment of deterministic workers and GitHub commits. Delegate ordinary repair attempts to cheaper Sol agents. A child limited by evidence space should receive more working space; an upstream script defect should be repaired centrally. Do not impose additional provenance reconstruction or collection work before converting an identified input.
