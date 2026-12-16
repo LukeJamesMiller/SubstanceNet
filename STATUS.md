@@ -3,39 +3,39 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-16T18:41:45.987450+00:00
+**State:** stopping | **Observed UTC:** 2026-12-16T18:42:17.491343+00:00
 
 **File processing:** ~99.03% (34644/34984); measured 2026-12-16T18:39:28.995877+00:00.
 
-**Workers:** 1 active / 8 requested. Engineering: 3 active, 0 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
+**Workers:** 1 active / 8 requested. Engineering: 0 active, 2 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
 
 **Latest conversion request** (2026-12-16T18:39:50.568034+00:00) · running · 49 selected IDs
 
-**Repair mode:** Solve blockers; **8 pending fixes** (switch at 15, resume at 5). Active workers: 1 conversion, 3 repair.
+**Repair mode:** Solve blockers; **9 pending fixes** (switch at 15, resume at 5). Active workers: 1 conversion, 0 repair.
 
 **Fixes since previous report:** 0 integrated, 0 validated.
 
 **Repair policy:** read directions revision b6db23aed704540623dde784688edfec87720ca01839c43b3fb1a8028dd04176 at 2026-12-16T18:38:13.884070+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** Resource admission: memory headroom 6108303360 bytes, next minimum 261001216; output headroom 269766656 bytes, next minimum 402653184; cache headroom 1365635072 bytes, next minimum 0; journal filesystem headroom 1365635072 bytes.
+**Constraints:** Stopping admission and draining recoverable worker results.
 
 **Controller:** next-04.3-native-recovery; owner direction read: b6db23aed704540623dde784688edfec87720ca01839c43b3fb1a8028dd04176.
 
 **Activity:** Converting eligible retained census tables across source families
 
-**Issue:** Resource admission: memory headroom 6108303360 bytes, next minimum 261001216; output headroom 269766656 bytes, next minimum 402653184; cache headroom 1365635072 bytes, next minimum 0; journal filesystem headroom 1365635072 bytes
+**Issue:** Stopping admission and draining recoverable worker results
 
-**Budget:** $102.22 / $130 run; $160.75 / $200 project.
+**Budget:** $102.59 / $130 run; $161.12 / $200 project.
 
 **Unresolved request exposure:** $0.33.
 
-**Engineering problems:** {'resolved': 518, 'open': 98}; queued conversions: 1.
+**Engineering problems:** {'resolved': 519, 'open': 97}; queued conversions: 1.
 
 **Final assembly:** prepared; private master verification separate.
 
 ## Advancement since previous report
 
-Since 2026-12-16T18:10:56.104502+00:00 (1849.9s; previous GitHub report)
+Since 2026-12-16T18:10:56.104502+00:00 (1881.4s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -44,19 +44,19 @@ Since 2026-12-16T18:10:56.104502+00:00 (1849.9s; previous GitHub report)
 | Partial source files | 28 | +0 | 2026-12-16T18:39:28.995877+00:00 |
 | Blocked source files | 197 | +0 | 2026-12-16T18:39:28.995877+00:00 |
 | File coverage | 99.03% | +0.0000 pp | 2026-12-16T18:39:28.995877+00:00 |
-| Validated batch tables | 101,604 | +10 | 2026-12-16T18:41:45.780792+00:00 |
-| Output records | 9,394,179,545 | +2,852,770 | 2026-12-16T18:41:45.780792+00:00 |
-| Accounted Parquet bytes | 117.98 GiB | +0.16 GiB | 2026-12-16T18:41:45.780792+00:00 |
-| Failed batch tables | 479 | -11 | 2026-12-16T18:41:45.780792+00:00 |
-| Held batch tables | 33 | +0 | 2026-12-16T18:41:45.780792+00:00 |
-| Active conversion workers | 1 | +1 | 2026-12-16T18:41:45.780792+00:00 |
-| Active repair agents | 3 | +3 | 2026-12-16T18:41:46.152922+00:00 |
-| Returned repairs | 2 | +0 | 2026-12-16T18:41:46.152922+00:00 |
-| Primary free space | 1.13 GiB | +0.33 GiB | 2026-12-16T18:41:45.987450+00:00 |
-| Data-volume free space | 1.77 GiB | -0.32 GiB | 2026-12-16T18:41:45.987450+00:00 |
-| Run charges | $102.2233 | +$2.9174 | 2026-12-16T18:41:46.003851+00:00 |
-| Project charges | $160.7537 | +$2.9174 | 2026-12-16T18:41:46.003851+00:00 |
-| Pending reservations | $1.7072 | +$1.3780 | 2026-12-16T18:41:46.003851+00:00 |
+| Validated batch tables | 101,605 | +11 | 2026-12-16T18:42:16.932338+00:00 |
+| Output records | 9,394,464,822 | +3,138,047 | 2026-12-16T18:42:16.932338+00:00 |
+| Accounted Parquet bytes | 117.99 GiB | +0.17 GiB | 2026-12-16T18:42:16.932338+00:00 |
+| Failed batch tables | 478 | -12 | 2026-12-16T18:42:16.932338+00:00 |
+| Held batch tables | 33 | +0 | 2026-12-16T18:42:16.932338+00:00 |
+| Active conversion workers | 1 | +1 | 2026-12-16T18:42:16.932338+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T18:42:17.650668+00:00 |
+| Returned repairs | 4 | +2 | 2026-12-16T18:42:17.650668+00:00 |
+| Primary free space | 1.06 GiB | +0.27 GiB | 2026-12-16T18:42:17.491343+00:00 |
+| Data-volume free space | 1.77 GiB | -0.32 GiB | 2026-12-16T18:42:17.491343+00:00 |
+| Run charges | $102.5871 | +$3.2812 | 2026-12-16T18:42:17.506140+00:00 |
+| Project charges | $161.1176 | +$3.2812 | 2026-12-16T18:42:17.506140+00:00 |
+| Pending reservations | $1.7347 | +$1.4056 | 2026-12-16T18:42:17.506140+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
