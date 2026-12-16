@@ -387,6 +387,6 @@ Suggested answers:
 BudgetExceeded: API charge remains unknown. Reconcile pending request(s) before starting another call: 0fc31a7778724c53812edbc93294d8ff
 Known usage receipts will be reconciled automatically. Deterministic work continues. Provide missing access or verified billing evidence; existing monetary caps remain in effect.
 
-**Answer:** 
+**Answer:** substancenet answer Q-059 "Consult OpenAI provider usage and retained response receipts to reconcile the outstanding request. If the exact charge cannot be determined, retain the full $0.3291 reservation against both spending limits and continue under the existing bounded-exposure policy. Preserve the ledger and run identity. No budget increase is authorized."
 
 <!-- substancenet-census-questions:end -->
