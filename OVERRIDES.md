@@ -47,13 +47,15 @@ Astra owns priorities, delegation, execution and recovery. Choose the work that 
 
 #### Working storage
 
-When a shared constraint materially slows progress or threatens safe checkpoints, restoring capacity takes priority in either repair mode, even if a small job fits. Work that impedes recovery is temporarily ineligible. Continue independent work that can proceed safely. Retry when the cause changes enough for work to proceed. Keep eligible conversions moving in parallel within measured CPU, memory, disk and I/O limits and owner ceilings.
+**Settle work in flight, restore working space, then advance missing files.** Use saved evidence to close verified work. Checkpoint unfinished jobs with their blockers, useful repairs and queued requests intact. Recovery need not wait for every pending fix.
 
-Maintain room for parallel work and checkpoints on each device. Keep bulk work on the production volume. Fetch inputs and GitHub context on demand. Within existing authority, release disposable copies after verifying they are inactive and recoverable. Prevent repeat accumulation. Protect unique originals, live references, useful output, provenance, repairs, recovery evidence and owner edits. No new deletion authority.
+While storage prevents safe production, focus new engineering on recovery in either repair mode. Defer new source work, optional controller changes and map rebuilds. Reclaim space as soon as a disposable copy is verified inactive, free of live dependencies and recoverable within existing authority. Consider superseded map generations, temporary inputs and inactive worktrees. Leave disputed copies intact and pursue other candidates. Respect locks and failed preflights. Preserve unique originals, accepted output, provenance, recovery records and local edits. No new deletion authority.
+
+Resume parallel production when measured free space on each affected device covers peak demand for the next useful batch and safe checkpoints with reserves intact. Apply the same test to verification and map refreshes, including temporary files and any new generation alongside the current one. Keep bulk work on the production volume. Fetch inputs and GitHub context on demand and release disposable copies after last use. Keep eligible conversions moving within measured CPU, memory, disk, I/O and owner limits. Resolve shared constraints before retrying blocked work.
 
 ### Repairs
 
-Group failures by cause. Check each shared fix against a representative failure and a counterexample, then reuse it across compatible tables. Retain each original ID, validation result and exception. Reuse unchanged evidence. Broaden checks only for a concrete risk.
+Target census files missing from the master and unfinished portions of partial files. Prioritize source families where one fix is likely to complete the most files. Group by layout and failure evidence. Test a representative failure and a counterexample, then apply the fix across compatible tables. Preserve each original ID, validation result and exception. Reuse accepted output and unchanged evidence. Broaden checks only for a concrete risk.
 
 Persist the 15/5 policy across restarts. Count each distinct returned fix awaiting integration or validation once. At 15 or more switch to **Implement fixes**. At 5 or fewer switch to **Solve blockers**. At 6–14 retain the saved mode, defaulting to Solve blockers if unset. Implement fixes suspends only new independent source investigations. Existing investigations, integration, validation, targeted follow-up, maintenance and eligible conversions continue. Remove a fix only after successful original-task validation or rejection with a recorded reason. Keep unresolved blockers queued.
 
@@ -61,4 +63,4 @@ Count a repair cycle once if it ran and evidence shows it failed on that specifi
 
 ### Progress
 
-Check directions at startup and periodically. Apply changes at safe boundaries. Record the revision received and evidence of application separately. Report family and file gains, actual workers and idle constraints. Distinguish space verified reclaimable from space actually freed on each device. Wait locally for active work when no useful decision remains. If all progress requires owner action, record the blocker once and wait without paid polling.
+Check directions at startup and periodically. Apply changes at safe boundaries. Record the revision received and evidence of application separately. Report family and file gains, actual workers and idle constraints. For each device distinguish verified reclaimable bytes, actual releases and measured free space before and after recovery. Wait locally for active work when no useful decision remains. If all progress requires owner action, record the blocker once and wait without paid polling.
