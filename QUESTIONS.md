@@ -316,7 +316,9 @@ Suggested answers:
 
 ### Q-055 — Reload the staged repair-admission controller in the existing run
 
-**Status:** awaiting owner
+**Resolution:** Same-run controller resumed under the retained run ID and now reports active persistent repair admission in implement_fixes mode with 28 pending fixes and deterministic admission restriction. Continue conversion and targeted validation.
+
+**Status:** resolved
 
 The tested code is installed and imports in a fresh process, but the live supervisor still has the old Python code loaded. The available tools cannot restart the parent controller without launching a second supervisor. Conversion has settled; please perform the supported orderly same-run stop/resume or provide the sanctioned parent reload mechanism. Retain the same run ID, ledger and worklist; do not start a new allowance.
 
