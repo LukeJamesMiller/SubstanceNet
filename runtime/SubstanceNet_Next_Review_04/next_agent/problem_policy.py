@@ -14,7 +14,7 @@ from .original_outcomes import CANONICAL_JOB, OriginalReferences
 from .repair_admission import IMPLEMENT, RepairAdmission, patch_key, summary
 
 
-MAX_FAILED_COHORT = 64
+MAX_FAILED_COHORT = 256
 
 
 class ProblemPolicy:
@@ -468,12 +468,13 @@ class ProblemPolicy:
             if not requested:
                 raise ValueError('Register the exact native table IDs for this conversion retry')
             owners={}
+            requested_set=set(requested)
             for p in problems:
-                for table in set(requested).intersection(p['tables']):
+                for table in requested_set.intersection(p['tables']):
                     if table in owners:
                         raise ValueError(f'{table} has an ambiguous original problem scope')
                     owners[table]=p['id']
-            if set(requested) != owners.keys():
+            if requested_set != owners.keys():
                 raise ValueError('Every retry table must belong to a selected original problem')
             # 'null' was previously rejected even for an exact failed ACS
             # table. Infer only from uniform, canonical failed/held evidence;
@@ -485,20 +486,27 @@ class ProblemPolicy:
                 labels={next(iter(x)) if len(x)==1 else None for x in states.values()}
                 if labels=={'failed'}:retry='--retry-failed'
                 elif labels=={'held'}:retry='--retry-held'
-            if not retry or any(x != {retry.removeprefix('--retry-')} for x in states.values()):
+            # Native dispatch resumes interrupted work with neither retry flag.
+            # Only explicit, uniformly interrupted IDs can reuse an active scope.
+            interrupted=(retry is None and args.get('table_ids')
+                         and all(x == {'interrupted'} for x in states.values()))
+            if interrupted:
+                if not all(self.book.active(p) for p in problems):
+                    raise ValueError('Interrupted retry requires the original active attempts')
+            elif not retry or any(x != {retry.removeprefix('--retry-')} for x in states.values()):
                 raise ValueError('Select exact original IDs in a uniform canonical failed or held cohort; split mixed or ambiguous states')
             receipt=str(self.service.directory/'conversion-calls'/(key(call)+'.json'))
             for p in problems:
                 a=self.book.active(p)
                 if a and a['links'].get('conversion') not in (None,receipt):
                     raise ValueError(f"{p['id']} already has a queued conversion; use its retained receipt")
-            scopes={}
-            for p in problems:
-                identity=p['id']
-                # Deterministic conversion (unlike a new investigation) is
-                # admitted in both repair modes, still under each exact cap.
-                a=self.book.begin(identity,call+':'+identity,'Canonical retry after engineering work')
-                scopes[identity]={'attempt_id':a['id'],'table_ids':[t for t in requested if owners[t]==identity]}
+            # Deterministic conversion is admitted in both repair modes.
+            # One atomic attempt checkpoint precedes the durable queue binding.
+            attempts=self.book.begin_many(
+                {p['id']:call+':'+p['id'] for p in problems},'Canonical retry after engineering work')
+            scopes={identity:{'attempt_id':a['id'],'table_ids':[]} for identity,a in attempts.items()}
+            for table in requested:
+                scopes[owners[table]]['table_ids'].append(table)
         lead=next(iter(scopes)) if len(scopes)==1 else None
         return {**args,'retry':retry,'source_rows':[],'table_ids':requested,'problem_id':lead,
                 'attempt_id':scopes[lead]['attempt_id'] if lead else None,'retry_scopes':scopes}

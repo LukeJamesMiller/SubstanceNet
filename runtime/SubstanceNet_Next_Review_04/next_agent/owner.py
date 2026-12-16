@@ -207,11 +207,31 @@ def main(argv=None):
     retry = convert.add_mutually_exclusive_group()
     retry.add_argument('--retry-held', action='store_true'); retry.add_argument('--retry-failed', action='store_true')
     subparsers.add_parser('assemble', help='Refresh source-document map without paid inference.')
+    storage = subparsers.add_parser('storage', help='Preview redundant transport parts on a stopped run, without inference.')
+    storage.add_argument('--release-transport', metavar='PREVIEW_SHA256',
+                         help='Owner approval for this exact preview only. Verify assembled originals first.')
     args = parser.parse_args(argslist)
     if args.command in (None, 'help'):
         (commands[args.topic] if getattr(args, 'topic', None) else parser).print_help()
         return 0
     state = (args.state_dir or legacy.repository_state_directory(repository, runtime)).resolve()
+    if args.command == 'storage':
+        from . import production
+        from .storage import transport_storage
+        from substancenet_master_parallel import coordinator_lock
+        marker=state/'parquet-master/stop.json'
+        with production.owner_lock(state):
+            if not marker.is_file():
+                raise ValueError('Use the owner stop and wait for the active controller to exit.')
+            _, _, _, work, task, probe = production.load_paths(repository, runtime, state)
+            if coordinator_live(work,task)[0]:
+                raise ValueError('An earlier conversion is still active.')
+            with (task/'next-agent/controller.lock').open('rb') as lock, coordinator_lock(work):
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                report=transport_storage(repository,work,task,Path.home()/'.substancenet-runtime',
+                    probe['run_id'],release=args.release_transport,allowed=marker.is_file)
+        print(json.dumps(report,indent=2))
+        return 0
     if args.command == 'status':
         if args.watch is not None and (not math.isfinite(args.watch) or args.watch <= 0):
             parser.error('--watch must be positive and finite')

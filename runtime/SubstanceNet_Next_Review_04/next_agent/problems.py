@@ -141,17 +141,36 @@ class Problems:
             return sorted({t for p in self.records.values() if p['state']=='deferred' for t in p['tables']})
 
     def begin(self, identity, attempt_key, approach):
+        return self.begin_many({identity: attempt_key}, approach)[identity]
+
+    def begin_many(self, attempt_keys, approach):
+        """Persist a single decision once, keeping each problem's own history."""
         with self.lock:
-            p=self.get(identity)
-            if p['state']=='deferred' or p['failures']>=LIMIT:
-                raise ProblemDeferred(f"{identity}: five unsuccessful attempts; deferred until owner answers {p.get('question_id') or 'the pending question'} or explicitly instructs continuation")
-            if p['state']=='resolved': raise ValueError(identity+' already has verified resolution')
-            a=self.active(p)
-            if a:return dict(a)
-            previous=next((a for a in p['attempts'] if a['id']==key(attempt_key)),None)
-            if previous:return dict(previous)
-            a={'id':key(attempt_key),'approach':str(approach),'state':'active','started_utc':now(),'links':{}}
-            p['attempts'].append(a);self.save();return dict(a)
+            selected, additions = {}, []
+            for identity, attempt_key in attempt_keys.items():
+                p=self.get(identity)
+                if p['state']=='deferred' or p['failures']>=LIMIT:
+                    raise ProblemDeferred(f"{identity}: five unsuccessful attempts; deferred until owner answers {p.get('question_id') or 'the pending question'} or explicitly instructs continuation")
+                if p['state']=='resolved': raise ValueError(identity+' already has verified resolution')
+                token=key(attempt_key)
+                a=self.active(p) or next((a for a in p['attempts'] if a['id']==token),None)
+                if not a:
+                    a={'id':token,'approach':str(approach),'state':'active','started_utc':now(),'links':{}}
+                    additions.append((p,a))
+                selected[identity]=dict(a)
+            if additions:
+                for p,a in additions:
+                    p['attempts'].append(a)
+                try:
+                    self.save()
+                except BaseException:
+                    # A directory sync can fail after atomic replacement.
+                    # In that case retain the complete, already-visible batch.
+                    if read(self.path) != self.data:
+                        for p,a in additions:
+                            p['attempts'].pop()
+                    raise
+            return selected
 
     def require(self, identity):
         with self.lock:
