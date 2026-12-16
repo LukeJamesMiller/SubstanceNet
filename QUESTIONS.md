@@ -303,7 +303,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 ### Q-054 — Reload the existing master controller
 
-**Status:** awaiting owner
+**Status:** answered; acknowledged
 
 The installed split-storage compatibility patch prepares the live engine successfully in a fresh process, but the running tool controller holds its old imported code and rejects conversion before admission. Production is at 638 MiB available. Please reload/resume the existing controller with its current run identity and ledger, without launching a concurrent supervisor.
 
@@ -331,7 +331,7 @@ Suggested answers:
 
 ### Q-056 — P-3ebfcec8f1ca: five unsuccessful repair attempts
 
-**Status:** awaiting owner
+**Status:** answered; acknowledged
 
 row-45-csv: CSV header does not match the explicit native field names/positions
 Affected table sample: ['row-45-table-09f2dff519bee9a28e5eef9f-151ec3d92d9733d7f6417161', 'row-45-table-95edbac983292223c3ff31e3-52fe9c6b3ca7c8fa1bea48af', 'row-45-table-abe4a3299866f68cbc362f50-b64318cfea4a0f698f194c48', 'row-45-table-ccbb88b10f94015c03072006-52fe9c6b3ca7c8fa1bea48af']
@@ -348,7 +348,7 @@ Suggested answers:
 
 ### Q-057 — P-ce762a7e09c9: five unsuccessful repair attempts
 
-**Status:** awaiting owner
+**Status:** answered; acknowledged
 
 row-45-csv: CSV selector is not the whole asset
 Affected table sample: ['row-45-table-1917b23ada13b42842436b20', 'row-45-table-97051fe18dbf1df1f78418e4', 'row-45-table-a0b49a9e5a8c3c0e9c4af588', 'row-45-table-a57eaae4fb1538b804684a99', 'row-45-table-b9b65fbf2f1f991d41d68bae']
@@ -382,7 +382,7 @@ Suggested answers:
 
 ### Q-059 — Unresolved provider accounting exposure
 
-**Status:** answered; awaiting application
+**Status:** answered; acknowledged
 
 BudgetExceeded: API charge remains unknown. Reconcile pending request(s) before starting another call: 0fc31a7778724c53812edbc93294d8ff
 Known usage receipts will be reconciled automatically. Deterministic work continues. Provide missing access or verified billing evidence; existing monetary caps remain in effect.
