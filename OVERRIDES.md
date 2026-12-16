@@ -22,6 +22,76 @@
 
 The settings table above is an active control interface. Edit and commit its values on GitHub, or use the [owner commands](MASTER.md#owner-commands) on the droplet. Explicit local settings take precedence until `substancenet controls --use-github` clears them; `substancenet controls` shows the source and application state. No JSON editing is required. Budget values are total limits including existing spending. Changing a budget does not start work, create a run, or reset spending.
 
+### Worker utilization and repair backlog — December 15, 2026
+
+**Owner direction:** Apply the following scheduling policy to the current run.
+This supersedes earlier repair-backlog and scheduling directions where they
+conflict. Existing spending, resource, and data-preservation limits remain
+binding.
+
+#### Resource utilization
+
+Make full use of available computational resources by dispatching independent
+workers within existing worker and spending limits. Use measured CPU, memory,
+disk, and I/O capacity to avoid resource exhaustion.
+
+Keep eligible conversion workers running in both repair modes. Continue
+integrating and validating available fixes in both modes.
+
+#### Repair modes and thresholds
+
+Maintain one persistent repair mode:
+
+- **Solve blockers:** Dispatch new, independent repair investigations.
+  When the pending-fix count reaches **15 or more**, switch to
+  **Implement fixes**.
+
+- **Implement fixes:** Stop dispatching new, independent repair investigations.
+  Allow investigations already running to finish. Focus available engineering
+  capacity on integrating and validating pending fixes. Permit targeted
+  follow-up work needed to complete those fixes. Remain in this mode until
+  the pending-fix count reaches **5 or fewer**, then switch to **Solve blockers**.
+
+Between **6 and 14** pending fixes, retain the current mode. Preserve the mode
+across reporting cycles and restarts.
+
+If no mode is recorded, begin in **Implement fixes** when there are 15 or more
+pending fixes; otherwise begin in **Solve blockers**.
+
+Fifteen is the cutoff for new investigations. Investigations already running
+may temporarily increase the backlog beyond fifteen.
+
+#### Pending-fix accounting
+
+A pending fix is a returned repair awaiting integration or validation against
+its original failed task. Count each distinct pending fix once. Previously
+applied fixes, duplicate reports, and reports containing no proposed fix do
+not count.
+
+Remove a fix from the pending count only after successful validation or
+explicit rejection with a recorded reason. Rejected fixes leave their
+unresolved blockers queued.
+
+Prioritize fixes that unblock the most production work or resolve shared
+defects.
+
+#### Acknowledgement and application
+
+Record when this direction was received and when its behavior was applied.
+A GitHub reporting commit alone does not demonstrate application.
+
+Include the following in STATUS.md, with supporting detail linked from
+MASTER_PROGRESS.md:
+
+- Current repair mode and pending-fix count.
+- Active conversion and repair workers.
+- Fixes integrated and validated since the previous report.
+- Any concrete constraint preventing greater resource use.
+- Any failure to apply this policy, its cause, and the corrective action.
+
+If an existing scheduling rule prevents this policy from operating, identify
+and correct that rule within the existing authorization and limits.
+
 ### Reuse the census and finish the master — December 15, 2026
 
 **Latest owner direction:** Reuse the source material and completed census. Produce the master Parquet interface and a sibling document mapping rows to source documents. The supervisor owns escalation, overall workflow, deployment of deterministic workers and GitHub commits. Delegate ordinary repair attempts to cheaper Sol agents. A child limited by evidence space should receive more working space; an upstream script defect should be repaired centrally. Do not impose additional provenance reconstruction or collection work before converting an identified input.
