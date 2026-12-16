@@ -2,7 +2,7 @@
 
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-16T22:19:12.134877+00:00
+**State:** running | **Observed UTC:** 2026-12-16T22:24:12.430926+00:00
 
 **File processing:** ~99.24% (34719/34984); measured 2026-12-16T22:08:50.103971+00:00.
 
@@ -12,7 +12,7 @@
 
 **Repair mode:** Solve blockers; **13 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 2 repair.
 
-**Fixes since previous report:** 1 integrated, 0 validated.
+**Fixes since previous report:** 0 integrated, 0 validated.
 
 **Repair policy:** read directions revision 021caaa190896d6ddaca6627c0476ba5f3e05a5f7bdbd5b949aadc55bf533226 at 2026-12-16T22:14:12.102338+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
@@ -24,7 +24,7 @@
 
 **Issue:** None reported
 
-**Budget:** $145.26 / $180 run; $203.79 / $250 project.
+**Budget:** $147.38 / $180 run; $205.91 / $250 project.
 
 **Unresolved request exposure:** $0.33.
 
@@ -34,7 +34,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T22:14:11.404929+00:00 (300.7s; previous GitHub report)
+Since 2026-12-16T22:19:12.134877+00:00 (300.3s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -48,14 +48,14 @@ Since 2026-12-16T22:14:11.404929+00:00 (300.7s; previous GitHub report)
 | Accounted Parquet bytes | 120.41 GiB | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Failed batch tables | 397 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T22:19:12.135118+00:00 |
-| Active repair agents | 2 | -1 | 2026-12-16T22:19:12.341279+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-16T22:19:12.341279+00:00 |
-| Primary free space | 9.56 GiB | -0.01 GiB | 2026-12-16T22:19:12.134877+00:00 |
-| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T22:19:12.134877+00:00 |
-| Run charges | $145.2628 | +$3.1390 | 2026-12-16T22:19:12.152187+00:00 |
-| Project charges | $203.7933 | +$3.1390 | 2026-12-16T22:19:12.152187+00:00 |
-| Pending reservations | $1.7744 | +$1.4452 | 2026-12-16T22:19:12.152187+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T22:24:12.431119+00:00 |
+| Active repair agents | 2 | +0 | 2026-12-16T22:24:12.625137+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-16T22:24:12.625137+00:00 |
+| Primary free space | 9.55 GiB | -0.01 GiB | 2026-12-16T22:24:12.430926+00:00 |
+| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T22:24:12.430926+00:00 |
+| Run charges | $147.3761 | +$2.1133 | 2026-12-16T22:24:12.448366+00:00 |
+| Project charges | $205.9066 | +$2.1133 | 2026-12-16T22:24:12.448366+00:00 |
+| Pending reservations | $1.1718 | -$0.6025 | 2026-12-16T22:24:12.448366+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -122,9 +122,9 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
   },
   "worker_checkpoint_utc": "2026-12-16T22:08:47.730605+00:00",
   "spending": {
-    "run_usd": 145.2627989,
-    "project_usd": 203.7932769,
-    "project_pending_reservations_usd": 1.774365
+    "run_usd": 147.3760996,
+    "project_usd": 205.9065776,
+    "project_pending_reservations_usd": 1.171815
   }
 }
 ```
