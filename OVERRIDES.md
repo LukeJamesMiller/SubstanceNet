@@ -34,6 +34,12 @@ Exercise the authority already granted to you. Develop utilities, modify impleme
 
 Evaluate your performance against advancement toward the final deliverable, not merely execution of individual tasks.
 
+#### Working storage
+
+Keep the Parquet master, indexed source map and required provenance and recovery evidence on disk. Limit restored inputs, intermediate files and extra GitHub working copies to what active work needs. Fetch on demand and release verified disposable copies after their last use. Preserve unique originals, live references, pending repairs, owner edits and referenced Git history. Existing deletion authority is unchanged.
+
+Maintain enough free space on each backing device for parallel work and safe checkpoints. When storage blocks production, address the shared constraint before repeating requests that cannot fit. Report space actually freed on each device and what still limits production.
+
 ### Worker utilization and repair backlog — December 15, 2026
 
 **Owner direction:** Apply the following scheduling policy to the current run.
