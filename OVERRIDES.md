@@ -39,6 +39,18 @@ Explicit local settings take precedence over the table until the owner clears th
 
 ## Current owner directions
 
+### Active intervention
+
+**Stop production. Free substantial space on both the primary and data volumes. Report the results and stop.**
+
+Astra, this is your only assignment until the owner explicitly lifts the hold. It supersedes earlier instructions to continue production. Safely settle work in flight. Keep queued work, including the row-56 retry, on hold. No conversions, source repairs, map rebuilds or master verification. Use Sol and local tools only for storage recovery.
+
+Choose the largest safe releases under the [working storage rules](#working-storage). Aim for multi-GiB net gains on each volume. Moving files between volumes or making one batch fit is insufficient. Report before and after free space, actual bytes released and remaining blockers for each volume.
+
+After recovery, or if further significant recovery is blocked, publish the findings and use the existing `substancenet stop` command for an orderly shutdown. Leave the master incomplete. Do not resume production, restart the controller or wait in a paid loop.
+
+### Standing objective after owner release
+
 **Finish the existing source-native Parquet master and indexed source map. Minimize the time and paid tokens needed for verified completion.** Reuse the completed collection and census. Include all usable structured data. Demonstrate actual reads and source lookup under the [scientific contract](protocols/parquet_master_handoff.md#13-validation-and-completion-criteria). File coverage alone cannot establish readiness.
 
 ### Operational ownership
@@ -47,17 +59,17 @@ Astra owns priorities, delegation, execution and recovery. Choose the work that 
 
 #### Working storage
 
-**Astra may stop excess work, discard reproducible working files and restart unfinished work from preserved originals.** Choose what to keep by comparing the remaining time, space and cost of continuing with the cost of rebuilding. Close verified work from saved evidence.
+Astra may abandon unfinished work and discard reproducible working files. Weigh the cost of rebuilding later against the space recovered now.
 
 While space blocks production, prioritize recovery in either repair mode. Defer new source work, optional controller changes and map rebuilds. Use existing receipts, check dependencies and settle affected readers and writers. When the exact original is preserved and accessible with its provenance, you may delete redundant input copies, temporary files from abandoned jobs and superseded map generations that can be rebuilt. A queued job can reacquire an input on demand. Keep files required by live dependencies, including accepted Parquet served directly from a cache. Respect locks and failed preflights. Leave disputed files in place and pursue other candidates.
 
 Preserve originals, provenance, accepted output, useful repairs, local edits, immutable receipts, journals and the spending ledger. Retain task IDs, queued requests, blockers and outcomes. Reuse accepted results and prevent duplicate submissions. Redoing discarded computation is allowed. A storage interruption alone does not count as a failed repair.
 
-Resume parallel production when measured free space on each affected device covers peak demand for the next useful batch and safe checkpoints with reserves intact. Apply the same test to verification and map refreshes, including temporary files and any new generation alongside the current one. Keep bulk work on the production volume. Fetch inputs and GitHub context on demand and release disposable copies after last use. Keep eligible conversions moving within measured CPU, memory, disk, I/O and owner limits. Resolve shared constraints before retrying blocked work.
+Only after the owner lifts the production hold, resume parallel production when measured free space on each affected device covers peak demand for the next useful batch and safe checkpoints with reserves intact. Apply the same test to verification and map refreshes, including temporary files and any new generation alongside the current one. Keep bulk work on the production volume. Fetch inputs and GitHub context on demand and release disposable copies after last use. Keep eligible conversions moving within measured CPU, memory, disk, I/O and owner limits. Resolve shared constraints before retrying blocked work.
 
 ### Repairs
 
-Target census files missing from the master and unfinished portions of partial files. Prioritize source families where one fix is likely to complete the most files. Group by layout and failure evidence. Test a representative failure and a counterexample, then apply the fix across compatible tables. Preserve each original ID, validation result and exception. Reuse accepted output and unchanged evidence. Broaden checks only for a concrete risk.
+After the owner lifts the production hold, target census files missing from the master and unfinished portions of partial files. Prioritize source families where one fix is likely to complete the most files. Group by layout and failure evidence. Test a representative failure and a counterexample, then apply the fix across compatible tables. Preserve each original ID, validation result and exception. Reuse accepted output and unchanged evidence. Broaden checks only for a concrete risk.
 
 Persist the 15/5 policy across restarts. Count each distinct returned fix awaiting integration or validation once. At 15 or more switch to **Implement fixes**. At 5 or fewer switch to **Solve blockers**. At 6–14 retain the saved mode, defaulting to Solve blockers if unset. Implement fixes suspends only new independent source investigations. Existing investigations, integration, validation, targeted follow-up, maintenance and eligible conversions continue. Remove a fix only after successful original-task validation or rejection with a recorded reason. Keep unresolved blockers queued.
 
