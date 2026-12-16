@@ -2,7 +2,7 @@
 
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-16T21:48:39.027538+00:00
+**State:** running | **Observed UTC:** 2026-12-16T21:53:39.546393+00:00
 
 **File processing:** ~99.16% (34691/34984); measured 2026-12-16T21:43:44.804653+00:00.
 
@@ -24,7 +24,7 @@
 
 **Issue:** None reported
 
-**Budget:** $124.06 / $180 run; $182.59 / $250 project.
+**Budget:** $126.82 / $180 run; $185.35 / $250 project.
 
 **Unresolved request exposure:** $0.33.
 
@@ -34,28 +34,28 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T21:43:38.316194+00:00 (300.7s; previous GitHub report)
+Since 2026-12-16T21:48:39.027538+00:00 (300.5s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,691 | +1 | 2026-12-16T21:43:44.804653+00:00 |
-| Pending source files | 115 | +0 | 2026-12-16T21:43:44.804653+00:00 |
-| Partial source files | 22 | +0 | 2026-12-16T21:43:44.804653+00:00 |
-| Blocked source files | 156 | -1 | 2026-12-16T21:43:44.804653+00:00 |
-| File coverage | 99.16% | +0.0029 pp | 2026-12-16T21:43:44.804653+00:00 |
-| Validated batch tables | 101,699 | +8 | 2026-12-16T21:43:42.262597+00:00 |
-| Output records | 9,407,336,191 | +88 | 2026-12-16T21:43:42.262597+00:00 |
-| Accounted Parquet bytes | 120.03 GiB | +0.00 GiB | 2026-12-16T21:43:42.262597+00:00 |
-| Failed batch tables | 409 | +0 | 2026-12-16T21:43:42.262597+00:00 |
-| Held batch tables | 33 | +0 | 2026-12-16T21:43:42.262597+00:00 |
-| Active conversion workers | 0 | -8 | 2026-12-16T21:48:39.028054+00:00 |
-| Active repair agents | 3 | +1 | 2026-12-16T21:48:39.287583+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-16T21:48:39.287583+00:00 |
-| Primary free space | 12.74 GiB | -0.01 GiB | 2026-12-16T21:48:39.027538+00:00 |
-| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T21:48:39.027538+00:00 |
-| Run charges | $124.0641 | +$3.1347 | 2026-12-16T21:48:39.053229+00:00 |
-| Project charges | $182.5946 | +$3.1347 | 2026-12-16T21:48:39.053229+00:00 |
-| Pending reservations | $1.1207 | +$0.1224 | 2026-12-16T21:48:39.053229+00:00 |
+| Completed source files | 34,691 | not refreshed | 2026-12-16T21:43:44.804653+00:00 |
+| Pending source files | 115 | not refreshed | 2026-12-16T21:43:44.804653+00:00 |
+| Partial source files | 22 | not refreshed | 2026-12-16T21:43:44.804653+00:00 |
+| Blocked source files | 156 | not refreshed | 2026-12-16T21:43:44.804653+00:00 |
+| File coverage | 99.16% | not refreshed | 2026-12-16T21:43:44.804653+00:00 |
+| Validated batch tables | 101,699 | not refreshed | 2026-12-16T21:43:42.262597+00:00 |
+| Output records | 9,407,336,191 | not refreshed | 2026-12-16T21:43:42.262597+00:00 |
+| Accounted Parquet bytes | 120.03 GiB | not refreshed | 2026-12-16T21:43:42.262597+00:00 |
+| Failed batch tables | 409 | not refreshed | 2026-12-16T21:43:42.262597+00:00 |
+| Held batch tables | 33 | not refreshed | 2026-12-16T21:43:42.262597+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T21:53:39.546623+00:00 |
+| Active repair agents | 3 | +0 | 2026-12-16T21:53:39.710773+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-16T21:53:39.710773+00:00 |
+| Primary free space | 12.67 GiB | -0.06 GiB | 2026-12-16T21:53:39.546393+00:00 |
+| Data-volume free space | 5.57 GiB | -0.00 GiB | 2026-12-16T21:53:39.546393+00:00 |
+| Run charges | $126.8178 | +$2.7536 | 2026-12-16T21:53:39.562161+00:00 |
+| Project charges | $185.3482 | +$2.7536 | 2026-12-16T21:53:39.562161+00:00 |
+| Pending reservations | $1.7314 | +$0.6107 | 2026-12-16T21:53:39.562161+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -122,9 +122,9 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
   },
   "worker_checkpoint_utc": "2026-12-16T21:43:42.262597+00:00",
   "spending": {
-    "run_usd": 124.0641253,
-    "project_usd": 182.5946033,
-    "project_pending_reservations_usd": 1.1207099999999999
+    "run_usd": 126.8177531,
+    "project_usd": 185.3482311,
+    "project_pending_reservations_usd": 1.7313649999999998
   }
 }
 ```
