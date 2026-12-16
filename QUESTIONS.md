@@ -391,7 +391,7 @@ Known usage receipts will be reconciled automatically. Deterministic work contin
 
 ### Q-060 — Schedule normal offline maintenance for verified historical worktree recovery
 
-**Status:** awaiting owner
+**Status:** answered; awaiting application
 
 The reviewed plan covers 479 inherited copies (1,440,370,688 allocated primary bytes); zero bytes freed. Its reclaim and restore require the existing supervisor and controller locks, held by this running service. Please arrange a normal quiescent maintenance window and apply the private HANDOFF.md in repair-0b193c5cbd5d84f595b76fd571a3678b, or supply independent primary working space. Do not force unlock, discard the retained row-56 retry, or reset accounting.
 
@@ -400,6 +400,6 @@ Suggested answers:
 - Schedule orderly offline worktree maintenance and resume the same run
 - Supply independent working space instead
 
-**Answer:** 
+**Answer:** Use the [working storage directions](OVERRIDES.md#working-storage) to recover space from reproducible working files. Astra may stop excess work and redo unfinished computation from preserved originals. Keep provenance, accepted output, useful repairs, the exact queued row-56 request and the ledger. Recovery need not wait for the historical worktree trim. This answer does not approve the tracked deletions, a paid launch or any budget change. Report measured space released on each device and whether the next batch fits.
 
 <!-- substancenet-census-questions:end -->
