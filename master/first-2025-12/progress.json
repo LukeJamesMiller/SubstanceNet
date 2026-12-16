@@ -3,10 +3,10 @@
   "task_key": "517bfebe48b5ebafe1c6",
   "budget_epoch": "parquet-master-v1",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "starting",
-  "observed_utc": "2026-12-16T03:14:40.414066+00:00",
-  "activity": "starting",
-  "issue": "ValueError: substancenet_master_parallel.py: deterministic engine changed; review this compatibility edit:             active_disk_reservation = sum(entry[\"chunk\"][\"disk_bytes\"] for entry in active) + sum(sh",
+  "state": "blocked",
+  "observed_utc": "2026-12-16T03:15:07.422636+00:00",
+  "activity": "Confirm the controller's supported reload path and reissue the exact CMS pilot once the patched overlay is loaded.",
+  "issue": "Q-054 is still awaiting an orderly same-run controller restart. The retained launch receipt shows the old controller rejecting the installed split-storage edit before admission; the production volume has only 638 MiB free. No conversion or repair is active. Preserve the existing run and ledger, restart with the patched controller, and then retry the exact CMS pilot. The private checkpoint remains incomplete with 1,942 required locator gaps.",
   "settings": {
     "version": 1,
     "budget_epoch": "parquet-master-v1",
@@ -57,13 +57,13 @@
     "active": 0,
     "ready": 0
   },
-  "repair_activity": "deterministic only",
-  "updated_utc": "2026-12-16T03:14:40.414066+00:00",
+  "repair_activity": "0 active, 0 returned; supervisor: blocked",
+  "updated_utc": "2026-12-16T03:15:07.422636+00:00",
   "interval": {
     "baseline": "previous GitHub report",
-    "from_utc": "2026-12-16T03:10:50.976250+00:00",
-    "to_utc": "2026-12-16T03:14:40.414066+00:00",
-    "elapsed_seconds": 229.437816,
+    "from_utc": "2026-12-16T03:14:40.414066+00:00",
+    "to_utc": "2026-12-16T03:15:07.422636+00:00",
+    "elapsed_seconds": 27.00857,
     "metrics": {
       "completed_files": {
         "current": 34565,
@@ -157,75 +157,75 @@
       },
       "active_workers": {
         "current": 0,
-        "as_of": "2026-12-16T03:14:40.414295+00:00",
+        "as_of": "2026-12-16T03:15:07.422730+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T03:10:50.976349+00:00",
-        "measurement_seconds": 229.437946
+        "previous_as_of": "2026-12-16T03:14:40.414295+00:00",
+        "measurement_seconds": 27.008435
       },
       "active_repairs": {
         "current": 0,
-        "as_of": "2026-12-16T03:14:40.429102+00:00",
+        "as_of": "2026-12-16T03:15:07.450376+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T03:10:51.006534+00:00",
-        "measurement_seconds": 229.422568
+        "previous_as_of": "2026-12-16T03:14:40.429102+00:00",
+        "measurement_seconds": 27.021274
       },
       "ready_repairs": {
         "current": 0,
-        "as_of": "2026-12-16T03:14:40.429102+00:00",
+        "as_of": "2026-12-16T03:15:07.450376+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T03:10:51.006534+00:00",
-        "measurement_seconds": 229.422568
+        "previous_as_of": "2026-12-16T03:14:40.429102+00:00",
+        "measurement_seconds": 27.021274
       },
       "primary_free": {
-        "current": 56830173184,
-        "as_of": "2026-12-16T03:14:40.414066+00:00",
-        "delta": -45056,
+        "current": 56829841408,
+        "as_of": "2026-12-16T03:15:07.422636+00:00",
+        "delta": -331776,
         "state": "measured",
-        "previous": 56830218240,
-        "previous_as_of": "2026-12-16T03:10:50.976250+00:00",
-        "measurement_seconds": 229.437816
+        "previous": 56830173184,
+        "previous_as_of": "2026-12-16T03:14:40.414066+00:00",
+        "measurement_seconds": 27.00857
       },
       "data_free": {
         "current": 668897280,
-        "as_of": "2026-12-16T03:14:40.414066+00:00",
+        "as_of": "2026-12-16T03:15:07.422636+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 668897280,
-        "previous_as_of": "2026-12-16T03:10:50.976250+00:00",
-        "measurement_seconds": 229.437816
+        "previous_as_of": "2026-12-16T03:14:40.414066+00:00",
+        "measurement_seconds": 27.00857
       },
       "run_spending": {
-        "current": 47.9173099,
-        "as_of": "2026-12-16T03:14:40.427993+00:00",
-        "delta": 0.0,
+        "current": 48.0072612,
+        "as_of": "2026-12-16T03:15:07.430958+00:00",
+        "delta": 0.08995130000000273,
         "state": "measured",
         "previous": 47.9173099,
-        "previous_as_of": "2026-12-16T03:10:50.985448+00:00",
-        "measurement_seconds": 229.442545
+        "previous_as_of": "2026-12-16T03:14:40.427993+00:00",
+        "measurement_seconds": 27.002965
       },
       "project_spending": {
-        "current": 106.4477879,
-        "as_of": "2026-12-16T03:14:40.427993+00:00",
-        "delta": 0.0,
+        "current": 106.5377392,
+        "as_of": "2026-12-16T03:15:07.430958+00:00",
+        "delta": 0.08995130000000984,
         "state": "measured",
         "previous": 106.4477879,
-        "previous_as_of": "2026-12-16T03:10:50.985448+00:00",
-        "measurement_seconds": 229.442545
+        "previous_as_of": "2026-12-16T03:14:40.427993+00:00",
+        "measurement_seconds": 27.002965
       },
       "pending_reservations": {
         "current": 0,
-        "as_of": "2026-12-16T03:14:40.427993+00:00",
+        "as_of": "2026-12-16T03:15:07.430958+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T03:10:50.985448+00:00",
-        "measurement_seconds": 229.442545
+        "previous_as_of": "2026-12-16T03:14:40.427993+00:00",
+        "measurement_seconds": 27.002965
       }
     }
   },
@@ -239,8 +239,8 @@
     "available_bytes": null
   },
   "spending": {
-    "run_usd": 47.9173099,
-    "project_usd": 106.4477879,
+    "run_usd": 48.0072612,
+    "project_usd": 106.5377392,
     "project_pending_reservations_usd": 0,
     "run_pending_reservations_usd": 0
   },
