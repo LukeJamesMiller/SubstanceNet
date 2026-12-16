@@ -327,4 +327,21 @@ Suggested answers:
 
 **Answer:** 
 
+### Q-056 — P-3ebfcec8f1ca: five unsuccessful repair attempts
+
+**Status:** awaiting owner
+
+row-45-csv: CSV header does not match the explicit native field names/positions
+Affected table sample: ['row-45-table-09f2dff519bee9a28e5eef9f-151ec3d92d9733d7f6417161', 'row-45-table-95edbac983292223c3ff31e3-52fe9c6b3ca7c8fa1bea48af', 'row-45-table-abe4a3299866f68cbc362f50-b64318cfea4a0f698f194c48', 'row-45-table-ccbb88b10f94015c03072006-52fe9c6b3ca7c8fa1bea48af']
+[{"approach": "Diagnose and repair the four exact P-3ebfcec8f1ca native CSV header mismatches using frozen catalog/data and source rulings. Reuse retained findings where present; preserve field identities/values and provide focused tests. No production writes.", "result": "Patch applied and 12 focused tests passed; map refreshed. Validate live coverage disposition and resolve controller closure guard without fabricating conversion receipts.", "evidence": ["/home/substancenet/.substancenet-runtime/e9ec1268e482f85d/parquet-master/517bfebe48b5ebafe1c6/next-agent/jobs/abb60d202b580c5f10efdd017a036d1c/output.log"]}, {"approach": "Refresh actual coverage and read current CART failures", "result": "Q-055 remains unanswered. The staged policy requires a parent-controller reload; the available shell does not expose the owner command, and launching another supervisor is not authorized. No conversion was active at the checkpoint. The private master remains incomplete with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 remains unanswered at the latest checkpoint. The staged scheduling policy requires the supported parent-controller same-run reload, which is unavailable from the managed shell. No conversion or repair was active. The verified private checkpoint remains incomplete with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 requires a supported parent-controller same-run reload to activate the staged repair-admission policy before new source investigations. The managed shell cannot perform that reload. No conversion or repair was active at the verified checkpoint, which remains incomplete with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 remains unresolved: the staged repair-admission policy requires a supported parent-controller same-run reload, which is not available through the managed tools. The verified private checkpoint remains incomplete with 1,275 required locator gaps and no active workers at verification. Preserve the existing accounting, worklist and retry history on reload.", "evidence": []}]
+Further attempts are deferred. Independent work continues. Supply a resolution or explicitly instruct continuation.
+
+Suggested answers:
+
+- Provide a resolution or correction
+- Authorize another five attempts
+- Leave this problem deferred
+
+**Answer:** 
+
 <!-- substancenet-census-questions:end -->
