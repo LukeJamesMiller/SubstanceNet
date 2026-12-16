@@ -191,7 +191,7 @@ class Service:
         self.repository,self.runtime,self.state,self.work,self.task=repository,runtime,state,work,task
         self.probe,self.legacy,self.installed=probe,legacy,installed
         self.directory=task/'next-agent'; self.directory.mkdir(parents=True,exist_ok=True,mode=0o700)
-        self.controls=installed.controls.CensusControls(repository,state)
+        self.controls=installed.controls.CensusControls(repository,state,master_questions=True)
         self.mutex=threading.RLock(); self.publication_lock=threading.RLock()
         self.done=threading.Event(); self.stop=threading.Event(); self.thread=None
         self.settings=legacy.requested_controls(repository,state)['controls']; self.directions={}; self.applied_controls={}
@@ -254,6 +254,8 @@ class Service:
                 if released:
                     self.problem_policy.sync_exclusions();self.log('owner_reopened_problems',problems=released)
                     write(self.question_dirty,{'updated_utc':now()})
+            if result.get('answered_questions') and not self.question_dirty.exists():
+                write(self.question_dirty,{'updated_utc':now(),'answers_only':True})
         except Exception as error:
             self.control_issue=self.safe(f'{type(error).__name__}: {error}')
 
@@ -600,10 +602,42 @@ class Service:
         display(document)
         return document
 
+    def prepare_questions(self, *, include_new=True, updated_identifier=None, resolution=None):
+        """Stage only generated edits against the current committed owner text."""
+        git=self.publisher.git
+        path=self.repository/'QUESTIONS.md'
+        reviewed=self.controls._answers.get(updated_identifier,'')
+        if path.is_symlink():
+            raise ValueError('QUESTIONS.md must be an ordinary file.')
+        # The monitor fetches owner edits without changing the checkout. Merge
+        # those edits before computing statuses, using the existing publisher.
+        if (git('diff','--quiet','HEAD','origin/main','--','QUESTIONS.md',check=False)[0]==1
+                and git('merge-base','--is-ancestor','origin/main','HEAD',check=False)[0]==1):
+            self.publisher.synchronize()
+        self.controls.poll(fetch=False)
+        code,original,_=git('show','HEAD:QUESTIONS.md',check=False)
+        if code:
+            if not include_new or git('ls-files','--','QUESTIONS.md'):
+                raise ValueError('Cannot read the committed question queue.')
+            original=b'# Questions\n'
+        rendered=self.controls.render_questions(original.decode('utf-8'),include_new=include_new,
+                   updated_identifier=updated_identifier,resolution=resolution).encode('utf-8')
+        if rendered==original:
+            return False
+        if path.is_symlink() or (not path.exists() and not code):
+            raise ValueError('Preserved local changes to QUESTIONS.md.')
+        current=path.read_bytes() if path.exists() else original
+        if current not in (original,rendered) or git('diff','--cached','--quiet','--','QUESTIONS.md',check=False)[0]:
+            raise ValueError('Preserved local edits to QUESTIONS.md. Question publication pending.')
+        if updated_identifier is not None:
+            self.controls.resolve_question(updated_identifier,resolution,expected_answer=reviewed)
+        if current!=rendered:
+            path.write_bytes(rendered)
+        self.publisher.authorize_generated_document('QUESTIONS.md',rendered)
+        return True
+
     def publish_files(self,paths,message):
         with self.publication_lock:
-            if 'QUESTIONS.md' in paths:
-                self.publisher.authorize_generated_document('QUESTIONS.md',(self.repository/'QUESTIONS.md').read_bytes())
             with self.publisher.authenticated():
                 self.publisher.refresh_controls()
                 commit=self.publisher.commit_paths(paths,message)
@@ -642,8 +676,20 @@ class Service:
             text=self.safe(text)
             # Keep owner-authored sections outside the existing managed block.
             block='<!-- substancenet-master:start -->\n'+text+'<!-- substancenet-master:end -->'
-            status=self.repository/'STATUS.md'; original=status.read_text() if status.exists() else '# SubstanceNet status\n'
             with self.publication_lock:
+                dirty=getattr(self,'question_dirty',None)
+                pending=read(dirty) if dirty else None
+                changed=False
+                if dirty:
+                    try:
+                        # Also reconcile on ordinary reports after a restart or
+                        # when another control reader already consumed the change.
+                        changed=self.prepare_questions(include_new=bool(pending and not pending.get('answers_only')))
+                    except Exception as error:
+                        self.log('question_publication_pending',issue=self.safe(error))
+                        if not pending:write(dirty,{'updated_utc':now(),'answers_only':True})
+                        pending=None
+                status=self.repository/'STATUS.md'; original=status.read_text() if status.exists() else '# SubstanceNet status\n'
                 status.write_text(merge_status_block(original,block))
                 detail=self.repository/'MASTER_PROGRESS.md'
                 detail.write_text('# SubstanceNet master progress\n\n'+text+'\n## Supporting counts\n\n```json\n'+self.safe(json.dumps({'coverage':{k:coverage.get(k) for k in ('files','tables','completed_percent','as_of','basis')},'counts':document.get('counts',{}),'resources':{k:r.get(k) for k in ('active_workers','configured_workers','requested_workers','throttling_reason','resource_deferred','disk_free_bytes','available_bytes')},'worker_checkpoint_utc':document.get('worker_checkpoint_utc'),'spending':{k:sp.get(k) for k in ('run_usd','project_usd','project_pending_reservations_usd')}},indent=2,default=str))+'\n```\n')
@@ -658,13 +704,7 @@ class Service:
                 public=json.loads(self.safe(json.dumps(public,default=str)))
                 write(self.repository/relative,public)
                 paths=['STATUS.md','MASTER_PROGRESS.md',relative]
-                dirty=getattr(self,'question_dirty',None)
-                pending=read(dirty) if dirty else None
-                if pending:
-                    from substancenet_master_reporting import merge_question_sections
-                    self.controls.poll(fetch=False)
-                    qpath=self.repository/'QUESTIONS.md';original=qpath.read_text() if qpath.exists() else '# Questions\n'
-                    qpath.write_text(merge_question_sections(original,self.controls.render_questions(original)))
+                if changed:
                     paths.append('QUESTIONS.md')
                 result=self.publish_files(paths,'Report SubstanceNet master progress')
                 if pending and result.get('state')=='published' and read(dirty)==pending:dirty.unlink(missing_ok=True)
@@ -718,23 +758,21 @@ class Service:
         self.thread=threading.Thread(target=self.monitor,name='owner-reporting',daemon=True);self.thread.start()
 
     def question(self,args):
-        from substancenet_master import merge_question_sections
         with self.publication_lock:
             self.controls.poll(fetch=False)
             identity=self.controls.question('parquet-master:'+args['key'],args['title'],args['detail'],options=args['options'])
-            path=self.repository/'QUESTIONS.md';original=path.read_text() if path.exists() else '# Questions\n'
-            path.write_text(merge_question_sections(original,self.controls.render_questions(original)))
-            try: publication=self.publish_files(['QUESTIONS.md'],'Report master question')
-            except Exception as error:publication={'state':'local_only','issue':self.safe(error)}
+            try:
+                changed=self.prepare_questions()
+                publication=self.publish_files(['QUESTIONS.md'] if changed else [],'Report master question')
+            except Exception as error:
+                write(self.question_dirty,{'updated_utc':now()})
+                publication={'state':'local_only','issue':self.safe(error)}
             return {'question_id':identity,'publication':publication}
 
     def resolve_question(self,args):
-        from substancenet_master import merge_question_sections
         with self.publication_lock:
-            self.controls.poll(fetch=False);self.controls.resolve_question(args['identifier'],args['resolution'])
-            path=self.repository/'QUESTIONS.md';original=path.read_text()
-            path.write_text(merge_question_sections(original,self.controls.render_questions(original),args['identifier'],args['resolution']))
-            return self.publish_files(['QUESTIONS.md'],'Record owner-answer application')
+            changed=self.prepare_questions(updated_identifier=args['identifier'],resolution=args['resolution'])
+            return self.publish_files(['QUESTIONS.md'] if changed else [],'Record owner-answer application')
 
     def assemble(self,verify=False):
         if self.active_conversion():return {'verified':False,'state':'conversion_active','message':'Let the current writes settle; continue independent repair work.'}

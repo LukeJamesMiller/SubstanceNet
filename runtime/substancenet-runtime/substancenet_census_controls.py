@@ -253,6 +253,15 @@ def _question_answers(markdown):
     return answers
 
 
+def _master_question_answers(markdown):
+    """Read the same visible owner fields for the control poll and the queue."""
+    from substancenet_master_reporting import _question_lines
+    visible = "".join(line for _, line in _question_lines(markdown))
+    # Preserve the answer boundary even when a comment spans multiple lines.
+    visible = re.sub(r"<!--.*?-->", "\n<!-- -->\n", visible, flags=re.S)
+    return _question_answers(visible)
+
+
 def question_setting_assignments(answers):
     """Read only explicit NAME=VALUE lines from actual owner answers.
 
@@ -425,7 +434,9 @@ def update_private_credential(state_directory, name, value):
 
 
 class CensusControls:
-    def __init__(self, repository, state_directory, defaults=None, logger=None, remote_reference="origin/main"):
+    def __init__(self, repository, state_directory, defaults=None, logger=None, remote_reference="origin/main",
+                 *, master_questions=False):
+        self.master_questions = master_questions
         self.repository = Path(repository).expanduser().resolve()
         self.state_directory = Path(state_directory).expanduser().resolve()
         self.directory = self.state_directory / "census"
@@ -532,7 +543,7 @@ class CensusControls:
                 except ValueError as error:
                     errors.append(safe_text(error))
                 try:
-                    answers = _question_answers(questions)
+                    answers = (_master_question_answers if self.master_questions else _question_answers)(questions)
                     self._remote.update(answers=answers, questions_blob=questions_blob,
                         max_question_number=max([44, *[int(value) for value in re.findall(r"^#{2,6}\s+Q-(\d{3,})\b", questions, re.M)]]))
                 except ValueError as error:
@@ -699,8 +710,10 @@ class CensusControls:
 
     publish_question = question
 
-    def resolve_question(self, key, resolution):
+    def resolve_question(self, key, resolution, *, expected_answer=None):
         with self._mutex, controls_lock(self.state_directory):
+            if expected_answer is not None and self._answers.get(key, "") != expected_answer:
+                raise ValueError("The owner answer changed. Review it before recording application.")
             path = self.directory / "questions.json"
             document = _read_json(path, {"version": 1, "questions": {}})
             target = next((q for k, q in document["questions"].items() if k == key or q["id"] == key), None)
@@ -710,7 +723,62 @@ class CensusControls:
                 _atomic_json(path, document)
                 self._questions = document["questions"]
 
-    def render_questions(self, existing_text):
+    def render_questions(self, existing_text, *, updated_identifier=None, resolution=None, include_new=True):
+        """Preserve the owner's master queue during both publication and Git conflict recovery."""
+        if not self.master_questions:
+            return self._question_proposal(existing_text)
+        from substancenet_master_reporting import (
+            _question_block, _question_lines, _question_sections, merge_question_sections,
+        )
+        _reject_credentials(existing_text, "QUESTIONS.md")
+        with self._mutex:
+            text = existing_text
+            if include_new or updated_identifier is not None:
+                # Never copy a private answer into a new public section. The
+                # checked-in document is authoritative for public wording.
+                proposal = self._question_proposal("", public=True)
+                text = merge_question_sections(text, proposal, updated_identifier, resolution)
+            bounds = _question_block(text)
+            if not bounds:
+                return text
+            block = text[slice(*bounds)]
+            records = {q["id"]: q for q in self._questions.values()}
+            local = self._local.get("answers", {})
+            for identifier, start, end in reversed(_question_sections(block)):
+                if identifier == updated_identifier:
+                    continue
+                section = block[start:end]
+                public = _master_question_answers(section).get(identifier, "")
+                answer = local.get(identifier, public).strip()
+                record = records.get(identifier, {})
+                for offset, line in _question_lines(section):
+                    if re.match(r"^\s*(?:\*\*)?(?:Owner answer|Answer|Decision)(?:\*\*)?\s*:", line, re.I):
+                        break
+                    field = re.match(r"^[ \t]{0,3}\*\*Status:\*\*[ \t]*([^\r\n]*?)\s*$", line, re.I)
+                    if not field:
+                        continue
+                    old = field[1].casefold()
+                    if old == "resolved":
+                        # Only the control reader can reopen a recorded decision.
+                        if not record.get("reopened_utc") or record.get("resolution"):
+                            break
+                    elif old not in {"awaiting owner", "answered; awaiting application",
+                                     "answered; acknowledged", "answered; correction needed"}:
+                        break
+                    if not answer:
+                        status = "awaiting owner"
+                    elif any(identifier in error for error in self._errors):
+                        status = "answered; correction needed"
+                    elif record.get("acknowledged_answer_digest") == _digest(answer):
+                        status = "answered; acknowledged"
+                    else:
+                        status = "answered; awaiting application"
+                    at = start + offset
+                    block = block[:at + field.start(1)] + status + block[at + field.end(1):]
+                    break
+            return text[:bounds[0]] + block + text[bounds[1]:]
+
+    def _question_proposal(self, existing_text, *, public=False):
         """Replace only the managed section; preserve owner answers and old rulings."""
         _reject_credentials(existing_text, "QUESTIONS.md")
         existing_answers = _question_answers(existing_text)
@@ -737,7 +805,7 @@ class CensusControls:
             lines.extend([f"### {question['id']} — {question['title']}", "", "**Status:** " + status, "", question["detail"], ""])
             if question.get("options"):
                 lines.extend(["Suggested answers:", "", *["- " + value for value in question["options"]], ""])
-            lines.extend(["**Answer:** " + answer, ""])
+            lines.extend(["**Answer:** " + ("" if public else answer), ""])
             if question.get("resolution"):
                 lines.extend(["**Resolution:** " + question["resolution"], ""])
         if not questions:

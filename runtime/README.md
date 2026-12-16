@@ -49,3 +49,27 @@ agent="$PWD/SubstanceNet_Next_Review_04"
 PYTHONPATH="$agent:$agent/tests:$PWD/substancenet-runtime:$PWD/.." \
   python3 -B -m unittest test_recovery test_accounting_recovery test_harness test_review04
 ```
+
+## Answer bookkeeping
+
+The running master reconciles [QUESTIONS.md](../QUESTIONS.md) during report publication. A newly observed answer requests an earlier publication through the existing question queue. A routine report also checks for missed updates. GitHub answers stay verbatim. Shell answers stay private. Answered means a decision is present. Acknowledged means the controller recorded the matching answer. Only an explicit application record marks the question resolved. A changed answer reopens a decision that the registry tied to a previous answer.
+
+The [owner shell helper](tools/apply_answer_bookkeeping.sh) applies **only the two Python differences** from [8902fe6d](https://github.com/LukeJamesMiller/SubstanceNet/commit/8902fe6d4432cea4fa5902ed382ff4ddc32dcf36). It expects the direct child that introduced this helper. Use the full pinned child commit as `revision`. The existing owner stop must be in place and the controller locks free. The helper checks the patch against the installed files and runs the bookkeeping tests on temporary copies. An overlapping edit stops installation. Keep the local version for reconciliation.
+
+```bash
+repo="$HOME/SubstanceNet"
+git -C "$repo" fetch --no-tags --no-recurse-submodules origin main &&
+git -C "$repo" merge-base --is-ancestor "${revision:?set revision}" FETCH_HEAD &&
+git -C "$repo" show "$revision:runtime/tools/apply_answer_bookkeeping.sh" |
+  bash -s -- "$revision" check
+```
+
+The default mode is `check`. Change the last argument to `apply` for an owner-initiated installation. It repeats the checks, backs up both files privately, applies the tested diff and verifies the installed bytes. It leaves the controller stopped. No allowance or run state is changed. The ordinary report publisher will synchronize the public question file.
+
+From the runtime directory of a checkout, the additional offline tests run with the existing reporting module and local temporary Git repositories.
+
+```bash
+agent="$PWD/SubstanceNet_Next_Review_04"
+PYTHONPATH="$agent:$agent/tests:$PWD/substancenet-runtime:$PWD/..:$PWD/../checks" \
+  python3 -B -m unittest test_answer_bookkeeping test_master_reporting
+```

@@ -382,7 +382,7 @@ Suggested answers:
 
 ### Q-059 — Unresolved provider accounting exposure
 
-**Status:** awaiting owner
+**Status:** answered; awaiting application
 
 BudgetExceeded: API charge remains unknown. Reconcile pending request(s) before starting another call: 0fc31a7778724c53812edbc93294d8ff
 Known usage receipts will be reconciled automatically. Deterministic work continues. Provide missing access or verified billing evidence; existing monetary caps remain in effect.
