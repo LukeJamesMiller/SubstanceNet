@@ -128,3 +128,5 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
   }
 }
 ```
+
+[16 December shutdown report](MASTER_SHUTDOWN.md)
