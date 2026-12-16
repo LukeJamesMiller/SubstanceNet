@@ -2,29 +2,29 @@
 
 ## Parquet master
 
-**State:** stopped | **Observed UTC:** 2026-12-16T20:42:44.659950+00:00
+**State:** starting | **Observed UTC:** 2026-12-16T21:16:54.959475+00:00
 
 **File processing:** ~99.09% (34664/34984); measured 2026-12-16T19:17:58.375813+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: stopped (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: deterministic only; 2 retained legacy reports awaiting review.
 
 **Repair mode:** Solve blockers; **12 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
 **Fixes since previous report:** 0 integrated, 0 validated.
 
-**Repair policy:** read directions revision cb2ecf1b0a75a0e340f118eba851f5861f45a0ddd20fce60595bfbb9e845c9d9 at 2026-12-16T20:37:08.469341+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
+**Repair policy:** read directions revision 1ed861cb1a001f8c9f83c0e8101b3b2069a9d65bc5529786fa1f7d1e4d8efe3b at 2026-12-16T21:16:55.443322+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
 **Constraints:** None reported.
 
-**Controller:** next-04.3-native-recovery; owner direction read: cb2ecf1b0a75a0e340f118eba851f5861f45a0ddd20fce60595bfbb9e845c9d9.
+**Controller:** next-04.3-native-recovery; owner direction read: 1ed861cb1a001f8c9f83c0e8101b3b2069a9d65bc5529786fa1f7d1e4d8efe3b.
 
-**Activity:** Resume exact queued row-56 receipt after authorized maintenance and peak-space check.
+**Activity:** starting
 
 **Issue:** None reported
 
 **Budget:** $113.59 / $130 run; $172.12 / $200 project.
 
-**Unresolved request exposure:** $0.33.
+**Unresolved request exposure:** $0.00.
 
 **Engineering problems:** {'resolved': 520, 'open': 97}; queued conversions: 1.
 
@@ -32,7 +32,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T20:42:04.290479+00:00 (40.4s; previous GitHub report)
+Since 2026-12-16T20:42:44.659950+00:00 (2050.3s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -46,14 +46,14 @@ Since 2026-12-16T20:42:04.290479+00:00 (40.4s; previous GitHub report)
 | Accounted Parquet bytes | 118.06 GiB | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Failed batch tables | 478 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T20:42:44.660108+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T20:42:44.827913+00:00 |
-| Returned repairs | 2 | +0 | 2026-12-16T20:42:44.827913+00:00 |
-| Primary free space | 16.39 GiB | -0.00 GiB | 2026-12-16T20:42:44.659950+00:00 |
-| Data-volume free space | 5.57 GiB | +1.25 GiB | 2026-12-16T20:42:44.659950+00:00 |
-| Run charges | $113.5928 | +$0.1029 | 2026-12-16T20:42:44.674134+00:00 |
-| Project charges | $172.1233 | +$0.1029 | 2026-12-16T20:42:44.674134+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T20:42:44.674134+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T21:16:54.959727+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T21:16:55.146387+00:00 |
+| Returned repairs | 2 | +0 | 2026-12-16T21:16:55.146387+00:00 |
+| Primary free space | 16.39 GiB | -0.00 GiB | 2026-12-16T21:16:54.959475+00:00 |
+| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T21:16:54.959475+00:00 |
+| Run charges | $113.5928 | +$0.0000 | 2026-12-16T21:16:54.974938+00:00 |
+| Project charges | $172.1233 | +$0.0000 | 2026-12-16T21:16:54.974938+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T21:16:54.974938+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -76,19 +76,7 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
       "total": 34984,
       "without_table_entries": 6
     },
-    "tables": {
-      "adopted_outputs": 115,
-      "blocked": 273,
-      "catalog_table_ids": 120794,
-      "completed_journal_ids_outside_catalog": 48,
-      "conflicting_asset_ids": 0,
-      "direct_link_ids_outside_catalog": 0,
-      "direct_output_links": 29,
-      "non_data_references": 18623,
-      "pending": 435,
-      "with_output_evidence": 101463,
-      "without_matching_asset": 0
-    },
+    "tables": null,
     "completed_percent": 99.09,
     "as_of": "2026-12-16T19:17:58.375813+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity."
