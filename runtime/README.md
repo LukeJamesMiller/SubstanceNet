@@ -11,13 +11,13 @@ The source snapshot was taken at 07:03:18 UTC, when the repository was at [ff900
 | SubstanceNet_Targeted_Recovery.zip | `a29770fcfc7f5445807539d22dafe0234448bed8c62649016ee362a2a143a605` |
 | SubstanceNet_Accounting_Recovery.zip | `e3dad261686e184c23bc969712ea0f895350618fef6af3d4e6758b74f1353a86` |
 
-Five later reloads were reported. Their exact source changes remain unverified. The [09:01 UTC checkpoint](https://github.com/LukeJamesMiller/SubstanceNet/blob/5128a621a57a8dca121d446ef523c9ad1242208e/master/first-2025-12/progress.json) recorded a stopped run with Astra at low effort and Sol engineering. The 99.03% figure measures source-file coverage. Master verification is outstanding.
+The later installed source was reconciled at 16:47 UTC. See the comparison below. The [09:01 UTC checkpoint](https://github.com/LukeJamesMiller/SubstanceNet/blob/5128a621a57a8dca121d446ef523c9ad1242208e/master/first-2025-12/progress.json) recorded a stopped run with Astra at low effort and Sol engineering. The 99.03% figure measures source-file coverage. Master verification is outstanding.
 
 | Path | Contents |
 |---|---|
 | [SubstanceNet_Next_Review_04](SubstanceNet_Next_Review_04/) | Controller, owner interface, engineering tools, operating contract and tests, including the accounting regression suite |
 | [substancenet-runtime](substancenet-runtime/) | Runtime dependencies used by the controller and its offline checks |
-| [SubstanceNet](SubstanceNet/) | Captured launcher, native source and test differences relative to [5128a621](https://github.com/LukeJamesMiller/SubstanceNet/tree/5128a621a57a8dca121d446ef523c9ad1242208e). Unchanged modules remain at the repository root. |
+| [SubstanceNet](SubstanceNet/) | Launcher, native code and local tests relative to [5128a621](https://github.com/LukeJamesMiller/SubstanceNet/tree/5128a621a57a8dca121d446ef523c9ad1242208e). Unchanged modules remain at the repository root. |
 | [tools/SubstanceNet_Audit.py](tools/SubstanceNet_Audit.py) | Read-only diagnostic source. Keep any diagnostic output private. |
 
 The site-specific LEHD mapping remains private (SHA-256 `f6ca7472ec6512320a3c261cebca2eb0ab7f09591ecec67adc2b26bdd1c95083`). Preserve the installed mapping for native imports. Diagnostic archives, private repair records, billing evidence, credentials, data and deployment state stay outside this source tree. The recovery packages' state migrations are excluded. Do not rerun them.
@@ -73,3 +73,12 @@ agent="$PWD/SubstanceNet_Next_Review_04"
 PYTHONPATH="$agent:$agent/tests:$PWD/substancenet-runtime:$PWD/..:$PWD/../checks" \
   python3 -B -m unittest test_answer_bookkeeping test_master_reporting
 ```
+
+
+## Installed source comparison, 16 December 2026 at 16:47 UTC
+
+The retained run was stopped at both observations. All 83 selected installed files matched the recovered source bytes by SHA-256. Of these, 35 matched the [831b59c0 runtime](https://github.com/LukeJamesMiller/SubstanceNet/tree/831b59c0aee04a4bd000cc4c1a3b58362dd1cbdc/runtime), 39 matched repository-root modules, one was the private LEHD mapping and eight differed. The installed supervisor retained the answer bookkeeping change together with later local engineering. This comparison establishes the observed files on disk. It cannot reconstruct the precise order of intermediate reloads.
+
+Seven differing files are preserved verbatim here. They include the controller's scoped conversion and original-outcome logic, repair admission, special historical checks, problem records and exclusive file creation in the source-map writer. The eighth file, `next_agent/historical_fixes.py`, is published with only the private `REVIEWED` mapping omitted. The public copy cannot authorize those historical decisions. The installed file has SHA-256 `521b0bde2764edc12fb1fbc8b2b45c98a4c40bac14936355801df391757342bf`. **Preserve the private version on the host.** Keep both private mappings, logs, request history, diagnostic evidence and data outside GitHub.
+
+The installed answer patch was verified by reversing and reapplying its exact diff in a disposable copy. The historical helper above is for the earlier baseline only. Do not reapply it to this installation.

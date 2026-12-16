@@ -14,6 +14,7 @@ import threading
 
 from .state import key, now, read, write, clipped
 from .retained import readonly
+from .original_outcomes import CANONICAL_JOB, OriginalReferences
 
 LIMIT = 5
 
@@ -31,7 +32,8 @@ def signature(message):
 
 
 class Problems:
-    def __init__(self, path):
+    def __init__(self, path, references=None):
+        self.references = references
         self.path = Path(path)
         self.lock = threading.RLock()
         self.data = read(self.path, {'version': 1, 'problems': {}})
@@ -61,6 +63,7 @@ class Problems:
                     p['tables'] = merged
                     if p['state'] == 'resolved':
                         p['state'] = 'deferred' if p['failures']>=LIMIT else 'open'
+                        p.pop('reference_outcomes', None)
                     self.save()
                 return p['id']
             identity = 'P-' + key(family + '\0' + message)[:12]
@@ -74,18 +77,23 @@ class Problems:
         if not Path(journal).is_file():
             return
         with readonly(journal) as db:
-            rows = db.execute("""SELECT family,task_id,state,json_extract(payload,'$.message'),json_extract(payload,'$.hold_kind')
+            rows = db.execute(f"""SELECT family,task_id,state,json_extract(payload,'$.message'),json_extract(payload,'$.hold_kind')
                 FROM jobs j WHERE state IN ('failed','held')
-                AND family NOT LIKE '%-private-pilot' AND family NOT LIKE '%-private-unresolved'
+                AND {CANONICAL_JOB}
                 AND NOT EXISTS(SELECT 1 FROM jobs v WHERE v.task_id=j.task_id AND v.state='validated'
-                AND v.family NOT LIKE '%-private-pilot' AND v.family NOT LIKE '%-private-unresolved')""").fetchall()
-            complete = {r[0] for r in db.execute("SELECT DISTINCT task_id FROM jobs WHERE state='validated' AND family NOT LIKE '%-private-pilot' AND family NOT LIKE '%-private-unresolved'")}
+                AND {CANONICAL_JOB})""").fetchall()
+            complete = {r[0] for r in db.execute(f"SELECT DISTINCT task_id FROM jobs WHERE state='validated' AND {CANONICAL_JOB}")}
         with self.lock:
+            refs = self.references or OriginalReferences(Path(journal).parent)
+            unresolved = ({r[1] for r in rows} |
+                          {t for p in self.records.values() for t in p['tables']}) - complete
+            references = refs.resolved(unresolved, complete.__contains__)
+            complete.update(references)
             by_table = {t:p['id'] for p in self.records.values() for t in p['tables']}
             by_group = {(p['family'],p['signature']):p['id'] for p in self.records.values()}
             changed = False
             for family, table, state, message, kind in rows:
-                if resource_hold(message,kind): continue
+                if table in complete or resource_hold(message,kind): continue
                 sig = signature(message)
                 identity = by_table.get(table) or by_group.get((family,sig))
                 if not identity:
@@ -98,11 +106,20 @@ class Problems:
                     p['tables'].append(table); by_table[table]=identity; changed=True
                 if p['state']=='resolved':
                     p['state']='deferred' if p['failures']>=LIMIT else 'open';changed=True
+                    p.pop('reference_outcomes', None)
             for p in self.records.values():
                 # Real canonical outcomes, not a child claiming success.
                 if p['tables'] and set(p['tables']) <= complete and p['state']!='resolved':
                     a=self.active(p)
-                    if a:a.update(state='resolved',finished_utc=now(),result='All scoped original table IDs validated')
+                    scoped_refs = {t: references[t] for t in sorted(p['tables']) if t in references}
+                    result = ('All scoped original IDs have canonical validated jobs or explicit reference dispositions'
+                              if scoped_refs else 'All scoped original table IDs validated')
+                    if scoped_refs:
+                        p['reference_outcomes'] = scoped_refs
+                    if a:
+                        a.update(state='resolved',finished_utc=now(),result=result)
+                        if scoped_refs:
+                            a['reference_outcomes'] = scoped_refs
                     p['state']='resolved';p['resolved_utc']=now();changed=True
             if changed:self.save()
 
@@ -158,7 +175,7 @@ class Problems:
             if a is None:raise ValueError('Unknown attempt')
             if a['state']!='active':return dict(p)
             if resolved and p['tables']:
-                raise ValueError('Table resolution requires actual validated canonical journal outcomes; refresh problem evidence')
+                raise ValueError('Table resolution requires verified canonical original-task outcomes; refresh problem evidence')
             a.update(state='resolved' if resolved else 'inconclusive' if inconclusive else 'failed',finished_utc=now(),result=str(result),evidence=list(evidence))
             if resolved:p.update(state='resolved',resolved_utc=now())
             elif not inconclusive:

@@ -1,20 +1,27 @@
 """Apply the owner attempt policy to the existing supervisor's managed tools."""
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import re
 import time
 import threading
 
+from . import historical_fixes
 from .problems import Problems, ProblemDeferred, LIMIT, resource_hold
 from .state import key, now, read, write, clipped
 from .retained import readonly
+from .original_outcomes import CANONICAL_JOB, OriginalReferences
 from .repair_admission import IMPLEMENT, RepairAdmission, patch_key, summary
+
+
+MAX_FAILED_COHORT = 64
 
 
 class ProblemPolicy:
     def __init__(self, service):
         self.service = service
-        self.book = Problems(service.directory/'problems.json')
+        self.references = OriginalReferences(service.work)
+        self.book = Problems(service.directory/'problems.json', self.references)
         self.exclusions = service.directory/'deferred-tables.json'
         self.legacy_reviews = service.directory/'legacy-repair-reviews.json'
         self.last_discovery = 0.0
@@ -165,15 +172,56 @@ class ProblemPolicy:
                 raise ValueError('Use an exact recorded fix ID')
             if disposition == 'validated' and not f.get('closed'):
                 if f['tables']:
-                    # The repository writer records canonical validated jobs;
-                    # exclude private pilots, which never validate an original.
                     with readonly(self.service.work/'parallel_batches.sqlite3') as db:
-                        if any(not db.execute("SELECT 1 FROM jobs WHERE task_id=? AND state='validated' AND family NOT LIKE '%-private-pilot' AND family NOT LIKE '%-private-unresolved' LIMIT 1", (table,)).fetchone() for table in f['tables']):
-                            raise ValueError('Unvalidated original IDs remain; a private pilot is not canonical validation')
+                        def validated(table):
+                            return db.execute(f"SELECT 1 FROM jobs WHERE task_id=? AND state='validated' AND {CANONICAL_JOB} LIMIT 1", (table,)).fetchone() is not None
+                        missing = {table for table in f['tables'] if not validated(table)}
+                        references = self.references.resolved(missing, validated)
+                    if missing.difference(references):
+                        raise ValueError('Unvalidated original IDs remain; require a canonical validated job or explicit verified reference disposition for each ID')
+                    if references and note.strip() and evidence:
+                        note += ' (Includes canonical reference-only dispositions; not Parquet conversions.)'
+                        evidence = [*evidence, str(self.service.work/'output-reconciliation.jsonl')]
                 elif not f['problems'] or not all(self.book.get(p)['state']=='resolved' for p in f['problems']):
                     raise ValueError('Bind and resolve the original engineering task before closing this fix as validated')
             result=self.admission.mark(fix_id,disposition,self.service.safe(note),[self.service.safe(e) for e in evidence])
             return {'fix_id':fix_id,'mode':result['mode'],'pending_fix_count':result['pending_fix_count']}
+
+    def adjudicate_historical_fixes(self, fix_ids, preview_sha256, note):
+        """Read-only preview or atomic reviewed validation; never create attempts."""
+        scopes = historical_fixes.select(fix_ids)
+        commit = preview_sha256 is not None
+        safe_note = self.service.safe(note.strip())
+        if commit and (not re.fullmatch(r'[0-9a-f]{64}', preview_sha256) or not safe_note):
+            raise ValueError('Commit requires the exact preview SHA256 and a documented review reason')
+        # Use the same outer lock as conversion admission. A commit must not
+        # race a new canonical retry, and current() must not invert lock order.
+        guard = self.service.mutex if commit else nullcontext()
+        with guard, self.repair_lock, self.book.lock:
+            if commit and (self.service.current()['action'] != 'run' or self.service.active_conversion()):
+                raise ValueError('Historical validation commit requires owner run mode and a settled conversion pool')
+            view = self.refresh_admission(preview=True)
+            bound = {}
+            for p in self.book.records.values():
+                for table in p['tables']:
+                    bound.setdefault(table, []).append(p['id'])
+            def memberships(ids):
+                return [(table, p) for table in ids for p in bound.get(table, ())]
+            records = historical_fixes.prepare(self.service, OriginalReferences(self.service.work), scopes,
+                                              view['fixes'], worklist_conflicts=memberships,
+                                              retained_patch=self._patches)
+            expected = {k: view['fixes'][k] for k in scopes}
+            token = historical_fixes.digest({'version': 1, 'fixes': expected, 'records': records})
+            if commit:
+                if token != preview_sha256:
+                    raise ValueError('Historical review changed; take and review a fresh preview')
+                if self.service.current()['action'] != 'run' or self.service.active_conversion():
+                    raise ValueError('Owner pause/stop or active conversion; historical validation was not recorded')
+                view = self.admission.validate_historical(expected, records, token, safe_note)
+            return {'state': 'validated' if commit else 'preview', 'preview_sha256': token,
+                    'fixes': {k: {name: value for name, value in r.items() if name not in ('tables', 'receipts')}
+                              for k, r in records.items()},
+                    'mode': view['mode'], 'pending_fix_count': view['pending_fix_count']}
 
     def sync_exclusions(self):
         tables = self.book.excluded_tables()
@@ -329,54 +377,190 @@ class ProblemPolicy:
         # receipt intact for the supervisor. Polling never consumes a failure.
         self.sync_exclusions()
 
+    def _canonical_jobs(self, tables, *, outcomes=False):
+        # The native journal indexes task_id. Never use a private pilot to
+        # infer an engine filter or adjudicate an original task.
+        columns = 'family,task_id,state'
+        if outcomes:
+            columns += ',updated_utc'
+        with readonly(self.service.work/'parallel_batches.sqlite3') as db:
+            for table in tables:
+                yield from db.execute(f"SELECT {columns} FROM jobs WHERE task_id=? "
+                    f"AND {CANONICAL_JOB}", (table,))
+
+    def _failed_cohort_tables(self, selector):
+        """Resolve stable original signatures to a bounded list of failed IDs.
+
+        Called with the book locked. Do not match the latest error text: a
+        later intervention can change the symptom without changing its scope.
+        The ordinary exact-ID preflight still checks all canonical job states.
+        """
+        if not isinstance(selector, dict) or selector.keys() != {'family','error_literals','limit'}:
+            raise ValueError('failed_cohort needs family, error_literals and limit')
+        family, literals, limit = (selector[k] for k in ('family','error_literals','limit'))
+        if (not isinstance(family, str) or not family.strip()
+                or not isinstance(literals, list) or not 1 <= len(literals) <= 8
+                or any(not isinstance(s, str) or not s.strip() for s in literals)
+                or type(limit) is not int or not 1 <= limit <= MAX_FAILED_COHORT):
+            raise ValueError(f'Use an exact family, 1–8 nonblank signature literals and limit 1–{MAX_FAILED_COHORT}')
+        candidates = sorted({t for p in self.book.records.values()
+                             if p['family'] == family and all(s in p['signature'] for s in literals)
+                             for t in p['tables']})
+        tables = []
+        for job_family, table, state in self._canonical_jobs(candidates):
+            if job_family == family and state == 'failed':
+                tables.append(table)
+                if len(tables) == limit:
+                    break
+        if not tables:
+            raise ValueError('No canonical failed IDs match this original family and literal signature')
+        return tables
+
     def prepare_retry(self, session, call, args):
+        selector = args.get('failed_cohort')
+        # Older tool replays and ordinary callers can omit the nullable field.
+        args = {k:v for k,v in args.items() if k != 'failed_cohort'}
+        if selector is not None and (args.get('table_ids') or args.get('source_rows')
+                or args.get('problem_id') is not None or args.get('retry') not in (None,'--retry-failed')):
+            raise ValueError('failed_cohort is an alternative to table_ids, source_rows and problem_id; use null retry or --retry-failed')
         self.discover(force=True)
-        requested=list(args.get('table_ids',[])); scope=args.get('problem_id')
+        if selector is None:
+            return self._prepare_exact_retry(call, args)
+        with self.repair_lock, self.book.lock:
+            tables = self._failed_cohort_tables(selector)
+            prepared = self._prepare_exact_retry(call, {**args,'table_ids':tables,'retry':'--retry-failed'})
+            return {**prepared, 'failed_cohort':selector}
+
+    def _prepare_exact_retry(self, call, args):
+        requested=sorted(set(args.get('table_ids',[])))
+        scope=args.get('problem_id')
         known=self.book.for_tables(requested)
         retry=args.get('retry')
-        if not scope and len(known)==1:scope=known[0]
+        if retry not in (None,'--retry-failed','--retry-held'):
+            raise ValueError('Use --retry-failed, --retry-held, or null to infer an exact scoped retry')
         # A precise retry of a resource-only hold is ordinary work, not a
         # failed engineering cycle. Do not require a synthetic problem ID.
         if retry == '--retry-held' and requested and not scope and not known:
             with readonly(self.service.work/'parallel_batches.sqlite3') as db:
-                states=[row for table in requested for row in db.execute("SELECT task_id,json_extract(payload,'$.message'),json_extract(payload,'$.hold_kind') FROM jobs WHERE task_id=? AND state='held'",(table,))]
+                states=[row for table in requested for row in db.execute(f"SELECT task_id,json_extract(payload,'$.message'),json_extract(payload,'$.hold_kind') FROM jobs WHERE task_id=? AND state='held' AND {CANONICAL_JOB}",(table,))]
             if {row[0] for row in states} == set(requested) and all(resource_hold(message,kind) for _,message,kind in states):
                 return {**args,'source_rows':[],'problem_id':None,'attempt_id':None}
-        if retry or scope or known:
-            if not scope or len(known)>1:raise ValueError('Select one exact engineering problem for a scoped retry; broad ordinary conversion uses null retry and no problem_id')
-            p=self.book.require(scope)
-            if not p['tables']:raise ValueError('Register the exact native table IDs for this conversion retry')
-            if requested and not set(requested)<=set(p['tables']):raise ValueError('Retry must stay within the recorded problem scope')
-            if not requested:requested=list(p['tables'])
-            # Retry selection is explicit. Known failed tables otherwise remain
-            # skipped by the deterministic engine. The supervisor can choose a
-            # subset when failed and held tables require separate invocations.
-            if not retry:raise ValueError('Specify --retry-failed or --retry-held for a repair-directed retry')
-            a=self.begin(session,scope,call,'Canonical retry after engineering work',retry=True)
-            args={**args,'source_rows':[],'table_ids':requested,'problem_id':scope,'attempt_id':a['id']}
-        else:args={**args,'problem_id':None,'attempt_id':None}
-        return args
+        if not (retry or scope or known):
+            return {**args,'problem_id':None,'attempt_id':None}
+        if not (scope or known):
+            raise ValueError('Engineering retries require exact original table IDs or a problem ID')
+        if args.get('source_rows'):
+            raise ValueError('Use exact original table IDs, not source_rows, for a scoped retry')
+        if scope and any(p != scope for p in known):
+            raise ValueError('A problem_id limits retry to that problem; use null with exact table_ids to batch multiple problems')
+        with self.repair_lock, self.book.lock:
+            problems=[self.book.require(identity) for identity in ([scope] if scope else sorted(known))]
+            if not requested:
+                requested=sorted(problems[0]['tables'])
+            if not requested:
+                raise ValueError('Register the exact native table IDs for this conversion retry')
+            owners={}
+            for p in problems:
+                for table in set(requested).intersection(p['tables']):
+                    if table in owners:
+                        raise ValueError(f'{table} has an ambiguous original problem scope')
+                    owners[table]=p['id']
+            if set(requested) != owners.keys():
+                raise ValueError('Every retry table must belong to a selected original problem')
+            # 'null' was previously rejected even for an exact failed ACS
+            # table. Infer only from uniform, canonical failed/held evidence;
+            # mixed cohorts must be selected with exact IDs in separate calls.
+            states={t:set() for t in requested}
+            for _,table,state in self._canonical_jobs(requested):
+                states[table].add(state)
+            if not retry:
+                labels={next(iter(x)) if len(x)==1 else None for x in states.values()}
+                if labels=={'failed'}:retry='--retry-failed'
+                elif labels=={'held'}:retry='--retry-held'
+            if not retry or any(x != {retry.removeprefix('--retry-')} for x in states.values()):
+                raise ValueError('Select exact original IDs in a uniform canonical failed or held cohort; split mixed or ambiguous states')
+            receipt=str(self.service.directory/'conversion-calls'/(key(call)+'.json'))
+            for p in problems:
+                a=self.book.active(p)
+                if a and a['links'].get('conversion') not in (None,receipt):
+                    raise ValueError(f"{p['id']} already has a queued conversion; use its retained receipt")
+            scopes={}
+            for p in problems:
+                identity=p['id']
+                # Deterministic conversion (unlike a new investigation) is
+                # admitted in both repair modes, still under each exact cap.
+                a=self.book.begin(identity,call+':'+identity,'Canonical retry after engineering work')
+                scopes[identity]={'attempt_id':a['id'],'table_ids':[t for t in requested if owners[t]==identity]}
+        lead=next(iter(scopes)) if len(scopes)==1 else None
+        return {**args,'retry':retry,'source_rows':[],'table_ids':requested,'problem_id':lead,
+                'attempt_id':scopes[lead]['attempt_id'] if lead else None,'retry_scopes':scopes}
+
+    @staticmethod
+    def conversion_scopes(record):
+        if record.get('retry_scopes'):
+            return record['retry_scopes']
+        if record.get('problem_id'):
+            return {record['problem_id']:{'attempt_id':record.get('attempt_id'),
+                                         'table_ids':record.get('table_ids',[])}}
+        return {}
+
+    def bind_conversion(self, record, *, allow_stale=False):
+        """Attach one intent to each original attempt, with no partial bind."""
+        bound={}
+        receipt=record['receipt']
+        with self.book.lock:
+            for identity, part in self.conversion_scopes(record).items():
+                try:p=self.book.require(identity)
+                except ValueError:
+                    if allow_stale:continue
+                    raise
+                a=self.book.active(p)
+                if not a or a['id']!=part['attempt_id']:
+                    if allow_stale:continue
+                    raise ValueError(f'{identity}: no matching active attempt')
+                if a['links'].get('conversion') not in (None,receipt):
+                    raise ValueError(f'{identity} already has a queued conversion; use its retained receipt')
+                bound[identity]=a
+            if any(a['links'].get('conversion')!=receipt for a in bound.values()):
+                for a in bound.values():a['links']['conversion']=receipt
+                self.book.save()
+        return list(bound)
+
+    def capture_conversion_outcomes(self, record):
+        """Snapshot exact native rows changed during this serialized invocation.
+
+        Aggregate counts alone cannot attribute a failure to a member of a
+        batch. A no-op retains its older journal stamp and is not evidence.
+        """
+        tables=record.get('executed_table_ids',[])
+        if not tables or not record.get('retry_scopes') or not record.get('operation_id'):
+            return record
+        record['table_outcomes']={}
+        for family,table,state,stamp in self._canonical_jobs(tables,outcomes=True):
+            if record['started_utc'] <= stamp <= record['finished_utc']:
+                record['table_outcomes'].setdefault(table,[]).append(
+                    {'family':family,'state':state,'updated_utc':stamp})
+        return record
 
     def conversion_outcome(self,record,result):
-        scope=record.get('problem_id')
         self.discover(force=True)
-        if not scope:return
         with self.book.lock:
-            p=self.book.get(scope);a=self.book.active(p)
-            if not a or a['id']!=record.get('attempt_id'):return
-            # The recorded intent and canonical journal are evidence, not a
-            # finding that a particular engineering approach failed. Retain
-            # the receipt for explicit adjudication (also when partially
-            # successful, held, interrupted, or a coordinator returns no work).
-            receipt=record.get('receipt')
-            if receipt and receipt not in a.setdefault('prior_conversions',[]):
-                a['prior_conversions'].append(receipt)
-            if a['links'].get('conversion')==receipt:
-                a['links'].pop('conversion',None)
-            self.book.save()
+            changed=False
+            for identity,part in self.conversion_scopes(record).items():
+                p=self.book.get(identity)
+                a=next((a for a in p['attempts'] if a['id']==part['attempt_id']),None)
+                if not a:continue
+                # Retain the receipt even if canonical validation resolved this
+                # member during discovery. No automatic failure accounting.
+                receipt=record.get('receipt')
+                if receipt and receipt not in a.setdefault('prior_conversions',[]):
+                    a['prior_conversions'].append(receipt);changed=True
+                if a['links'].get('conversion')==receipt:
+                    a['links'].pop('conversion');changed=True
+            if changed:self.book.save()
         self.sync_exclusions()
 
-    def _settled_interventions(self, session, attempt):
+    def _settled_interventions(self, session, identity, attempt):
         """Return retained evidence of executed, settled work, not mere intent.
 
         Relevance and interpretation of that evidence are the supervisor's
@@ -409,14 +593,20 @@ class ProblemPolicy:
             rec=read(name,{})
             if rec.get('state') in ('queued','running','scheduled'):
                 raise ValueError('Await the queued canonical retry before judging this attempt')
-            if rec.get('attempt_id')!=attempt['id'] or rec.get('state')!='returned':continue
+            scoped=self.conversion_scopes(rec).get(identity,{})
+            if scoped.get('attempt_id')!=attempt['id'] or rec.get('state')!='returned':continue
             result=rec.get('outcome_evidence',{});checkpoint=result.get('worker_checkpoint',{})
             inv=checkpoint.get('invocation',{});resources=checkpoint.get('resources',{})
             # A real failed native batch may support a concluded repair. A
             # launch failure, hold, no-op or interruption is insufficient.
-            if (inv.get('failed_tables',0) and not inv.get('interrupted_tables')
-                    and not resources.get('stopped') and not resources.get('resource_deferred')
-                    and not any(inv.get(k) for k in ('validated_tables','adopted_tables','recovered_tables'))):
+            if rec.get('retry_scopes'):
+                tables=scoped['table_ids']; outcomes=rec.get('table_outcomes',{})
+                exact_failure=bool(tables) and all(
+                    len(outcomes.get(t,[]))==1 and outcomes[t][0]['state']=='failed' for t in tables)
+            else:
+                exact_failure=not any(inv.get(k) for k in ('validated_tables','adopted_tables','recovered_tables'))
+            if (exact_failure and inv.get('failed_tables',0) and not inv.get('interrupted_tables')
+                    and not resources.get('stopped') and not resources.get('resource_deferred')):
                 receipts.add(str(name))
                 if result.get('log'):receipts.add(result['log'])
         return receipts
@@ -427,7 +617,7 @@ class ProblemPolicy:
         with self.book.lock:
             p=self.book.get(identity);a=self.book.active(p)
             if not a:return {'problem_id':identity,'state':p['state'],'failed_attempts':p['failures']}
-            receipts=self._settled_interventions(session,a)
+            receipts=self._settled_interventions(session,identity,a)
             if outcome=='resolved' and p['tables']:
                 # Canonical verification below is done outside the book lock.
                 pass

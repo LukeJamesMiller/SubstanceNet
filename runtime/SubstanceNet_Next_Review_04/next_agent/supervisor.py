@@ -274,7 +274,16 @@ class Service:
             coverage=checkpoint.get('saved_file_coverage',{})
             if str(coverage.get('as_of') or '')>=str(self.coverage.get('as_of') or ''): self.coverage=coverage
 
-    def start_conversion(self,source_rows=(),table_ids=(),retry=None,target_free_gib=12,workers=None,call_key='initial',primary=None,problem_id=None,attempt_id=None):
+    def start_scoped_conversion(self,session,call,args):
+        # Replaying a tool call must return its existing intent before retry
+        # admission: the original attempt may already be resolved.
+        with self.mutex:
+            if self.current()['action']!='run':return {'state':'not_started','reason':'Owner pause/stop'}
+            old=read(self.directory/'conversion-calls'/(key(call)+'.json'))
+            if old:return old
+            return self.start_conversion(**self.problem_policy.prepare_retry(session,call,args),call_key=call)
+
+    def start_conversion(self,source_rows=(),table_ids=(),retry=None,target_free_gib=12,workers=None,call_key='initial',primary=None,problem_id=None,attempt_id=None,retry_scopes=None,failed_cohort=None):
         with self.mutex:
             if self.current()['action']!='run': return {'state':'not_started','reason':'Owner pause/stop'}
             intent=self.directory/'conversion-calls'/(key(call_key)+'.json')
@@ -283,11 +292,13 @@ class Service:
             record={'state':'queued','call_key':call_key,'source_rows':list(source_rows),'table_ids':list(table_ids),
                     'retry':retry,'target_free_gib':target_free_gib,'workers':workers,'primary':str(primary) if primary else None,
                     'problem_id':problem_id,'attempt_id':attempt_id,'requested_utc':now(),'receipt':str(intent)}
+            if retry_scopes:record['retry_scopes']=retry_scopes
+            if failed_cohort is not None:record['failed_cohort']=failed_cohort  # Audit only; resume uses table_ids.
             # Persist the intent first so a crash cannot leave an active
             # attempt pointing at an absent request. Reattach on recovery.
             write(intent,record)
-            if problem_id:
-                try:self.problem_policy.book.attach(problem_id,attempt_id,'conversion',str(intent))
+            if self.problem_policy.conversion_scopes(record):
+                try:self.problem_policy.bind_conversion(record)
                 except Exception:
                     write(intent,{**record,'state':'not_required','finished_utc':now()});raise
             self._submit_conversion(intent,record)
@@ -300,13 +311,18 @@ class Service:
             while self.current()['action']=='pause' and not self.done.is_set():
                 self.done.wait(1)
             if self.current()['action']!='run':return record
-            if record.get('problem_id'):
-                problem=self.problem_policy.book.get(record['problem_id'])
-                attempt=self.problem_policy.book.active(problem)
-                if problem['state']!='open' or not attempt or attempt['id']!=record.get('attempt_id'):
+            scopes=self.problem_policy.conversion_scopes(record)
+            table_ids=record['table_ids']
+            if scopes:
+                active=self.problem_policy.bind_conversion(record,allow_stale=True)
+                if not active:
                     returned={**record,'state':'not_required','finished_utc':now()};write(intent,returned);return returned
+                if record.get('retry_scopes'):
+                    table_ids=sorted(t for p in active for t in scopes[p]['table_ids'])
             with self.mutex:self.conversion_call=intent
-            record1={**record,'state':'running','started_utc':now()};write(intent,record1)
+            record1={**record,'state':'running','started_utc':now(),'executed_table_ids':table_ids}
+            record1.pop('operation_id',None)  # Prior interrupted invocation, if resumed.
+            write(intent,record1)
             def status_hook(checkpoint):
                 self.receive_conversion(checkpoint)
                 # Bind the operation ID to this intent for crash recovery.
@@ -314,12 +330,14 @@ class Service:
                 if op and record1.get('operation_id')!=op:
                     record1['operation_id']=op;write(intent,record1)
             try:
-                result=production.run_conversion(self.repository,self.runtime,self.state,self.work,self.task,self.probe,record['source_rows'],record['table_ids'],
+                result=production.run_conversion(self.repository,self.runtime,self.state,self.work,self.task,self.probe,record['source_rows'],table_ids,
                     target_gib=record['target_free_gib'],primary=Path(record['primary']) if record['primary'] else Path.home()/'.substancenet-runtime',workers=record['workers'],retry=record['retry'],lock_held=True,
                     control_reader=self.current,status_hook=status_hook,deferred_tables_path=self.problem_policy.exclusions)
                 returned={**record1,'state':'returned','returncode':result.get('returncode'),'invocation':result.get('worker_checkpoint',{}).get('invocation',{}),
                           'result_path':str(self.task/'next-review03/CONVERSION_RESULT.json'),'finished_utc':now(),
                           'outcome_evidence':{'returncode':result.get('returncode'),'log':result.get('log'),'worker_checkpoint':{k:result.get('worker_checkpoint',{}).get(k,{}) for k in ('invocation','resources')}}}
+                if result.get('operation_id'):returned['operation_id']=result['operation_id']
+                self.snapshot_conversion_outcomes(returned)
                 write(intent,returned)
                 try:
                     self.problem_policy.conversion_outcome(returned,result)
@@ -331,36 +349,40 @@ class Service:
                 self.last_issue=returned['issue'];write(intent,returned)
                 # Engine startup/overlay failures are a shared implementation
                 # problem, not failed parsing of the selected source.
-                if record.get('problem_id'):
-                    p=self.problem_policy.book.get(record['problem_id']);a=self.problem_policy.book.active(p)
-                    if a and a['id']==record.get('attempt_id'):
-                        with self.problem_policy.book.lock:a['links'].pop('conversion',None);self.problem_policy.book.save()
+                try:self.problem_policy.conversion_outcome(returned,{})
+                except Exception as e:self.log('conversion_outcome_pending',issue=self.safe(e),receipt=str(intent))
                 self.problem_policy.book.register('conversion-runtime',returned['issue'])
                 return returned
         future=self.conversions.submit(run)
         self.conversion_futures[str(intent)]=future
         self.conversion=future
 
+    def snapshot_conversion_outcomes(self, record):
+        try:self.problem_policy.capture_conversion_outcomes(record)
+        except Exception as error:
+            # Missing per-table evidence cannot prove an unsuccessful repair.
+            record.pop('table_outcomes',None)
+            record['outcome_snapshot_issue']=self.safe(f'{type(error).__name__}: {error}')
+
     def recover_conversion_queue(self):
         self.problem_policy.discover(force=True)
         latest=read(self.task/'next-review03/CONVERSION_RESULT.json',{})
         for intent in sorted((self.directory/'conversion-calls').glob('*.json'),key=lambda p:p.stat().st_mtime_ns):
             record=read(intent,{})
-            if record.get('state')=='returned' and record.get('problem_id') and record.get('outcome_evidence') and not record.get('outcome_recorded'):
-                self.problem_policy.conversion_outcome(record,record['outcome_evidence'])
+            scopes=self.problem_policy.conversion_scopes(record)
+            if record.get('state') in ('returned','failed') and scopes and not record.get('outcome_recorded'):
+                self.problem_policy.conversion_outcome(record,record.get('outcome_evidence',{}))
                 record['outcome_recorded']=True;write(intent,record)
                 continue
             if record.get('state') not in ('queued','running'):continue
-            if record.get('problem_id'):
-                p=self.problem_policy.book.get(record['problem_id']);a=self.problem_policy.book.active(p)
-                if p['state']!='open' or not a or a['id']!=record.get('attempt_id'):
-                    write(intent,{**record,'state':'not_required','finished_utc':now()});continue
-                self.problem_policy.book.attach(record['problem_id'],a['id'],'conversion',str(intent))
-            # Exact finished operation already has a retained result. Do not
-            # re-execute it after a crash before the intent was checkpointed.
+            # Exact finished operation already has a retained result. Recover
+            # before checking open scopes: one or all may now be validated.
             if record.get('operation_id') and record['operation_id']==latest.get('operation_id'):
-                record.update(state='returned',returncode=latest.get('returncode'),finished_utc=now(),outcome_evidence={'returncode':latest.get('returncode'),'log':latest.get('log'),'worker_checkpoint':{k:latest.get('worker_checkpoint',{}).get(k,{}) for k in ('invocation','resources')}});write(intent,record)
+                record.update(state='returned',returncode=latest.get('returncode'),finished_utc=latest.get('observed_utc') or now(),outcome_evidence={'returncode':latest.get('returncode'),'log':latest.get('log'),'worker_checkpoint':{k:latest.get('worker_checkpoint',{}).get(k,{}) for k in ('invocation','resources')}})
+                self.snapshot_conversion_outcomes(record);write(intent,record)
                 self.problem_policy.conversion_outcome(record,latest);record['outcome_recorded']=True;write(intent,record);continue
+            if scopes and not self.problem_policy.bind_conversion(record,allow_stale=True):
+                write(intent,{**record,'state':'not_required','finished_utc':now()});continue
             if record.get('state')=='running':
                 record={**record,'state':'queued','recovery_note':'Previously running intent retained for supervisor selection'}
                 write(intent,record)
@@ -375,10 +397,9 @@ class Service:
             if record.get('state') not in ('queued','running'):return record
             existing=self.conversion_futures.get(str(intent))
             if existing is not None and not existing.done():return record
-            if record.get('problem_id'):
-                p=self.problem_policy.book.require(record['problem_id']);a=self.problem_policy.book.active(p)
-                if not a or a['id']!=record.get('attempt_id'):raise ValueError('The retained retry no longer has the exact active attempt')
-                self.problem_policy.book.attach(p['id'],a['id'],'conversion',str(intent))
+            if (self.problem_policy.conversion_scopes(record)
+                    and not self.problem_policy.bind_conversion(record,allow_stale=True)):
+                record={**record,'state':'not_required','finished_utc':now()};write(intent,record);return record
             self._submit_conversion(intent,{**record,'state':'queued'})
             return record
 
@@ -800,14 +821,17 @@ class Service:
 
     def domain_tools(self):
         return [
-            (tool('start_conversion','Queue deterministic conversion. Empty filters and null problem/retry select ordinary eligible data. A scoped engineering retry requires a problem ID and --retry-failed or --retry-held. Active pool requests are retained and executed sequentially.',source_rows={'type':'array','items':INTEGER},table_ids=STRINGS,retry={'type':['string','null'],'enum':[None,'--retry-held','--retry-failed']},target_free_gib={'type':'number'},problem_id={'type':['string','null']}),
-             lambda session,call,args:self.start_conversion(**self.problem_policy.prepare_retry(session,call,args),call_key=call)),
+            (tool('start_conversion','Queue deterministic conversion. Empty filters and null problem/retry select ordinary eligible data. For scoped retry give an exact problem_id and/or exact original table_ids, no source_rows. Use null problem_id to batch across original IDs, and null retry to infer a uniform canonical failed or held cohort (split mixed states). Each problem retains its own attempt and limit. Alternatively set failed_cohort (otherwise null): exact original family and all case-sensitive error_literals matched literally against retained problem signatures. It selects up to limit (1–64) canonical failed IDs in table-ID order, without splitting attempts or adding siblings. Leave other selectors empty/null; retry must be null or --retry-failed. Empty matches are rejected. Active pool requests are retained and executed sequentially.',
+                 source_rows={'type':'array','items':INTEGER},table_ids=STRINGS,retry={'type':['string','null'],'enum':[None,'--retry-held','--retry-failed']},target_free_gib={'type':'number'},problem_id={'type':['string','null']},
+                 failed_cohort={'type':['object','null'],'properties':{'family':STRING,'error_literals':STRINGS,'limit':INTEGER},'required':['family','error_literals','limit'],'additionalProperties':False}),
+             self.start_scoped_conversion),
             (tool('resume_conversion','Select a previously retained exact conversion intent by receipt ID (the basename without .json). This reuses the original filters and receipt, not a new broad launch.',receipt_id=STRING),lambda s,c,a:self.resume_conversion(a['receipt_id'])),
             (tool('reload_controller','Activate tested installed controller changes after active jobs settle, retaining the existing run, receipts, ledger and owner controls.',reason=STRING,evidence=STRINGS),lambda s,c,a:self.request_reload(s,a)),
             (tool('register_problem','Register a concrete missing reader, implementation or mapping defect using its stable family and exact original table IDs where available. For genuine shared infrastructure maintenance use family infrastructure with no table IDs. Reuse the returned problem ID.',family=STRING,defect=STRING,table_ids=STRINGS),lambda s,c,a:{'problem_id':self.problem_policy.register(a['family'],a['defect'],a['table_ids'])}),
             (tool('begin_problem_attempt','Begin or continue a scoped engineering attempt. Five unsuccessful attempts defer this problem until an owner release.',problem_id=STRING,approach=STRING,fix_id={'type':['string','null']}),lambda s,c,a:self.problem_policy.begin(s,a['problem_id'],c,a['approach'],a.get('fix_id'))),
             (tool('register_pending_fix','Bind substantial retained fixes to original task IDs. For non-patch actions use a stable semantic change ID reused by duplicate reports, with concrete evidence; never register a no-fix diagnosis.',source=STRING,problem_id=STRING,change=STRING,table_ids=STRINGS,evidence=STRINGS),lambda s,c,a:self.problem_policy.classify_fix(**a)),
             (tool('record_fix_disposition','Record integration, original-task validation or explicit rejection with a documented reason and evidence. A queued retry or private pilot is not validation.',fix_id=STRING,disposition={'type':'string','enum':['integrated','validated','rejected']},note=STRING,evidence=STRINGS),lambda s,c,a:self.problem_policy.dispose_fix(**a)),
+            (tool('adjudicate_historical_fixes','Verify the exact original cohorts of up to six reviewed pre-worklist integrated fixes; never creates a problem or attempt. Pass exact fix IDs, null preview_sha256 and an empty note for read-only preview. To commit the entire same batch, review the results, then supply that digest and a documented reason. Rechecks canonical evidence and refuses any changed or unsupported scope. No partial commit.',fix_ids=STRINGS,preview_sha256={'type':['string','null']},note=STRING),lambda s,c,a:self.problem_policy.adjudicate_historical_fixes(**a)),
             (tool('finish_problem_attempt','Record a concluded scoped repair cycle. Failed requires a linked executed intervention receipt and explicit relevance and unsuccessful outcome; not shared prerequisites, status, no-op, admission, interruption or pending validation. Inconclusive does not consume a failure. Canonical resolution requires actual validated receipts.',problem_id=STRING,outcome={'type':'string','enum':['resolved','failed','inconclusive']},summary=STRING,evidence=STRINGS),lambda s,c,a:self.problem_policy.finish_attempt(s,a['problem_id'],a['outcome'],a['summary'],a['evidence'])),
             (tool('review_legacy_repair','Record handling of a retained old repair result without claiming source conversion.',identity=STRING,problem_id=STRING,disposition={'type':'string','enum':['integrated','superseded','needs_followup','blocked']},note=STRING,evidence=STRINGS),lambda s,c,a:self.problem_policy.review_legacy(**a)),
             (tool('conversion_status','Read actual worker and conversion receipts, not a new inference-driven inspection.'),lambda *_:self.compact_project()),

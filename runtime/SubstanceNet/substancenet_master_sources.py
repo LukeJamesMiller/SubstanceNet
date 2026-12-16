@@ -43,7 +43,10 @@ def _inside(root, name):
 
 @contextmanager
 def _private_text(path):
-    descriptor = os.open(path, os.O_CREAT | os.O_TRUNC | os.O_WRONLY, 0o600)
+    # Text exports are immutable once created. An existing path may point
+    # to an inode shared with a superseded source-map generation.
+    descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_WRONLY,
+                         0o600)
     with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as stream:
         yield stream
         stream.flush()

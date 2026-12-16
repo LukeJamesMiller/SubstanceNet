@@ -53,6 +53,13 @@ def patch_key(data):
     return 'patch-'+sha256(b'\n'.join(lines)).hexdigest()
 
 
+def historical_originals(fixes):
+    """An expanded fix can reopen without erasing its prior historical proof."""
+    return {table for f in fixes.values()
+            for event in [f.get('closed', {}), *f.get('prior_validations', [])]
+            for table in event.get('historical', {}).get('tables', [])}
+
+
 class RepairAdmission:
     def __init__(self, directory):
         self.path = directory/'repair-admission.json'
@@ -135,6 +142,31 @@ class RepairAdmission:
                     if disposition == 'validated' and not f.get('integrated'):
                         raise ValueError('Record integration before validation')
                     f['closed'] = event
+            return self._save(state)
+
+    def validate_historical(self, expected, verified, token, note):
+        """Commit one prepared historical batch via a single durable replace."""
+        if not expected or expected.keys() != verified.keys() or not note.strip():
+            raise ValueError('Missing complete historical validation evidence')
+        with self.lock:
+            state = self._read()
+            fixes = state['fixes']
+            for key, prior in expected.items():
+                if (fixes.get(key) != prior or prior.get('closed') or not prior.get('integrated')
+                        or prior['tables'] or prior['problems']):
+                    raise ValueError('Historical ledger changed; refresh and take a new preview')
+            credited = historical_originals(fixes)
+            tables = [table for r in verified.values() for table in r['tables']]
+            if len(set(tables)) != len(tables) or credited.intersection(tables):
+                raise ValueError('Historical originals overlap a previously credited scope or this batch')
+            when = now()
+            for key, record in verified.items():
+                fixes[key]['tables'] = list(record['tables'])
+                fixes[key]['closed'] = {
+                    'disposition': 'validated', 'utc': when, 'note': note,
+                    'evidence': list(record['evidence']),
+                    'historical': {**record, 'preview_sha256': token},
+                }
             return self._save(state)
 
 
