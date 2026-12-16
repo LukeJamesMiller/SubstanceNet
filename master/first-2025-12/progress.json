@@ -4,9 +4,9 @@
   "budget_epoch": "parquet-master-v1",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "blocked",
-  "observed_utc": "2026-12-16T05:36:24.831584+00:00",
+  "observed_utc": "2026-12-16T05:37:33.326193+00:00",
   "activity": "Use the parent controller's supported same-run reload boundary; retain existing accounting, worklist and scoped ACS retry history.",
-  "issue": "Q-055 remains the activation blocker: an orderly same-run parent-controller reload is required and no managed reload tool is available. Preserve accounting, worklist and scoped ACS retry history; do not launch a second supervisor. The verified private checkpoint remains incomplete with 1,275 required locator gaps.",
+  "issue": "Q-055 remains blocked: the external parent controller must activate the staged repair-admission policy through a supported same-run reload. No managed reload tool or active work was available at the checkpoint. Preserve the existing run ID, spending ledger, worklist, and scoped ACS retry history. The verified private checkpoint remains incomplete with 1,275 required locator gaps.",
   "settings": {
     "version": 1,
     "budget_epoch": "parquet-master-v1",
@@ -61,8 +61,8 @@
   "problems": {
     "counts": {
       "resolved": 19,
-      "deferred": 2,
-      "open": 585
+      "deferred": 3,
+      "open": 584
     },
     "deferred": [
       {
@@ -99,17 +99,31 @@
         ],
         "question_id": "Q-057",
         "active_attempt": null
+      },
+      {
+        "id": "P-925792b1a514",
+        "family": "row-01-json",
+        "problem": "MasterDataError: Invalid JSON object or missing path property 'object metadata'",
+        "state": "deferred",
+        "failed_attempts": 5,
+        "limit": 5,
+        "affected_tables": 1,
+        "sample_tables": [
+          "row-01-table-dd9044172011503ff555c089"
+        ],
+        "question_id": "Q-058",
+        "active_attempt": null
       }
     ],
     "legacy_returned_count": 6
   },
   "queued_conversion_count": 0,
-  "updated_utc": "2026-12-16T05:36:24.831584+00:00",
+  "updated_utc": "2026-12-16T05:37:33.326193+00:00",
   "interval": {
     "baseline": "previous GitHub report",
-    "from_utc": "2026-12-16T05:35:31.695412+00:00",
-    "to_utc": "2026-12-16T05:36:24.831584+00:00",
-    "elapsed_seconds": 53.136172,
+    "from_utc": "2026-12-16T05:36:24.831584+00:00",
+    "to_utc": "2026-12-16T05:37:33.326193+00:00",
+    "elapsed_seconds": 68.494609,
     "metrics": {
       "completed_files": {
         "current": 34643,
@@ -203,75 +217,75 @@
       },
       "active_workers": {
         "current": 0,
-        "as_of": "2026-12-16T05:36:24.831759+00:00",
+        "as_of": "2026-12-16T05:37:33.326437+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T05:35:31.695706+00:00",
-        "measurement_seconds": 53.136053
+        "previous_as_of": "2026-12-16T05:36:24.831759+00:00",
+        "measurement_seconds": 68.494678
       },
       "active_repairs": {
         "current": 0,
-        "as_of": "2026-12-16T05:36:25.042145+00:00",
+        "as_of": "2026-12-16T05:37:33.516840+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T05:35:31.843523+00:00",
-        "measurement_seconds": 53.198622
+        "previous_as_of": "2026-12-16T05:36:25.042145+00:00",
+        "measurement_seconds": 68.474695
       },
       "ready_repairs": {
         "current": 7,
-        "as_of": "2026-12-16T05:36:25.042145+00:00",
+        "as_of": "2026-12-16T05:37:33.516840+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 7,
-        "previous_as_of": "2026-12-16T05:35:31.843523+00:00",
-        "measurement_seconds": 53.198622
+        "previous_as_of": "2026-12-16T05:36:25.042145+00:00",
+        "measurement_seconds": 68.474695
       },
       "primary_free": {
-        "current": 8963325952,
-        "as_of": "2026-12-16T05:36:24.831584+00:00",
-        "delta": -548864,
+        "current": 8962551808,
+        "as_of": "2026-12-16T05:37:33.326193+00:00",
+        "delta": -774144,
         "state": "measured",
-        "previous": 8963874816,
-        "previous_as_of": "2026-12-16T05:35:31.695412+00:00",
-        "measurement_seconds": 53.136172
+        "previous": 8963325952,
+        "previous_as_of": "2026-12-16T05:36:24.831584+00:00",
+        "measurement_seconds": 68.494609
       },
       "data_free": {
         "current": 2251001856,
-        "as_of": "2026-12-16T05:36:24.831584+00:00",
+        "as_of": "2026-12-16T05:37:33.326193+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 2251001856,
-        "previous_as_of": "2026-12-16T05:35:31.695412+00:00",
-        "measurement_seconds": 53.136172
+        "previous_as_of": "2026-12-16T05:36:24.831584+00:00",
+        "measurement_seconds": 68.494609
       },
       "run_spending": {
-        "current": 67.548719,
-        "as_of": "2026-12-16T05:36:24.842904+00:00",
-        "delta": 0.23523250000000928,
+        "current": 67.8355719,
+        "as_of": "2026-12-16T05:37:33.337091+00:00",
+        "delta": 0.2868528999999995,
         "state": "measured",
-        "previous": 67.3134865,
-        "previous_as_of": "2026-12-16T05:35:31.706250+00:00",
-        "measurement_seconds": 53.136654
+        "previous": 67.548719,
+        "previous_as_of": "2026-12-16T05:36:24.842904+00:00",
+        "measurement_seconds": 68.494187
       },
       "project_spending": {
-        "current": 126.079197,
-        "as_of": "2026-12-16T05:36:24.842904+00:00",
-        "delta": 0.23523249999999507,
+        "current": 126.3660499,
+        "as_of": "2026-12-16T05:37:33.337091+00:00",
+        "delta": 0.2868528999999995,
         "state": "measured",
-        "previous": 125.8439645,
-        "previous_as_of": "2026-12-16T05:35:31.706250+00:00",
-        "measurement_seconds": 53.136654
+        "previous": 126.079197,
+        "previous_as_of": "2026-12-16T05:36:24.842904+00:00",
+        "measurement_seconds": 68.494187
       },
       "pending_reservations": {
         "current": 0,
-        "as_of": "2026-12-16T05:36:24.842904+00:00",
+        "as_of": "2026-12-16T05:37:33.337091+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T05:35:31.706250+00:00",
-        "measurement_seconds": 53.136654
+        "previous_as_of": "2026-12-16T05:36:24.842904+00:00",
+        "measurement_seconds": 68.494187
       }
     }
   },
@@ -285,8 +299,8 @@
     "available_bytes": null
   },
   "spending": {
-    "run_usd": 67.548719,
-    "project_usd": 126.079197,
+    "run_usd": 67.8355719,
+    "project_usd": 126.3660499,
     "project_pending_reservations_usd": 0,
     "run_pending_reservations_usd": 0
   },

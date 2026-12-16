@@ -361,4 +361,21 @@ Suggested answers:
 
 **Answer:** 
 
+### Q-058 — P-925792b1a514: five unsuccessful repair attempts
+
+**Status:** awaiting owner
+
+row-01-json: MasterDataError: Invalid JSON object or missing path property 'object metadata'
+Affected table sample: ['row-01-table-dd9044172011503ff555c089']
+[{"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 requires a parent-managed same-run reload to activate the staged repair-admission policy. No reload tool is available, and launching another supervisor would risk concurrent control and accounting. The verified private checkpoint remains incomplete with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055: the documented same-run helper is an external stop/update/exec workflow, not a reload hook callable from this managed session. No parent reload occurred, and no conversion or repair job is active. The parent must reload the staged controller while preserving the existing run and ledger. The private master checkpoint remains incomplete with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 requires an external parent-controller same-run reload to activate the staged repair-admission policy. The managed session cannot invoke the supported stop/update/exec boundary or launch a second supervisor. No conversion or repair jobs are active at the retained checkpoint. Preserve the current run, ledger, worklist and scoped ACS retry history on reload. The private master is incomplete: the latest verifier found 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 requires the external parent controller to activate the staged repair-admission policy via a supported same-run reload. No managed reload tool or active work is available at this checkpoint. Preserve the run ID, spending ledger, worklist, and scoped ACS retries. The private master remains incomplete with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 remains blocked: the external parent controller must activate the staged repair-admission policy through a supported same-run reload. No managed reload tool or active work was available at the checkpoint. Preserve the existing run ID, spending ledger, worklist, and scoped ACS retry history. The verified private checkpoint remains incomplete with 1,275 required locator gaps.", "evidence": []}]
+Further attempts are deferred. Independent work continues. Supply a resolution or explicitly instruct continuation.
+
+Suggested answers:
+
+- Provide a resolution or correction
+- Authorize another five attempts
+- Leave this problem deferred
+
+**Answer:** 
+
 <!-- substancenet-census-questions:end -->
