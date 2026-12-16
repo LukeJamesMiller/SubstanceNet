@@ -3,11 +3,11 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** starting | **Observed UTC:** 2026-12-16T23:23:32.675581+00:00
+**State:** waiting_for_owner | **Observed UTC:** 2026-12-16T23:23:59.613208+00:00
 
 **File processing:** ~99.24% (34719/34984); measured 2026-12-16T22:08:50.103971+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: deterministic only.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 2 returned; supervisor: waiting_for_owner (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
 
 **Repair mode:** Solve blockers; **12 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
@@ -15,17 +15,17 @@
 
 **Repair policy:** read directions revision 1a3c7806d495fe6a67086c1d8f0d7378db30586878715401f99b79a0c12e64b1 at 2026-12-16T23:23:33.204793+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** None reported.
+**Constraints:** Owner-directed shutdown remains in effect pending explicit resumption. The stopped checkpoint confirms no workers active. No conversion, repair, or map refresh started. Preserve the returned row-37 reader and interrupted ACS work for review on resumption..
 
 **Controller:** next-04.3-native-recovery; owner direction read: 1a3c7806d495fe6a67086c1d8f0d7378db30586878715401f99b79a0c12e64b1.
 
-**Activity:** starting
+**Activity:** Review the ACS and row-37 reader returns and run eligible original tasks.
 
-**Issue:** None reported
+**Issue:** Owner-directed shutdown remains in effect pending explicit resumption. The stopped checkpoint confirms no workers active. No conversion, repair, or map refresh started. Preserve the returned row-37 reader and interrupted ACS work for review on resumption.
 
-**Budget:** $152.86 / $180 run; $211.39 / $250 project.
+**Budget:** $153.17 / $180 run; $211.70 / $250 project.
 
-**Unresolved request exposure:** $0.00.
+**Unresolved request exposure:** $0.33.
 
 **Engineering problems:** {'resolved': 576, 'open': 46}; queued conversions: 0.
 
@@ -33,7 +33,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T22:45:34.657352+00:00 (2278.0s; previous GitHub report)
+Since 2026-12-16T22:45:34.657352+00:00 (2305.0s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -47,14 +47,14 @@ Since 2026-12-16T22:45:34.657352+00:00 (2278.0s; previous GitHub report)
 | Accounted Parquet bytes | 120.41 GiB | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Failed batch tables | 397 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T23:23:32.675951+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T23:23:32.881530+00:00 |
-| Returned repairs | 0 | -2 | 2026-12-16T23:23:32.881530+00:00 |
-| Primary free space | 9.51 GiB | -0.00 GiB | 2026-12-16T23:23:32.675581+00:00 |
-| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T23:23:32.675581+00:00 |
-| Run charges | $152.8636 | +$0.0000 | 2026-12-16T23:23:32.693435+00:00 |
-| Project charges | $211.3940 | +$0.0000 | 2026-12-16T23:23:32.693435+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T23:23:32.693435+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T23:23:59.613546+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T23:23:59.852423+00:00 |
+| Returned repairs | 2 | +0 | 2026-12-16T23:23:59.852423+00:00 |
+| Primary free space | 9.51 GiB | -0.00 GiB | 2026-12-16T23:23:59.613208+00:00 |
+| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T23:23:59.613208+00:00 |
+| Run charges | $153.1682 | +$0.3047 | 2026-12-16T23:23:59.630176+00:00 |
+| Project charges | $211.6987 | +$0.3047 | 2026-12-16T23:23:59.630176+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T23:23:59.630176+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
