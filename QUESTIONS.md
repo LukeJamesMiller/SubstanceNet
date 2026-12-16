@@ -389,4 +389,17 @@ Known usage receipts will be reconciled automatically. Deterministic work contin
 
 **Answer:** substancenet answer Q-059 "Consult OpenAI provider usage and retained response receipts to reconcile the outstanding request. If the exact charge cannot be determined, retain the full $0.3291 reservation against both spending limits and continue under the existing bounded-exposure policy. Preserve the ledger and run identity. No budget increase is authorized."
 
+### Q-060 — Schedule normal offline maintenance for verified historical worktree recovery
+
+**Status:** awaiting owner
+
+The reviewed plan covers 479 inherited copies (1,440,370,688 allocated primary bytes); zero bytes freed. Its reclaim and restore require the existing supervisor and controller locks, held by this running service. Please arrange a normal quiescent maintenance window and apply the private HANDOFF.md in repair-0b193c5cbd5d84f595b76fd571a3678b, or supply independent primary working space. Do not force unlock, discard the retained row-56 retry, or reset accounting.
+
+Suggested answers:
+
+- Schedule orderly offline worktree maintenance and resume the same run
+- Supply independent working space instead
+
+**Answer:** 
+
 <!-- substancenet-census-questions:end -->
