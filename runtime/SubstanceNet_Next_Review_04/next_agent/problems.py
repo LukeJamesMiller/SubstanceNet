@@ -191,25 +191,57 @@ class Problems:
                 self.save()
 
     def apply_owner(self, answers, instruction, revision):
-        """Only a new answer to this question or explicit ID-specific continuation releases it."""
+        """Require an affirmative answer or a new, explicit scoped continuation."""
         released=[]
+        # Work with complete owner commands. A question, condition or discussion
+        # about continuing a problem is not permission to spend another window.
+        command = r'(?:please\s+)?(?:continue|retry|resume)\s+(?:problem\s+)?(P-[a-f0-9]{12}|Q-\d{3,})[.!]?'
+        scopes=set()
+        fence=None
+        for line in re.sub(r'<!--.*?(?:-->|$)', '', instruction or '', flags=re.S).splitlines():
+            marker=re.match(r'^\s*(`{3,}|~{3,})',line)
+            if marker:
+                token=marker.group(1)
+                if not fence:fence=token
+                elif token.startswith(fence):fence=None
+                continue
+            if fence:continue
+            for part in line.split(';'):
+                match=re.fullmatch(command,part.strip(),re.I)
+                if match:scopes.add(match[1].casefold())
+        changed=False
         with self.lock:
             for p in self.records.values():
-                if p['state']!='deferred' or not p.get('question_id'):continue
-                q=p['question_id']; answer=str(answers.get(q,'') or '').strip()
-                # A negative answer explicitly retains the deferral. A new
-                # substantive answer to the exact question authorizes review.
-                decline=bool(re.match(r'^(?:no(?:$|[.!?,\s])|(?:leave|keep) (?:this|the) problem deferred\b|(?:do not|don.t) (?:retry|continue|resume)\b|stop\b|defer\b|not yet\b)',answer,re.I))
-                fresh=bool(answer and not decline and key(answer)!=p.get('answer_baseline'))
-                # Explicit scope, not every new budget, status edit or restart.
-                direct=bool(revision and revision!=p.get('question_grant_revision') and
-                    re.search(r'(?:^|[\n;])\s*(?:please\s+)?(?:continue|retry|resume)\s+(?:problem\s+)?(?:'+re.escape(p['id'])+'|'+re.escape(q)+r')\b',instruction or '',re.I))
-                if direct and any(g.get('instruction_digest')==key(instruction or '') for g in p['grants']):direct=False
+                q=p.get('question_id')
+                targets={p['id'].casefold(),(q or '').casefold()}
+                # An unrelated edit changes the planning revision. Track the
+                # actual command targets so a retained instruction is consumed
+                # once, and can be withdrawn and explicitly reissued later.
+                selected=scopes & targets
+                previous=set(p.get('observed_continuations',[]))
+                if revision and selected!=previous:
+                    p['observed_continuations']=sorted(selected)
+                    changed=True
+                if p['state']!='deferred' or not q:continue
+                answer=str(answers.get(q,'') or '').strip()
+                # Preserve the supplied answer verbatim for review. Unstructured
+                # corrections can resolve the original task without granting retries.
+                normalized=re.sub(r'^yes[,.!]?(?:\s+|$)', '', ' '.join(answer.split()),flags=re.I)
+                scoped=re.fullmatch(command,normalized,re.I)
+                positive=(scoped and scoped[1].casefold() in targets) or re.fullmatch(
+                    r'(?:please )?(?:continue|retry|resume|(?:I )?authorize (?:continuation|another (?:five|5) attempts))[.!]?',
+                    normalized,re.I)
+                fresh=bool(positive and key(answer)!=p.get('answer_baseline'))
+                direct=bool(revision and revision!=p.get('question_grant_revision')
+                    and selected - previous
+                    and not any('continuation_scopes' not in g and
+                                g.get('instruction_digest')==key(instruction or '') for g in p['grants']))
                 if fresh or direct:
                     p['grants'].append({'question_id':q,'owner_revision':revision,'answer_digest':key(answer),'source':'answer' if fresh else 'instruction','instruction_digest':key(instruction or '') if direct else None,'recorded_utc':now()})
+                    if selected:p['grants'][-1]['continuation_scopes']=sorted(selected)
                     p.update(state='open',failures=0,question_id=None,answer_baseline=key(answer),question_grant_revision=revision)
                     released.append(p['id'])
-            if released:self.save()
+            if released or changed:self.save()
         return released
 
     def view(self, maximum=12):
@@ -219,4 +251,20 @@ class Problems:
                 return {'id':p['id'],'family':p['family'],'problem':clipped(p['signature'],400),'state':p['state'],'failed_attempts':p['failures'],'limit':LIMIT,'affected_tables':len(p['tables']),'sample_tables':p['tables'][:5],'question_id':p.get('question_id'),'active_attempt':a and {'id':a['id'],'approach':clipped(a['approach'],400),'links':a['links']}}
             open_=[p for p in self.records.values() if p['state']=='open']
             deferred=[p for p in self.records.values() if p['state']=='deferred']
-            return {'counts':dict(Counter(p['state'] for p in self.records.values())), 'open':[short(p) for p in open_[:maximum]], 'deferred':[short(p) for p in deferred[:maximum]],'full_worklist':str(self.path)}
+            # Repeated member-specific errors can fill the entire observation.
+            # Show breadth and scale without assuming a common root cause or
+            # merging any original problem, intervention or owner permission.
+            families={}
+            for p in open_:
+                families.setdefault(p['family'],[]).append(p)
+            ranked=sorted(families.items(),key=lambda item:-sum(len(p['tables']) for p in item[1]))
+            totals=[{'family':family,'problems':len(group),
+                     'linked_tables':len({t for p in group for t in p['tables']})}
+                    for family,group in ranked[:maximum]]
+            sample=[group[0] for _,group in ranked[:maximum]]
+            if len(sample)<maximum:
+                sample.extend(p for _,group in ranked for p in group[1:])
+            return {'counts':dict(Counter(p['state'] for p in self.records.values())),
+                    'open':[short(p) for p in sample[:maximum]],'open_families':totals,
+                    'open_family_count':len(families),
+                    'deferred':[short(p) for p in deferred[:maximum]],'full_worklist':str(self.path)}

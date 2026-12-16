@@ -82,3 +82,29 @@ The retained run was stopped at both observations. All 83 selected installed fil
 Seven differing files are preserved verbatim here. They include the controller's scoped conversion and original-outcome logic, repair admission, special historical checks, problem records and exclusive file creation in the source-map writer. The eighth file, `next_agent/historical_fixes.py`, is published with only the private `REVIEWED` mapping omitted. The public copy cannot authorize those historical decisions. The installed file has SHA-256 `521b0bde2764edc12fb1fbc8b2b45c98a4c40bac14936355801df391757342bf`. **Preserve the private version on the host.** Keep both private mappings, logs, request history, diagnostic evidence and data outside GitHub.
 
 The installed answer patch was verified by reversing and reapplying its exact diff in a disposable copy. The historical helper above is for the earlier baseline only. Do not reapply it to this installation.
+
+## Owner check for the recovery candidate
+
+The [reconciled parent](https://github.com/LukeJamesMiller/SubstanceNet/commit/4f4d9ff193a1d544efef26f915e908c2f48aa77d) preserves the reviewed host baseline. The candidate corrects controller behavior on top of that baseline. It leaves the saved route and allowance alone.
+
+- Astra sees family counts, one example per family when space permits, and previously unrepresented census work. It still selects every conversion request. Repeating a family selector skips already bound and deferred problems. Explicit table IDs keep their original scope. A shared repair still needs individual outcomes and provenance.
+- A named supervisor wait also returns when the conversion queue becomes idle or the owner changes directions. A returned wait includes the actual state of the named task. The repair agent's own wait is unchanged.
+- The shell distinguishes submission, controller receipt and actual supervisor review. A negative or ambiguous reply leaves deferred work deferred. An affirmative retry answer to the current question or a fresh standalone instruction such as `continue Q-123` can reopen that problem. This changes no dollar limit.
+- A successful inspection and a bare blocked report cannot support a failed attempt. The supervisor still decides whether a retained, executed failure is relevant. The five-failure limit and the 15/5 policy remain in effect.
+- The send path rechecks owner controls after setup and reservation. Uncertain submissions retain their exposure. Final verification reads representative native rows, tests record and field lookup, and checks declared transformations. It does not certify every Parquet byte.
+
+After fetching the reviewed child commit, set `revision` to its full SHA and run in Bash.
+
+```bash
+(
+  set -euo pipefail
+  cd "$HOME/SubstanceNet"
+  git merge-base --is-ancestor "${revision:?set revision}" FETCH_HEAD
+  git show "$revision:runtime/tools/apply_master_recovery.sh" |
+    bash -s -- "$revision" check
+)
+```
+
+[The helper](tools/apply_master_recovery.sh) requires the owner stop, both locks free and the audited bytes of all nine target modules. The default check uses temporary copies, installed private imports, simulated inference and a real temporary Parquet fixture. An error stops installation. Keep local changes if the source has diverged.
+
+Mode `apply` repeats the check, saves a private backup and applies only the nine tested differences. Mode `rollback` reverses those exact differences only if all nine files still match the candidate. Both verify the resulting bytes. Neither mode starts production, alters the ledger, removes cached data, replaces private mappings or switches the checkout. Earlier helpers above are historical.

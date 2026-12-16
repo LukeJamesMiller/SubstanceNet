@@ -295,15 +295,16 @@ class ResponsesBackend:
         allowance = self.max_output_tokens if output_tokens is None else output_tokens
         reservation = self.accounting.reserve(model, role, bound, allowance)
         try:
+            options = {'max_retries': 0}
+            if self.api_timeout is not None:
+                options['timeout'] = self.api_timeout
+            submit = self.client.with_options(**options).responses.create
             on_reservation(reservation)
         except BaseException:
             self.accounting.reject(reservation)  # No API submission yet.
             raise
         try:
-            options = {'max_retries': 0}
-            if self.api_timeout is not None:
-                options['timeout'] = self.api_timeout
-            response = self.client.with_options(**options).responses.create(
+            response = submit(
                 model=model, input=messages, tools=tools, reasoning={'effort': effort},
                 include=['reasoning.encrypted_content'], store=False,
                 max_output_tokens=allowance, parallel_tool_calls=False)

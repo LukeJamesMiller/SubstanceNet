@@ -403,17 +403,25 @@ class ProblemPolicy:
                 or any(not isinstance(s, str) or not s.strip() for s in literals)
                 or type(limit) is not int or not 1 <= limit <= MAX_FAILED_COHORT):
             raise ValueError(f'Use an exact family, 1–8 nonblank signature literals and limit 1–{MAX_FAILED_COHORT}')
-        candidates = sorted({t for p in self.book.records.values()
-                             if p['family'] == family and all(s in p['signature'] for s in literals)
-                             for t in p['tables']})
+        # Apply the limit *after* excluding already-bound and deferred
+        # problems. Never substitute another scope for an explicit ID request.
+        candidates = set()
+        for p in self.book.records.values():
+            if p['family'] != family or p['state'] != 'open' or p['failures'] >= LIMIT:
+                continue
+            attempt = self.book.active(p)
+            if attempt and attempt['links'].get('conversion'):
+                continue
+            if all(s in p['signature'] for s in literals):
+                candidates.update(p['tables'])
         tables = []
-        for job_family, table, state in self._canonical_jobs(candidates):
+        for job_family, table, state in self._canonical_jobs(sorted(candidates)):
             if job_family == family and state == 'failed':
                 tables.append(table)
                 if len(tables) == limit:
                     break
         if not tables:
-            raise ValueError('No canonical failed IDs match this original family and literal signature')
+            raise ValueError('No unqueued, open canonical failures match this family and literal signature')
         return tables
 
     def prepare_retry(self, session, call, args):
@@ -578,7 +586,10 @@ class ProblemPolicy:
             try: job=session.runtime.jobs.status(job_id)
             except KeyError: continue
             if job['state']=='running':raise ValueError('Await the scoped local job before concluding this attempt')
-            if job['state'] in ('completed','failed') and job.get('result',{}).get('exit_code') is not None:
+            # A successful inspection or an interrupted child is not failure
+            # evidence. The supervisor must still establish scope and cause.
+            code=job.get('result',{}).get('exit_code')
+            if job['state']=='failed' and isinstance(code,int) and code>0:
                 receipts.add(str(session.runtime.jobs.path(job_id)/'result.json'))
                 receipts.add(job['output_path'])
         for child in filter(None, children):
@@ -586,8 +597,10 @@ class ProblemPolicy:
             rec=read(path,{})
             # A model call or bare blocked report is not a repair. A concrete
             # returned result must name retained evidence and have been reviewed.
-            if (rec.get('state') in ('complete','blocked') and rec.get('result',{}).get('evidence')
-                    and read(path.parent/'review.json',{}).get('recorded_utc','') >= rec.get('updated_utc','')):
+            review=read(path.parent/'review.json',{})
+            if (rec.get('state')=='complete' and rec.get('result',{}).get('evidence')
+                    and review.get('disposition')=='needs_followup'
+                    and review.get('recorded_utc','') >= rec.get('updated_utc','')):
                 receipts.add(str(path));receipts.update(rec['result']['evidence'])
         for name in filter(None, [links.get('conversion'), *attempt.get('prior_conversions',[])]):
             rec=read(name,{})

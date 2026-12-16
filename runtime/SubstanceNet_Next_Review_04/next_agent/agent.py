@@ -36,7 +36,7 @@ BASE_TOOLS = [
     tool('observe', 'Read current jobs, returned engineering work, resource measurements and project progress. Use exact IDs to retrieve details.'),
     tool('start_local', 'Start a foreground shell command as an independent background job. No default elapsed cutoff. Return its durable ID; use observe, wait and read_evidence. Do not daemonize or launch another supervisor.', command=STRING, purpose=STRING),
     tool('read_evidence', 'Read a page of an existing text file or job log. Use an exact path (absolute or relative to your workspace). Results are paged; more data is not a failure.', path=STRING, offset=INTEGER, page_bytes=INTEGER),
-    tool('wait', 'Wait locally for a local job or engineering assignment to change. No API calls while waiting. The supplied seconds are an observation interval, not a job timeout.', identity=STRING, seconds={'type': 'number'}),
+    tool('wait', 'Wait locally for a named job or repair. Supervisor waits also report a newly idle conversion queue or changed owner direction. Check the named task state on return. Seconds set the observation interval.', identity=STRING, seconds={'type': 'number'}),
     tool('record_decision', 'Record a consequential decision and the current next useful action. Keep the situation, choice and reason concise; reference detailed evidence instead of copying it.', situation=STRING, choice=STRING, rationale=STRING, next_action=STRING, evidence=STRINGS),
     tool('review_job', 'Record the disposition of a finished or interrupted local job after inspecting its retained output. This does not mark any production data complete.', job_id=STRING, note=STRING, evidence=STRINGS),
     tool('cancel_job', 'Request cancellation of a specific managed local job. Use only when cancellation is justified; not for ordinary slow work.', job_id=STRING, reason=STRING),
@@ -75,7 +75,9 @@ class Runtime:
                  owner_action=lambda: 'run', owner_directions=lambda: {}, verify=None, redact=lambda text: text,
                  resource_paths=(), read_roots=(), supervisor_model='gpt-6.2-astra', repair_model='gpt-6.2-sol',
                  context_target_bytes=256000, repair_capacity=3, domain_tools=(),
-                 supervisor_job_environment=None, repair_job_environment=None, retry_delay=1.0, problem_service=None):
+                 supervisor_job_environment=None, repair_job_environment=None, retry_delay=1.0, problem_service=None,
+                 conversion_active=None):
+        self.conversion_active = conversion_active
         self.directory = Path(directory).resolve()
         self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.workspace = Path(workspace).resolve()
@@ -275,11 +277,14 @@ class Runtime:
         return {'path': str(target), 'text': self.redact(raw.decode('utf8', errors='replace')),
                 'next_offset': offset + len(raw), 'more': offset + len(raw) < size, 'size_bytes': size}
 
-    def wait(self, identity, seconds):
+    def wait(self, identity, seconds, *, supervisor=False):
         seconds = float(seconds)
         if seconds < 0 or seconds != seconds or seconds == float('inf'):
             raise ValueError('Wait interval must be finite and nonnegative')
         until = time.monotonic() + seconds
+        watch = self.conversion_active if supervisor else None
+        busy = watch and watch()
+        direction = self.owner_directions().get('revision') if supervisor else None
         while True:
             if identity.startswith('repair-'):
                 if not re.fullmatch(r'repair-[a-f0-9]{32}', identity):
@@ -299,6 +304,10 @@ class Runtime:
                 done = result['state'] != 'running'
             if done or time.monotonic() >= until or self.action() == 'stop':
                 return result
+            if supervisor and direction != self.owner_directions().get('revision'):
+                return {**result, 'wake_reason': 'owner_direction_changed'}
+            if busy and not watch():
+                return {**result, 'wake_reason': 'conversion_queue_idle'}
             time.sleep(min(.2, max(0, until - time.monotonic())))
 
     def __exit__(self, exc_type, exc, traceback):
@@ -327,6 +336,10 @@ class Runtime:
                 fcntl.flock(self.lock.fileno(), fcntl.LOCK_UN)
                 self.lock.close()
                 self.lock = None
+
+
+class _OwnerControlsChanged(Exception):
+    """The current prompt lost permission before inference submission."""
 
 
 class Session:
@@ -507,7 +520,7 @@ class Session:
         if name == 'read_evidence':
             return r.read_evidence(args['path'], self.workspace, args['offset'], args['page_bytes'])
         if name == 'wait':
-            return r.wait(args['identity'], args['seconds'])
+            return r.wait(args['identity'], args['seconds'], supervisor=self.role=='supervisor')
         if name == 'record_decision':
             record = {**args, 'agent': self.identity, 'recorded_utc': now()}
             encoded = json.dumps(record, ensure_ascii=False)
@@ -756,6 +769,11 @@ class Session:
             def reserved(identifier):
                 self.state['request_in_flight']['reservation'] = identifier
                 self.save()
+                # Counting, admission and durable writes may outlive the owner's
+                # instructions. The backend releases only this unsent reservation.
+                revision = key(json.dumps(self.runtime.owner_directions(), sort_keys=True, ensure_ascii=False))
+                if self.runtime.action() != 'run' or revision != self.state['owner_directions_revision']:
+                    raise _OwnerControlsChanged
             def received(result):
                 path = self.directory / 'received' / (attempt + '.json')
                 write(path, result)
@@ -765,6 +783,10 @@ class Session:
                 result = self.runtime.backend.respond(self.state['messages'], self.tools,
                     self.state['model'], self.state['effort'], self.role, reserved,
                     on_response=received, output_tokens=self.state.get('temporary_output_tokens', self.state.get('output_tokens')))
+            except _OwnerControlsChanged:
+                self.state.pop('request_in_flight', None)
+                self.save()
+                continue  # Normal stop, pause or context refresh at the top of this loop.
             except ContextTooLarge as error:
                 self.record_attempt_issue(error)
                 if context_rejected:

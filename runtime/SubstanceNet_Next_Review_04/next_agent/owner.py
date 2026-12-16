@@ -136,6 +136,26 @@ def display(document):
         print('Problems: '+json.dumps(problem_view.get('counts',{}))+' | queued conversions: '+str(document.get('queued_conversion_count',0)))
         for problem in problem_view.get('deferred',[]):
             print(f"Deferred {problem['id']} | {problem.get('question_id') or 'question pending'} | {problem['failed_attempts']}/{problem['limit']} failed attempts")
+    admission=document.get('repair_admission',{})
+    if admission.get('mode'):
+        print(f"Repair mode: {admission['mode']} | {admission.get('pending_fix_count','?')} pending fixes")
+    families=problem_view.get('open_families',[])
+    if families:
+        print('Largest open families (linked tables, not distinct fixes): '+
+              ', '.join(f"{f['family']} {f['linked_tables']}" for f in families[:4]))
+    cohort=document.get('latest_cohort') or {}
+    if cohort:
+        family=(cohort.get('failed_cohort') or {}).get('family') or 'conversion'
+        selected=cohort.get('selected_ids') or 'dispatcher selection'
+        print(f"Last request: {family} | {cohort.get('state')} | selected {selected} | "
+              f"{cohort.get('finished_utc') or cohort.get('started_utc') or cohort.get('requested_utc')}")
+        counts=cohort.get('counts') or {}
+        if counts:
+            print('Request outcomes: '+', '.join(f"{k.removesuffix('_tables')} {v}" for k,v in counts.items()))
+    tables=coverage.get('tables',{})
+    if tables:
+        print(f"Catalog tables: {tables.get('with_output_evidence','?')} with evidence, "
+              f"{tables.get('blocked','?')} blocked, {tables.get('pending','?')} pending")
     accounting=document.get('accounting_recovery',{})
     if accounting.get('unreconciled_exposure_usd'):
         print(f"Unresolved request exposure: ${accounting['unreconciled_exposure_usd']:.2f}")
@@ -273,8 +293,11 @@ def main(argv=None):
     if args.command == 'instruct' or args.command == 'answer':
         value = legacy.owner_text(args)
         import substancenet_census_controls as controls
-        controls.update_local_controls(state, **({'instructions':value} if args.command == 'instruct' else {'answer':(args.identifier,value)}))
-        print('Owner input saved. The replacement reads it during control polling.'); return 0
+        receipt = controls.update_local_controls(state, retain_unreviewed=True,
+            **({'instructions':value} if args.command == 'instruct' else {'answer':(args.identifier,value)}))
+        label = 'Instruction' if args.command == 'instruct' else 'Answer '+args.identifier
+        print(f"{label} saved [{receipt['revision'][:12]}]. Awaiting controller poll.", flush=True)
+        return 0
     if args.command == 'controls':
         if args.use_github:
             legacy.request_changes(repository,state,clear_fields=legacy.CONTROL_FIELDS)

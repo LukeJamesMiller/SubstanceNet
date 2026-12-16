@@ -387,23 +387,33 @@ def update_owner_directions(previous, table, remote_answers, local_answers):
     return state
 
 
-def update_local_controls(state_directory, *, settings=None, clear=None, instructions=None, answer=None):
+def update_local_controls(state_directory, *, settings=None, clear=None, instructions=None, answer=None,
+                          retain_unreviewed=False):
     directory = Path(state_directory) / "census"
     with controls_lock(state_directory):
         path = directory / "owner-controls.json"
         document = _read_json(path, {"version": 1, "settings": {}, "answers": {}})
         if document.get("version") != 1 or not isinstance(document.get("settings"), dict) or not isinstance(document.get("answers", {}), dict):
             raise ValueError("The private owner-controls.json file is malformed; it was preserved.")
+        receipt = uuid.uuid4().hex
         for name, value in (settings or {}).items():
             key, parsed = parse_setting(name, value)
             document["settings"][key] = parsed
         if clear == "all":
             document["settings"], document["answers"] = {}, {}
-            document.pop("instructions", None)
+            for name in ("instructions", "instruction_revision", "earlier_instructions", "answer_revisions"):
+                document.pop(name, None)
         elif clear:
             document["settings"].pop(setting_name(clear), None)
         if instructions is not None:
             _reject_credentials(instructions, "Local instructions")
+            old = document.get("instruction_revision")
+            earlier = document.pop("earlier_instructions", [])
+            if retain_unreviewed and old and document.get("instructions") and instructions.strip():
+                review = _read_json(directory / "instructions-applied.json", {})
+                if review.get("instruction_revision") != old:
+                    document["earlier_instructions"] = [*earlier, [old, document["instructions"]]]
+            document["instruction_revision"] = receipt
             document["instructions"] = instructions
         if answer is not None:
             identifier, value = answer
@@ -411,7 +421,8 @@ def update_local_controls(state_directory, *, settings=None, clear=None, instruc
                 raise ValueError("Use a question identifier such as Q-045.")
             _reject_credentials(value, "A question answer")
             document.setdefault("answers", {})[identifier] = value
-        document.update(revision=uuid.uuid4().hex, updated_utc=utc_now())
+            document.setdefault("answer_revisions", {})[identifier] = receipt
+        document.update(revision=receipt, updated_utc=utc_now())
         _atomic_json(path, document)
         return {"revision": document["revision"], "path": str(path)}
 
@@ -559,6 +570,16 @@ class CensusControls:
                 if not isinstance(instructions, str) or any(not re.fullmatch(r"Q-\d{3,}", str(name)) or not isinstance(value, str) for name, value in local.get("answers", {}).items()):
                     raise ValueError("Private owner instructions or question answers are malformed.")
                 _reject_credentials(instructions + "\n" + "\n".join(local.get("answers", {}).values()), "Private owner controls")
+                prior_messages, answer_revs = local.get("earlier_instructions", []), local.get("answer_revisions", {})
+                if (not isinstance(prior_messages, list) or not isinstance(answer_revs, dict)
+                        or any(not isinstance(item, list) or len(item)!=2 or not isinstance(item[1], str) for item in prior_messages)
+                        or any(q not in local.get("answers", {}) for q in answer_revs)
+                        or any(not isinstance(k, str) or not re.fullmatch(r"[0-9a-f]{32}", k)
+                               for k in [*(x[0] for x in prior_messages), *answer_revs.values(),
+                                         *([local["instruction_revision"]] if "instruction_revision" in local else [])])):
+                    raise ValueError("Private owner receipts are malformed; prior valid local controls remain active.")
+                for _, prior in prior_messages:
+                    _reject_credentials(prior, "Earlier local instructions")
                 self._local = {**local, "settings": parsed}
             except (OSError, ValueError, TypeError) as error:
                 errors.append(safe_text(error))
@@ -571,15 +592,25 @@ class CensusControls:
             answers = {**self._remote.get("answers", {}), **self._local.get("answers", {})}
             answers = {name: value for name, value in answers.items() if value.strip()}
             instructions = self._remote.get("instructions", "")
+            active_instructions = instructions
+            earlier = self._local.get("earlier_instructions", []) if self.master_questions else []
+            if earlier:
+                instructions += "\n\nEarlier local instructions in this review, oldest first. Newer directions supersede conflicts.\n" + "\n\n".join(text for _, text in earlier)
             if self._local.get("instructions"):
-                instructions += "\n\nCurrent explicit local owner instructions (take precedence):\n" + self._local["instructions"]
+                latest = "\n\nCurrent explicit local owner instructions (take precedence):\n" + self._local["instructions"]
+                instructions += latest
+                active_instructions += latest
             if answers:
                 instructions += "\n\nCurrent owner answers:\n" + "\n\n".join(name + ": " + value for name, value in sorted(answers.items()))
             # Numeric settings apply deterministically. Prose and answers have
             # a distinct acknowledgement so reading text is never reported as
             # the agent having acted on it.
             self.planning_instructions = instructions.strip()
-            self.planning_revision = _digest({"instructions": self.planning_instructions})
+            identity = {"instructions": self.planning_instructions}
+            if self.master_questions and ("instruction_revision" in self._local or self._local.get("answer_revisions")):
+                identity.update(instruction_revision=self._local.get("instruction_revision"),
+                                answer_revisions=self._local.get("answer_revisions", {}))
+            self.planning_revision = _digest(identity)
             if assignment_errors:
                 instructions += "\n\nRuntime setting assignments needing correction (not applied):\n" + "\n".join(assignment_errors)
             instructions += "\n\nEffective runtime settings (newer explicit owner directions supersede historical answer assignments):\n" + json.dumps(settings, sort_keys=True)
@@ -627,6 +658,13 @@ class CensusControls:
                       "revision": revision, "sources": dict(self._sources), "errors": list(errors),
                       "answered_questions": answered, "credentials_changed": credentials_changed,
                       "planning_instructions": self.planning_instructions, "planning_revision": self.planning_revision}
+            if self.master_questions:
+                # Keep earlier prose visible to the supervisor without replaying
+                # a superseded command as an explicit owner release.
+                result["active_instructions"] = active_instructions
+                messages = [*earlier, (self._local.get("instruction_revision"), self._local.get("instructions", ""))]
+                result["local_receipts"] = [(key, "instruction", text) for key, text in messages if key]
+                result["local_receipts"].extend((key, "answer " + q, "") for q, key in self._local.get("answer_revisions", {}).items())
             report_key = (revision, tuple(errors))
             if report_key != self._last_report:
                 self.logger("census_owner_controls", message="Owner controls read; " + ("invalid edits need attention." if errors else "awaiting application acknowledgement."),
@@ -660,11 +698,14 @@ class CensusControls:
 
     def acknowledge_instruction_review(self, revision, state, message, worker_revision=None):
         """Record an actual agent outcome separately from applied numeric settings."""
-        if revision != getattr(self, "planning_revision", None):
-            return False
         with self._mutex, controls_lock(self.state_directory):
+            if not revision or revision != getattr(self, "planning_revision", None):
+                return False
+            if self.master_questions and _read_json(self.directory / "owner-controls.json", {}).get("revision") != self._local.get("revision"):
+                return False
             _atomic_json(self.directory / "instructions-applied.json", {
                 "version": 1, "revision": revision, "state": state, "message": safe_text(message),
+                "instruction_revision": self._local.get("instruction_revision"),
                 "worker_revision": worker_revision, "updated_utc": utc_now()})
         return True
 

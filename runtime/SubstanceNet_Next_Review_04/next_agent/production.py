@@ -116,6 +116,12 @@ def configure_environment(repository, runtime, work, overlay, cache, control_pat
     return env
 
 
+def coverage_receipt(measured):
+    """Keep table and file totals together with their actual measurement time."""
+    return {k: measured[k] for k in ('state', 'completed_percent', 'as_of', 'files', 'tables',
+            'journal', 'basis', 'worklist_path', 'evidence_paths') if k in measured}
+
+
 def local_status(work, task, probe, *, state, operation=None, issue=None, emit=True):
     """Use current metadata; don't claim that a stale PID is still running."""
     progress = read(work / 'progress.json', {})
@@ -343,7 +349,7 @@ def run_conversion(repository, runtime, state, work, task, probe, source_rows, t
         try:
             command = [str(interpreter), '-c', 'import json,sys; from substancenet_master_coverage import collect_file_coverage; print(json.dumps(collect_file_coverage(sys.argv[1],force=True)))', str(work)]
             measured = json.loads(subprocess.check_output(command, env=env, text=True))
-            refreshed['last_file_coverage'] = {k: measured.get(k) for k in ('completed_percent','as_of','files','basis')}
+            refreshed['last_file_coverage'] = coverage_receipt(measured)
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             print('Coverage refresh unavailable; retained work is not affected: ' + str(error), flush=True)
         try:

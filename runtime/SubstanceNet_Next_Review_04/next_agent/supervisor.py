@@ -30,7 +30,7 @@ from .problem_policy import ProblemPolicy
 from .repair_admission import report_line, summary as repair_summary
 from .problems import LIMIT
 
-VERSION = 'next-04.2-native-recovery'
+VERSION = 'next-04.3-native-recovery'
 ASTRA = 'gpt-6.2-astra'
 SOL = 'gpt-6.2-sol'
 RELOAD_EXIT = 75
@@ -46,6 +46,10 @@ CONTINUATION = (
     'Use existing returned repair reports and current failed/held task evidence; '
     'integrate useful findings or delegate concrete independent repairs. '
     'Resource deferrals are pending work, not reader defects. '
+    'Look for a shared cause before delegating another member of a reader family. '
+    'Reuse a demonstrated repair across compatible originals and retain each original outcome. '
+    'Open table and problem counts are not estimates of distinct fixes. Compare the census gaps and reference evidence with job failures. '
+    'Account for assembled inputs, transport parts, live external Parquet references and shared storage blocks before planning restoration or reclamation. '
     'When no useful independent decision remains, call wait_for_work: the local '
     'controller waits without inference and returns on a meaningful change. '
     'Use finish(blocked) only for a genuine unresolved obstacle to the remaining '
@@ -62,6 +66,19 @@ CONTINUATION = (
     'Use reload_controller only after tested controller changes require activation and active jobs have settled. '
     'Q-054 was a stale compatibility overlay failure. Native repository engine code now loads in a fresh process for each conversion; routine reader and scheduler repairs do not require restarting the supervisor.'
 )
+
+
+def conversion_summary(record):
+    """Keep the full immutable selection and per-table evidence at its receipt."""
+    if 'receipt' not in record:
+        return record
+    summary={k:record[k] for k in ('state','receipt','started_utc','requested_utc','finished_utc',
+        'source_rows','retry','workers','failed_cohort','returncode','issue','recovery_note') if k in record}
+    summary['selected_ids']=len(record.get('table_ids',[]))
+    summary['original_problems']=len(record.get('retry_scopes',{}))
+    invocation=record.get('invocation') or record.get('outcome_evidence',{}).get('worker_checkpoint',{}).get('invocation',{})
+    summary['counts']={k:v for k,v in invocation.items() if k.endswith('_tables') and type(v) is int}
+    return summary
 
 
 def engineering_examples(issues):
@@ -250,14 +267,38 @@ class Service:
                 gateway._call(apply)
             self.controls.acknowledge_applied(result['revision'],settings=controls)
             if hasattr(self,'problem_policy'):
-                released=self.problem_policy.book.apply_owner(getattr(self.controls,'_answers',{}),current,result.get('planning_revision'))
+                released=self.problem_policy.book.apply_owner(getattr(self.controls,'_answers',{}),result.get('active_instructions',current),result.get('planning_revision'))
                 if released:
                     self.problem_policy.sync_exclusions();self.log('owner_reopened_problems',problems=released)
                     write(self.question_dirty,{'updated_utc':now()})
             if result.get('answered_questions') and not self.question_dirty.exists():
                 write(self.question_dirty,{'updated_utc':now(),'answers_only':True})
+            # Private shell only. Reading instructions does not mean the
+            # supervisor has reviewed them or taken the requested actions.
+            seen=getattr(self,'_seen_inputs',set())
+            for receipt,label,value in result.get('local_receipts',[]):
+                if receipt not in seen:
+                    preview=' '+self.owner_preview(value) if value else ''
+                    print(f"Controller read {label} [{receipt[:12]}] for review [{result['planning_revision'][:12]}].{preview}",flush=True)
+                    seen.add(receipt)
+            self._seen_inputs=seen
         except Exception as error:
             self.control_issue=self.safe(f'{type(error).__name__}: {error}')
+
+    def owner_preview(self,text):
+        return json.dumps(clipped(' '.join(self.safe(text).split()),240))
+
+    def acknowledge_direction(self,session,note):
+        directions=self.owner_directions()
+        expected=key(json.dumps(directions,sort_keys=True,ensure_ascii=False))
+        revision=directions.get('revision')
+        if not note.strip():raise ValueError('Give a brief, factual reply to the owner.')
+        if (session.role!='supervisor' or session.state.get('owner_directions_revision')!=expected
+                or self.controls.poll(fetch=False).get('planning_revision')!=revision
+                or not self.controls.acknowledge_instruction_review(revision,'reviewed',note,worker_revision=VERSION)):
+            return {'reviewed':False,'reason':'Owner directions changed. Review the current instructions.'}
+        print(f"Supervisor reviewed [{revision[:12]}]. {self.owner_preview(note)}",flush=True)
+        return {'reviewed':True,'revision':revision}
 
     def current(self):
         with self.mutex: settings=dict(self.settings)
@@ -272,7 +313,10 @@ class Service:
         with self.mutex:
             self.checkpoint=checkpoint
             coverage=checkpoint.get('saved_file_coverage',{})
-            if str(coverage.get('as_of') or '')>=str(self.coverage.get('as_of') or ''): self.coverage=coverage
+            when=str(coverage.get('as_of') or '')
+            current=str(self.coverage.get('as_of') or '')
+            if when>current or (when==current and ('tables' in coverage or 'tables' not in self.coverage)):
+                self.coverage=coverage
 
     def start_scoped_conversion(self,session,call,args):
         # Replaying a tool call must return its existing intent before retry
@@ -493,6 +537,44 @@ class Service:
                     if str(result.get('as_of') or '')>=str(self.coverage.get('as_of') or ''): self.coverage=result
         except Exception as error: self.log('coverage_pending',issue=self.safe(error))
 
+    def census_gaps(self):
+        """Observe the saved coverage join once per measurement, without admitting work."""
+        index=self.work/'file-coverage.sqlite3'
+        try:
+            from substancenet_master_coverage import census_repair_candidates
+            with readonly(index) as db:
+                query="SELECT value FROM metadata WHERE key='summary'"
+                row=db.execute(query).fetchone()
+                measured=json.loads(row[0]) if row else {}
+                stamp=measured.get('as_of')
+                if not stamp or measured.get('state')!='measured':
+                    return {'state':'unavailable'}
+                if stamp < str(self.coverage.get('as_of') or ''):
+                    return {'state':'older_index','as_of':stamp}
+                cached=getattr(self,'_census_gaps',{})
+                if cached.get('as_of')==stamp:
+                    return cached
+                groups=census_repair_candidates(self.work,include_unadmitted=True)
+                if db.execute(query).fetchone()!=row:
+                    return {'state':'changed_during_read'}
+            with self.mutex:
+                if stamp>=str(self.coverage.get('as_of') or '') and (
+                        stamp!=self.coverage.get('as_of') or 'tables' not in self.coverage):
+                    self.coverage=production.coverage_receipt(measured)
+            largest=sorted(groups,key=lambda g:(-g['tables']-g['files_without_tables'],g['family']))
+            self._census_gaps={
+                'state':'measured','as_of':stamp,'worklist':str(index),
+                'scope':'Outside journal and direct links. Includes unadmitted tables, eligibility unverified.',
+                'tables':sum(g['tables'] for g in groups),
+                'unadmitted':sum(g['tables'] for g in groups if g['family'].endswith('-unadmitted')),
+                'files_without_tables':sum(g['files_without_tables'] for g in groups),
+                'group_count':len(groups),
+                'largest':{g['family']:g['tables'] or g['files_without_tables'] for g in largest[:8]},
+                'all_groups':'substancenet_master_coverage.census_repair_candidates(work, include_unadmitted=True)'}
+            return self._census_gaps
+        except (ImportError,OSError,sqlite3.Error,ValueError,TypeError,KeyError,AttributeError) as error:
+            return {'state':'unavailable','issue':type(error).__name__}
+
     def compact_project(self):
         doc=status_document(self.state,self.current())
         repairs=self.probe.get('repairs',{})
@@ -500,14 +582,14 @@ class Service:
         if policy:
             policy.discover();policy.poll_children()
             repairs={**repairs,'ready_sample':policy.legacy_ready()[:8],'unreviewed_count':len(policy.legacy_ready())}
-        # Supply concrete current examples so the supervisor can delegate or
-        # integrate while conversion runs. The journal is the complete list.
+        # Journal issues omit tables never admitted and assets without mappings.
+        gaps=self.census_gaps()
         issues = list(engineering_examples(doc.get('issues', [])).values())
         return {'work':str(self.work),'catalog':str(self.work/'inputs/catalog.sqlite3'),'journal':str(self.work/'parallel_batches.sqlite3'),
-                'existing_run_id':self.probe['run_id'],'file_coverage':self.coverage,'counts':doc.get('counts',{}),
+                'existing_run_id':self.probe['run_id'],'file_coverage':self.coverage,'census_gaps':gaps,'counts':doc.get('counts',{}),
                 'conversion_active':self.active_conversion(),'work_revision':self.work_events()['revision'],'conversion_result':str(self.task/'next-review03/CONVERSION_RESULT.json'),
                 'latest_conversion_receipt':str(self.conversion_call) if self.conversion_call else None,
-                'legacy_repairs':repairs,'repair_admission':policy.admission_observation() if policy else {},'problems':policy.view() if policy else {},'queued_conversions':self.conversion_requests() if policy else [],'current_engineering_examples':issues[:12],'preserved_code_repairs':str(self.state/'parquet-master/update-repairs'),
+                'legacy_repairs':repairs,'repair_admission':policy.admission_observation() if policy else {},'problems':policy.view() if policy else {},'queued_conversions':[conversion_summary(r) for r in self.conversion_requests()] if policy else [],'current_engineering_examples':issues[:12],'preserved_code_repairs':str(self.state/'parquet-master/update-repairs'),
                 'source_map':self.source_map,'owner_controls':self.current(),'issue':self.last_issue,
                 'model_routes':{'supervisor':self.session.state.get('model') if self.session else ASTRA,'supervisor_effort':self.session.state.get('effort') if self.session else None,'ordinary_engineering':SOL},
                 'paths':{'repository':str(self.repository),'runtime':str(self.runtime),'controller_package':str(production.PACKAGE),'parquet_python':str(Path.home()/'substancenet-parquet/bin/python')}}
@@ -597,9 +679,11 @@ class Service:
         legacy_ready=problem_view.get('legacy_returned_count',0)
         ready+=legacy_ready
         if legacy_ready:engineering+=f'; {legacy_ready} retained legacy reports awaiting review'
-        document.update(accounting_recovery=self.accounting_state if policy else {},problems=problem_view,queued_conversion_count=len(self.conversion_requests()) if policy else 0,state=state,activity=(document.get('activity') if active else session.get('next_action') or self.model_state),
+        queue=self.conversion_requests() if policy else []
+        document['latest_cohort']=conversion_summary(read(self.conversion_call,{})) if self.conversion_call else {}
+        document.update(accounting_recovery=self.accounting_state if policy else {},problems=problem_view,queued_conversion_count=sum(r['state']=='queued' for r in queue),state=state,activity=(document.get('activity') if active else session.get('next_action') or self.model_state),
             file_coverage=self.coverage,source_document_map=self.source_map,repair_activity=engineering,
-            agent_state=self.model_state,issue=self.last_issue or self.control_issue or (session.get('last_request_issue',{}).get('issue') if self.model_state not in ('working','waiting_for_work','complete') else ''),
+            agent_state=self.model_state,issue=self.last_issue or self.control_issue or (session.get('last_request_issue',{}).get('issue') if self.model_state in ('request_rejected','budget_blocked','request_uncertain') else ''),
             publication_issue=self.publication_issue,last_publication=self.last_publication,
             repair_counts={'active':running,'ready':ready},repair_counts_as_of=now(),
             owner_directions_revision=self.directions.get('revision'),
@@ -673,6 +757,20 @@ class Service:
                            repairs=document.get('repair_counts',{}).get('active','unknown'),
                            constraint='; '.join(x for x in (document.get('issue'), resources.get('throttling_reason')) if x))
 
+    @staticmethod
+    def cohort_report(document):
+        # No private selectors, receipt paths, table IDs or owner prose.
+        cohort=document.get('latest_cohort') or {}
+        if not cohort:return ''
+        selected=cohort.get('selected_ids') or 'dispatcher selection'
+        counts=cohort.get('counts') or {}
+        parts=[f"{k} {counts[k+'_tables']}" for k in ('validated','failed','held','interrupted')
+               if k+'_tables' in counts]
+        stamp=cohort.get('finished_utc') or cohort.get('started_utc') or cohort.get('requested_utc')
+        return (f"**Latest conversion request** ({stamp}) · {cohort['state']} · {selected} "
+                +('selected IDs' if cohort.get('selected_ids') else '')
+                +(' · '+', '.join(parts) if parts else '')+'\n\n')
+
     def publish_status(self,document):
         try:
             from substancenet_master_reporting import merge_status_block
@@ -684,6 +782,7 @@ class Service:
             text=('## Parquet master\n\n'+f"**State:** {document['state']} | **Observed UTC:** {document['observed_utc']}\n\n"
                 +f"**File processing:** ~{coverage.get('completed_percent','unknown')}% ({files.get('completed','?')}/{files.get('total','?')}); measured {coverage.get('as_of','unknown')}.\n\n"
                 +f"**Workers:** {r.get('active_workers',0)} active / {settings.get('requested_workers','?')} requested. Engineering: {document['repair_activity']}.\n\n"
+                +self.cohort_report(document)
                 +self.repair_status_line(document,previous)
                 +f"**Controller:** {document.get('controller_version',VERSION)}; owner direction read: {document.get('owner_directions_revision') or 'unknown'}.\n\n"
                 +f"**Activity:** {document.get('activity') or ''}\n\n**Issue:** {document.get('issue') or r.get('throttling_reason') or 'None reported'}\n\n"
@@ -821,10 +920,10 @@ class Service:
 
     def domain_tools(self):
         return [
-            (tool('start_conversion','Queue deterministic conversion. Empty filters and null problem/retry select ordinary eligible data. For scoped retry give an exact problem_id and/or exact original table_ids, no source_rows. Use null problem_id to batch across original IDs, and null retry to infer a uniform canonical failed or held cohort (split mixed states). Each problem retains its own attempt and limit. Alternatively set failed_cohort (otherwise null): exact original family and all case-sensitive error_literals matched literally against retained problem signatures. It selects up to limit (1–64) canonical failed IDs in table-ID order, without splitting attempts or adding siblings. Leave other selectors empty/null; retry must be null or --retry-failed. Empty matches are rejected. Active pool requests are retained and executed sequentially.',
+            (tool('start_conversion','Queue deterministic conversion. Empty filters and null problem/retry select ordinary eligible data. For scoped retry give an exact problem_id and/or exact original table_ids, no source_rows. Use null problem_id to batch across original IDs, and null retry to infer a uniform canonical failed or held cohort (split mixed states). Each problem retains its own attempt and limit. Alternatively set failed_cohort (otherwise null): exact original family and all case-sensitive error_literals matched literally against retained problem signatures. It selects up to limit (1–64) unbound open canonical failed IDs in table-ID order, without splitting attempts or adding siblings. Leave other selectors empty/null; retry must be null or --retry-failed. Empty matches are rejected. Repeat the selector to queue disjoint available problems. Full original IDs and evidence remain in the receipt.',
                  source_rows={'type':'array','items':INTEGER},table_ids=STRINGS,retry={'type':['string','null'],'enum':[None,'--retry-held','--retry-failed']},target_free_gib={'type':'number'},problem_id={'type':['string','null']},
                  failed_cohort={'type':['object','null'],'properties':{'family':STRING,'error_literals':STRINGS,'limit':INTEGER},'required':['family','error_literals','limit'],'additionalProperties':False}),
-             self.start_scoped_conversion),
+             lambda s,c,a:conversion_summary(self.start_scoped_conversion(s,c,a))),
             (tool('resume_conversion','Select a previously retained exact conversion intent by receipt ID (the basename without .json). This reuses the original filters and receipt, not a new broad launch.',receipt_id=STRING),lambda s,c,a:self.resume_conversion(a['receipt_id'])),
             (tool('reload_controller','Activate tested installed controller changes after active jobs settle, retaining the existing run, receipts, ledger and owner controls.',reason=STRING,evidence=STRINGS),lambda s,c,a:self.request_reload(s,a)),
             (tool('register_problem','Register a concrete missing reader, implementation or mapping defect using its stable family and exact original table IDs where available. For genuine shared infrastructure maintenance use family infrastructure with no table IDs. Reuse the returned problem ID.',family=STRING,defect=STRING,table_ids=STRINGS),lambda s,c,a:{'problem_id':self.problem_policy.register(a['family'],a['defect'],a['table_ids'])}),
@@ -839,7 +938,7 @@ class Service:
             (tool('assemble_source_map','Refresh source-document companion using existing output receipts.'),lambda *_:self.assemble()),
             (tool('ask_question','Record a concrete missing owner decision; continue independent work.',key=STRING,title=STRING,detail=STRING,options=STRINGS),lambda s,c,a:self.question(a)),
             (tool('resolve_question','Record application of an existing owner answer.',identifier=STRING,resolution=STRING),lambda s,c,a:self.resolve_question(a)),
-            (tool('acknowledge_direction','Record actual review/application of current owner instructions.',note=STRING),lambda s,c,a:{'applied':self.controls.acknowledge_instruction_review(self.controls.planning_revision,'in_effect',a['note'],worker_revision=VERSION)}),
+            (tool('acknowledge_direction','After reviewing a new owner direction, give the owner a short private shell reply. Distinguish action taken, planned work and any outstanding constraint.',note=STRING),lambda s,c,a:self.acknowledge_direction(s,a['note'])),
             (tool('publish_code','Publish reviewed explicit repository-relative code paths. No originals, credentials or owner-control documents.',paths=STRINGS,message=STRING),lambda s,c,a:self.publish_code(a)),
         ]
 
@@ -928,7 +1027,7 @@ def launch(repository,runtime,state,args,legacy):
             grant={name:os.environ[name] for name in ('SUBSTANCENET_RELEASE_TOKEN','GITHUB_TOKEN','GH_TOKEN','GITHUB_API_TOKEN','RCLONE_CONFIG','RCLONE_CONFIG_PASS') if os.environ.get(name)}
             grant.update(PYTHONPATH=os.pathsep.join(map(str,(repository,runtime,Path(__file__).resolve().parent.parent))))
             contract=(production.PACKAGE/'AGENTS.md').read_text()+f'\nExisting task: {work}. Existing private repair reports: {task}/repair-agents. Use the installed Parquet interpreter {Path.home()/"substancenet-parquet/bin/python"}. Start conversion via the provided pool tool, not by launching another supervisor. Read source rulings and exact legacy results on demand.\n'+CONTINUATION
-            with Runtime(service.directory,repository,contract,backend,observe_project=service.compact_project,owner_action=lambda:service.current()['action'],owner_directions=service.owner_directions,verify=lambda:service.assemble(verify=True),redact=service.safe,resource_paths=(Path.home(),work),read_roots=(repository,work,task,state/'parquet-master/update-repairs'),domain_tools=service.domain_tools(),supervisor_job_environment=grant,repair_job_environment={'PYTHONPATH':grant['PYTHONPATH']},problem_service=service.problem_policy,supervisor_model=ASTRA,repair_model=SOL) as agent:
+            with Runtime(service.directory,repository,contract,backend,observe_project=service.compact_project,owner_action=lambda:service.current()['action'],conversion_active=lambda:service.active_conversion(),owner_directions=service.owner_directions,verify=lambda:service.assemble(verify=True),redact=service.safe,resource_paths=(Path.home(),work),read_roots=(repository,work,task,state/'parquet-master/update-repairs'),domain_tools=service.domain_tools(),supervisor_job_environment=grant,repair_job_environment={'PYTHONPATH':grant['PYTHONPATH']},problem_service=service.problem_policy,supervisor_model=ASTRA,repair_model=SOL) as agent:
                 service.agent=agent
                 retained_session=(service.directory/'sessions'/('supervisor-'+probe['run_id'])/'session.json').exists()
                 session=Session(agent,'supervisor-'+probe['run_id'],ASSIGNMENT,evidence=(str(work),str(task/'repair-agents/tasks.json'),'QUESTIONS.md','OVERRIDES.md'))

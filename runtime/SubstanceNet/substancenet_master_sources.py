@@ -17,7 +17,8 @@ import uuid
 
 from substancenet_master_catalog import EVIDENCE_REVISION
 from substancenet_master_coverage import collect_file_coverage, _readonly, _signature, _utc_now
-from substancenet_master_data import MasterDataError, MasterInterface, _validate_manifest_metadata
+from substancenet_master_data import (MasterDataError, MasterInterface, RECORD_ID_COLUMN,
+    RECORD_ORDINAL_COLUMN, _SHA256_PATTERN, _validate_manifest_metadata)
 from substancenet_master_lehd_source_pairs import LEHD_SOURCE_PAIRS
 from substancenet_master_parallel import private_output_mount
 from substancenet_master_reconcile import matches_schema
@@ -472,11 +473,64 @@ class MasterSourceInterface:
                           batch_size=batch_size, include_record_id=include_record_id)
 
 
+def _verify_native_sample(interface, locator, alternate):
+    """Read one record and one field, then trace the ID the reader returned."""
+    field = locator["first_field_id"]
+    if not field:
+        raise ValueError("No field to project")
+    reader = interface
+    if alternate:
+        # Both retained LEHD builds share a table ID. Only namespace selects
+        # the alternate descriptor, whose field IDs may be different.
+        reader, _, _ = interface._select(locator["record_namespace"], namespace=True)
+    batches = reader.scan(locator["master_table_id"], columns=[field], batch_size=1, include_record_id=True)
+    batch = next(batches, None)
+    if batch is None or batch.num_rows != 1 or batch.num_columns != 3:
+        raise ValueError("Expected a single projected row with its identity")
+    record_id = batch.column(0)[0].as_py()
+    runs = locator.get("ordinal_runs")
+    first = runs[0][0] if runs else locator["first_native_ordinal"]
+    if record_id != f"snmr-v1:{locator['record_namespace']}:{first}" or batch.column(1)[0].as_py() != first:
+        raise ValueError("First Parquet record disagrees with its retained native locator")
+    traced = interface.trace(record_id, field)
+    if (traced["source_document_id"] != locator["source_document_id"]
+            or traced["master_table_id"] != locator["master_table_id"]
+            or traced["master_record_id"] != record_id or traced["field"]["field_id"] != field
+            or traced["native_selector"]["native_record_ordinal"] != first
+            or batch.schema.names != [RECORD_ID_COLUMN, RECORD_ORDINAL_COLUMN, traced["field"]["master_column"]]
+            or len(batch.column(2)) != 1):
+        raise ValueError("Parquet record, projected field and document trace disagree")
+
+
+def _transformation_issue(manifest_path):
+    """Require only the retained operation and exact inputs on declared transformations."""
+    lineage = json.loads(manifest_path.read_bytes())["descriptor"]["lineage"]
+    transformation = lineage.get("transformation")
+    if lineage.get("level") != "input_tables_and_transformation" or not isinstance(transformation, dict):
+        return "missing transformation with exact inputs and operation"
+    missing = []
+    operation = transformation.get("operation")
+    if not operation or (isinstance(operation, str) and not operation.strip()):
+        missing.append("operation")
+    inputs = transformation.get("inputs")
+    if not isinstance(inputs, list) or not inputs:
+        missing.append("exact inputs")
+    else:
+        for number, item in enumerate(inputs, 1):
+            if not isinstance(item, dict) or not any(
+                    isinstance(item.get(key), str) and item[key].strip()
+                    and _SHA256_PATTERN.fullmatch(str(item.get(digest, "")))
+                    for key, digest in (("artifact_id", "sha256"), ("manifest_reference", "manifest_sha256"))):
+                missing.append(f"exact artifact or manifest reference for input {number}")
+                break
+    return "missing " + ", ".join(missing) if missing else None
+
+
 def verify_master_product(work_directory):
     """Check private data+document readiness independently of release packaging.
 
     Uses current census joins, retained exact table metadata, native-row locator
-    coverage and Parquet presence/size. It does not rehash or scan data payloads.
+    coverage, Parquet presence/size and bounded representative access checks.
     """
     work = Path(work_directory).resolve()
     result = build_source_document_map(work)
@@ -502,6 +556,7 @@ def verify_master_product(work_directory):
         if not path.is_file() or path.stat().st_size != member["size_bytes"]:
             issues.append("A source-document companion member is missing or changed")
     missing, bad_members, missing_locations, demonstrated = 0, 0, 0, set()
+    attempted, samples, transformation_issues = set(), 0, 0
     with _readonly(interface.index_path) as index:
         measured = dict(documents=index.execute("SELECT COUNT(*) FROM documents").fetchone()[0],
                         tables=index.execute("SELECT COUNT(*) FROM tables").fetchone()[0],
@@ -526,8 +581,18 @@ def verify_master_product(work_directory):
         for payload, alternate in index.execute("""SELECT payload,0 FROM tables
                 UNION ALL SELECT payload,1 FROM alternate_namespaces"""):
             locator = json.loads(payload)
-            if _signature(_inside(work, locator["table_manifest"])) != locator["manifest_signature"]:
+            manifest_path = _inside(work, locator["table_manifest"])
+            if _signature(manifest_path) != locator["manifest_signature"]:
                 bad_members += 1
+            elif locator.get("lineage_level") == "input_tables_and_transformation":
+                try:
+                    problem = _transformation_issue(manifest_path)
+                except (ValueError, KeyError, OSError, TypeError, AttributeError) as error:
+                    problem = "unreadable transformation metadata (" + type(error).__name__ + ")"
+                if problem:
+                    transformation_issues += 1
+                    if transformation_issues <= 5:
+                        issues.append(f"Transformation {locator['table_id']}: {problem}")
             for member in locator["data_files"]:
                 path = _inside(work, member["path"]) if member.get("path") else Path(member["external_path"])
                 if not path.is_file() or path.stat().st_size != member["size_bytes"]:
@@ -536,20 +601,20 @@ def verify_master_product(work_directory):
             artifact = json.loads(document_row[0])["artifact"] if document_row else {}
             if not any(artifact.get(key) for key in ("path", "source_path", "evidence_reference", "member_path")):
                 missing_locations += 1
-            # Trace both namespaces for each exact pair, otherwise one per root; no data scan.
+            # Failed reads must not trigger a scan of every other table in a root.
             root = locator["output_root"]
             paired = alternate or locator["receipt_kind"] == "verified_lehd_relink"
-            if (paired or root not in demonstrated) and locator["row_count"] and locator.get("first_field_id"):
-                runs = locator.get("ordinal_runs")
-                first_present = runs[0][0] if runs else locator["first_native_ordinal"]
-                record_id = "snmr-v1:" + locator["record_namespace"] + ":" + str(first_present)
+            if (paired or root not in attempted) and locator["row_count"]:
+                attempted.add(root)
                 try:
-                    traced = interface.trace(record_id, locator["first_field_id"])
-                    if traced["source_document_id"] != locator["source_document_id"]:
-                        raise ValueError("Source-document trace identity mismatch")
+                    _verify_native_sample(interface, locator, alternate)
+                    samples += 1
                     demonstrated.add(root)
-                except (ValueError, KeyError, OSError) as error:
-                    issues.append("Native record/source-document access failed: " + str(error)[:200])
+                except Exception as error:
+                    # Arrow codecs can raise backend-specific exceptions. Never
+                    # include decoded field values in the verification receipt.
+                    issues.append(f"Native Parquet read or trace failed for {locator['table_id']} "
+                                  f"({root}, {type(error).__name__})")
     if missing:
         issues.append(f"{missing} required native tables lack companion row locators")
     if bad_members:
@@ -561,7 +626,8 @@ def verify_master_product(work_directory):
               "manifest": result["manifest"], "counts": result["counts"], "file_coverage": files,
               "missing_table_locators": missing, "unavailable_members": bad_members,
               "native_trace_roots_demonstrated": len(demonstrated), "issues": list(dict.fromkeys(issues)),
-              "method": "Existing validated receipts, exact census IDs, document/namespace joins, native record/field traces and metadata-only file presence/size checks; no payload rehash or row scan.",
+              "native_parquet_samples_read": samples, "incomplete_transformation_links": transformation_issues,
+              "method": "Receipts, census IDs, document joins, declared transformation links and member sizes. One projected row per nonempty root and both namespaces of each retained pair, with record and field traces. No full payload rehash.",
               "public_release_ready": False, "originals_package_assembled": False}
     _write_json(work / "master-product-verification.json", report)
     return report
