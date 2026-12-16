@@ -3,27 +3,27 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** waiting_for_owner | **Observed UTC:** 2026-12-16T20:37:04.055106+00:00
+**State:** running | **Observed UTC:** 2026-12-16T20:42:04.290479+00:00
 
 **File processing:** ~99.09% (34664/34984); measured 2026-12-16T19:17:58.375813+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: waiting_for_owner (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
 
 **Repair mode:** Solve blockers; **12 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
 **Fixes since previous report:** 0 integrated, 0 validated.
 
-**Repair policy:** read directions revision 3f16953966b667fdc6a10d999354aa9971147aca41843a8fa392e5ce1eec9882 at 2026-12-16T20:32:05.507574+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
+**Repair policy:** read directions revision cb2ecf1b0a75a0e340f118eba851f5861f45a0ddd20fce60595bfbb9e845c9d9 at 2026-12-16T20:37:08.469341+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** Local wait returned idle with no change. Q-060 is still needed for offline maintenance or additional working space; the last measured primary free space was below the 512 MiB admission minimum. No cleanup or duplicate conversion was launched. Resume the retained 54-table receipt after checking peak space. The private master remains incomplete..
+**Constraints:** None reported.
 
-**Controller:** next-04.3-native-recovery; owner direction read: 3f16953966b667fdc6a10d999354aa9971147aca41843a8fa392e5ce1eec9882.
+**Controller:** next-04.3-native-recovery; owner direction read: cb2ecf1b0a75a0e340f118eba851f5861f45a0ddd20fce60595bfbb9e845c9d9.
 
 **Activity:** Resume exact queued row-56 receipt after authorized maintenance and peak-space check.
 
-**Issue:** Local wait returned idle with no change. Q-060 is still needed for offline maintenance or additional working space; the last measured primary free space was below the 512 MiB admission minimum. No cleanup or duplicate conversion was launched. Resume the retained 54-table receipt after checking peak space. The private master remains incomplete.
+**Issue:** None reported
 
-**Budget:** $111.78 / $130 run; $170.31 / $200 project.
+**Budget:** $113.49 / $130 run; $172.02 / $200 project.
 
 **Unresolved request exposure:** $0.33.
 
@@ -33,7 +33,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T20:32:04.906264+00:00 (299.1s; previous GitHub report)
+Since 2026-12-16T20:37:04.055106+00:00 (300.2s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -47,14 +47,14 @@ Since 2026-12-16T20:32:04.906264+00:00 (299.1s; previous GitHub report)
 | Accounted Parquet bytes | 118.06 GiB | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Failed batch tables | 478 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T20:37:04.055322+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T20:37:04.237852+00:00 |
-| Returned repairs | 2 | +0 | 2026-12-16T20:37:04.237852+00:00 |
-| Primary free space | 0.22 GiB | -0.00 GiB | 2026-12-16T20:37:04.055106+00:00 |
-| Data-volume free space | 1.77 GiB | +0.00 GiB | 2026-12-16T20:37:04.055106+00:00 |
-| Run charges | $111.7791 | +$0.4720 | 2026-12-16T20:37:04.071543+00:00 |
-| Project charges | $170.3096 | +$0.4720 | 2026-12-16T20:37:04.071543+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T20:37:04.071543+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T20:42:04.291048+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T20:42:04.456636+00:00 |
+| Returned repairs | 2 | +0 | 2026-12-16T20:42:04.456636+00:00 |
+| Primary free space | 16.39 GiB | +16.17 GiB | 2026-12-16T20:42:04.290479+00:00 |
+| Data-volume free space | 4.32 GiB | +2.55 GiB | 2026-12-16T20:42:04.290479+00:00 |
+| Run charges | $113.4899 | +$1.7107 | 2026-12-16T20:42:04.307001+00:00 |
+| Project charges | $172.0203 | +$1.7107 | 2026-12-16T20:42:04.307001+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T20:42:04.307001+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
