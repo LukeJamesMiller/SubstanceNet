@@ -4,7 +4,7 @@
   "budget_epoch": "parquet-master-v1",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
   "state": "waiting_for_owner",
-  "observed_utc": "2026-12-16T23:31:54.088649+00:00",
+  "observed_utc": "2026-12-16T23:32:29.680903+00:00",
   "activity": "Review the ACS and row-37 reader returns and run eligible original tasks.",
   "issue": "Owner-directed shutdown remains in effect pending explicit resumption. The stopped checkpoint confirms no workers active. No conversion, repair, or map refresh started. Preserve the returned row-37 reader and interrupted ACS work for review on resumption.",
   "settings": {
@@ -103,12 +103,12 @@
     "transition_pending_count": 5
   },
   "queued_conversion_count": 0,
-  "updated_utc": "2026-12-16T23:31:54.088649+00:00",
+  "updated_utc": "2026-12-16T23:32:29.680903+00:00",
   "interval": {
     "baseline": "previous GitHub report",
     "from_utc": "2026-12-16T22:45:34.657352+00:00",
-    "to_utc": "2026-12-16T23:31:54.088649+00:00",
-    "elapsed_seconds": 2779.431297,
+    "to_utc": "2026-12-16T23:32:29.680903+00:00",
+    "elapsed_seconds": 2815.023551,
     "metrics": {
       "completed_files": {
         "current": 34719,
@@ -202,75 +202,75 @@
       },
       "active_workers": {
         "current": 0,
-        "as_of": "2026-12-16T23:31:54.088777+00:00",
+        "as_of": "2026-12-16T23:32:29.681111+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
         "previous_as_of": "2026-12-16T22:45:34.657550+00:00",
-        "measurement_seconds": 2779.431227
+        "measurement_seconds": 2815.023561
       },
       "active_repairs": {
         "current": 0,
-        "as_of": "2026-12-16T23:31:54.310081+00:00",
+        "as_of": "2026-12-16T23:32:29.882627+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
         "previous_as_of": "2026-12-16T22:45:34.901139+00:00",
-        "measurement_seconds": 2779.408942
+        "measurement_seconds": 2814.981488
       },
       "ready_repairs": {
         "current": 2,
-        "as_of": "2026-12-16T23:31:54.310081+00:00",
+        "as_of": "2026-12-16T23:32:29.882627+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 2,
         "previous_as_of": "2026-12-16T22:45:34.901139+00:00",
-        "measurement_seconds": 2779.408942
+        "measurement_seconds": 2814.981488
       },
       "primary_free": {
-        "current": 10209472512,
-        "as_of": "2026-12-16T23:31:54.088649+00:00",
-        "delta": -1507328,
+        "current": 10209427456,
+        "as_of": "2026-12-16T23:32:29.680903+00:00",
+        "delta": -1552384,
         "state": "measured",
         "previous": 10210979840,
         "previous_as_of": "2026-12-16T22:45:34.657352+00:00",
-        "measurement_seconds": 2779.431297
+        "measurement_seconds": 2815.023551
       },
       "data_free": {
         "current": 5984223232,
-        "as_of": "2026-12-16T23:31:54.088649+00:00",
+        "as_of": "2026-12-16T23:32:29.680903+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 5984223232,
         "previous_as_of": "2026-12-16T22:45:34.657352+00:00",
-        "measurement_seconds": 2779.431297
+        "measurement_seconds": 2815.023551
       },
       "run_spending": {
         "current": 153.1682256,
-        "as_of": "2026-12-16T23:31:54.105684+00:00",
+        "as_of": "2026-12-16T23:32:29.698613+00:00",
         "delta": 0.3046640000000025,
         "state": "measured",
         "previous": 152.8635616,
         "previous_as_of": "2026-12-16T22:45:34.674102+00:00",
-        "measurement_seconds": 2779.431582
+        "measurement_seconds": 2815.024511
       },
       "project_spending": {
         "current": 211.6987036,
-        "as_of": "2026-12-16T23:31:54.105684+00:00",
+        "as_of": "2026-12-16T23:32:29.698613+00:00",
         "delta": 0.30466399999997407,
         "state": "measured",
         "previous": 211.3940396,
         "previous_as_of": "2026-12-16T22:45:34.674102+00:00",
-        "measurement_seconds": 2779.431582
+        "measurement_seconds": 2815.024511
       },
       "pending_reservations": {
         "current": 0.329125,
-        "as_of": "2026-12-16T23:31:54.105684+00:00",
+        "as_of": "2026-12-16T23:32:29.698613+00:00",
         "delta": 0.0,
         "state": "measured",
         "previous": 0.329125,
         "previous_as_of": "2026-12-16T22:45:34.674102+00:00",
-        "measurement_seconds": 2779.431582
+        "measurement_seconds": 2815.024511
       }
     }
   },
