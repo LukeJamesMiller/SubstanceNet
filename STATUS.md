@@ -3,29 +3,29 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** stopped | **Observed UTC:** 2026-12-16T19:31:15.219006+00:00
+**State:** starting | **Observed UTC:** 2026-12-16T19:47:07.567034+00:00
 
 **File processing:** ~99.09% (34664/34984); measured 2026-12-16T19:17:58.375813+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 1 returned; supervisor: stopped (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: deterministic only; 2 retained legacy reports awaiting review.
 
 **Repair mode:** Solve blockers; **12 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
-**Fixes since previous report:** 0 integrated, 1 validated.
+**Fixes since previous report:** 0 integrated, 0 validated.
 
-**Repair policy:** read directions revision 79494614d896e1bc4806a38a2e4ad9c733377389aabe20b84200afa30dddffdc at 2026-12-16T19:07:15.641500+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
+**Repair policy:** read directions revision 540a340d1d58e392e5c44e39f463294c863179cde2d0cf42bab5d6cca1ecebb3 at 2026-12-16T19:47:08.066303+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
 **Constraints:** None reported.
 
-**Controller:** next-04.3-native-recovery; owner direction read: 79494614d896e1bc4806a38a2e4ad9c733377389aabe20b84200afa30dddffdc.
+**Controller:** next-04.3-native-recovery; owner direction read: 540a340d1d58e392e5c44e39f463294c863179cde2d0cf42bab5d6cca1ecebb3.
 
-**Activity:** Inventory the two largest inactive worktree cohorts for clean recoverable Git blobs, referenced paths, unique edits and shared blocks before reclaiming anything.
+**Activity:** starting
 
 **Issue:** None reported
 
 **Budget:** $109.27 / $130 run; $167.80 / $200 project.
 
-**Unresolved request exposure:** $0.33.
+**Unresolved request exposure:** $0.00.
 
 **Engineering problems:** {'resolved': 520, 'open': 97}; queued conversions: 1.
 
@@ -33,7 +33,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T19:29:35.770245+00:00 (99.4s; previous GitHub report)
+Since 2026-12-16T19:31:15.219006+00:00 (952.3s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -47,14 +47,14 @@ Since 2026-12-16T19:29:35.770245+00:00 (99.4s; previous GitHub report)
 | Accounted Parquet bytes | 118.06 GiB | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Failed batch tables | 478 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T19:31:15.219174+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T19:31:15.407325+00:00 |
-| Returned repairs | 3 | +1 | 2026-12-16T19:31:15.407325+00:00 |
-| Primary free space | 0.23 GiB | -0.00 GiB | 2026-12-16T19:31:15.219006+00:00 |
-| Data-volume free space | 1.77 GiB | +0.00 GiB | 2026-12-16T19:31:15.219006+00:00 |
-| Run charges | $109.2656 | +$0.6602 | 2026-12-16T19:31:15.232509+00:00 |
-| Project charges | $167.7961 | +$0.6602 | 2026-12-16T19:31:15.232509+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T19:31:15.232509+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T19:47:07.567208+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T19:47:07.766131+00:00 |
+| Returned repairs | 2 | -1 | 2026-12-16T19:47:07.766131+00:00 |
+| Primary free space | 0.23 GiB | -0.00 GiB | 2026-12-16T19:47:07.567034+00:00 |
+| Data-volume free space | 1.77 GiB | +0.00 GiB | 2026-12-16T19:47:07.567034+00:00 |
+| Run charges | $109.2656 | +$0.0000 | 2026-12-16T19:47:07.580827+00:00 |
+| Project charges | $167.7961 | +$0.0000 | 2026-12-16T19:47:07.580827+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T19:47:07.580827+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
