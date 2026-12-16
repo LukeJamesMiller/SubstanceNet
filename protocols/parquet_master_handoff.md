@@ -1,6 +1,8 @@
 # SubstanceNet — Parquet master, provenance companion, and snapshot release handoff
 
-> **Current operating context — December 15, 2026:** [AGENTS.md](../AGENTS.md) is the concise current contract; [OVERRIDES.md](../OVERRIDES.md#current-owner-directions) records owner directions and the existing budget epoch. This handoff preserves substantive representation, scientific, provenance and release requirements. Its starting-state descriptions and implementation sequence predate the existing conversion output and are historical. The one-time `parquet-master-v1` initialization has already happened; preserve its spending. Use [STATUS.md](../STATUS.md) for the current checkpoint and [MASTER.md](../MASTER.md) for current operations. Retrieve relevant sections as needed rather than adding the full handoff to every model request.
+> **Current operating scope — December 16, 2026:** The active task is source-native Parquet conversion plus a companion mapping each output row to the source document read in conversion. Source association is recorded directly from the reader and its receipt. Independent source-link validation, field-trace demonstrations, archive classification and upstream-lineage reconstruction are outside the active scope. Preserve available metadata without investigating missing optional metadata. The additional release/packaging plans below are historical for the current run; no release work is authorized. [Current owner directions](../OVERRIDES.md#current-owner-directions) take precedence.
+
+> **Historical operating context — December 15, 2026:** [AGENTS.md](../AGENTS.md) is the concise current contract; [OVERRIDES.md](../OVERRIDES.md#current-owner-directions) records owner directions and the existing budget epoch. This handoff preserves substantive representation, scientific, provenance and release requirements. Its starting-state descriptions and implementation sequence predate the existing conversion output and are historical. The one-time `parquet-master-v1` initialization has already happened; preserve its spending. Use [STATUS.md](../STATUS.md) for the current checkpoint and [MASTER.md](../MASTER.md) for current operations. Retrieve relevant sections as needed rather than adding the full handoff to every model request.
 
 Prepared December 14, 2026. This is the implementation handoff for the next stage. It records the owner’s decisions and the current evidence. The Parquet master and public release described below have not yet been built.
 
@@ -17,7 +19,7 @@ The master must preserve the information needed to choose sources, variables, ob
 | Decision | Binding direction |
 |---|---|
 | Coverage | Include all usable structured collected data in Parquet. Implement missing readers. Document concrete exceptions; the census’s current reader support is not the final scope. |
-| Direct provenance | Each directly converted record and field must remain traceable to its original artifact, native table/section, and record/field locator. |
+| Direct source mapping | Each output row maps to the source document and native row position actually read during conversion. Existing field metadata may be retained. |
 | Existing aggregates | Exact input files/tables and the recorded transformation are sufficient. Do not build enormous raw-row contribution tables solely to satisfy provenance. |
 | Companion organization | One manifest entry point may refer to a collection of indexed companion tables. A single giant provenance file is not required. |
 | Release organization | Originals, master, provenance, and conversion code belong to one linked release collection. Physical division across files or repository records is acceptable. |
@@ -309,9 +311,11 @@ Provenance concepts may align with W3C PROV’s entities, activities, and deriva
 
 ### Direct records and fields
 
-Required path:
+Required mapping for the active master run:
 
-**master record + master field → native table/section + native record/field selector → exact original artifact/member → archive package → release location.**
+**master row → source document actually read + native row position.**
+
+Use the existing reader identity and receipt. Other locators below describe optional retained metadata, not requirements for further investigation, source-link validation or completion gates.
 
 Recommended native selectors:
 
@@ -568,54 +572,15 @@ Existing model and project spending controls remain authoritative. The owner’s
 
 ## 13. Validation and completion criteria
 
-### Checks required for this stage
+### Completion of the active private master
 
-| Area | Required evidence |
-|---|---|
-| Inventory | Exact active manifest membership; no accidental ingestion of stale shards; explicit artifact/table dispositions |
-| Parsing | Correct data/header/section boundaries for each reader/layout family; unexpected tokens retained or explained |
-| Values | Types, lexical identifiers, units, qualifiers and missing/suppression handling preserved |
-| Counts | Source/output record and field counts collected during conversion, with explained structural differences |
-| Identity | Stable record/field identity and duplicate-occurrence handling under the declared locator convention |
-| References | Master-to-companion, transformation-to-input, and artifact-to-package references resolve |
-| Direct lineage | Representative record/field traces reach the exact original native selector |
-| Aggregate lineage | Exact input files/tables, operation, configuration and grouping are available |
-| Time/geography | Native intervals, identifier systems/vintages and unresolved semantics are explicit |
-| Reuse | Existing derivatives are adopted with correct lineage or carry a concrete gap |
-| Restart | One interrupted representative job resumes without discarding completed matching work |
-| Package | Included objects and members are accounted for, checksums/sizes recorded, and notices accompany required distributions |
-| Access | Standard Parquet reads and the project read-only interface work without live publisher access or PyTorch |
+- Convert all usable structured collected inputs to source-native Parquet, retaining existing successful outputs. Report actual conversion failures and incomplete coverage.
+- Map output rows to the source document actually read and native row position, using existing conversion receipts and census identities. A compact table-level identity and ordinal mapping suffice for one-to-one conversion.
+- Publish the entry point and companion map. Preserve existing field metadata, lineage and source notices when available.
+- Use conversion receipts for coverage. Do not perform separate source-association verification, field tracing, archive link validation, documentary classification, source-role research, or upstream-lineage reconstruction. Do not repeat reads, checks, or conversion to prove associations established directly by conversion. Only repair an actual missing row-to-source mapping.
+- The current run ends with this private product. Later packaging, publication, and unrelated validation work require separate direction.
 
-Perform cheap metadata/reference checks across the inventory. Compute record counts, status counts and parsing diagnostics in the required conversion pass. Use representative cases to verify each distinct reader/semantic behavior.
-
-Do not:
-
-- Redownload source data just to verify a retained copy.
-- Rehash unchanged originals repeatedly.
-- Reconstruct every original file from Parquet and compare bytes.
-- Build the entire master twice as a routine test.
-- Compare historical dataset versions.
-- Reprofile the whole collection after a source-specific repair.
-- Treat sampled census statistics as complete source measurements.
-
-A parser correction should trigger checks and reconstruction only for affected fingerprints. Broaden verification when a specific defect shows that it is necessary.
-
-### Meaning of “complete”
-
-The next agent must report all of the following:
-
-1. Every usable structured collected table is represented in Parquet, or has a concrete, specifically documented exception. Merely retaining the raw artifact is not a completed reader.
-2. Every master table/record/field has the promised lineage level.
-3. Existing aggregates identify their exact inputs and recorded operations; expanded raw-row contribution lists are not required.
-4. Missingness, suppression, provisional/model status, uncertainty, time and geography distinctions survive.
-5. No source-selection, imputation, geographic attribution, temporal allocation or source precedence was silently applied.
-6. The original-snapshot inventory resolves to the exact packaged artifacts and includes all required interpretation material.
-7. Public, private and reference-only dispositions are explicit, with existing source conditions preserved.
-8. Master, companion and code are versioned together by a compatible release manifest.
-9. Focused validation and restart evidence are recorded.
-10. The measured package is upload-ready; any later public deposit has its own publication receipt.
-
-If concrete conversion exceptions remain, report complete_with_limitations and identify them. Do not report full Parquet coverage while usable structured inputs are still deferred without a concrete explanation.
+Report concrete conversion exceptions and missing source mappings as limitations. Do not turn optional metadata into a completion blocker.
 
 ## 14. Snapshot packaging and Zenodo plan
 
