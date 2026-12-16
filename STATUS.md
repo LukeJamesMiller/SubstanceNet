@@ -3,25 +3,21 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** blocked | **Observed UTC:** 2026-12-16T05:37:33.326193+00:00
+**State:** stopped | **Observed UTC:** 2026-12-16T05:38:00.285086+00:00
 
 **File processing:** ~99.03% (34643/34984); measured 2026-12-16T05:31:54.674541+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 1 returned; supervisor: blocked; 6 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 1 returned; supervisor: stopped; 6 retained legacy reports awaiting review.
 
 **Activity:** Use the parent controller's supported same-run reload boundary; retain existing accounting, worklist and scoped ACS retry history.
 
-**Issue:** Q-055 remains blocked: the external parent controller must activate the staged repair-admission policy through a supported same-run reload. No managed reload tool or active work was available at the checkpoint. Preserve the existing run ID, spending ledger, worklist, and scoped ACS retry history. The verified private checkpoint remains incomplete with 1,275 required locator gaps.
+**Issue:** None reported
 
-**Budget:** $67.84 / $100 run; $126.37 / $200 project.
+**Budget:** $67.93 / $100 run; $126.46 / $200 project.
 
 **Unresolved request exposure:** $0.00.
 
-**Engineering problems:** {'resolved': 19, 'deferred': 3, 'open': 584}; queued conversions: 0.
-
-Deferred P-3ebfcec8f1ca: Q-056 (5/5 failed attempts).
-
-Deferred P-ce762a7e09c9: Q-057 (5/5 failed attempts).
+**Engineering problems:** {'resolved': 19, 'open': 586, 'deferred': 1}; queued conversions: 0.
 
 Deferred P-925792b1a514: Q-058 (5/5 failed attempts).
 
@@ -29,7 +25,7 @@ Deferred P-925792b1a514: Q-058 (5/5 failed attempts).
 
 ## Advancement since previous report
 
-Since 2026-12-16T05:36:24.831584+00:00 (68.5s; previous GitHub report)
+Since 2026-12-16T05:37:33.326193+00:00 (27.0s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -43,14 +39,14 @@ Since 2026-12-16T05:36:24.831584+00:00 (68.5s; previous GitHub report)
 | Accounted Parquet bytes | 99.96 GiB | not refreshed | 2026-12-16T05:31:52.550378+00:00 |
 | Failed batch tables | 1,032 | not refreshed | 2026-12-16T05:31:52.550378+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T05:31:52.550378+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T05:37:33.326437+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T05:37:33.516840+00:00 |
-| Returned repairs | 7 | +0 | 2026-12-16T05:37:33.516840+00:00 |
-| Primary free space | 8.35 GiB | -0.00 GiB | 2026-12-16T05:37:33.326193+00:00 |
-| Data-volume free space | 2.10 GiB | +0.00 GiB | 2026-12-16T05:37:33.326193+00:00 |
-| Run charges | $67.8356 | +$0.2869 | 2026-12-16T05:37:33.337091+00:00 |
-| Project charges | $126.3660 | +$0.2869 | 2026-12-16T05:37:33.337091+00:00 |
-| Pending reservations | $0.0000 | +$0.0000 | 2026-12-16T05:37:33.337091+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T05:38:00.285226+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T05:38:00.426084+00:00 |
+| Returned repairs | 7 | +0 | 2026-12-16T05:38:00.426084+00:00 |
+| Primary free space | 8.35 GiB | -0.00 GiB | 2026-12-16T05:38:00.285086+00:00 |
+| Data-volume free space | 2.10 GiB | +0.00 GiB | 2026-12-16T05:38:00.285086+00:00 |
+| Run charges | $67.9269 | +$0.0914 | 2026-12-16T05:38:00.296130+00:00 |
+| Project charges | $126.4574 | +$0.0914 | 2026-12-16T05:38:00.296130+00:00 |
+| Pending reservations | $0.0000 | +$0.0000 | 2026-12-16T05:38:00.296130+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
