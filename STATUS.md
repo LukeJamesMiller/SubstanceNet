@@ -3,29 +3,29 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** reloading | **Observed UTC:** 2026-12-16T19:29:31.303260+00:00
+**State:** starting | **Observed UTC:** 2026-12-16T19:29:35.770245+00:00
 
 **File processing:** ~99.09% (34664/34984); measured 2026-12-16T19:17:58.375813+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 1 returned; supervisor: reloading (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: deterministic only; 2 retained legacy reports awaiting review.
 
 **Repair mode:** Solve blockers; **13 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
-**Fixes since previous report:** 1 integrated, 0 validated.
+**Fixes since previous report:** 0 integrated, 0 validated.
 
 **Repair policy:** read directions revision 79494614d896e1bc4806a38a2e4ad9c733377389aabe20b84200afa30dddffdc at 2026-12-16T19:07:15.641500+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** Controller activation requested: Activate tested CMS private occurrence verification in installed controller; idle pool and engineering returns settled. Preserve current run..
+**Constraints:** None reported.
 
 **Controller:** next-04.3-native-recovery; owner direction read: 79494614d896e1bc4806a38a2e4ad9c733377389aabe20b84200afa30dddffdc.
 
-**Activity:** Record validated for cms-private-occurrence-links-2017-2018-v1 after reload, reconcile controller fix, address measured 235 MiB primary headroom. Do not force transport cleanup.
+**Activity:** starting
 
-**Issue:** Controller activation requested: Activate tested CMS private occurrence verification in installed controller; idle pool and engineering returns settled. Preserve current run.
+**Issue:** None reported
 
 **Budget:** $108.61 / $130 run; $167.14 / $200 project.
 
-**Unresolved request exposure:** $0.33.
+**Unresolved request exposure:** $0.00.
 
 **Engineering problems:** {'resolved': 520, 'open': 97}; queued conversions: 1.
 
@@ -33,7 +33,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T19:27:15.765683+00:00 (135.5s; previous GitHub report)
+Since 2026-12-16T19:29:31.303260+00:00 (4.5s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -47,14 +47,14 @@ Since 2026-12-16T19:27:15.765683+00:00 (135.5s; previous GitHub report)
 | Accounted Parquet bytes | 118.06 GiB | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Failed batch tables | 478 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T19:29:31.303448+00:00 |
-| Active repair agents | 0 | -1 | 2026-12-16T19:29:31.483590+00:00 |
-| Returned repairs | 3 | +0 | 2026-12-16T19:29:31.483590+00:00 |
-| Primary free space | 0.23 GiB | -0.00 GiB | 2026-12-16T19:29:31.303260+00:00 |
-| Data-volume free space | 1.77 GiB | +0.00 GiB | 2026-12-16T19:29:31.303260+00:00 |
-| Run charges | $108.6055 | +$0.7761 | 2026-12-16T19:29:31.317665+00:00 |
-| Project charges | $167.1360 | +$0.7761 | 2026-12-16T19:29:31.317665+00:00 |
-| Pending reservations | $0.3291 | -$0.4750 | 2026-12-16T19:29:31.317665+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T19:29:35.770670+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T19:29:35.946665+00:00 |
+| Returned repairs | 2 | -1 | 2026-12-16T19:29:35.946665+00:00 |
+| Primary free space | 0.23 GiB | -0.00 GiB | 2026-12-16T19:29:35.770245+00:00 |
+| Data-volume free space | 1.77 GiB | +0.00 GiB | 2026-12-16T19:29:35.770245+00:00 |
+| Run charges | $108.6055 | +$0.0000 | 2026-12-16T19:29:35.785177+00:00 |
+| Project charges | $167.1360 | +$0.0000 | 2026-12-16T19:29:35.785177+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T19:29:35.785177+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
