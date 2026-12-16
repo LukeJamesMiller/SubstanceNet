@@ -149,7 +149,7 @@ The dashboard computes an approximate census-file processing percentage automati
 
 ## Completion evidence
 
-The usable master/source-map checkpoint is independent of public release packaging. `assemble_source_map` creates its entry point and companion from retained manifests. `finish_master_product` checks required file/table coverage, retained Parquet membership and source locators, then publishes completion for that specific product. It leaves `public_release_ready=false`. The separate `finish` tool verifies the subsequent upload-ready release under `<work_directory>/release/`. That machine contract requires:
+The active private master deliverable is Parquet plus the row-to-source-document companion. `assemble_source_map` creates its entry point and companion from retained manifests. Existing conversion receipts establish the source association. The owner removed requirements for separate provenance validation or field traces. An older `finish_master_product` implementation may still require them; do not undertake new investigation or repair work solely to satisfy that gate. Report the actual conversion coverage and mapping status from retained receipts, including genuine missing output or mapping. No release packaging is authorized in the current run. The historical separate `finish` tool verifies a subsequent upload-ready release under `<work_directory>/release/`; its requirements are outside the current task:
 
 - `release_manifest.json` with state, release/snapshot/master-build identities, provenance schema version and frozen input revision.
 - Explicit `snapshot`, `master`, `provenance` and `code` component manifests, with relative paths and hashes.
