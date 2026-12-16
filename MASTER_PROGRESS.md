@@ -2,48 +2,48 @@
 
 ## Parquet master
 
-**State:** starting | **Observed UTC:** 2026-12-16T05:28:46.626148+00:00
+**State:** running | **Observed UTC:** 2026-12-16T05:33:47.045093+00:00
 
-**File processing:** ~99.03% (34643/34984); measured 2026-12-16T05:22:52.573566+00:00.
+**File processing:** ~99.03% (34643/34984); measured 2026-12-16T05:31:54.674541+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: deterministic only; 6 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 1 returned; supervisor: working; 6 retained legacy reports awaiting review.
 
-**Activity:** starting
+**Activity:** Add a focused late-scope regression test and correct the scope handling in the isolated patch before activation.
 
 **Issue:** None reported
 
-**Budget:** $66.75 / $100 run; $125.28 / $200 project.
+**Budget:** $67.00 / $100 run; $125.53 / $200 project.
 
 **Unresolved request exposure:** $0.00.
 
-**Engineering problems:** {'resolved': 19, 'open': 587}; queued conversions: 1.
+**Engineering problems:** {'resolved': 19, 'open': 587}; queued conversions: 0.
 
 **Final assembly:** prepared; private master verification separate.
 
 ## Advancement since previous report
 
-Since 2026-12-16T05:28:35.691574+00:00 (10.9s; previous GitHub report)
+Since 2026-12-16T05:28:46.626148+00:00 (300.4s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,643 | not refreshed | 2026-12-16T05:22:52.573566+00:00 |
-| Pending source files | 115 | not refreshed | 2026-12-16T05:22:52.573566+00:00 |
-| Partial source files | 28 | not refreshed | 2026-12-16T05:22:52.573566+00:00 |
-| Blocked source files | 198 | not refreshed | 2026-12-16T05:22:52.573566+00:00 |
-| File coverage | 99.03% | not refreshed | 2026-12-16T05:22:52.573566+00:00 |
-| Validated batch tables | 101,059 | not refreshed | 2026-12-16T05:22:50.776989+00:00 |
-| Output records | 9,255,210,699 | not refreshed | 2026-12-16T05:22:50.776989+00:00 |
-| Accounted Parquet bytes | 99.96 GiB | not refreshed | 2026-12-16T05:22:50.776989+00:00 |
-| Failed batch tables | 1,032 | not refreshed | 2026-12-16T05:22:50.776989+00:00 |
-| Held batch tables | 33 | not refreshed | 2026-12-16T05:22:50.776989+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T05:28:46.626397+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T05:28:46.768184+00:00 |
-| Returned repairs | 6 | -1 | 2026-12-16T05:28:46.768184+00:00 |
-| Primary free space | 9.14 GiB | -0.00 GiB | 2026-12-16T05:28:46.626148+00:00 |
-| Data-volume free space | 2.10 GiB | +0.00 GiB | 2026-12-16T05:28:46.626148+00:00 |
-| Run charges | $66.7530 | +$0.0000 | 2026-12-16T05:28:46.637130+00:00 |
-| Project charges | $125.2835 | +$0.0000 | 2026-12-16T05:28:46.637130+00:00 |
-| Pending reservations | $0.0000 | +$0.0000 | 2026-12-16T05:28:46.637130+00:00 |
+| Completed source files | 34,643 | +0 | 2026-12-16T05:31:54.674541+00:00 |
+| Pending source files | 115 | +0 | 2026-12-16T05:31:54.674541+00:00 |
+| Partial source files | 28 | +0 | 2026-12-16T05:31:54.674541+00:00 |
+| Blocked source files | 198 | +0 | 2026-12-16T05:31:54.674541+00:00 |
+| File coverage | 99.03% | +0.0000 pp | 2026-12-16T05:31:54.674541+00:00 |
+| Validated batch tables | 101,059 | +0 | 2026-12-16T05:31:52.550378+00:00 |
+| Output records | 9,255,210,699 | +0 | 2026-12-16T05:31:52.550378+00:00 |
+| Accounted Parquet bytes | 99.96 GiB | +0.00 GiB | 2026-12-16T05:31:52.550378+00:00 |
+| Failed batch tables | 1,032 | +0 | 2026-12-16T05:31:52.550378+00:00 |
+| Held batch tables | 33 | +0 | 2026-12-16T05:31:52.550378+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T05:33:47.045228+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T05:33:47.224750+00:00 |
+| Returned repairs | 7 | +1 | 2026-12-16T05:33:47.224750+00:00 |
+| Primary free space | 8.35 GiB | -0.79 GiB | 2026-12-16T05:33:47.045093+00:00 |
+| Data-volume free space | 2.10 GiB | -0.00 GiB | 2026-12-16T05:33:47.045093+00:00 |
+| Run charges | $66.9990 | +$0.2460 | 2026-12-16T05:33:47.059513+00:00 |
+| Project charges | $125.5295 | +$0.2460 | 2026-12-16T05:33:47.059513+00:00 |
+| Pending reservations | $0.0000 | +$0.0000 | 2026-12-16T05:33:47.059513+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -68,7 +68,7 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
     },
     "tables": null,
     "completed_percent": 99.03,
-    "as_of": "2026-12-16T05:22:52.573566+00:00",
+    "as_of": "2026-12-16T05:31:54.674541+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity."
   },
   "counts": {
@@ -96,10 +96,10 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
     "disk_free_bytes": null,
     "available_bytes": null
   },
-  "worker_checkpoint_utc": "2026-12-16T05:22:50.776989+00:00",
+  "worker_checkpoint_utc": "2026-12-16T05:31:52.550378+00:00",
   "spending": {
-    "run_usd": 66.7530136,
-    "project_usd": 125.2834916,
+    "run_usd": 66.9990213,
+    "project_usd": 125.5294993,
     "project_pending_reservations_usd": 0
   }
 }
