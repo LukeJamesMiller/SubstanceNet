@@ -301,4 +301,17 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 </details>
 
+### Q-054 — Reload the existing master controller
+
+**Status:** awaiting owner
+
+The installed split-storage compatibility patch prepares the live engine successfully in a fresh process, but the running tool controller holds its old imported code and rejects conversion before admission. Production is at 638 MiB available. Please reload/resume the existing controller with its current run identity and ledger, without launching a concurrent supervisor.
+
+Suggested answers:
+
+- Reload the existing controller and resume the same run
+- Provide the supported in-place reload procedure
+
+**Answer:** 
+
 <!-- substancenet-census-questions:end -->
