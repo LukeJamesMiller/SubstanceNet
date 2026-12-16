@@ -344,4 +344,21 @@ Suggested answers:
 
 **Answer:** 
 
+### Q-057 — P-ce762a7e09c9: five unsuccessful repair attempts
+
+**Status:** awaiting owner
+
+row-45-csv: CSV selector is not the whole asset
+Affected table sample: ['row-45-table-1917b23ada13b42842436b20', 'row-45-table-97051fe18dbf1df1f78418e4', 'row-45-table-a0b49a9e5a8c3c0e9c4af588', 'row-45-table-a57eaae4fb1538b804684a99', 'row-45-table-b9b65fbf2f1f991d41d68bae']
+[{"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 requires a supported parent-controller same-run reload to activate the staged scheduling policy before new source investigations. The managed tools expose no reload operation. The verified private checkpoint remains incomplete with 1,275 required locator gaps; preserve the existing accounting, worklist and ACS retry history on reload.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 remains unresolved: the staged scheduling policy cannot be activated through the managed tools because they expose no supported same-run parent reload. The owner requires activation before new source investigations. The verified private checkpoint remains incomplete with 1,275 required locator gaps. Preserve accounting, the worklist, and scoped ACS retry history on reload.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055: the staged repair-admission policy needs an orderly same-run parent reload, which the available managed tools do not support. Owner direction requires activation before new source investigations. Preserve accounting, worklist and scoped ACS retry history. The verified private checkpoint is incomplete, with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 requires an orderly same-run parent-controller reload to activate the staged admission policy. No available managed tool supports it. Preserve accounting, worklist and scoped ACS retry history; do not start a second supervisor. The private checkpoint remains incomplete with 1,275 required locator gaps.", "evidence": []}, {"approach": "Investigate the unresolved problem using retained evidence", "result": "Q-055 remains the activation blocker: an orderly same-run parent-controller reload is required and no managed reload tool is available. Preserve accounting, worklist and scoped ACS retry history; do not launch a second supervisor. The verified private checkpoint remains incomplete with 1,275 required locator gaps.", "evidence": []}]
+Further attempts are deferred. Independent work continues. Supply a resolution or explicitly instruct continuation.
+
+Suggested answers:
+
+- Provide a resolution or correction
+- Authorize another five attempts
+- Leave this problem deferred
+
+**Answer:** 
+
 <!-- substancenet-census-questions:end -->
