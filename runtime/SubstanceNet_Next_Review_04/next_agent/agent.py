@@ -40,7 +40,7 @@ BASE_TOOLS = [
     tool('record_decision', 'Record a consequential decision and the current next useful action. Keep the situation, choice and reason concise; reference detailed evidence instead of copying it.', situation=STRING, choice=STRING, rationale=STRING, next_action=STRING, evidence=STRINGS),
     tool('review_job', 'Record the disposition of a finished or interrupted local job after inspecting its retained output. This does not mark any production data complete.', job_id=STRING, note=STRING, evidence=STRINGS),
     tool('cancel_job', 'Request cancellation of a specific managed local job. Use only when cancellation is justified; not for ordinary slow work.', job_id=STRING, reason=STRING),
-    tool('finish', 'Return a result. A supervisor completion requires the injected product verifier. A child result is an engineering report, not proof of production completion. Record a concrete blocker if no authorized action remains.', outcome={'type': 'string', 'enum': ['complete', 'blocked']}, summary=STRING, evidence=STRINGS),
+    tool('finish', 'Return a result. A supervisor completion uses existing conversion receipts and the assembled source map. A child result is an engineering report, not proof of production completion. Record a concrete blocker if no authorized action remains.', outcome={'type': 'string', 'enum': ['complete', 'blocked']}, summary=STRING, evidence=STRINGS),
 ]
 SUPERVISOR_TOOLS = [
     tool('delegate', 'Give a concrete independent engineering assignment to a Sol agent in a separate workspace. Retrieve its result by ID. Reuse existing findings before delegating the same defect.', assignment=STRING, evidence=STRINGS,
@@ -454,7 +454,7 @@ class Session:
             write(archive, {'reason': reason, 'messages': previous, 'archived_utc': now()})
             self.state['segment'] += 1
         role = ('You supervise the project. Choose actions using the available tools; delegate independent concrete repairs. '
-                'You alone integrate and verify production work.' if self.role == 'supervisor' else
+                'Integrate concrete conversion repairs and use conversion receipts to report actual outcomes. Do not independently validate source associations established by conversion.' if self.role == 'supervisor' else
                 'You are an engineering child. Solve the assigned defect in your own workspace. Return a patch or concrete action and checks. '
                 'Do not alter shared production data, controls, accounting or publish. Your workspace is cooperative isolation, not an OS sandbox. Return an unsuccessful engineering outcome when your approach fails; do not run repeated unchanged repair cycles inside one assignment.')
         directions = self.runtime.owner_directions()

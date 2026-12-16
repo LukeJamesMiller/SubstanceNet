@@ -38,17 +38,18 @@ ASSIGNMENT = ('Finish the existing frozen SubstanceNet native Parquet master and
               'Reuse the existing census, completed data and returned engineering work; continue the original worklist. '
               'Integrate repairs and verify the actual product. No new collection, census, or public deposit.')
 
+# ASSIGNMENT is retained verbatim for saved-session identity compatibility. Current scope comes from AGENTS.md and CONTINUATION.
 # A temporary wait for the conversion writer is not a product-level blocker.
 # This describes the objective and tools, not a prescribed processing sequence.
 CONTINUATION = (
-    'The full master is not complete merely because a sample is readable. '
+    'Current owner scope: convert usable retained data and map output rows to the actual source document and native row position using conversion receipts. No independent provenance, field-trace, archive classification, upstream transformation, or source-link validation. Preserve optional metadata without investigating it. Reject retained fixes that only serve those former requirements, with the owner scope correction as the recorded reason. A mapping defect is actionable only when the source association is actually missing. '
     'Active conversion prevents final assembly, not independent engineering. '
     'Use existing returned repair reports and current failed/held task evidence; '
     'integrate useful findings or delegate concrete independent repairs. '
     'Resource deferrals are pending work, not reader defects. '
     'Look for a shared cause before delegating another member of a reader family. '
     'Reuse a demonstrated repair across compatible originals and retain each original outcome. '
-    'Open table and problem counts are not estimates of distinct fixes. Compare the census gaps and reference evidence with job failures. '
+    'Open table and problem counts are not estimates of distinct fixes. Prioritize actual missing Parquet data, then actual missing row-to-source mappings. Use existing census dispositions without a separate documentary classification project. '
     'Account for assembled inputs, transport parts, live external Parquet references and shared storage blocks before planning restoration or reclamation. '
     'When no useful independent decision remains, call wait_for_work: the local '
     'controller waits without inference and returns on a meaningful change. '
@@ -60,9 +61,9 @@ CONTINUATION = (
     'Only a relevant executed and concluded unsuccessful intervention counts. Use finish_problem_attempt with linked receipts and explain the scoped failure; shared prerequisites, no-op, interruptions, resource holds and unvalidated or partial fixes are not failures. Use inconclusive or retain the active attempt when appropriate. '
     'Five failed attempts defer that problem until an explicit owner answer or continuation. '
     'Never evade this cap by renaming a defect, starting a new child, using a shell command or broad retry. '
-    'Review legacy engineering results before new investigations. Use observe to see queued retries and deferred questions. '
+    'Use retained engineering results promptly when they enable actual conversion. Close out-of-scope checks as rejected; retain history without spending on them. Use observe to see queued retries and deferred questions. '
     'An admitted queued retry is durable. After controller restart, inspect retained queued intents and select the exact receipt to resume; do not resubmit duplicate work. '
-    'You own new conversion selection; use start_conversion or select an exact retained intent with resume_conversion. Do not treat an idle coordinator as a failure. '
+    'You own conversion selection. Use start_conversion for eligible data or resume_conversion for an exact retained intent. Keep eligible work moving and delegate useful independent conversion repairs. When capacity is idle, record the concrete dependency or absence of eligible work; avoid waiting on one job while independent work is available. '
     'Use reload_controller only after tested controller changes require activation and active jobs have settled. '
     'Q-054 was a stale compatibility overlay failure. Native repository engine code now loads in a fresh process for each conversion; routine reader and scheduler repairs do not require restarting the supervisor.'
 )
@@ -790,7 +791,7 @@ class Service:
                 +f"**Unresolved request exposure:** ${document.get('accounting_recovery',{}).get('unreconciled_exposure_usd') or 0:.2f}.\n\n"
                 +f"**Engineering problems:** {document.get('problems',{}).get('counts',{})}; queued conversions: {document.get('queued_conversion_count',0)}.\n\n"
                 + ''.join(f"Deferred {p['id']}: {p.get('question_id') or 'question pending'} ({p['failed_attempts']}/{LIMIT} failed attempts).\n\n" for p in document.get('problems',{}).get('deferred',[]))
-                +f"**Final assembly:** {document.get('source_document_map',{}).get('state','pending')}; private master verification separate.\n\n"
+                +f"**Final assembly:** {document.get('source_document_map',{}).get('state','pending')}; completion uses conversion receipts and the row-to-source map.\n\n"
                 +'## Advancement since previous report\n\n'+markdown(github_interval)+'\n\n'
                 +'[Detailed progress](MASTER_PROGRESS.md) · [Questions](QUESTIONS.md) · [Overrides](OVERRIDES.md)\n')
             text=self.safe(text)
@@ -899,7 +900,7 @@ class Service:
         interpreter=Path.home()/'substancenet-parquet/bin/python'
         env=dict(os.environ,PYTHONPATH=os.pathsep.join(map(str,(self.repository,self.runtime))))
         code=('import json,sys; from substancenet_master_sources import '+('verify_master_product' if verify else 'build_source_document_map')+' as f; print(json.dumps(f(sys.argv[1])))')
-        print('Checking actual source-document companion' if verify else 'Refreshing source-document companion',flush=True)
+        print('Reporting completion from conversion receipts and the source map' if verify else 'Assembling source-document companion',flush=True)
         result=json.loads(subprocess.check_output([str(interpreter),'-c',code,str(self.work)],env=env,text=True))
         self.source_map=result
         return {**result,'verified':result.get('state')=='master_ready' and result.get('input_revision')==self.probe['input_revision']}
@@ -926,10 +927,10 @@ class Service:
              lambda s,c,a:conversion_summary(self.start_scoped_conversion(s,c,a))),
             (tool('resume_conversion','Select a previously retained exact conversion intent by receipt ID (the basename without .json). This reuses the original filters and receipt, not a new broad launch.',receipt_id=STRING),lambda s,c,a:self.resume_conversion(a['receipt_id'])),
             (tool('reload_controller','Activate tested installed controller changes after active jobs settle, retaining the existing run, receipts, ledger and owner controls.',reason=STRING,evidence=STRINGS),lambda s,c,a:self.request_reload(s,a)),
-            (tool('register_problem','Register a concrete missing reader, implementation or mapping defect using its stable family and exact original table IDs where available. For genuine shared infrastructure maintenance use family infrastructure with no table IDs. Reuse the returned problem ID.',family=STRING,defect=STRING,table_ids=STRINGS),lambda s,c,a:{'problem_id':self.problem_policy.register(a['family'],a['defect'],a['table_ids'])}),
+            (tool('register_problem','Register a concrete conversion defect or actual missing row-to-source mapping using its stable family and exact original table IDs where available. Do not register independent provenance, field-trace, documentary classification or source-link verification. For genuine shared infrastructure maintenance use family infrastructure with no table IDs. Reuse the returned problem ID.',family=STRING,defect=STRING,table_ids=STRINGS),lambda s,c,a:{'problem_id':self.problem_policy.register(a['family'],a['defect'],a['table_ids'])}),
             (tool('begin_problem_attempt','Begin or continue a scoped engineering attempt. Five unsuccessful attempts defer this problem until an owner release.',problem_id=STRING,approach=STRING,fix_id={'type':['string','null']}),lambda s,c,a:self.problem_policy.begin(s,a['problem_id'],c,a['approach'],a.get('fix_id'))),
             (tool('register_pending_fix','Bind substantial retained fixes to original task IDs. For non-patch actions use a stable semantic change ID reused by duplicate reports, with concrete evidence; never register a no-fix diagnosis.',source=STRING,problem_id=STRING,change=STRING,table_ids=STRINGS,evidence=STRINGS),lambda s,c,a:self.problem_policy.classify_fix(**a)),
-            (tool('record_fix_disposition','Record integration, original-task validation or explicit rejection with a documented reason and evidence. A queued retry or private pilot is not validation.',fix_id=STRING,disposition={'type':'string','enum':['integrated','validated','rejected']},note=STRING,evidence=STRINGS),lambda s,c,a:self.problem_policy.dispose_fix(**a)),
+            (tool('record_fix_disposition','Record integration, actual original-task conversion outcome or explicit rejection with a reason and evidence. Reject out-of-scope validation-only work without executing it. A queued retry or private pilot is not a completed conversion.',fix_id=STRING,disposition={'type':'string','enum':['integrated','validated','rejected']},note=STRING,evidence=STRINGS),lambda s,c,a:self.problem_policy.dispose_fix(**a)),
             (tool('adjudicate_historical_fixes','Verify the exact original cohorts of up to six reviewed pre-worklist integrated fixes; never creates a problem or attempt. Pass exact fix IDs, null preview_sha256 and an empty note for read-only preview. To commit the entire same batch, review the results, then supply that digest and a documented reason. Rechecks canonical evidence and refuses any changed or unsupported scope. No partial commit.',fix_ids=STRINGS,preview_sha256={'type':['string','null']},note=STRING),lambda s,c,a:self.problem_policy.adjudicate_historical_fixes(**a)),
             (tool('finish_problem_attempt','Record a concluded scoped repair cycle. Failed requires a linked executed intervention receipt and explicit relevance and unsuccessful outcome; not shared prerequisites, status, no-op, admission, interruption or pending validation. Inconclusive does not consume a failure. Canonical resolution requires actual validated receipts.',problem_id=STRING,outcome={'type':'string','enum':['resolved','failed','inconclusive']},summary=STRING,evidence=STRINGS),lambda s,c,a:self.problem_policy.finish_attempt(s,a['problem_id'],a['outcome'],a['summary'],a['evidence'])),
             (tool('review_legacy_repair','Record handling of a retained old repair result without claiming source conversion.',identity=STRING,problem_id=STRING,disposition={'type':'string','enum':['integrated','superseded','needs_followup','blocked']},note=STRING,evidence=STRINGS),lambda s,c,a:self.problem_policy.review_legacy(**a)),

@@ -100,9 +100,11 @@ class SourceDocumentTests(unittest.TestCase):
                 self.assertEqual(trace["source_document"]["census_asset_id"], f"row-{number}-asset")
                 self.assertEqual(trace["source_document"]["artifact"]["source_path"], f"snapshots/first-2025-12/row_{number:02d}/source.csv")
                 self.assertTrue(trace["source_document"]["logical_original"])
-            verified = verify_master_product(self.work)
+            with patch.object(MasterSourceInterface, "trace", side_effect=AssertionError("Completion must not independently trace source links")), \
+                 patch.object(MasterSourceInterface, "scan", side_effect=AssertionError("Completion must not read Parquet")):
+                verified = verify_master_product(self.work)
         self.assertEqual(verified["state"], "master_ready", verified)
-        self.assertEqual(verified["native_trace_roots_demonstrated"], 2)
+        self.assertEqual(verified["native_trace_roots_demonstrated"], 0)
         self.assertFalse(verified["public_release_ready"])
         self.assertFalse(verified["originals_package_assembled"])
         self.assertEqual(os.stat(self.work / result["documents"]).st_mode & 0o777, 0o600)

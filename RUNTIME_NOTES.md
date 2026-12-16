@@ -7,7 +7,7 @@
 | Item | Established location or setting |
 |---|---|
 | Repository | `/home/substancenet/SubstanceNet` |
-| Entry point | `substancenet_master.py` |
+| Observed controller | `next-04.3-native-recovery`; installed package `~/SubstanceNet_Next_Review_04` |
 | Owner interface | `~/SubstanceNet/substancenet` |
 | Runtime | `/home/substancenet/substancenet-runtime` |
 | Supervisor Python | `/home/substancenet/substancenet-runtime/.venv/bin/python` |
@@ -15,8 +15,8 @@
 | Bulk workspace | `/mnt/substancenet_data/parquet-master/<task-key>` |
 | Private runtime base | `/home/substancenet/.substancenet-runtime/e9ec1268e482f85d` |
 | Existing master epoch | `parquet-master-v1` |
-| Version 8 supervisor preference | `gpt-6.2-astra`, medium effort; visible Sol fallback only if installed accounting cannot price Astra |
-| Version 8 ordinary repair model | `gpt-6.2-sol`, low effort; supervisor may grant task-specific escalation within the same ledger |
+| Supervisor at shutdown | `gpt-6.2-astra`, low effort |
+| Ordinary repair model | `gpt-6.2-sol`; supervisor may grant task-specific escalation within the same ledger |
 | Recorded concurrency before rework | Eight requested conversion workers; three repair-agent ceiling |
 
 Settings describe the recorded installation. They are not evidence of active workers or a requirement to keep an implementation choice forever. Current spending, controls and observed work are reported in [STATUS.md](STATUS.md).
@@ -27,7 +27,7 @@ The documented Parquet environment has PyArrow 20.0.0. The access layer uses PyA
 
 The master inherits `TaskRunner` from `substancenet_census_closeout.py`. Resource sampling imports `memory_limits` and `process_tree_rss` from `substancenet_storage_finish.py`. These files remain live dependencies despite their historical workflow names.
 
-The installed runtime supplies authentication, controls, publication, accounting and execution modules outside this repository. Repository cleanup must preserve these imports and the existing supervisor lock. Do not replace the installed runtime from an obsolete distribution bundle.
+The installed controller and runtime supply authentication, controls, publication, accounting and execution modules outside this repository. Repository changes do not prove installation. The [narrow scope-correction helper](runtime/tools/apply_scope_correction.sh) is staged to apply the corrected controller and source-map code, only on explicit owner direction while stopped. Repository cleanup must preserve these imports and the existing supervisor lock. Do not replace the installed runtime from an obsolete distribution bundle.
 
 The current owner interface uses stage-specific local settings and the current `OVERRIDES.md` settings table. Use `substancenet controls` for effective values, sources and the last application receipt. The older census control utility remains an internal dependency for directions, question answers and credentials; its historical monetary and action settings do not control the master.
 

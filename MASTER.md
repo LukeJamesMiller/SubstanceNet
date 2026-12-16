@@ -10,7 +10,7 @@ The master already has substantial conversion output. Read the [current overview
 |---|---|
 | Snapshot | `first-2025-12` |
 | Frozen input revision | `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3` |
-| Run | `20261214T230036Z-parquet-master-125380b1` |
+| Run | `20261215T192551Z-parquet-master-118f5e67` |
 | Task key | `517bfebe48b5ebafe1c6` |
 | Runtime/repository identity | `e9ec1268e482f85d` |
 | Accounting epoch | `parquet-master-v1` |
@@ -115,7 +115,7 @@ Reuse returned repair results before commissioning the same investigation again.
 
 ## Representation and provenance
 
-The [scientific contract](protocols/parquet_master_handoff.md#6-parquet-representation-contract) defines the source-native representation. Its [identity and lineage requirements](protocols/parquet_master_handoff.md#7-provenance-companion-and-stable-identities) govern conversion and adoption.
+The [scientific contract](protocols/parquet_master_handoff.md#6-parquet-representation-contract) defines the source-native representation. Its [row-to-source mapping requirements](protocols/parquet_master_handoff.md#7-provenance-companion-and-stable-identities) govern the companion.
 
 Keep physical conversion, upstream-provenance completeness and release disposition distinct for the same canonical table. An explicit gap may coexist with usable private conversion. It cannot be hidden by declaring a pilot successful or acknowledging a diagnosis. Existing private outputs require a recorded identity-preserving association; they are not automatically public or additional unique coverage.
 
@@ -149,7 +149,7 @@ The dashboard computes an approximate census-file processing percentage automati
 
 ## Completion evidence
 
-The usable master/source-map checkpoint is independent of public release packaging. `assemble_source_map` creates its entry point and companion from retained manifests. `finish_master_product` checks required file/table coverage, retained Parquet membership and source locators, then publishes completion for that specific product. It leaves `public_release_ready=false`. The separate `finish` tool verifies the subsequent upload-ready release under `<work_directory>/release/`. That machine contract requires:
+The active private master deliverable is Parquet plus the row-to-source-document companion. `assemble_source_map` creates its entry point and companion from retained manifests. Existing conversion receipts establish the source association. The owner removed requirements for separate provenance validation or field traces. The corrected repository completion routine uses conversion receipts and the assembled row-to-source map, with output file presence/size used only to report actual missing or truncated deliverables. No representative reads or field-trace checks are invoked. An installed older revision still needs the corrected source before resumption; do not commission new paid verification work. Report the actual conversion coverage and mapping status from retained receipts, including genuine missing output or mapping. No release packaging is authorized in the current run. The historical separate `finish` tool verifies a subsequent upload-ready release under `<work_directory>/release/`; its requirements are outside the current task:
 
 - `release_manifest.json` with state, release/snapshot/master-build identities, provenance schema version and frozen input revision.
 - Explicit `snapshot`, `master`, `provenance` and `code` component manifests, with relative paths and hashes.

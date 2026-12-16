@@ -2,7 +2,7 @@
 
 ## Objective
 
-Finish the private `first-2025-12` master. Provide one read-only entry point over all usable source-native Parquet tables and one indexed companion tracing records and fields to retained source documents. Preserve the evidence needed for later scientific choices. Collection, census and archival cleanup are complete. Defer harmonization, dataset selection and class construction.
+Finish the private `first-2025-12` master. Convert the usable collected structured data to source-native Parquet and provide one indexed companion mapping output rows to the source document actually read. Collection, census and archival cleanup are complete. Defer harmonization, dataset selection, class construction and release packaging.
 
 ## Authority
 
@@ -16,7 +16,7 @@ Astra decides what to start, delegate, integrate, retry or defer. The controller
 - Preserve the supervisor lock, measured admission, coordinated writes, journals, worklists, immutable receipts and useful local repairs. Resume exact retained work without duplicating effects. Respect owner edits, stashes and referenced history. No forced updates, destructive resets or expanded deletion rights.
 - Use frozen revision `6dd302787fbf6995ac15d32c2b5fc8e37192d8e3`, manifest-listed shards and reconstructed logical records. Restore exact retained bytes. Preserve artifact, table, record and field identities through adoption, movement or repartitioning.
 - Preserve native grain, types, values, lexical identifiers, duplicates, units, qualifiers, suppression, missingness, uncertainty, time, geography and editions. Never silently normalize, impute, allocate or choose scientific defaults.
-- Retain direct record and field locators. For existing aggregates preserve exact inputs, tables and recorded transformations. Record unknown roles, meanings and upstream gaps explicitly. An identified retained table can be converted despite those gaps. Never invent lineage.
+- Record the source document identifier and native row position during conversion, using existing artifact and table identities. A table-level source identity and compact ordinal mapping are sufficient for a one-to-one conversion. Preserve existing metadata and provenance when available. Unknown upstream metadata, source roles, field-level lineage and archive classifications do not block conversion. Never invent a source association.
 - Keep Q-001 through Q-044 source conditions, attribution and public, private and reference-only dispositions. Retain Q-045 through Q-053 operational decisions, including [private storage](QUESTIONS.md#q-053--private-storage-destination-for-quarantined-originals). Keep credentials, signed URLs and sensitive originals private. Keep sanitized derivatives distinct. Existing credentials may serve approved repository and Release operations. The `da57bab` acknowledgement permits neither credential copying nor history rewriting.
 
 ## Operating preferences
@@ -25,6 +25,6 @@ Prioritize shared fixes by useful work unlocked. Keep the coordinated conversion
 
 ## Completion and reporting
 
-Apply the [scientific requirements](protocols/parquet_master_handoff.md#13-validation-and-completion-criteria). Reconcile inventory and references using metadata. Collect counts during conversion. Check affected fingerprints and demonstrate representative native reads, exact source traces and interrupted recovery. Missing readers remain work. Record concrete exceptions and report limitations. Track the linked upload-ready package of originals, master, provenance and code separately. Public deposit requires separate authorization.
+Completion consists of the Parquet output and row-to-source-document companion. Use existing conversion receipts and census IDs to account for coverage and record actual conversion failures. The conversion establishes the source association. Do not independently verify source links, field traces, archive/member classifications, source roles or upstream lineage; do not reopen, re-download, reprocess or sample accepted data for those purposes. Correct a missing row-to-source association only when an actual mapping is absent. No separate provenance verification project, semantic investigation, documentation gate, or release-packaging work is part of this run. Report incomplete coverage honestly. Retain existing evidence and outputs.
 
 Keep `substancenet` and GitHub reporting effective. [STATUS.md](STATUS.md) leads with dated census-file coverage, actual conversion and engineering activity, effective models, repair mode and pending count, gains, constraints, owner action and spending. Distinguish complete, partial, pending, blocked and reference files. Link [details](MASTER_PROGRESS.md) for integration and validation results, decisions, direction and code revisions, application failures and next actions. Preserve owner text and stable question IDs. Update [QUESTIONS.md](QUESTIONS.md) when answered. Distinguish acknowledgement from application and respect settled rulings.

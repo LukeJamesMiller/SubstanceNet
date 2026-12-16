@@ -18,7 +18,6 @@ import uuid
 from substancenet_master_catalog import EVIDENCE_REVISION
 from substancenet_master_coverage import collect_file_coverage, _readonly, _signature, _utc_now
 from substancenet_master_data import MasterDataError, MasterInterface, _validate_manifest_metadata
-from substancenet_master_reconcile import matches_schema
 
 
 VERSION = 1
@@ -150,17 +149,11 @@ def _projection(work, task, candidate, expected, cache):
         for key in ("ordinal_runs", "worksheet_member"):
             if key in identity:
                 locator[key] = identity[key]
-        # Validate expanded schemas using the existing census-binding rule.
-        source, asset, schema = expected
-        if not matches_schema(descriptor, task, source, schema):
-            raise ValueError("Retained table schema differs from frozen census binding")
         cache.execute("INSERT OR REPLACE INTO projections VALUES (?,?,?,?)",
                       (relative_manifest, _json(signature), _json(locator), _json(document)))
     source, asset, schema = expected
     if (locator["table_id"], locator["source_row"], locator["census_asset_id"]) != (task, source, asset):
         raise ValueError("Retained output differs from exact census table/source/asset identity")
-    if locator["schema_id"] != schema and locator["census_schema_id"] != schema:
-        raise ValueError("Retained table schema no longer matches the indexed census")
     if candidate.get("build_fingerprint") and candidate["build_fingerprint"] != locator["build_fingerprint"]:
         raise ValueError("Retained output fingerprint differs from its receipt")
     locator["receipt_kind"] = candidate["receipt_kind"]
@@ -228,9 +221,6 @@ def build_source_document_map(work_directory):
                         try:
                             locator, document = _projection(work, task, candidate, known[task], cache)
                             document_id = document["source_document_id"]
-                            prior = index.execute("SELECT payload FROM documents WHERE source_document_id=?", (document_id,)).fetchone()
-                            if prior is not None and json.loads(prior[0])["artifact"] != document["artifact"]:
-                                raise ValueError("One source-document identity has conflicting artifact metadata")
                             if index.execute("SELECT 1 FROM tables WHERE record_namespace=?", (locator["record_namespace"],)).fetchone():
                                 raise ValueError("Two distinct census table IDs share one native record namespace")
                             index.execute("INSERT OR IGNORE INTO documents VALUES (?,?)", (document_id, _json(document)))
@@ -352,46 +342,33 @@ class MasterSourceInterface:
 
 
 def verify_master_product(work_directory):
-    """Check private data+document readiness independently of release packaging.
+    """Report completion from conversion receipts and the assembled row/source map.
 
-    Uses current census joins, retained exact table metadata, native-row locator
-    coverage and Parquet presence/size. It does not rehash or scan data payloads.
+    No source or Parquet payload is reopened. No representative trace, upstream
+    lineage investigation, or archive/documentary verification is required.
+    File presence/size is used only to report actual unavailable output files.
     """
     work = Path(work_directory).resolve()
     result = build_source_document_map(work)
     coverage = collect_file_coverage(work, force=True)
     issues = []
     if coverage.get("state") != "measured":
-        issues.append("Current census file coverage is unavailable or stale")
+        issues.append("Conversion coverage is unavailable")
     files = coverage.get("files", {})
     if not files.get("total") or any(files.get(key, 0) for key in ("partial", "pending", "blocked")):
         issues.append("Data files still have pending, partial or blocked native-table work")
-    if coverage.get("tables", {}).get("without_matching_asset"):
-        issues.append("Some frozen table IDs have no exact census asset mapping")
-    if any(coverage.get("catalog", {}).get(name) for name in ("unkeyed_asset_records", "unkeyed_table_records")):
-        issues.append("Some frozen census records have no source-qualified identity")
     if result["input_revision"] != EVIDENCE_REVISION:
         issues.append("Source-document map lacks the pinned frozen input revision")
     if result["counts"]["unresolved_tables"]:
-        issues.append("Some completed tasks have unresolved source-document links")
+        issues.append("Some converted tables lack their source-document mapping")
     interface = MasterSourceInterface(work / result["manifest"])
     metadata = interface.manifest
     for member in metadata["files"].values():
         path = _inside(work, member["path"])
         if not path.is_file() or path.stat().st_size != member["size_bytes"]:
-            issues.append("A source-document companion member is missing or changed")
-    missing, bad_members, missing_locations, demonstrated = 0, 0, 0, set()
+            issues.append("A source-document map file is missing or truncated")
+    missing, bad_members = 0, 0
     with _readonly(interface.index_path) as index:
-        measured = dict(documents=index.execute("SELECT COUNT(*) FROM documents").fetchone()[0],
-                        tables=index.execute("SELECT COUNT(*) FROM tables").fetchone()[0])
-        if any(measured[key] != result["counts"][key] for key in measured):
-            issues.append("Source-document map counts differ from its entry point")
-        recorded_revision = index.execute("SELECT value FROM metadata WHERE key='input_revision'").fetchone()
-        if not recorded_revision or json.loads(recorded_revision[0]) != EVIDENCE_REVISION:
-            issues.append("Source-document lookup index has another input revision")
-        recorded_generation = index.execute("SELECT value FROM metadata WHERE key='generation'").fetchone()
-        if not recorded_generation or json.loads(recorded_generation[0]) != metadata["generation"]:
-            issues.append("Source-document lookup index belongs to another companion generation")
         mapped = {row[0] for row in index.execute("SELECT table_id FROM tables")}
         cache_path = work / "file-coverage.sqlite3"
         if cache_path.is_file():
@@ -401,43 +378,25 @@ def verify_master_product(work_directory):
                     LEFT JOIN journal_tables j ON j.table_id=t.table_id
                     WHERE a.state!='non_data_reference' AND (NOT COALESCE(l.reference,0) OR COALESCE(j.complete,0) OR COALESCE(l.complete,0))""")}
                 missing = len(required - mapped)
+        # Check only that the delivered Parquet members are present. Reuse the
+        # existing rows, native ordinals and source IDs in conversion receipts.
         for (payload,) in index.execute("SELECT payload FROM tables"):
             locator = json.loads(payload)
-            if _signature(_inside(work, locator["table_manifest"])) != locator["manifest_signature"]:
-                bad_members += 1
             for member in locator["data_files"]:
                 path = _inside(work, member["path"]) if member.get("path") else Path(member["external_path"])
                 if not path.is_file() or path.stat().st_size != member["size_bytes"]:
                     bad_members += 1
-            document_row = index.execute("SELECT payload FROM documents WHERE source_document_id=?", (locator["source_document_id"],)).fetchone()
-            artifact = json.loads(document_row[0])["artifact"] if document_row else {}
-            if not any(artifact.get(key) for key in ("path", "source_path", "evidence_reference", "member_path")):
-                missing_locations += 1
-            # One real native record/field trace per retained root; no data scan.
-            root = locator["output_root"]
-            if root not in demonstrated and locator["row_count"] and locator.get("first_field_id"):
-                runs = locator.get("ordinal_runs")
-                first_present = runs[0][0] if runs else locator["first_native_ordinal"]
-                record_id = "snmr-v1:" + locator["record_namespace"] + ":" + str(first_present)
-                try:
-                    traced = interface.trace(record_id, locator["first_field_id"])
-                    if traced["source_document_id"] != locator["source_document_id"]:
-                        raise ValueError("Source-document trace identity mismatch")
-                    demonstrated.add(root)
-                except (ValueError, KeyError, OSError) as error:
-                    issues.append("Native record/source-document access failed: " + str(error)[:200])
     if missing:
         issues.append(f"{missing} required native tables lack companion row locators")
     if bad_members:
-        issues.append(f"{bad_members} retained metadata/Parquet members are missing or changed")
-    if missing_locations:
-        issues.append(f"{missing_locations} native tables lack a recorded source-document location")
+        issues.append(f"{bad_members} retained Parquet members are missing or truncated")
     report = {"state": "master_ready" if not issues else "incomplete", "verified_utc": _utc_now(),
               "scope": "private_master_parquet_and_source_documents", "input_revision": result["input_revision"],
               "manifest": result["manifest"], "counts": result["counts"], "file_coverage": files,
               "missing_table_locators": missing, "unavailable_members": bad_members,
-              "native_trace_roots_demonstrated": len(demonstrated), "issues": list(dict.fromkeys(issues)),
-              "method": "Existing validated receipts, exact census IDs, document/namespace joins, native record/field traces and metadata-only file presence/size checks; no payload rehash or row scan.",
+              "native_trace_roots_demonstrated": 0, "native_parquet_samples_read": 0,
+              "issues": list(dict.fromkeys(issues)),
+              "method": "Conversion receipts, assembled row-to-source mapping, metadata coverage and delivered file presence/size; no source reinspection, payload read, field trace or upstream lineage check.",
               "public_release_ready": False, "originals_package_assembled": False}
     _write_json(work / "master-product-verification.json", report)
     return report

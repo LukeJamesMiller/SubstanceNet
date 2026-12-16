@@ -24,7 +24,7 @@ Use deterministic programs for established work. Batch related tasks and use bou
 
 Use model assistance for actual exceptions, implementation, and debugging within current run limits. Verify a correction against the observed failure before retrying affected work. Do not require a model call between successful batches. The owner-authorized December 15 agent rework serves the current deliverable; avoid turning it into a separate infrastructure project.
 
-Run only checks needed to establish correctness or investigate an observed defect. Ordinary checks cover readability, schemas, counts, identifiers, units, missingness, suppression, and provenance. Superseded reconstruction, repeated hashing, whole-source repetition, cross-version comparisons, and exhaustive publisher searches are not completion gates.
+The active master task uses conversion results and direct row-to-source associations. Repair actual read/write failures; use existing receipts to account for outputs. Do not run separate provenance checks, field-trace demonstrations, archive/documentary classification, or upstream lineage investigations. Do not add completion gates, reconstruct sources, rehash unchanged data, repeat whole sources, compare historical versions, or search publishers to prove existing associations.
 
 ## 4. Questions and reporting
 
@@ -38,7 +38,7 @@ Keep `STATUS.md` current and concise. Terminal and GitHub progress must derive f
 
 Use credentials through the environment or the existing authenticated transport. Never put their values in files, commands, reports, or commits. Honor the recorded `da57bab` incident acknowledgment without treating it as permission for new exposures. Preserve private evidence when applying the already authorized incidental-website-credential recovery procedure.
 
-Keep bulk work on the production volume and large data in approved permanent storage. Do not remove unpublished originals, active inputs, unintegrated outputs, recovery files, or unique evidence. Reclaim only redundant work after verified publication.
+Keep bulk work on the production volume and large data in approved permanent storage. Do not remove unpublished originals, active inputs, unintegrated outputs, recovery files, or unique evidence. Reclaim redundant reproducible working files under the current [owner storage directions](../OVERRIDES.md#working-storage). Preserve accepted outputs, originals, worklists, journals and useful repairs.
 
 Preserve local edits and published history. Commit completed work to `main` with a clear description using the established authenticated publication route. Do not force-push or reset work to resolve routine divergence. Do not change repository visibility, licensing, owner rulings, or scientific controls without an explicit owner instruction. The owner-authorized December 12 consolidation is recorded in the control archive.
 
