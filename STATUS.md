@@ -3,11 +3,11 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-16T20:42:04.290479+00:00
+**State:** stopped | **Observed UTC:** 2026-12-16T20:42:44.659950+00:00
 
 **File processing:** ~99.09% (34664/34984); measured 2026-12-16T19:17:58.375813+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: stopped (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
 
 **Repair mode:** Solve blockers; **12 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
@@ -23,7 +23,7 @@
 
 **Issue:** None reported
 
-**Budget:** $113.49 / $130 run; $172.02 / $200 project.
+**Budget:** $113.59 / $130 run; $172.12 / $200 project.
 
 **Unresolved request exposure:** $0.33.
 
@@ -33,7 +33,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T20:37:04.055106+00:00 (300.2s; previous GitHub report)
+Since 2026-12-16T20:42:04.290479+00:00 (40.4s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -47,14 +47,14 @@ Since 2026-12-16T20:37:04.055106+00:00 (300.2s; previous GitHub report)
 | Accounted Parquet bytes | 118.06 GiB | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Failed batch tables | 478 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T20:42:04.291048+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T20:42:04.456636+00:00 |
-| Returned repairs | 2 | +0 | 2026-12-16T20:42:04.456636+00:00 |
-| Primary free space | 16.39 GiB | +16.17 GiB | 2026-12-16T20:42:04.290479+00:00 |
-| Data-volume free space | 4.32 GiB | +2.55 GiB | 2026-12-16T20:42:04.290479+00:00 |
-| Run charges | $113.4899 | +$1.7107 | 2026-12-16T20:42:04.307001+00:00 |
-| Project charges | $172.0203 | +$1.7107 | 2026-12-16T20:42:04.307001+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T20:42:04.307001+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T20:42:44.660108+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T20:42:44.827913+00:00 |
+| Returned repairs | 2 | +0 | 2026-12-16T20:42:44.827913+00:00 |
+| Primary free space | 16.39 GiB | -0.00 GiB | 2026-12-16T20:42:44.659950+00:00 |
+| Data-volume free space | 5.57 GiB | +1.25 GiB | 2026-12-16T20:42:44.659950+00:00 |
+| Run charges | $113.5928 | +$0.1029 | 2026-12-16T20:42:44.674134+00:00 |
+| Project charges | $172.1233 | +$0.1029 | 2026-12-16T20:42:44.674134+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T20:42:44.674134+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -76,3 +76,11 @@ The dashboard above reports the saved checkpoint. Detailed batch counts, canonic
 - Storage cleanup: `44f47fb56c17eb047092`, complete. All 179,256 inventoried files preserved off-host. [Restoration index](storage/cleanup/44f47fb56c17eb047092/AUDIT.json).
 
 The [previous status](docs/history/pre-master-20261214/STATUS.md) retains the final census and cleanup reporting. Their historical flags do not reopen those tasks.
+
+### Storage intervention — 2026-12-16T20:42:38Z
+Production held; 0 conversion workers. Master incomplete (last measured 34664/34984 files); 54-table row-56 receipt remains queued. No new master verification.
+Primary: before 239366144 bytes free; released 17365774336 allocated bytes from 34 superseded map indexes. Historical exports and current map retained. Data: before 1901129728 bytes free; released 4084596736 allocated bytes from single-link non-Parquet cache inputs verified against frozen Git blobs. Settled available bytes by filesystem:
+Filesystem           Avail
+/dev/vda1      17603645440
+/dev/sda        5985726464
+Locked worktrees, disputed transport, shared blocks and direct Parquet references retained. No transfer between devices. Evidence: local job receipts 22fda398584bfbef898e3f39c2bed7fd and 2664519d2cc00b1b28685b36e74ef70b. Production remains held pending explicit owner release.
