@@ -391,7 +391,7 @@ Known usage receipts will be reconciled automatically. Deterministic work contin
 
 ### Q-060 — Schedule normal offline maintenance for verified historical worktree recovery
 
-**Status:** answered; awaiting application
+**Status:** answered; acknowledged
 
 The reviewed plan covers 479 inherited copies (1,440,370,688 allocated primary bytes); zero bytes freed. Its reclaim and restore require the existing supervisor and controller locks, held by this running service. Please arrange a normal quiescent maintenance window and apply the private HANDOFF.md in repair-0b193c5cbd5d84f595b76fd571a3678b, or supply independent primary working space. Do not force unlock, discard the retained row-56 retry, or reset accounting.
 
