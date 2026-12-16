@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 from collections import OrderedDict
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager
 import fcntl
 import hashlib
 import importlib
@@ -19,7 +19,6 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import sqlite3
-import stat
 import subprocess
 import tarfile
 import tempfile
@@ -182,7 +181,7 @@ class VerifiedFileCache:
             return path
         return None
 
-    def ingest(self, key, open_source, *, expected_sha256=None, expected_size=None, transport_parts=None):
+    def ingest(self, key, open_source, *, expected_sha256=None, expected_size=None):
         """Restore once across processes; each worker owns its SQLite connection."""
         if expected_sha256 is not None:
             require_digest(expected_sha256)
@@ -199,84 +198,37 @@ class VerifiedFileCache:
                 path, size = shared
                 self._remember(key, path, expected_sha256, size)
                 return path
-            return self._ingest_locked(key, open_source, expected_sha256=expected_sha256, expected_size=expected_size,
-                                       transport_parts=transport_parts)
+            return self._ingest_locked(key, open_source, expected_sha256=expected_sha256, expected_size=expected_size)
 
-    def _ingest_locked(self, key, open_source, *, expected_sha256=None, expected_size=None, transport_parts=None):
-        """Stream an ordinary object or an ordered split into one private staging file."""
+    def _ingest_locked(self, key, open_source, *, expected_sha256=None, expected_size=None):
+        """open_source is a context manager yielding a binary readable stream."""
         if expected_size is not None and (type(expected_size) is not int or expected_size < 0):
             raise SourceReferenceError("Invalid expected byte size")
         objects = Path(os.environ.get("SUBSTANCENET_CACHE_OBJECTS", str(self.directory / "objects")))
         objects.mkdir(parents=True, exist_ok=True, mode=0o700)
-        # Only the owner of this logical digest's content lock may append or
-        # promote its staging file. Never register an incomplete object.
-        if transport_parts:
-            temporary = objects / (".restore-split-" + require_digest(expected_sha256))
-            handle = os.open(temporary, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
-            info = os.fstat(handle)
-            if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != os.getuid()
-                    or info.st_size > expected_size):
-                os.close(handle)
-                raise SourceReferenceError("Unsafe split restoration staging file")
-        else:
-            handle, temporary = tempfile.mkstemp(prefix=".restore-", dir=objects)
+        free = shutil.disk_usage(objects).free
+        if free < (expected_size or 0) + self.minimum_free_bytes:
+            raise SourceReferenceError("Restoration admission held: insufficient free cache space")
+        handle, temporary = tempfile.mkstemp(prefix=".restore-", dir=objects)
         digest, count, last_report = hashlib.sha256(), 0, time.monotonic()
-
-        def transfer(stream, output, part=None, replay=False):
-            nonlocal count, last_report
-            if part is not None:
-                part_digest = hashlib.sha256()
-                end = count + part["size_bytes"]
-            while True:
-                chunk = stream.read(min(CHUNK_BYTES, end - count) if replay else CHUNK_BYTES)
-                if not chunk:
-                    break
-                count += len(chunk)
-                if part is not None:
-                    if count > end:
-                        raise DigestMismatch("Transport part exceeds its recorded byte size")
-                    part_digest.update(chunk)
-                if expected_size is not None and count > expected_size:
-                    raise DigestMismatch("Restored input exceeds its recorded byte size")
-                if not replay:
-                    output.write(chunk)
-                digest.update(chunk)
-                if time.monotonic() - last_report >= 10:
-                    self.progress({"operation": "restoring", "bytes_read": count, "expected_bytes": expected_size})
-                    if shutil.disk_usage(objects).free < self.minimum_free_bytes:
-                        raise SourceReferenceError("Restoration admission held: cache space reserve reached")
-                    last_report = time.monotonic()
-            if part is not None and (count != end or part_digest.hexdigest() != part["sha256"]):
-                raise DigestMismatch("Transport part differs from its recorded size or SHA-256")
-
-        keep_prefix = False
         try:
-            with os.fdopen(handle, "r+b") as output:
+            with os.fdopen(handle, "wb") as output:
                 os.fchmod(output.fileno(), 0o600)
-                existing = os.fstat(handle).st_size
-                keep_prefix = existing > 0
-                if shutil.disk_usage(objects).free < (expected_size or 0) - existing + self.minimum_free_bytes:
-                    raise SourceReferenceError("Restoration admission held: insufficient free cache space")
-                if not transport_parts:
-                    with open_source() as stream:
-                        transfer(stream, output)
-                for part in transport_parts or ():
-                    # Rebuild the whole digest on retry from complete, verified
-                    # parts only. Replace any torn tail from its part boundary.
-                    start = count
-                    replay = existing >= start + part["size_bytes"] and part["size_bytes"] > 0
-                    if not replay and existing > start:
-                        output.truncate(start)
-                        existing = start
-                    try:
-                        source = nullcontext(output) if replay else open_source(part)
-                        with source as stream:
-                            transfer(stream, output, part, replay)
-                    except BaseException:
-                        keep_prefix = start > 0
-                        output.truncate(start)
-                        raise
-                keep_prefix = False
+                with open_source() as source:
+                    while True:
+                        chunk = source.read(CHUNK_BYTES)
+                        if not chunk:
+                            break
+                        output.write(chunk)
+                        digest.update(chunk)
+                        count += len(chunk)
+                        if expected_size is not None and count > expected_size:
+                            raise DigestMismatch("Restored input exceeds its recorded byte size")
+                        if time.monotonic() - last_report >= 10:
+                            self.progress({"operation": "restoring", "bytes_read": count, "expected_bytes": expected_size})
+                            if shutil.disk_usage(objects).free < self.minimum_free_bytes:
+                                raise SourceReferenceError("Restoration admission held: cache space reserve reached")
+                            last_report = time.monotonic()
                 output.flush()
                 os.fsync(output.fileno())
             checksum = digest.hexdigest()
@@ -296,8 +248,7 @@ class VerifiedFileCache:
             self._remember(key, destination, checksum, count)
             return destination
         finally:
-            if not keep_prefix:
-                Path(temporary).unlink(missing_ok=True)
+            Path(temporary).unlink(missing_ok=True)
 
 
 class GitMetadataStore:
@@ -601,40 +552,6 @@ class ExactArtifactResolver:
         known = self.store.cache.lookup(key, checksum, size)
         if known is not None:
             return known
-        if destination.get("kind") == "github_split":
-            parts = destination.get("parts")
-            if (not isinstance(parts, list) or not parts or
-                    any(not isinstance(p, dict) or type(p.get("size_bytes")) is not int or p["size_bytes"] < 0
-                        for p in parts) or sum(p["size_bytes"] for p in parts) != size):
-                raise SourceReferenceError("Ordered transport parts do not match the logical object")
-            for part in parts:
-                require_digest(part.get("sha256"))
-                # A nested one-part envelope can describe the same content.
-                # It must not open its own parent staging file recursively.
-                if part.get("kind") == "github_split" and part["sha256"] == checksum:
-                    if len(parts) != 1:
-                        raise SourceReferenceError("Conflicting nested transport identity")
-                    return self._destination(part, checksum, size)
-            return self.store.cache.ingest(key, self._transport_source, expected_sha256=checksum,
-                                           expected_size=size, transport_parts=parts)
-        source = self._source(destination, checksum, size)
-        return self.store.cache.ingest(key, source, expected_sha256=checksum, expected_size=size)
-
-    @contextmanager
-    def _transport_source(self, part):
-        """Reuse retained parts, but stream new ones without creating duplicate cache objects."""
-        digest, size = part["sha256"], part["size_bytes"]
-        known = self.store.cache._matching_content(digest, size)
-        if known is not None:
-            source = known[0].open("rb")
-        elif part.get("kind") == "github_split":
-            source = self._destination(part, digest, size).open("rb")
-        else:
-            source = self._source({"kind": "github_release", **part}, digest, size)()
-        with source as stream:
-            yield stream
-
-    def _source(self, destination, checksum, size):
         kind = destination.get("kind")
         if kind == "git":
             if destination.get("repository", REPOSITORY_NAME) != REPOSITORY_NAME:
@@ -667,6 +584,37 @@ class ExactArtifactResolver:
                             yield stream
                 except KeyError:
                     raise SourceReferenceError("Exact archive member is absent from its preserved container") from None
+        elif kind == "github_split":
+            parts = destination.get("parts")
+            if not isinstance(parts, list) or not parts or sum(part["size_bytes"] for part in parts) != size:
+                raise SourceReferenceError("Ordered transport parts do not match the logical object")
+
+            @contextmanager
+            def source():
+                class OrderedPartStream:
+                    def __init__(self, resolver):
+                        self.resolver, self.position, self.current = resolver, 0, None
+
+                    def read(self, amount):
+                        while self.position < len(parts) or self.current is not None:
+                            if self.current is None:
+                                part = parts[self.position]
+                                self.position += 1
+                                path = self.resolver._destination({**part, "kind": part.get("kind", "github_release")}, part["sha256"], part["size_bytes"])
+                                self.current = path.open("rb")
+                            data = self.current.read(amount)
+                            if data:
+                                return data
+                            self.current.close()
+                            self.current = None
+                        return b""
+
+                stream = OrderedPartStream(self)
+                try:
+                    yield stream
+                finally:
+                    if stream.current is not None:
+                        stream.current.close()
         elif kind in {"github_release", "drive"}:
             if not self.allow_network:
                 raise SourceReferenceError("Exact preserved input is not cached; explicitly enable restoration transfers")
@@ -687,7 +635,7 @@ class ExactArtifactResolver:
             source = lambda: self._http(url, headers)
         else:
             raise SourceReferenceError("Unsupported preservation destination: " + str(kind))
-        return source
+        return self.store.cache.ingest(key, source, expected_sha256=checksum, expected_size=size)
 
     def resolve(self, *, path=None, sha256=None, size_bytes=None):
         # An unchanged verified exact cache identity needs no remote receipt read.

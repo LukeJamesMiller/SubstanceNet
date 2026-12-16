@@ -1148,9 +1148,8 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
             # shared 7 GB archive. The largest native sequence is ~250 columns.
             disk_bytes = 384 * MIB * len(jobs)
         cached = cache.lookup('artifact:' + checksum, checksum, size) if checksum else None
-        # A split restore stages one assembled input. The content lock shares
-        # that reservation across tables; a partial never counts as a cache hit.
-        input_bytes = size if cached is None else 0
+        # Split restoration caches the ordered parts as well as the reassembled input.
+        input_bytes = size * (2 if family == acs_sequence.FAMILY else 1) if cached is None else 0
         return {'jobs': list(jobs), 'asset_id': current_asset,
                 'memory_bytes': memory, 'disk_bytes': disk_bytes,
                 'input_identity': checksum or current_asset,
@@ -1158,17 +1157,8 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
 
     deferred_path = os.environ.get('SUBSTANCENET_DEFERRED_TABLES')
     deferred_tables = set(json.loads(Path(deferred_path).read_text())) if deferred_path and Path(deferred_path).is_file() else set()
-    exact = configuration.get('table_ids')
-    if exact:
-        # The census indexes (catalog,identity) and (catalog,source_row).
-        # Filter the selected IDs first. SQLite's unary + leaves the integer
-        # row check in place but avoids choosing a scan of every sibling.
-        cursor = catalog.execute("""SELECT payload FROM records WHERE catalog='tables'
-            AND identity IN (SELECT value FROM json_each(?)) AND +source_row=?
-            ORDER BY asset_id,ordinal""", (json.dumps(list(exact)), configuration['source_row']))
-    else:
-        cursor = catalog.execute("SELECT payload FROM records WHERE catalog='tables' AND source_row=? ORDER BY asset_id,ordinal",
-                                 (configuration['source_row'],))
+    cursor = catalog.execute("SELECT payload FROM records WHERE catalog='tables' AND source_row=? ORDER BY asset_id,ordinal",
+                             (configuration['source_row'],))
     for payload, in cursor:
         scanned += 1
         now = time.monotonic()

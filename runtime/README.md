@@ -108,30 +108,3 @@ After fetching the reviewed child commit, set `revision` to its full SHA and run
 [The helper](tools/apply_master_recovery.sh) requires the owner stop, both locks free and the audited bytes of all nine target modules. The default check uses temporary copies, installed private imports, simulated inference and a real temporary Parquet fixture. An error stops installation. Keep local changes if the source has diverged.
 
 Mode `apply` repeats the check, saves a private backup and applies only the nine tested differences. Mode `rollback` reverses those exact differences only if all nine files still match the candidate. Both verify the resulting bytes. Neither mode starts production, alters the ledger, removes cached data, replaces private mappings or switches the checkout. Earlier helpers above are historical.
-
-## Owner update for next-04.4-native-recovery
-
-This update builds on [a0e483c9](https://github.com/LukeJamesMiller/SubstanceNet/commit/a0e483c902cdbdda7ea3202ab4e272276bb0e1c9). The controller keeps the saved Astra session, Sol delegation, existing limits and per-problem decisions. No conversion, engineering assignment or storage action is scheduled by the update.
-
-- **Storage.** A cold split restoration now streams into one assembled object. It checks each segment and the full digest, reuses retained parts and can resume from verified part boundaries. Only a completed object is a cache hit. Existing parts and source maps stay in place. A prepared source map can survive changes to unrelated job states when the ordered validated receipts and other dependencies still match. New generations record the receipt digest. Earlier generations may require one rebuild when their inputs change.
-- **Shared repairs.** Astra can select up to 256 failed tables by exact family and error text after demonstrating a common correction. This is a request size. Worker admission still uses memory and disk limits. The attempt book saves a cohort together and binds each original problem to its own scope. A uniformly interrupted selection needs explicit IDs and retained active attempts. The five-failure limit, the 15/5 admission policy and owner releases still apply.
-- **Recovery.** An exact selection can reuse a clean recovery checkpoint and look up just its census IDs. A missing or changed checkpoint, new unaccounted READY pointer, pending promotion or broad request retains full discovery. The checkpoint cannot accept an output. Validation of new results, provenance, coverage, the complete compatibility export and final product checks remain separate.
-
-Set `revision` to the exact commit that introduced [this helper](tools/apply_master_efficiency.sh). In the owner shell, with the controller stopped, run the following check.
-
-```bash
-(
-  set -euo pipefail
-  cd "$HOME/SubstanceNet"
-  git fetch --no-tags --no-recurse-submodules origin main
-  git merge-base --is-ancestor "${revision:?set revision}" FETCH_HEAD
-  git show "$revision:runtime/tools/apply_master_efficiency.sh" |
-    bash -s -- "$revision" check
-)
-```
-
-Mode `apply` includes the staged checks. It requires the owner stop, free controller locks and both installed Python environments. It merges nonoverlapping local repairs, rejects conflicts, tests temporary copies including physical Parquet fixtures, saves a private backup and verifies the installed bytes. It leaves the checkout, private mappings, ledger, budget, output and stop request in place. Save the printed backup path. To reverse this installation, use the same command with `rollback "$backup"` in place of `check`, setting `backup` to that path. A later local edit blocks rollback.
-
-After application, `~/SubstanceNet/substancenet check` reports the saved session and accounting. `~/SubstanceNet/substancenet storage` lists candidate split transport parts on the stopped run, their volumes and allocated bytes. Astra can request the same inspection at an idle boundary. A preview grants no removal authority. Candidate space is an estimate until release.
-
-Only the owner can explicitly approve a current preview using the storage command's `--release-transport PREVIEW_SHA256` option. It checks the retained assembled objects against the frozen sidecars in one sequential pass, rechecks references and cache identities, and records the recovery ranges before removing any matching duplicates. The result distinguishes released allocations from actual free-space changes. Original archives, all map generations, accepted output and recovery records remain in place. No method here increases spending authority or resumes a run.

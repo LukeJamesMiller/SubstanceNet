@@ -13,8 +13,8 @@ import time
 from substancenet_master_batch import (CENSUS_CONVERSION_CAPABILITY, batch_family,
     close_batch_worker, execute_table_chunk, initialize_batch_worker, plan_table_chunks)
 from substancenet_master_catalog import VerifiedFileCache
-from substancenet_master_data import (MasterCommitCoordinator, REGISTRY_FILENAME,
-    _digest, _files_present, _stat_identity, _validate_manifest_metadata, _write_json)
+from substancenet_master_data import (MasterCommitCoordinator, _files_present,
+    _validate_manifest_metadata, _write_json)
 from substancenet_master_parallel import (BatchJournal, ParallelControls,
     coordinator_lock, private_output_mount, run_process_pool, sample_resources, utc_now)
 from substancenet_master_reconcile import matches_schema
@@ -169,67 +169,6 @@ def _receipt_root(work, family, receipt):
     return private if private.is_dir() else work / (family + '-batch')
 
 
-def _output_roots(work, output_volume):
-    patterns = ['*-batch', 'private-staging/*-batch']
-    if output_volume is not None:
-        patterns.append(output_volume.relative_to(work).as_posix() + '/*-batch')
-    return sorted({_workspace_root(work, path) for pattern in patterns
-                   for path in work.glob(pattern) if path.is_dir()})
-
-
-def _recovery_state(work, roots):
-    """Detect changes under the workspace lock. This cannot validate output.
-
-    The worker atomically replaces every pointer in _ready. A new pointer
-    changes its directory even before journal commit. A nonempty SQLite
-    sidecar means that checking only the database file would be unsafe.
-    """
-    paths = list(work.glob('*-jobs.jsonl'))
-    databases = [work / 'parallel_batches.sqlite3']
-    for root in roots:
-        paths.extend((root / '_ready', root / 'MANIFEST.json'))
-        databases.append(root / REGISTRY_FILENAME)
-    try:
-        for db in databases:
-            for suffix in ('-wal', '-journal'):
-                sidecar = db.with_name(db.name + suffix)
-                if sidecar.exists() and sidecar.stat().st_size:
-                    return None
-        return {str(path): _stat_identity(path) if path.exists() else None for path in paths + databases}
-    except OSError:
-        return None
-
-
-def _ready_names(directory):
-    # Only for directories receiving chunks. No stat or open per pointer.
-    try:
-        return set(os.listdir(directory))
-    except FileNotFoundError:
-        return set()
-
-
-def _clean_stamp(work, roots, coordinators, before, expected):
-    if not before:
-        return None
-    after = _recovery_state(work, set(roots) | {c.root for c in coordinators.values()})
-    if not after:
-        return None
-    for root in roots:
-        if str(root) not in coordinators:
-            # A standalone writer can change an unrelated registry.
-            if any(before.get(str(path)) != after.get(str(path))
-                   for path in (root / REGISTRY_FILENAME, root / 'MANIFEST.json', root / '_ready')):
-                return None
-    for coordinator in coordinators.values():
-        directory = coordinator.root / '_ready'
-        if before.get(str(directory)) != after.get(str(directory)):
-            # Even a standalone writer waiting for our coordinator lock
-            # may have already published an unjournalled pointer.
-            if directory not in expected or _ready_names(directory) != expected[directory]:
-                return None
-    return _digest(after)
-
-
 def _source_mapping(manifest):
     descriptor = manifest['descriptor']
     return dict(source_row=descriptor['source_row'], source_occurrence_id=descriptor['source_occurrence_id'],
@@ -267,10 +206,10 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
     invocation = dict(validated_tables=0, resumed_tables=0, adopted_tables=0,
         failed_tables=0, held_tables=0, interrupted_tables=0, recovered_tables=0)
 
-    def progress_report(resources, active_workers, activity=None):
-        nonlocal current_resources, current_workers
+    def write_progress(resources, active_workers, activity=None):
+        nonlocal current_resources, current_workers, last_progress
         current_resources, current_workers = dict(resources), list(active_workers)
-        return dict(stage=3, activity=activity or 'Converting eligible retained census tables across source families',
+        report = dict(stage=3, activity=activity or 'Converting eligible retained census tables across source families',
             updated_utc=utc_now(), operation_id=operation_id, coordinator_pid=os.getpid(),
             family='census-dispatch', source_rows=sorted({item['source_row'] for item in configurations}),
             families=[item['family'] for item in configurations],
@@ -280,16 +219,10 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             issues=(journal.issues() if journal is not None else []) + recovery_issues[:10],
             conversion_capability=CENSUS_CONVERSION_CAPABILITY,
             publication_preparation='Retained physical conversion; provenance and release dispositions remain separate')
-
-    def publish_progress(report):
-        nonlocal last_progress
         _write_json(work / 'progress.json', report)
         last_progress = time.monotonic()
         if progress_observer is not None:
             progress_observer(report)
-
-    def write_progress(resources, active_workers, activity=None):
-        publish_progress(progress_report(resources, active_workers, activity))
 
     def startup_progress(activity, force=False):
         if not force and time.monotonic() - last_progress < heartbeat_seconds:
@@ -307,22 +240,9 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             stack.callback(os.close, volume_fd)
             if os.fstat(volume_fd).st_dev == work.stat().st_dev:
                 raise ValueError(f'Output volume disappeared before dispatch: {output_volume}')
-        roots = _output_roots(work, output_volume)
-        prior = None
-        if table_ids:
-            try:
-                prior = json.loads((work / 'progress.json').read_bytes()).get('recovery_stamp')
-            except (OSError, ValueError, AttributeError):
-                pass
-        before = _recovery_state(work, roots)
-        unchanged = bool(prior and before and prior == _digest(before))
-        # Invalidate any clean checkpoint before writing journal or output state.
-        # Crash, changed inputs to recovery, absent checkpoint or broad invocation
-        # all retain full recovery, including unjournalled and pilot outputs.
         startup_progress('Importing retained conversion receipts', force=True)
         journal = BatchJournal(work)
-        journal_stack = stack.enter_context(ExitStack())
-        journal_stack.callback(journal.close)
+        stack.callback(journal.close)
         journal.import_existing(lambda name, count: startup_progress('Importing retained receipts: ' + name))
         inputs = work / 'inputs'
         cache = VerifiedFileCache(inputs / 'cache')
@@ -348,35 +268,27 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
                 coordinators[key] = stack.enter_context(MasterCommitCoordinator(output))
             return coordinators[key]
 
-        pending_promotion = False
-
-        def recovery_progress(event):
-            nonlocal pending_promotion
-            if event.get('state') == 'pending_promotion':
-                pending_promotion = True
-            startup_progress('Recovering completed receipts: ' + family)
-
-        resolved_roots = {}
-
-        def retained_root(family, receipt):
-            key = (family, receipt.get('output_root'))
-            if key not in resolved_roots:
-                resolved_roots[key] = _receipt_root(work, family, receipt).resolve()
-            return resolved_roots[key]
-
+        # Recover every existing output root once, including private pilots.
+        # A receipt from a later family adoption is not replaced by an older
+        # root's recovery pass. Each completed payload stays at its existing path.
+        patterns = ['*-batch', 'private-staging/*-batch']
+        if output_volume is not None:
+            patterns.append(output_volume.relative_to(work).as_posix() + '/*-batch')
+        roots = sorted({_workspace_root(work, path) for pattern in patterns
+                        for path in work.glob(pattern) if path.is_dir()})
         validated_by_root = {}
-        validated = () if unchanged else journal.connection.execute("SELECT family,payload FROM jobs WHERE state='validated'")
-        for row in validated:
+        for row in journal.connection.execute("SELECT family,payload FROM jobs WHERE state='validated'"):
             receipt = json.loads(row['payload'])
             if receipt.get('manifest'):
-                output = retained_root(row['family'], receipt)
+                output = _receipt_root(work, row['family'], receipt).resolve()
                 validated_by_root.setdefault(str(output), set()).add(receipt['manifest'])
             startup_progress('Indexing retained validated output references')
-        for output in (() if unchanged else roots):
+        for output in roots:
             family = output.name.removesuffix('-batch')
             startup_progress('Recovering completed receipts: ' + family)
             coordinator = coordinator_for(output)
-            recovered = coordinator.recover_ready(progress=recovery_progress,
+            recovered = coordinator.recover_ready(progress=lambda event:
+                startup_progress('Recovering completed receipts: ' + family),
                 validated_manifests=validated_by_root.get(str(output)))
             for record in recovered:
                 task = record['table_id']
@@ -393,13 +305,6 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
                 invocation['recovered_tables'] += 1
             recovery_issues.extend(dict(issue, family=family, disposition='recovery_review_pending')
                                    for issue in coordinator.recovery_errors)
-
-        if unchanged:
-            # Full recovery already locks existing destinations. Retain that
-            # exclusion before workers can write to a selected root.
-            for item in configurations:
-                if Path(item['output']).is_dir():
-                    coordinator_for(item['output'])
 
         def reuse_existing(family, table):
             candidates = journal.connection.execute(
@@ -459,21 +364,13 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             write_progress(resources, current_workers)
 
         task_families = {}
-        expected = {}
         planners = [(configuration, plan_table_chunks(catalog, cache, journal, configuration['family'], configuration,
             chunk_tables=chunk_tables, retry_failed=retry_failed, retry_held=retry_held,
             pending_only=pending_only, planning_progress=planning_progress, reuse_existing=reuse_existing))
             for configuration in configurations]
 
         def planned_chunks():
-            nonlocal before
             for chunk in round_robin_chunks(planners, limit=limit):
-                directory = Path(chunk['configuration']['output']) / '_ready'
-                if table_ids and before and directory not in expected:
-                    expected[directory] = _ready_names(directory)
-                    identity = _stat_identity(directory) if directory.exists() else None
-                    if identity != before.get(str(directory)):
-                        before = None  # Changed during discovery or recovery.
                 for job in chunk['jobs']:
                     task = job['task_id']
                     if task in task_families:
@@ -502,8 +399,6 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
                 if state == 'output_written':
                     output = Path(configuration['output'])
                     committed = coordinator_for(output).commit(event['ready_receipt'])
-                    if output / '_ready' in expected:
-                        expected[output / '_ready'].add(Path(committed['ready_receipt']).name)
                     journal.record(family, task, 'validated', **details,
                         output_root=str(output.relative_to(work)), source_row=configuration['source_row'],
                         build_fingerprint=committed['build_fingerprint'],
@@ -531,14 +426,13 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
         # convention, every field locator and exact artifact reference. This
         # sibling index links those existing maps; it does not invent new rows.
         mappings = {}
-        resolved_roots.clear()
         for row in journal.connection.execute("SELECT family,task_id,payload FROM jobs WHERE state='validated' ORDER BY updated_utc,family"):
             if row['family'].endswith(('-private-pilot', '-private-unresolved')):
                 continue
             receipt = json.loads(row['payload'])
             if not receipt.get('manifest'):
                 continue
-            output = retained_root(row['family'], receipt)
+            output = _receipt_root(work, row['family'], receipt)
             mappings[row['task_id']] = dict(table_id=row['task_id'], family=row['family'],
                 output_root=str(output.relative_to(work)), manifest=receipt['manifest'],
                 source_row=receipt.get('source_row'), source_occurrence_id=receipt.get('source_occurrence_id'),
@@ -550,22 +444,13 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             schema_version='substancenet-conversion-source-map-v1', updated_utc=utc_now(),
             scope='Existing canonical table receipts; upstream lineage and release eligibility are recorded in sibling TABLE manifests',
             tables=[mappings[task] for task in sorted(mappings)]))
-        report = progress_report(dict(current_resources, active_workers=0, process_pool_workers=0,
+        write_progress(dict(current_resources, active_workers=0, process_pool_workers=0,
             runnable_tasks=0, idle_eligible_workers=0,
             throttling_reason='Interrupted; retained completed outputs are reusable' if stats['stopped'] else stats.get('deferred_reason'),
             **stats), [], 'Census conversion dispatch interrupted' if stats['stopped'] else 'Resource-deferred work remains' if stats.get('resource_deferred') else 'Eligible census conversion queue drained')
         result = dict(journal.totals(), invocation=invocation, parallel=stats,
             status='interrupted' if stats['stopped'] else 'resource_deferred' if stats.get('resource_deferred') else 'completed_with_failures' if invocation['failed_tables'] else 'drained',
             exit_code=2 if stats['stopped'] or invocation['interrupted_tables'] else 1 if invocation['failed_tables'] else 0)
-        # Close the journal for its WAL checkpoint while keeping all output
-        # locks and the mounted volume pinned through publication.
-        journal_stack.close()
-        if not (result['exit_code'] or invocation['held_tables'] or recovery_issues
-                or pending_promotion or stats.get('interrupted_groups')):
-            stamp = _clean_stamp(work, roots, coordinators, before, expected)
-            if stamp:
-                report['recovery_stamp'] = stamp
-        publish_progress(report)
         print(json.dumps(result))
         return result
 

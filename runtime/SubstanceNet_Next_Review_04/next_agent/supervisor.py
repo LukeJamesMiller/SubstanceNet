@@ -26,11 +26,11 @@ from .owner import status_document, display, coordinator_live
 from .retained import EPOCH, _run_totals, inspect_existing, readonly
 from .state import now, write, read, key, process_identity, clipped
 from .reporting import interval, markdown
-from .problem_policy import MAX_FAILED_COHORT, ProblemPolicy
+from .problem_policy import ProblemPolicy
 from .repair_admission import report_line, summary as repair_summary
 from .problems import LIMIT
 
-VERSION = 'next-04.4-native-recovery'
+VERSION = 'next-04.3-native-recovery'
 ASTRA = 'gpt-6.2-astra'
 SOL = 'gpt-6.2-sol'
 RELOAD_EXIT = 75
@@ -343,9 +343,7 @@ class Service:
             write(intent,record)
             if self.problem_policy.conversion_scopes(record):
                 try:self.problem_policy.bind_conversion(record)
-                except ValueError:
-                    # A stale scope invalidates the request. A storage error
-                    # leaves the exact queued intent available for recovery.
+                except Exception:
                     write(intent,{**record,'state':'not_required','finished_utc':now()});raise
             self._submit_conversion(intent,record)
             return record
@@ -920,24 +918,13 @@ class Service:
         session.save()
         return {'state':'reload_requested','run_id':self.probe['run_id'],'note':'Same-run reload after orderly controller shutdown. Owner stop/pause wins.'}
 
-    def inspect_transport_storage(self):
-        from .storage import transport_storage
-        from substancenet_master_parallel import coordinator_lock
-        if self.active_conversion():
-            return {'state':'conversion_active','message':'Inspect when the writer is idle.'}
-        with coordinator_lock(self.work):
-            return transport_storage(self.repository,self.work,self.task,Path.home()/'.substancenet-runtime',
-                                     self.probe['run_id'])
-
     def domain_tools(self):
         return [
-            (tool('inspect_transport_storage','At an idle boundary, inspect recoverable split-input cache candidates and active references. Preview only. No data removal, verification pass or external request.'),
-             lambda *_:self.inspect_transport_storage()),
-            (tool('start_conversion',f'Queue deterministic conversion. Empty filters and null problem/retry select ordinary eligible data. For scoped retry give an exact problem_id and/or exact original table_ids, no source_rows. Use null problem_id to batch across problems and null retry for a uniform failed or held cohort. For interrupted work use exact table_ids with retained active attempts and null retry. Split mixed states. Each problem retains its attempt and limit. Alternatively set failed_cohort (otherwise null) for a demonstrated common fix. Match exact original family and all case-sensitive error_literals against retained signatures. Choose limit (1–{MAX_FAILED_COHORT}) to select up to that many unbound open canonical failed IDs in table-ID order. This bounds selection, not concurrent workers. Leave other selectors empty/null and retry null or --retry-failed. Empty matches are rejected. Full IDs and evidence remain in the receipt.',
+            (tool('start_conversion','Queue deterministic conversion. Empty filters and null problem/retry select ordinary eligible data. For scoped retry give an exact problem_id and/or exact original table_ids, no source_rows. Use null problem_id to batch across original IDs, and null retry to infer a uniform canonical failed or held cohort (split mixed states). Each problem retains its own attempt and limit. Alternatively set failed_cohort (otherwise null): exact original family and all case-sensitive error_literals matched literally against retained problem signatures. It selects up to limit (1–64) unbound open canonical failed IDs in table-ID order, without splitting attempts or adding siblings. Leave other selectors empty/null; retry must be null or --retry-failed. Empty matches are rejected. Repeat the selector to queue disjoint available problems. Full original IDs and evidence remain in the receipt.',
                  source_rows={'type':'array','items':INTEGER},table_ids=STRINGS,retry={'type':['string','null'],'enum':[None,'--retry-held','--retry-failed']},target_free_gib={'type':'number'},problem_id={'type':['string','null']},
                  failed_cohort={'type':['object','null'],'properties':{'family':STRING,'error_literals':STRINGS,'limit':INTEGER},'required':['family','error_literals','limit'],'additionalProperties':False}),
              lambda s,c,a:conversion_summary(self.start_scoped_conversion(s,c,a))),
-            (tool('resume_conversion','Select a previously retained exact conversion intent by receipt ID (the basename without .json). This reuses the original filters and receipt, not a new broad launch.',receipt_id=STRING),lambda s,c,a:conversion_summary(self.resume_conversion(a['receipt_id']))),
+            (tool('resume_conversion','Select a previously retained exact conversion intent by receipt ID (the basename without .json). This reuses the original filters and receipt, not a new broad launch.',receipt_id=STRING),lambda s,c,a:self.resume_conversion(a['receipt_id'])),
             (tool('reload_controller','Activate tested installed controller changes after active jobs settle, retaining the existing run, receipts, ledger and owner controls.',reason=STRING,evidence=STRINGS),lambda s,c,a:self.request_reload(s,a)),
             (tool('register_problem','Register a concrete missing reader, implementation or mapping defect using its stable family and exact original table IDs where available. For genuine shared infrastructure maintenance use family infrastructure with no table IDs. Reuse the returned problem ID.',family=STRING,defect=STRING,table_ids=STRINGS),lambda s,c,a:{'problem_id':self.problem_policy.register(a['family'],a['defect'],a['table_ids'])}),
             (tool('begin_problem_attempt','Begin or continue a scoped engineering attempt. Five unsuccessful attempts defer this problem until an owner release.',problem_id=STRING,approach=STRING,fix_id={'type':['string','null']}),lambda s,c,a:self.problem_policy.begin(s,a['problem_id'],c,a['approach'],a.get('fix_id'))),

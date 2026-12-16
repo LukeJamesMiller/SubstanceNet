@@ -63,19 +63,14 @@ def _write_json(path, value):
 
 def _candidates(work):
     candidates = {}
-    validated = hashlib.sha256()
     journal = work / "parallel_batches.sqlite3"
     if journal.is_file():
         with _readonly(journal) as source:
-            for row in source.execute("""
+            for family, task, output_root, manifest, fingerprint, request, rows in source.execute("""
                 SELECT family,task_id,json_extract(payload,'$.output_root'),json_extract(payload,'$.manifest'),
                        json_extract(payload,'$.build_fingerprint'),json_extract(payload,'$.request_fingerprint'),rows
                 FROM jobs WHERE state='validated' AND family NOT LIKE '%-private-pilot'
                 ORDER BY task_id,updated_utc DESC,family"""):
-                # Use the same ordered projection that selects the active build.
-                # Counts cannot distinguish changed tables or alternate receipts.
-                validated.update(_json(row).encode("utf-8"))
-                family, task, output_root, manifest, fingerprint, request, rows = row
                 candidates.setdefault(task, []).append({"output_root": output_root or family + "-batch",
                     "manifest": manifest, "build_fingerprint": fingerprint, "receipt_kind": "canonical_validated_job",
                     "family": family, "request_fingerprint": request, "rows": rows})
@@ -90,7 +85,7 @@ def _candidates(work):
                     candidates.setdefault(item["table_id"], []).append({"output_root": item.get("output_root"),
                         "manifest": item.get("manifest"), "build_fingerprint": item.get("fingerprint"),
                         "receipt_kind": "reconciled_output_link"})
-    return candidates, validated.hexdigest()
+    return candidates
 
 
 def _projection(work, task, candidate, expected, cache, *, manifest_sha256=None):
@@ -245,18 +240,9 @@ def _input_revision(work):
     return json.loads(inventory.read_text(encoding="utf-8")).get("evidence_revision")
 
 
-def _journal_signature(work):
-    value = _signature(work / "parallel_batches.sqlite3", database=True)
-    # Opening a checkpointed WAL database for reading can recreate an empty WAL.
-    if value["wal"] and value["wal"][2] == 0:
-        value["wal"] = None
-    return value
-
-
 def _source_signatures(work, active_bindings):
     signatures = {name: _signature(work / name, database=name.endswith(".sqlite3")) for name in
-            ("inputs/catalog.sqlite3", "output-reconciliation.jsonl", "inputs/input_inventory.json")}
-    signatures["parallel_batches.sqlite3"] = _journal_signature(work)
+            ("inputs/catalog.sqlite3", "parallel_batches.sqlite3", "output-reconciliation.jsonl", "inputs/input_inventory.json")}
     signatures["fbi_ddl_inventory"] = _signature(work / "release/provenance/fbi-ddl/inventory.json")
     if active_bindings:
         # These exact paired dependencies can change without a journal update.
@@ -267,26 +253,6 @@ def _source_signatures(work, active_bindings):
             for task, binding in sorted(active_bindings.items())
         ]).encode("utf-8")).hexdigest()
     return signatures
-
-
-def _retained_generation(work, previous, input_revision):
-    """Check the few map members, without opening table or Parquet payloads."""
-    files = previous.get("files", {})
-    result = previous.get("result", {})
-    if (previous.get("version") != VERSION or previous.get("kind") != "private_master_source_documents"
-            or not isinstance(previous.get("source_signatures"), dict) or not previous.get("generation")
-            or previous.get("input_revision") != input_revision or result.get("input_revision") != input_revision
-            or not result.get("counts") or result["counts"] != previous.get("counts")
-            or result.get("state") not in {"prepared", "partial"}
-            or not {"documents", "documents_csv", "locators", "index", "unresolved"} <= files.keys()):
-        return False
-    for name, item in files.items():
-        path = _inside(work, item["path"])
-        actual = _signature(path)
-        if (result.get(name) != item["path"] or actual is None or not path.is_file()
-                or actual[2] != item.get("size_bytes") or item.get("signature", actual) != actual):
-            return False
-    return True
 
 
 def build_source_document_map(work_directory):
@@ -311,27 +277,15 @@ def build_source_document_map(work_directory):
                 raise ValueError(f'Output volume disappeared before source-map assembly: {output_volume}')
             signatures['private_output_mount'] = [volume.st_dev, volume.st_ino]
         entrypoint = work / "master-entrypoint.json"
-        previous = {}
         if entrypoint.is_file():
             previous = json.loads(entrypoint.read_text(encoding="utf-8"))
-        retained = _retained_generation(work, previous, input_revision)
-        if retained and previous["source_signatures"] == signatures:
-            return dict(previous["result"], cache_state="unchanged")
-        candidates, validated = _candidates(work)
-        # Unrelated job transitions and WAL checkpoints can change the SQLite
-        # signature without changing a single validated locator. Only refresh
-        # the small entry point in that case. Keep all other guards in force.
-        journal = "parallel_batches.sqlite3"
-        if (retained and previous["result"]["state"] == "prepared" and signatures[journal]["file"]
-                and previous.get("validated_receipts_sha256") == validated
-                and {**previous["source_signatures"], journal: signatures[journal]} == signatures):
-            if _journal_signature(work) != signatures[journal]:
-                raise ValueError("Conversion journal changed while checking map reuse")
-            _write_json(entrypoint, dict(previous, source_signatures=signatures))
-            return dict(previous["result"], cache_state="unchanged")
+            if previous.get("version") == VERSION and previous.get("source_signatures") == signatures:
+                if all(_inside(work, item["path"]).is_file() for item in previous["files"].values()):
+                    return dict(previous["result"], cache_state="unchanged")
         with _readonly(work / "inputs/catalog.sqlite3") as source:
             known = {identity: (source_row, asset, schema) for identity, source_row, asset, schema in source.execute(
                 "SELECT identity,source_row,asset_id,schema_id FROM records WHERE catalog='tables'")}
+        candidates = _candidates(work)
         # Include an exact relink even if its generic job has disappeared: report
         # the broken pair instead of silently ignoring it.
         tasks = set(candidates) | {task for task, binding in active_bindings.items()
@@ -439,10 +393,8 @@ def build_source_document_map(work_directory):
         manifest = {"version": VERSION, "kind": "private_master_source_documents", "generation": generation,
                     "created_utc": _utc_now(), "input_revision": input_revision, "expected_input_revision": EVIDENCE_REVISION,
                     "scope": "Existing source-native Parquet tables and a sibling document/row-locator index; originals and public upload packaging remain separate.",
-                    "source_signatures": signatures, "validated_receipts_sha256": validated,
-                    "counts": result["counts"], "result": result,
-                    "files": {key: {"path": path.relative_to(work).as_posix(), "size_bytes": path.stat().st_size,
-                                    "signature": _signature(path)} for key, path in paths.items()},
+                    "source_signatures": signatures, "counts": result["counts"], "result": result,
+                    "files": {key: {"path": path.relative_to(work).as_posix(), "size_bytes": path.stat().st_size} for key, path in paths.items()},
                     "private": True, "public_release_ready": False}
         _write_json(entrypoint, manifest)
         return result
