@@ -26,8 +26,8 @@ Explicit local settings take precedence over the table until the owner clears th
 | Setting | Value |
 |---|---|
 | Action | run |
-| Run budget USD | 30 |
-| Project budget USD | 200 |
+| Run budget USD | 180 |
+| Project budget USD | 250 |
 | Workers | 8 |
 | Max workers | 8 |
 | Shell seconds | 30 |
@@ -39,13 +39,17 @@ Explicit local settings take precedence over the table until the owner clears th
 
 ## Current owner directions
 
+**One-time owner budget decision for run `20261215T192551Z-parquet-master-118f5e67`.** I authorize total caps of $180 for this run and $250 for the project, including existing charges and reservations. Astra, check `substancenet controls` on this run. If the prior $130 run or $200 project limit is still pinned locally, apply this decision once through `~/SubstanceNet/substancenet budget` using `--run 180` and/or `--project 250` only for the corresponding unchanged local fields. Skip fields already effective from GitHub. Respect any newer owner change. Confirm the effective totals, record application and never replay this instruction. Preserve the ledger and all other controls. No new launch or restart is authorized by this decision.
+
 **The owner has lifted the production hold.** The storage intervention ended with the [December 16 shutdown](https://github.com/LukeJamesMiller/SubstanceNet/blob/8aaa26496b9323bedda86ff86fbb8163257eed08/STATUS.md). Q-060 no longer blocks production. When the owner resumes the existing run, choose the next work from the retained queue and unfinished files using current resource measurements.
 
 **Finish the existing source-native Parquet master and indexed source map. Minimize the time and paid tokens needed for verified completion.** Reuse the completed collection and census. Include all usable structured data. Demonstrate actual reads and source lookup under the [scientific contract](protocols/parquet_master_handoff.md#13-validation-and-completion-criteria). File coverage alone cannot establish readiness.
 
 ### Operational ownership
 
-Astra owns priorities, delegation, execution and recovery. Choose the work that most advances verified completion within effective owner controls, preservation obligations and [source rulings](QUESTIONS.md). Delegate independent engineering to Sol. Adjust tools, resources and effort as warranted. Use local programs for repetition and bookkeeping. Keep detailed evidence on disk. Retrieve what each decision needs and avoid repeated model calls on unchanged evidence.
+Astra owns priorities, delegation, execution and recovery. Choose the work that most advances verified completion within effective owner controls, preservation obligations and [source rulings](QUESTIONS.md). Adjust tools, resources and effort as warranted. Use local programs for repetition and bookkeeping. Keep detailed evidence on disk. Retrieve what each decision needs and avoid repeated model calls on unchanged evidence.
+
+**Keep Sol engineers occupied with useful, independent work.** Use up to all three slots for implementation, testing and validation while Astra coordinates shared changes. Reassess available work when a result returns or capacity opens. In either repair mode, delegate independent follow-up on existing fixes without waiting for the backlog to hit 15. Serialize only work with a concrete dependency or conflict. Reuse sound evidence and test the uncertainty that could change the decision. Avoid duplicate investigations and busywork.
 
 #### Working storage
 
@@ -67,4 +71,4 @@ Count a repair cycle once if it ran and evidence shows it failed on that specifi
 
 ### Progress
 
-Check directions at startup and periodically. Apply changes at safe boundaries. Record the revision received and evidence of application separately. Report family and file gains, actual workers and idle constraints. For each device distinguish verified reclaimable bytes, actual releases and measured free space before and after recovery. Wait locally for active work when no useful decision remains. If all progress requires owner action, record the blocker once and wait without paid polling.
+Check directions at startup and periodically. Apply changes at safe boundaries. Record the revision received and evidence of application separately. Keep the public activity description current. On each material change, use `record_decision` and write a short `next_action` in plain language for the shell and GitHub. Say what is happening, what is holding up work and what happens next. When engineering or conversion capacity is idle despite unfinished work, explain separately why additional agents or workers would not help and what would let them start. Distinguish returned reports, pending fixes and ready conversions. Report uncertainty honestly. Use the existing reporting cycle without extra model calls. Report family and file gains and actual workers. For each device distinguish verified reclaimable bytes, actual releases and measured free space before and after recovery. Wait locally for active work when no useful decision remains. If all progress requires owner action, record the blocker once and wait without paid polling.
