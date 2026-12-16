@@ -1,0 +1,51 @@
+# Master controller source and provenance
+
+This directory records the reviewed source for the existing master run. Paths below it mirror the owner's home directory. Fetching this tree leaves the installed launcher, saved session, controls, ledger and master data in place. **Do not copy this tree over the installation.** Reconcile later changes against the installed files before applying a patch.
+
+## Baseline of 16 December 2026
+
+The source snapshot was taken at 07:03:18 UTC, when the repository was at [ff900e34](https://github.com/LukeJamesMiller/SubstanceNet/tree/ff900e3445bd981a13067060b41cc77f40d58591). The baseline overlays the two recovery packages below. Each recorded preimage and replacement was checked against its manifest. [recovery.tsv](recovery.tsv) records their file hashes. Git history preserves this baseline separately from later changes.
+
+| Recovery package | SHA-256 |
+|---|---|
+| SubstanceNet_Targeted_Recovery.zip | `a29770fcfc7f5445807539d22dafe0234448bed8c62649016ee362a2a143a605` |
+| SubstanceNet_Accounting_Recovery.zip | `e3dad261686e184c23bc969712ea0f895350618fef6af3d4e6758b74f1353a86` |
+
+Five later reloads were reported. Their exact source changes remain unverified. The [09:01 UTC checkpoint](https://github.com/LukeJamesMiller/SubstanceNet/blob/5128a621a57a8dca121d446ef523c9ad1242208e/master/first-2025-12/progress.json) recorded a stopped run with Astra at low effort and Sol engineering. The 99.03% figure measures source-file coverage. Master verification is outstanding.
+
+| Path | Contents |
+|---|---|
+| [SubstanceNet_Next_Review_04](SubstanceNet_Next_Review_04/) | Controller, owner interface, engineering tools, operating contract and tests, including the accounting regression suite |
+| [substancenet-runtime](substancenet-runtime/) | Runtime dependencies used by the controller and its offline checks |
+| [SubstanceNet](SubstanceNet/) | Captured launcher, native source and test differences relative to [5128a621](https://github.com/LukeJamesMiller/SubstanceNet/tree/5128a621a57a8dca121d446ef523c9ad1242208e). Unchanged modules remain at the repository root. |
+| [tools/SubstanceNet_Audit.py](tools/SubstanceNet_Audit.py) | Read-only diagnostic source. Keep any diagnostic output private. |
+
+The site-specific LEHD mapping remains private (SHA-256 `f6ca7472ec6512320a3c261cebca2eb0ab7f09591ecec67adc2b26bdd1c95083`). Preserve the installed mapping for native imports. Diagnostic archives, private repair records, billing evidence, credentials, data and deployment state stay outside this source tree. The recovery packages' state migrations are excluded. Do not rerun them.
+
+## Fetch and verify without switching the checkout
+
+Run in Bash with `revision` set to the full reviewed commit ID. Keep the generated directory for comparison. Check the exact parent and desired diff before applying any change to an installed file.
+
+```bash
+(
+  set -euo pipefail
+  repo="$HOME/SubstanceNet"
+  git -C "$repo" fetch --no-tags --no-recurse-submodules origin main
+  git -C "$repo" merge-base --is-ancestor "${revision:?set revision}" FETCH_HEAD
+  stage=$(mktemp -d)
+  git -C "$repo" archive "$revision" runtime | tar -x -C "$stage"
+  cd "$stage/runtime"
+  sha256sum --quiet --check SHA256SUMS
+  printf 'Verified %s in %s\n' "$revision" "$PWD"
+)
+```
+
+## Offline regression tests
+
+From the runtime directory in a checkout, use Python 3.12. The parent directory supplies the existing repository modules. The tests use temporary state and simulated provider responses.
+
+```bash
+agent="$PWD/SubstanceNet_Next_Review_04"
+PYTHONPATH="$agent:$agent/tests:$PWD/substancenet-runtime:$PWD/.." \
+  python3 -B -m unittest test_recovery test_accounting_recovery test_harness test_review04
+```

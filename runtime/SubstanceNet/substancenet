@@ -1,0 +1,5 @@
+#!/bin/sh
+# SubstanceNet replacement local launcher
+repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PYTHONPATH=/home/substancenet/SubstanceNet_Next_Review_04${PYTHONPATH:+:"$PYTHONPATH"}
+exec "$HOME/substancenet-runtime/.venv/bin/python" -m next_agent.owner --repo "$repo" "$@"

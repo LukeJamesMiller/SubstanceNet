@@ -16,6 +16,7 @@ The `first-2025-12` collection, native-data census and storage cleanup are compl
 | [MASTER_PROGRESS.md](MASTER_PROGRESS.md) | Detailed conversion, repair, coverage and package evidence |
 | [QUESTIONS.md](QUESTIONS.md#open-questions) | Owner decisions, answers and recorded application |
 | [OVERRIDES.md](OVERRIDES.md#current-owner-directions) | Current owner directions and acknowledgement/application |
+| [Runtime source and provenance](runtime/README.md) | Reviewed controller sources, recovery changes, checksums and owner fetch instructions |
 | [Owner commands](MASTER.md#owner-commands) | Status, budget, workers, pause, resume, stop, updates and answers |
 | [AGENTS.md](AGENTS.md) | Concise objective, constraints, preferences and completion contract |
 | [MASTER.md](MASTER.md) | Current components, runtime operations and evidence locations |
