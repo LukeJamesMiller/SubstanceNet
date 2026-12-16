@@ -3,10 +3,10 @@
   "task_key": "517bfebe48b5ebafe1c6",
   "budget_epoch": "parquet-master-v1",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "starting",
-  "observed_utc": "2026-12-16T20:32:04.906264+00:00",
-  "activity": "starting",
-  "issue": "",
+  "state": "waiting_for_owner",
+  "observed_utc": "2026-12-16T20:37:04.055106+00:00",
+  "activity": "Resume exact queued row-56 receipt after authorized maintenance and peak-space check.",
+  "issue": "Local wait returned idle with no change. Q-060 is still needed for offline maintenance or additional working space; the last measured primary free space was below the 512 MiB admission minimum. No cleanup or duplicate conversion was launched. Resume the retained 54-table receipt after checking peak space. The private master remains incomplete.",
   "settings": {
     "version": 1,
     "budget_epoch": "parquet-master-v1",
@@ -36,6 +36,7 @@
     "usable_structured_tables": null
   },
   "file_coverage": {
+    "state": "measured",
     "completed_percent": 99.09,
     "as_of": "2026-12-16T19:17:58.375813+00:00",
     "files": {
@@ -50,14 +51,37 @@
       "total": 34984,
       "without_table_entries": 6
     },
-    "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity."
+    "tables": {
+      "adopted_outputs": 115,
+      "blocked": 273,
+      "catalog_table_ids": 120794,
+      "completed_journal_ids_outside_catalog": 48,
+      "conflicting_asset_ids": 0,
+      "direct_link_ids_outside_catalog": 0,
+      "direct_output_links": 29,
+      "non_data_references": 18623,
+      "pending": 435,
+      "with_output_evidence": 101463,
+      "without_matching_asset": 0
+    },
+    "journal": {
+      "canonical_job_rows": 102035,
+      "ignored_pilot_rows": 89
+    },
+    "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity.",
+    "worklist_path": "file-coverage.sqlite3",
+    "evidence_paths": [
+      "inputs/catalog.sqlite3",
+      "parallel_batches.sqlite3",
+      "output-reconciliation.jsonl"
+    ]
   },
   "worker_checkpoint_utc": "2026-12-16T18:42:37.230848+00:00",
   "repair_counts": {
     "active": 0,
     "ready": 2
   },
-  "repair_activity": "deterministic only; 2 retained legacy reports awaiting review",
+  "repair_activity": "0 active, 0 returned; supervisor: waiting_for_owner (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review",
   "problems": {
     "counts": {
       "resolved": 520,
@@ -79,12 +103,12 @@
     "transition_pending_count": 5
   },
   "queued_conversion_count": 1,
-  "updated_utc": "2026-12-16T20:32:04.906264+00:00",
+  "updated_utc": "2026-12-16T20:37:04.055106+00:00",
   "interval": {
     "baseline": "previous GitHub report",
-    "from_utc": "2026-12-16T20:09:35.369337+00:00",
-    "to_utc": "2026-12-16T20:32:04.906264+00:00",
-    "elapsed_seconds": 1349.536927,
+    "from_utc": "2026-12-16T20:32:04.906264+00:00",
+    "to_utc": "2026-12-16T20:37:04.055106+00:00",
+    "elapsed_seconds": 299.148842,
     "metrics": {
       "completed_files": {
         "current": 34664,
@@ -178,75 +202,75 @@
       },
       "active_workers": {
         "current": 0,
-        "as_of": "2026-12-16T20:32:04.906603+00:00",
+        "as_of": "2026-12-16T20:37:04.055322+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T20:09:35.369572+00:00",
-        "measurement_seconds": 1349.537031
+        "previous_as_of": "2026-12-16T20:32:04.906603+00:00",
+        "measurement_seconds": 299.148719
       },
       "active_repairs": {
         "current": 0,
-        "as_of": "2026-12-16T20:32:05.136004+00:00",
+        "as_of": "2026-12-16T20:37:04.237852+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T20:09:35.570720+00:00",
-        "measurement_seconds": 1349.565284
+        "previous_as_of": "2026-12-16T20:32:05.136004+00:00",
+        "measurement_seconds": 299.101848
       },
       "ready_repairs": {
         "current": 2,
-        "as_of": "2026-12-16T20:32:05.136004+00:00",
+        "as_of": "2026-12-16T20:37:04.237852+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 2,
-        "previous_as_of": "2026-12-16T20:09:35.570720+00:00",
-        "measurement_seconds": 1349.565284
+        "previous_as_of": "2026-12-16T20:32:05.136004+00:00",
+        "measurement_seconds": 299.101848
       },
       "primary_free": {
-        "current": 239808512,
-        "as_of": "2026-12-16T20:32:04.906264+00:00",
-        "delta": -90112,
+        "current": 239579136,
+        "as_of": "2026-12-16T20:37:04.055106+00:00",
+        "delta": -229376,
         "state": "measured",
-        "previous": 239898624,
-        "previous_as_of": "2026-12-16T20:09:35.369337+00:00",
-        "measurement_seconds": 1349.536927
+        "previous": 239808512,
+        "previous_as_of": "2026-12-16T20:32:04.906264+00:00",
+        "measurement_seconds": 299.148842
       },
       "data_free": {
         "current": 1901129728,
-        "as_of": "2026-12-16T20:32:04.906264+00:00",
+        "as_of": "2026-12-16T20:37:04.055106+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 1901129728,
-        "previous_as_of": "2026-12-16T20:09:35.369337+00:00",
-        "measurement_seconds": 1349.536927
+        "previous_as_of": "2026-12-16T20:32:04.906264+00:00",
+        "measurement_seconds": 299.148842
       },
       "run_spending": {
-        "current": 111.3071492,
-        "as_of": "2026-12-16T20:32:04.923444+00:00",
-        "delta": 0.0,
+        "current": 111.779146,
+        "as_of": "2026-12-16T20:37:04.071543+00:00",
+        "delta": 0.47199679999999944,
         "state": "measured",
         "previous": 111.3071492,
-        "previous_as_of": "2026-12-16T20:09:35.383225+00:00",
-        "measurement_seconds": 1349.540219
+        "previous_as_of": "2026-12-16T20:32:04.923444+00:00",
+        "measurement_seconds": 299.148099
       },
       "project_spending": {
-        "current": 169.8376272,
-        "as_of": "2026-12-16T20:32:04.923444+00:00",
-        "delta": 0.0,
+        "current": 170.309624,
+        "as_of": "2026-12-16T20:37:04.071543+00:00",
+        "delta": 0.47199680000002786,
         "state": "measured",
         "previous": 169.8376272,
-        "previous_as_of": "2026-12-16T20:09:35.383225+00:00",
-        "measurement_seconds": 1349.540219
+        "previous_as_of": "2026-12-16T20:32:04.923444+00:00",
+        "measurement_seconds": 299.148099
       },
       "pending_reservations": {
         "current": 0.329125,
-        "as_of": "2026-12-16T20:32:04.923444+00:00",
+        "as_of": "2026-12-16T20:37:04.071543+00:00",
         "delta": 0.0,
         "state": "measured",
         "previous": 0.329125,
-        "previous_as_of": "2026-12-16T20:09:35.383225+00:00",
-        "measurement_seconds": 1349.540219
+        "previous_as_of": "2026-12-16T20:32:04.923444+00:00",
+        "measurement_seconds": 299.148099
       }
     }
   },
@@ -260,8 +284,8 @@
     "available_bytes": null
   },
   "spending": {
-    "run_usd": 111.3071492,
-    "project_usd": 169.8376272,
+    "run_usd": 111.779146,
+    "project_usd": 170.309624,
     "project_pending_reservations_usd": 0.329125,
     "run_pending_reservations_usd": 0.329125
   },
