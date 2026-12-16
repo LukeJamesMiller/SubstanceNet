@@ -378,7 +378,7 @@ Suggested answers:
 - Authorize another five attempts
 - Leave this problem deferred
 
-**Answer:** 
+**Answer:** Resume repair. The five recorded attempts concern the controller reload issue resolved under Q-055 and do not constitute actual repair attempts for the row-01 JSON error. Preserve the recorded history and correct the failure count. Delegate the problem to Sol and validate the reader against the original source data. Permit up to five genuine repair attempts under the existing budget and controls.
 
 ### Q-059 — Unresolved provider accounting exposure
 
