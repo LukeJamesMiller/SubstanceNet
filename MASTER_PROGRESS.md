@@ -2,37 +2,37 @@
 
 ## Parquet master
 
-**State:** reloading | **Observed UTC:** 2026-12-16T07:30:06.321683+00:00
+**State:** starting | **Observed UTC:** 2026-12-16T07:30:10.831966+00:00
 
 **File processing:** ~99.03% (34643/34984); measured 2026-12-16T05:59:34.687992+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 2 returned; supervisor: reloading (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 5 retained legacy reports awaiting review.
+**Workers:** 0 active / 8 requested. Engineering: deterministic only; 5 retained legacy reports awaiting review.
 
-**Repair mode:** Implement fixes; **25 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
+**Repair mode:** Implement fixes; **24 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
-**Fixes since previous report:** 0 integrated, 0 validated.
+**Fixes since previous report:** 0 integrated, 1 validated.
 
 **Repair policy:** read directions revision c3d6f49e232aa924ed3c86d2cdd26839bbe6f39749002279965f16c0f4be6448 at 2026-12-16T07:27:36.186207+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T05:38:03.964256+00:00.
 
-**Constraints:** New independent repair investigations not admitted; targeted follow-up and conversion remain eligible; Controller activation requested: Activate combined tested reference-disposition validation and sibling retry admission on existing run. Next exercise 0092 estimate exact canonical scope and reconcile reference outcomes..
+**Constraints:** New independent repair investigations not admitted; targeted follow-up and conversion remain eligible.
 
 **Controller:** next-04.2-native-recovery; owner direction read: c3d6f49e232aa924ed3c86d2cdd26839bbe6f39749002279965f16c0f4be6448.
 
-**Activity:** Review actual row-59 artifacts and returned controller changes before activation; verify sibling admission and canonical outcomes.
+**Activity:** starting
 
-**Issue:** Controller activation requested: Activate combined tested reference-disposition validation and sibling retry admission on existing run. Next exercise 0092 estimate exact canonical scope and reconcile reference outcomes.
+**Issue:** None reported
 
 **Budget:** $73.32 / $100 run; $131.85 / $200 project.
 
 **Unresolved request exposure:** $0.00.
 
-**Engineering problems:** {'resolved': 20, 'open': 588}; queued conversions: 0.
+**Engineering problems:** {'resolved': 23, 'open': 585}; queued conversions: 0.
 
 **Final assembly:** prepared; private master verification separate.
 
 ## Advancement since previous report
 
-Since 2026-12-16T07:28:47.281050+00:00 (79.0s; previous GitHub report)
+Since 2026-12-16T07:30:06.321683+00:00 (4.5s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -46,14 +46,14 @@ Since 2026-12-16T07:28:47.281050+00:00 (79.0s; previous GitHub report)
 | Accounted Parquet bytes | 99.96 GiB | not refreshed | 2026-12-16T05:59:32.857538+00:00 |
 | Failed batch tables | 1,031 | not refreshed | 2026-12-16T05:59:32.857538+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T05:59:32.857538+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T07:30:06.321799+00:00 |
-| Active repair agents | 0 | -1 | 2026-12-16T07:30:06.454648+00:00 |
-| Returned repairs | 7 | +1 | 2026-12-16T07:30:06.454648+00:00 |
-| Primary free space | 31.50 GiB | -0.00 GiB | 2026-12-16T07:30:06.321683+00:00 |
-| Data-volume free space | 2.10 GiB | +0.00 GiB | 2026-12-16T07:30:06.321683+00:00 |
-| Run charges | $73.3239 | +$0.3883 | 2026-12-16T07:30:06.333103+00:00 |
-| Project charges | $131.8544 | +$0.3883 | 2026-12-16T07:30:06.333103+00:00 |
-| Pending reservations | $0.0000 | -$0.4641 | 2026-12-16T07:30:06.333103+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T07:30:10.832192+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T07:30:11.014975+00:00 |
+| Returned repairs | 5 | -2 | 2026-12-16T07:30:11.014975+00:00 |
+| Primary free space | 31.50 GiB | -0.00 GiB | 2026-12-16T07:30:10.831966+00:00 |
+| Data-volume free space | 2.10 GiB | +0.00 GiB | 2026-12-16T07:30:10.831966+00:00 |
+| Run charges | $73.3239 | +$0.0000 | 2026-12-16T07:30:10.847961+00:00 |
+| Project charges | $131.8544 | +$0.0000 | 2026-12-16T07:30:10.847961+00:00 |
+| Pending reservations | $0.0000 | +$0.0000 | 2026-12-16T07:30:10.847961+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
