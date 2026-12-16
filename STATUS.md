@@ -3,7 +3,7 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-16T22:29:12.922166+00:00
+**State:** running | **Observed UTC:** 2026-12-16T22:34:13.158847+00:00
 
 **File processing:** ~99.24% (34719/34984); measured 2026-12-16T22:08:50.103971+00:00.
 
@@ -25,7 +25,7 @@
 
 **Issue:** None reported
 
-**Budget:** $149.21 / $180 run; $207.74 / $250 project.
+**Budget:** $150.27 / $180 run; $208.80 / $250 project.
 
 **Unresolved request exposure:** $0.33.
 
@@ -35,7 +35,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T22:24:12.430926+00:00 (300.5s; previous GitHub report)
+Since 2026-12-16T22:29:12.922166+00:00 (300.2s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -49,14 +49,14 @@ Since 2026-12-16T22:24:12.430926+00:00 (300.5s; previous GitHub report)
 | Accounted Parquet bytes | 120.41 GiB | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Failed batch tables | 397 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T22:29:12.922384+00:00 |
-| Active repair agents | 1 | -1 | 2026-12-16T22:29:13.107627+00:00 |
-| Returned repairs | 1 | +1 | 2026-12-16T22:29:13.107627+00:00 |
-| Primary free space | 9.52 GiB | -0.03 GiB | 2026-12-16T22:29:12.922166+00:00 |
-| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T22:29:12.922166+00:00 |
-| Run charges | $149.2054 | +$1.8293 | 2026-12-16T22:29:12.939692+00:00 |
-| Project charges | $207.7359 | +$1.8293 | 2026-12-16T22:29:12.939692+00:00 |
-| Pending reservations | $0.3291 | -$0.8427 | 2026-12-16T22:29:12.939692+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T22:34:13.159031+00:00 |
+| Active repair agents | 1 | +0 | 2026-12-16T22:34:13.438078+00:00 |
+| Returned repairs | 1 | +0 | 2026-12-16T22:34:13.438078+00:00 |
+| Primary free space | 9.52 GiB | -0.00 GiB | 2026-12-16T22:34:13.158847+00:00 |
+| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T22:34:13.158847+00:00 |
+| Run charges | $150.2696 | +$1.0641 | 2026-12-16T22:34:13.175665+00:00 |
+| Project charges | $208.8001 | +$1.0641 | 2026-12-16T22:34:13.175665+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T22:34:13.175665+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
