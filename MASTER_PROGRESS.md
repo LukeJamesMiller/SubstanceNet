@@ -2,29 +2,29 @@
 
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-16T22:39:13.217334+00:00
+**State:** running | **Observed UTC:** 2026-12-16T22:44:13.992654+00:00
 
 **File processing:** ~99.24% (34719/34984); measured 2026-12-16T22:08:50.103971+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 1 active, 1 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 2 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
 
 **Latest conversion request** (2026-12-16T22:08:50.137373+00:00) · returned · dispatcher selection  · validated 20, failed 0, held 0, interrupted 0
 
-**Repair mode:** Solve blockers; **14 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 1 repair.
+**Repair mode:** Solve blockers; **14 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
 **Fixes since previous report:** 0 integrated, 0 validated.
 
-**Repair policy:** read directions revision 021caaa190896d6ddaca6627c0476ba5f3e05a5f7bdbd5b949aadc55bf533226 at 2026-12-16T22:14:12.102338+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
+**Repair policy:** read directions revision 93a5d381087ac8e6d4d5445f312345574713ccf64e5a9d845093bffd9ce839c2 at 2026-12-16T22:43:29.574363+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
 **Constraints:** None reported.
 
-**Controller:** next-04.3-native-recovery; owner direction read: 021caaa190896d6ddaca6627c0476ba5f3e05a5f7bdbd5b949aadc55bf533226.
+**Controller:** next-04.3-native-recovery; owner direction read: 93a5d381087ac8e6d4d5445f312345574713ccf64e5a9d845093bffd9ce839c2.
 
 **Activity:** Review the ACS and row-37 reader returns and run eligible original tasks.
 
 **Issue:** None reported
 
-**Budget:** $151.25 / $180 run; $209.78 / $250 project.
+**Budget:** $152.65 / $180 run; $211.18 / $250 project.
 
 **Unresolved request exposure:** $0.33.
 
@@ -34,7 +34,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-16T22:34:13.158847+00:00 (300.1s; previous GitHub report)
+Since 2026-12-16T22:39:13.217334+00:00 (300.8s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -48,14 +48,14 @@ Since 2026-12-16T22:34:13.158847+00:00 (300.1s; previous GitHub report)
 | Accounted Parquet bytes | 120.41 GiB | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Failed batch tables | 397 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
 | Held batch tables | 33 | not refreshed | 2026-12-16T22:08:47.730605+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T22:39:13.217527+00:00 |
-| Active repair agents | 1 | +0 | 2026-12-16T22:39:13.405123+00:00 |
-| Returned repairs | 1 | +0 | 2026-12-16T22:39:13.405123+00:00 |
-| Primary free space | 9.51 GiB | -0.00 GiB | 2026-12-16T22:39:13.217334+00:00 |
-| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T22:39:13.217334+00:00 |
-| Run charges | $151.2496 | +$0.9800 | 2026-12-16T22:39:13.235628+00:00 |
-| Project charges | $209.7801 | +$0.9800 | 2026-12-16T22:39:13.235628+00:00 |
-| Pending reservations | $0.8409 | +$0.5117 | 2026-12-16T22:39:13.235628+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T22:44:13.992888+00:00 |
+| Active repair agents | 0 | -1 | 2026-12-16T22:44:14.175148+00:00 |
+| Returned repairs | 2 | +1 | 2026-12-16T22:44:14.175148+00:00 |
+| Primary free space | 9.51 GiB | -0.00 GiB | 2026-12-16T22:44:13.992654+00:00 |
+| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T22:44:13.992654+00:00 |
+| Run charges | $152.6460 | +$1.3965 | 2026-12-16T22:44:14.016337+00:00 |
+| Project charges | $211.1765 | +$1.3965 | 2026-12-16T22:44:14.016337+00:00 |
+| Pending reservations | $1.0939 | +$0.2530 | 2026-12-16T22:44:14.016337+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -122,9 +122,9 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
   },
   "worker_checkpoint_utc": "2026-12-16T22:08:47.730605+00:00",
   "spending": {
-    "run_usd": 151.2495955,
-    "project_usd": 209.7800735,
-    "project_pending_reservations_usd": 0.840855
+    "run_usd": 152.6460472,
+    "project_usd": 211.1765252,
+    "project_pending_reservations_usd": 1.093905
   }
 }
 ```
