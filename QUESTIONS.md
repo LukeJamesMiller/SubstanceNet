@@ -365,7 +365,7 @@ Suggested answers:
 
 ### Q-058 — P-925792b1a514: five unsuccessful repair attempts
 
-**Status:** awaiting owner
+**Status:** answered; acknowledged
 
 row-01-json: MasterDataError: Invalid JSON object or missing path property 'object metadata'
 Affected table sample: ['row-01-table-dd9044172011503ff555c089']
