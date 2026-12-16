@@ -3,44 +3,44 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-16T00:22:19.624091+00:00
+**State:** blocked | **Observed UTC:** 2026-12-16T00:25:59.491738+00:00
 
 **File processing:** ~98.77% (34565/34996); measured 2026-12-16T00:19:15.504359+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 3 returned; supervisor: working.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 2 returned; supervisor: blocked.
 
-**Activity:** Reconcile pool receipt, then stage split-volume pilot if headroom constrained.
+**Activity:** Confirm the controller's supported reload path and reissue the exact CMS pilot once the patched overlay is loaded.
 
-**Issue:** ValueError: substancenet_master_parallel.py: deterministic engine changed; review this compatibility edit:             active_disk_reservation = sum(entry["chunk"]["disk_bytes"] for entry in active) + sum(sh
+**Issue:** The existing controller must be shut down orderly and resumed in the foreground on the same run and ledger to load the installed split-storage compatibility fix (Q-054). The exact CMS pilot was rejected before admission, and wait_for_work confirmed no active work or changed revision. The verified private checkpoint remains accessible with 1,942 required locator gaps; it is not complete.
 
-**Budget:** $46.41 / $100 run; $104.94 / $200 project.
+**Budget:** $47.11 / $100 run; $105.64 / $200 project.
 
 **Final assembly:** prepared; private master verification separate.
 
 ## Advancement since previous report
 
-Since 2026-12-16T00:17:18.799475+00:00 (300.8s; previous GitHub report)
+Since 2026-12-16T00:22:19.624091+00:00 (219.9s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,565 | +0 | 2026-12-16T00:19:15.504359+00:00 |
-| Pending source files | 118 | +0 | 2026-12-16T00:19:15.504359+00:00 |
-| Partial source files | 101 | +0 | 2026-12-16T00:19:15.504359+00:00 |
-| Blocked source files | 212 | +0 | 2026-12-16T00:19:15.504359+00:00 |
-| File coverage | 98.77% | +0.0000 pp | 2026-12-16T00:19:15.504359+00:00 |
-| Validated batch tables | 100,492 | +24 | 2026-12-16T00:19:13.734455+00:00 |
-| Output records | 9,073,219,403 | +6,180,386 | 2026-12-16T00:19:13.734455+00:00 |
-| Accounted Parquet bytes | 94.04 GiB | +0.16 GiB | 2026-12-16T00:19:13.734455+00:00 |
-| Failed batch tables | 500 | +0 | 2026-12-16T00:19:13.734455+00:00 |
-| Held batch tables | 41 | +0 | 2026-12-16T00:19:13.734455+00:00 |
-| Active conversion workers | 0 | -1 | 2026-12-16T00:22:19.624186+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T00:22:19.652131+00:00 |
-| Returned repairs | 3 | +0 | 2026-12-16T00:22:19.652131+00:00 |
-| Primary free space | 52.93 GiB | -0.79 GiB | 2026-12-16T00:22:19.624091+00:00 |
-| Data-volume free space | 0.62 GiB | -0.19 GiB | 2026-12-16T00:22:19.624091+00:00 |
-| Run charges | $46.4113 | +$0.2916 | 2026-12-16T00:22:19.632441+00:00 |
-| Project charges | $104.9417 | +$0.2916 | 2026-12-16T00:22:19.632441+00:00 |
-| Pending reservations | $0.3774 | +$0.3774 | 2026-12-16T00:22:19.632441+00:00 |
+| Completed source files | 34,565 | not refreshed | 2026-12-16T00:19:15.504359+00:00 |
+| Pending source files | 118 | not refreshed | 2026-12-16T00:19:15.504359+00:00 |
+| Partial source files | 101 | not refreshed | 2026-12-16T00:19:15.504359+00:00 |
+| Blocked source files | 212 | not refreshed | 2026-12-16T00:19:15.504359+00:00 |
+| File coverage | 98.77% | not refreshed | 2026-12-16T00:19:15.504359+00:00 |
+| Validated batch tables | 100,492 | not refreshed | 2026-12-16T00:19:13.734455+00:00 |
+| Output records | 9,073,219,403 | not refreshed | 2026-12-16T00:19:13.734455+00:00 |
+| Accounted Parquet bytes | 94.04 GiB | not refreshed | 2026-12-16T00:19:13.734455+00:00 |
+| Failed batch tables | 500 | not refreshed | 2026-12-16T00:19:13.734455+00:00 |
+| Held batch tables | 41 | not refreshed | 2026-12-16T00:19:13.734455+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-16T00:25:59.491842+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-16T00:25:59.539112+00:00 |
+| Returned repairs | 2 | -1 | 2026-12-16T00:25:59.539112+00:00 |
+| Primary free space | 52.93 GiB | -0.00 GiB | 2026-12-16T00:25:59.491738+00:00 |
+| Data-volume free space | 0.62 GiB | +0.00 GiB | 2026-12-16T00:25:59.491738+00:00 |
+| Run charges | $47.1134 | +$0.7022 | 2026-12-16T00:25:59.504111+00:00 |
+| Project charges | $105.6439 | +$0.7022 | 2026-12-16T00:25:59.504111+00:00 |
+| Pending reservations | $0.0000 | -$0.3774 | 2026-12-16T00:25:59.504111+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
