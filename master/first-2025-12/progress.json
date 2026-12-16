@@ -3,9 +3,9 @@
   "task_key": "517bfebe48b5ebafe1c6",
   "budget_epoch": "parquet-master-v1",
   "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
-  "state": "starting",
-  "observed_utc": "2026-12-16T17:43:32.970172+00:00",
-  "activity": "starting",
+  "state": "running",
+  "observed_utc": "2026-12-16T17:48:32.886473+00:00",
+  "activity": "Converting eligible retained census tables across source families",
   "issue": "",
   "settings": {
     "version": 1,
@@ -20,71 +20,95 @@
     "max_model_calls": null
   },
   "counts": {
-    "bytes_written": 120628262312,
+    "bytes_written": 121695737967,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 93210,
-    "failed_tables": 701,
+    "converted_tables": 93239,
+    "failed_tables": 664,
     "held_tables": 33,
     "known_batch_tables": 102124,
     "output_written_tables": 0,
     "pending_batch_tables": 7,
     "reader_work_remaining": null,
-    "records_written": 9347500891,
+    "records_written": 9355773924,
     "reused_parquet_tables": 8173,
-    "running_tables": 0,
+    "running_tables": 8,
     "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
   "file_coverage": {
+    "state": "measured",
     "completed_percent": 99.03,
     "as_of": "2026-12-16T09:01:51.459336+00:00",
     "files": {
-      "completed": 34644,
-      "partial": 27,
-      "pending": 115,
       "blocked": 198,
-      "total": 34984,
-      "non_data_references": 31621,
       "catalog_asset_ids": 66605,
-      "without_table_entries": 6,
+      "completed": 34644,
       "missing_reader_or_table_mapping": 25,
-      "partial_with_blocked_tables": 27
+      "non_data_references": 31621,
+      "partial": 27,
+      "partial_with_blocked_tables": 27,
+      "pending": 115,
+      "total": 34984,
+      "without_table_entries": 6
     },
-    "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity."
+    "tables": {
+      "adopted_outputs": 115,
+      "blocked": 516,
+      "catalog_table_ids": 120794,
+      "completed_journal_ids_outside_catalog": 48,
+      "conflicting_asset_ids": 0,
+      "direct_link_ids_outside_catalog": 0,
+      "direct_output_links": 9,
+      "non_data_references": 18623,
+      "pending": 435,
+      "with_output_evidence": 101220,
+      "without_matching_asset": 0
+    },
+    "journal": {
+      "canonical_job_rows": 102035,
+      "ignored_pilot_rows": 89
+    },
+    "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity.",
+    "worklist_path": "file-coverage.sqlite3",
+    "evidence_paths": [
+      "inputs/catalog.sqlite3",
+      "parallel_batches.sqlite3",
+      "output-reconciliation.jsonl"
+    ]
   },
-  "worker_checkpoint_utc": "2026-12-16T09:01:48.368743+00:00",
+  "worker_checkpoint_utc": "2026-12-16T17:48:32.051661+00:00",
   "repair_counts": {
-    "active": 0,
+    "active": 3,
     "ready": 2
   },
-  "repair_activity": "deterministic only; 2 retained legacy reports awaiting review",
+  "repair_activity": "3 active, 0 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review",
   "problems": {
     "counts": {
-      "resolved": 353,
-      "open": 261
+      "resolved": 378,
+      "open": 237
     },
     "deferred": [],
     "legacy_returned_count": 2
   },
   "repair_admission": {
-    "mode": "implement_fixes",
-    "pending_fix_count": 6,
+    "mode": "solve_blockers",
+    "pending_fix_count": 5,
     "high": 15,
     "low": 5,
-    "constraint": "New independent repair investigations not admitted; targeted follow-up and conversion remain eligible",
+    "constraint": "",
     "directions_revision": "4bf854e17919ba9ed00c2354db6777f185c467c505ad5fbc1acfecef6c5565bc",
     "received_utc": "2026-12-16T17:43:33.523851+00:00",
     "applied_utc": "2026-12-16T05:38:03.964259+00:00",
-    "transitioned_utc": "2026-12-16T05:38:03.964256+00:00",
-    "transition_pending_count": 28
+    "transitioned_utc": "2026-12-16T17:43:46.265159+00:00",
+    "transition_pending_count": 5
   },
-  "queued_conversion_count": 0,
-  "updated_utc": "2026-12-16T17:43:32.970172+00:00",
+  "queued_conversion_count": 3,
+  "updated_utc": "2026-12-16T17:48:32.886473+00:00",
   "interval": {
     "baseline": "previous GitHub report",
-    "from_utc": "2026-12-16T09:01:51.889467+00:00",
-    "to_utc": "2026-12-16T17:43:32.970172+00:00",
-    "elapsed_seconds": 31301.080705,
+    "from_utc": "2026-12-16T17:43:32.970172+00:00",
+    "to_utc": "2026-12-16T17:48:32.886473+00:00",
+    "elapsed_seconds": 299.916301,
     "metrics": {
       "completed_files": {
         "current": 34644,
@@ -132,138 +156,138 @@
         "measurement_seconds": 0.0
       },
       "validated_batches": {
-        "current": 101383,
-        "as_of": "2026-12-16T09:01:48.368743+00:00",
-        "delta": null,
-        "state": "cached",
+        "current": 101412,
+        "as_of": "2026-12-16T17:48:32.051661+00:00",
+        "delta": 29,
+        "state": "measured",
         "previous": 101383,
         "previous_as_of": "2026-12-16T09:01:48.368743+00:00",
-        "measurement_seconds": 0.0
+        "measurement_seconds": 31603.682918
       },
       "output_records": {
-        "current": 9347500891,
-        "as_of": "2026-12-16T09:01:48.368743+00:00",
-        "delta": null,
-        "state": "cached",
+        "current": 9355773924,
+        "as_of": "2026-12-16T17:48:32.051661+00:00",
+        "delta": 8273033,
+        "state": "measured",
         "previous": 9347500891,
         "previous_as_of": "2026-12-16T09:01:48.368743+00:00",
-        "measurement_seconds": 0.0
+        "measurement_seconds": 31603.682918
       },
       "output_bytes": {
-        "current": 120628262312,
-        "as_of": "2026-12-16T09:01:48.368743+00:00",
-        "delta": null,
-        "state": "cached",
+        "current": 121695737967,
+        "as_of": "2026-12-16T17:48:32.051661+00:00",
+        "delta": 1067475655,
+        "state": "measured",
         "previous": 120628262312,
         "previous_as_of": "2026-12-16T09:01:48.368743+00:00",
-        "measurement_seconds": 0.0
+        "measurement_seconds": 31603.682918
       },
       "failed_batches": {
-        "current": 701,
-        "as_of": "2026-12-16T09:01:48.368743+00:00",
-        "delta": null,
-        "state": "cached",
+        "current": 664,
+        "as_of": "2026-12-16T17:48:32.051661+00:00",
+        "delta": -37,
+        "state": "measured",
         "previous": 701,
         "previous_as_of": "2026-12-16T09:01:48.368743+00:00",
-        "measurement_seconds": 0.0
+        "measurement_seconds": 31603.682918
       },
       "held_batches": {
         "current": 33,
-        "as_of": "2026-12-16T09:01:48.368743+00:00",
-        "delta": null,
-        "state": "cached",
+        "as_of": "2026-12-16T17:48:32.051661+00:00",
+        "delta": 0,
+        "state": "measured",
         "previous": 33,
         "previous_as_of": "2026-12-16T09:01:48.368743+00:00",
-        "measurement_seconds": 0.0
+        "measurement_seconds": 31603.682918
       },
       "active_workers": {
-        "current": 0,
-        "as_of": "2026-12-16T17:43:32.970415+00:00",
-        "delta": 0,
+        "current": 8,
+        "as_of": "2026-12-16T17:48:32.051661+00:00",
+        "delta": 8,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T09:01:51.889645+00:00",
-        "measurement_seconds": 31301.08077
+        "previous_as_of": "2026-12-16T17:43:32.970415+00:00",
+        "measurement_seconds": 299.081246
       },
       "active_repairs": {
-        "current": 0,
-        "as_of": "2026-12-16T17:43:33.198441+00:00",
-        "delta": 0,
+        "current": 3,
+        "as_of": "2026-12-16T17:48:33.568544+00:00",
+        "delta": 3,
         "state": "measured",
         "previous": 0,
-        "previous_as_of": "2026-12-16T09:01:52.036892+00:00",
-        "measurement_seconds": 31301.161549
+        "previous_as_of": "2026-12-16T17:43:33.198441+00:00",
+        "measurement_seconds": 300.370103
       },
       "ready_repairs": {
         "current": 2,
-        "as_of": "2026-12-16T17:43:33.198441+00:00",
+        "as_of": "2026-12-16T17:48:33.568544+00:00",
         "delta": 0,
         "state": "measured",
         "previous": 2,
-        "previous_as_of": "2026-12-16T09:01:52.036892+00:00",
-        "measurement_seconds": 31301.161549
+        "previous_as_of": "2026-12-16T17:43:33.198441+00:00",
+        "measurement_seconds": 300.370103
       },
       "primary_free": {
-        "current": 6952812544,
-        "as_of": "2026-12-16T17:43:32.970172+00:00",
-        "delta": -16211968,
+        "current": 5582577664,
+        "as_of": "2026-12-16T17:48:32.886473+00:00",
+        "delta": -1370234880,
         "state": "measured",
-        "previous": 6969024512,
-        "previous_as_of": "2026-12-16T09:01:51.889467+00:00",
-        "measurement_seconds": 31301.080705
+        "previous": 6952812544,
+        "previous_as_of": "2026-12-16T17:43:32.970172+00:00",
+        "measurement_seconds": 299.916301
       },
       "data_free": {
-        "current": 2247565312,
-        "as_of": "2026-12-16T17:43:32.970172+00:00",
-        "delta": 0,
+        "current": 2243899392,
+        "as_of": "2026-12-16T17:48:32.886473+00:00",
+        "delta": -3665920,
         "state": "measured",
         "previous": 2247565312,
-        "previous_as_of": "2026-12-16T09:01:51.889467+00:00",
-        "measurement_seconds": 31301.080705
+        "previous_as_of": "2026-12-16T17:43:32.970172+00:00",
+        "measurement_seconds": 299.916301
       },
       "run_spending": {
-        "current": 91.7338079,
-        "as_of": "2026-12-16T17:43:32.984091+00:00",
-        "delta": 0.0,
+        "current": 94.0296637,
+        "as_of": "2026-12-16T17:48:32.945538+00:00",
+        "delta": 2.2958557999999982,
         "state": "measured",
         "previous": 91.7338079,
-        "previous_as_of": "2026-12-16T09:01:51.902036+00:00",
-        "measurement_seconds": 31301.082055
+        "previous_as_of": "2026-12-16T17:43:32.984091+00:00",
+        "measurement_seconds": 299.961447
       },
       "project_spending": {
-        "current": 150.2642859,
-        "as_of": "2026-12-16T17:43:32.984091+00:00",
-        "delta": 0.0,
+        "current": 152.5601417,
+        "as_of": "2026-12-16T17:48:32.945538+00:00",
+        "delta": 2.2958557999999982,
         "state": "measured",
         "previous": 150.2642859,
-        "previous_as_of": "2026-12-16T09:01:51.902036+00:00",
-        "measurement_seconds": 31301.082055
+        "previous_as_of": "2026-12-16T17:43:32.984091+00:00",
+        "measurement_seconds": 299.961447
       },
       "pending_reservations": {
-        "current": 0.329125,
-        "as_of": "2026-12-16T17:43:32.984091+00:00",
-        "delta": 0.0,
+        "current": 1.84779,
+        "as_of": "2026-12-16T17:48:32.945538+00:00",
+        "delta": 1.518665,
         "state": "measured",
         "previous": 0.329125,
-        "previous_as_of": "2026-12-16T09:01:51.902036+00:00",
-        "measurement_seconds": 31301.082055
+        "previous_as_of": "2026-12-16T17:43:32.984091+00:00",
+        "measurement_seconds": 299.961447
       }
     }
   },
   "resources": {
-    "active_workers": 0,
-    "configured_workers": null,
-    "requested_workers": null,
+    "active_workers": 8,
+    "configured_workers": 8,
+    "requested_workers": 8,
     "throttling_reason": null,
-    "resource_deferred": null,
-    "disk_free_bytes": null,
-    "available_bytes": null
+    "resource_deferred": 0,
+    "disk_free_bytes": 2243899392,
+    "available_bytes": 6329024512
   },
   "spending": {
-    "run_usd": 91.7338079,
-    "project_usd": 150.2642859,
-    "project_pending_reservations_usd": 0.329125,
-    "run_pending_reservations_usd": 0.329125
+    "run_usd": 94.0296637,
+    "project_usd": 152.5601417,
+    "project_pending_reservations_usd": 1.84779,
+    "run_pending_reservations_usd": 1.84779
   },
   "source_document_map": {
     "state": "prepared",
