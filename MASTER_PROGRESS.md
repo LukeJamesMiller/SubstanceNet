@@ -2,13 +2,15 @@
 
 ## Parquet master
 
-**State:** starting | **Observed UTC:** 2026-12-16T21:16:54.959475+00:00
+**State:** running | **Observed UTC:** 2026-12-16T21:21:54.814519+00:00
 
-**File processing:** ~99.09% (34664/34984); measured 2026-12-16T19:17:58.375813+00:00.
+**File processing:** ~99.09% (34664/34984); measured 2026-12-16T21:18:05.156183+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: deterministic only; 2 retained legacy reports awaiting review.
+**Workers:** 1 active / 8 requested. Engineering: 1 active, 0 returned; supervisor: working (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol; 2 retained legacy reports awaiting review.
 
-**Repair mode:** Solve blockers; **12 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
+**Latest conversion request** (2026-12-16T21:18:05.576422+00:00) · running · 37 selected IDs
+
+**Repair mode:** Solve blockers; **12 pending fixes** (switch at 15, resume at 5). Active workers: 1 conversion, 1 repair.
 
 **Fixes since previous report:** 0 integrated, 0 validated.
 
@@ -18,42 +20,42 @@
 
 **Controller:** next-04.3-native-recovery; owner direction read: 1ed861cb1a001f8c9f83c0e8101b3b2069a9d65bc5529786fa1f7d1e4d8efe3b.
 
-**Activity:** starting
+**Activity:** Converting eligible retained census tables across source families
 
 **Issue:** None reported
 
-**Budget:** $113.59 / $130 run; $172.12 / $200 project.
+**Budget:** $115.20 / $130 run; $173.73 / $200 project.
 
-**Unresolved request exposure:** $0.00.
+**Unresolved request exposure:** $0.33.
 
-**Engineering problems:** {'resolved': 520, 'open': 97}; queued conversions: 1.
+**Engineering problems:** {'resolved': 550, 'open': 67}; queued conversions: 1.
 
 **Final assembly:** prepared; private master verification separate.
 
 ## Advancement since previous report
 
-Since 2026-12-16T20:42:44.659950+00:00 (2050.3s; previous GitHub report)
+Since 2026-12-16T21:16:54.959475+00:00 (299.9s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,664 | not refreshed | 2026-12-16T19:17:58.375813+00:00 |
-| Pending source files | 115 | not refreshed | 2026-12-16T19:17:58.375813+00:00 |
-| Partial source files | 28 | not refreshed | 2026-12-16T19:17:58.375813+00:00 |
-| Blocked source files | 177 | not refreshed | 2026-12-16T19:17:58.375813+00:00 |
-| File coverage | 99.09% | not refreshed | 2026-12-16T19:17:58.375813+00:00 |
-| Validated batch tables | 101,606 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Output records | 9,394,750,099 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Accounted Parquet bytes | 118.06 GiB | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Failed batch tables | 478 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Held batch tables | 33 | not refreshed | 2026-12-16T18:42:37.230848+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-16T21:16:54.959727+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-16T21:16:55.146387+00:00 |
-| Returned repairs | 2 | +0 | 2026-12-16T21:16:55.146387+00:00 |
-| Primary free space | 16.39 GiB | -0.00 GiB | 2026-12-16T21:16:54.959475+00:00 |
-| Data-volume free space | 5.57 GiB | +0.00 GiB | 2026-12-16T21:16:54.959475+00:00 |
-| Run charges | $113.5928 | +$0.0000 | 2026-12-16T21:16:54.974938+00:00 |
-| Project charges | $172.1233 | +$0.0000 | 2026-12-16T21:16:54.974938+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-16T21:16:54.974938+00:00 |
+| Completed source files | 34,664 | +0 | 2026-12-16T21:18:05.156183+00:00 |
+| Pending source files | 115 | +0 | 2026-12-16T21:18:05.156183+00:00 |
+| Partial source files | 28 | +0 | 2026-12-16T21:18:05.156183+00:00 |
+| Blocked source files | 177 | +0 | 2026-12-16T21:18:05.156183+00:00 |
+| File coverage | 99.09% | +0.0000 pp | 2026-12-16T21:18:05.156183+00:00 |
+| Validated batch tables | 101,642 | +36 | 2026-12-16T21:21:51.223309+00:00 |
+| Output records | 9,405,020,071 | +10,269,972 | 2026-12-16T21:21:51.223309+00:00 |
+| Accounted Parquet bytes | 119.68 GiB | +1.62 GiB | 2026-12-16T21:21:51.223309+00:00 |
+| Failed batch tables | 441 | -37 | 2026-12-16T21:21:51.223309+00:00 |
+| Held batch tables | 33 | +0 | 2026-12-16T21:21:51.223309+00:00 |
+| Active conversion workers | 1 | +1 | 2026-12-16T21:21:51.223309+00:00 |
+| Active repair agents | 1 | +1 | 2026-12-16T21:21:55.051473+00:00 |
+| Returned repairs | 2 | +0 | 2026-12-16T21:21:55.051473+00:00 |
+| Primary free space | 14.74 GiB | -1.66 GiB | 2026-12-16T21:21:54.814519+00:00 |
+| Data-volume free space | 5.57 GiB | -0.00 GiB | 2026-12-16T21:21:54.814519+00:00 |
+| Run charges | $115.1965 | +$1.6037 | 2026-12-16T21:21:54.829632+00:00 |
+| Project charges | $173.7270 | +$1.6037 | 2026-12-16T21:21:54.829632+00:00 |
+| Pending reservations | $0.7637 | +$0.4345 | 2026-12-16T21:21:54.829632+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -65,52 +67,64 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
 {
   "coverage": {
     "files": {
-      "blocked": 177,
-      "catalog_asset_ids": 66605,
       "completed": 34664,
-      "missing_reader_or_table_mapping": 25,
-      "non_data_references": 31621,
       "partial": 28,
-      "partial_with_blocked_tables": 27,
       "pending": 115,
+      "blocked": 177,
       "total": 34984,
-      "without_table_entries": 6
+      "non_data_references": 31621,
+      "catalog_asset_ids": 66605,
+      "without_table_entries": 6,
+      "missing_reader_or_table_mapping": 25,
+      "partial_with_blocked_tables": 27
     },
-    "tables": null,
+    "tables": {
+      "catalog_table_ids": 120794,
+      "with_output_evidence": 101463,
+      "non_data_references": 18623,
+      "blocked": 273,
+      "adopted_outputs": 115,
+      "direct_output_links": 29,
+      "pending": 435,
+      "without_matching_asset": 0,
+      "conflicting_asset_ids": 0,
+      "completed_journal_ids_outside_catalog": 48,
+      "direct_link_ids_outside_catalog": 0
+    },
     "completed_percent": 99.09,
-    "as_of": "2026-12-16T19:17:58.375813+00:00",
+    "as_of": "2026-12-16T21:18:05.156183+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity."
   },
   "counts": {
-    "bytes_written": 126768365061,
+    "bytes_written": 128505179386,
     "concrete_conversion_exceptions": 0,
-    "converted_tables": 93433,
-    "failed_tables": 478,
+    "converted_tables": 93469,
+    "failed_tables": 441,
     "held_tables": 33,
     "known_batch_tables": 102124,
     "output_written_tables": 0,
     "pending_batch_tables": 7,
     "reader_work_remaining": null,
-    "records_written": 9394750099,
+    "records_written": 9405020071,
     "reused_parquet_tables": 8173,
-    "running_tables": 0,
+    "running_tables": 1,
     "unknown_size_receipts": 0,
     "usable_structured_tables": null
   },
   "resources": {
-    "active_workers": 0,
-    "configured_workers": null,
-    "requested_workers": null,
+    "active_workers": 1,
+    "configured_workers": 8,
+    "requested_workers": 8,
     "throttling_reason": null,
-    "resource_deferred": null,
-    "disk_free_bytes": null,
-    "available_bytes": null
+    "resource_deferred": 0,
+    "disk_free_bytes": 5981442048,
+    "available_bytes": 6321061888
   },
-  "worker_checkpoint_utc": "2026-12-16T18:42:37.230848+00:00",
+  "worker_checkpoint_utc": "2026-12-16T21:21:51.223309+00:00",
   "spending": {
-    "run_usd": 113.5927764,
-    "project_usd": 172.1232544,
-    "project_pending_reservations_usd": 0.329125
+    "run_usd": 115.1964904,
+    "project_usd": 173.7269684,
+    "project_pending_reservations_usd": 0.763655
   }
 }
 ```
