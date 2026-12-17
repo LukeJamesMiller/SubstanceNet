@@ -15,6 +15,7 @@ from pathlib import Path
 import sqlite3
 import uuid
 
+from substancenet_master_map_cleanup import prune_source_map_generations
 from substancenet_master_catalog import EVIDENCE_REVISION
 from substancenet_master_coverage import collect_file_coverage, _readonly, _signature, _utc_now
 from substancenet_master_data import (MasterDataError, MasterInterface, _validate_manifest_metadata)
@@ -268,6 +269,7 @@ def build_source_document_map(work_directory):
         entrypoint = work / "master-entrypoint.json"
         if entrypoint.is_file():
             previous = json.loads(entrypoint.read_text(encoding="utf-8"))
+            prune_source_map_generations(work, previous)
             if previous.get("version") == VERSION and previous.get("source_signatures") == signatures:
                 if all(_inside(work, item["path"]).is_file() for item in previous["files"].values()):
                     return dict(previous["result"], cache_state="unchanged")
@@ -388,6 +390,7 @@ def build_source_document_map(work_directory):
                     "files": {key: {"path": path.relative_to(work).as_posix(), "size_bytes": path.stat().st_size} for key, path in paths.items()},
                     "private": True, "public_release_ready": False}
         _write_json(entrypoint, manifest)
+        prune_source_map_generations(work, manifest)
         return result
     finally:
         if volume_fd is not None:
