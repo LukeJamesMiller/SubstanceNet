@@ -413,6 +413,6 @@ Suggested answers:
 - Provide additional data-volume space and remeasure
 - Leave this archive pending; continue other conversion work
 
-**Answer:** 
+**Answer:** Do not purchase additional storage. Reclaim working space on both volumes now using the existing working-storage authorization. Prioritize disposable temporary and extraction files, obsolete map generations, redundant cached inputs with preserved originals, and abandoned or reproducible workspaces. Reuse the existing storage and restoration records and honor live dependencies and locks. Preserve original source files or their retained recoverable copies, accepted Parquet, source mappings, useful repairs, receipts, and the spending ledger. Reacquire redundant working inputs on demand if needed. Recover enough data-volume space for the ACS archive and reasonable headroom on the primary volume; measure available space, then start eligible ACS conversion as soon as it fits. Continue independent conversions concurrently when possible. Report actual space recovered and remaining constraints. No storage purchase, new budget allowance, extra provenance investigation, or release work is authorized.
 
 <!-- substancenet-census-questions:end -->
