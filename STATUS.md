@@ -3,11 +3,11 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** budget_blocked | **Observed UTC:** 2026-12-17T00:44:35.155014+00:00
+**State:** stopped | **Observed UTC:** 2026-12-17T00:48:00.671480+00:00
 
 **File processing:** ~99.67% (34870/34984); measured 2026-12-17T00:22:25.154740+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: budget_blocked (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: stopped (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
 
 **Latest conversion request** (2026-12-17T00:22:25.191109+00:00) · returned · 14 selected IDs · validated 0, failed 14, held 0, interrupted 0
 
@@ -35,7 +35,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-17T00:39:33.350810+00:00 (301.8s; previous GitHub report)
+Since 2026-12-17T00:44:35.155014+00:00 (205.5s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -49,14 +49,14 @@ Since 2026-12-17T00:39:33.350810+00:00 (301.8s; previous GitHub report)
 | Accounted Parquet bytes | 120.53 GiB | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
 | Failed batch tables | 281 | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
 | Held batch tables | 21 | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-17T00:44:35.155183+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-17T00:44:35.352762+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-17T00:44:35.352762+00:00 |
-| Primary free space | 2.79 GiB | -0.00 GiB | 2026-12-17T00:44:35.155014+00:00 |
-| Data-volume free space | 4.97 GiB | +0.00 GiB | 2026-12-17T00:44:35.155014+00:00 |
-| Run charges | $179.3170 | +$0.0000 | 2026-12-17T00:44:35.172706+00:00 |
-| Project charges | $237.8474 | +$0.0000 | 2026-12-17T00:44:35.172706+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-17T00:44:35.172706+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-17T00:48:00.671664+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-17T00:48:00.869865+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-17T00:48:00.869865+00:00 |
+| Primary free space | 2.79 GiB | -0.00 GiB | 2026-12-17T00:48:00.671480+00:00 |
+| Data-volume free space | 4.97 GiB | +0.00 GiB | 2026-12-17T00:48:00.671480+00:00 |
+| Run charges | $179.3170 | +$0.0000 | 2026-12-17T00:48:00.690627+00:00 |
+| Project charges | $237.8474 | +$0.0000 | 2026-12-17T00:48:00.690627+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-17T00:48:00.690627+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
