@@ -3,7 +3,7 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** budget_blocked | **Observed UTC:** 2026-12-17T00:24:00.867170+00:00
+**State:** budget_blocked | **Observed UTC:** 2026-12-17T00:24:31.710422+00:00
 
 **File processing:** ~99.67% (34870/34984); measured 2026-12-17T00:22:25.154740+00:00.
 
@@ -17,15 +17,15 @@
 
 **Repair policy:** read directions revision 40c77687c15fa27cc295caf87248fb2bbf396018dfb15440f50ba1733ec5f6a5 at 2026-12-16T23:37:56.418359+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** BudgetExceeded: Request reservation $0.541180 exceeds the remaining allowance $0.538553..
+**Constraints:** BudgetExceeded: Request reservation $0.447360 exceeds the remaining allowance $0.353919..
 
 **Controller:** next-04.3-native-recovery; owner direction read: 40c77687c15fa27cc295caf87248fb2bbf396018dfb15440f50ba1733ec5f6a5.
 
 **Activity:** Apply the installed metadata reader to other matching JSON failures, then review ACS access work.
 
-**Issue:** BudgetExceeded: Request reservation $0.541180 exceeds the remaining allowance $0.538553.
+**Issue:** BudgetExceeded: Request reservation $0.447360 exceeds the remaining allowance $0.353919.
 
-**Budget:** $179.13 / $180 run; $237.66 / $250 project.
+**Budget:** $179.32 / $180 run; $237.85 / $250 project.
 
 **Unresolved request exposure:** $0.33.
 
@@ -35,7 +35,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-17T00:23:25.549118+00:00 (35.3s; previous GitHub report)
+Since 2026-12-17T00:24:00.867170+00:00 (30.8s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -49,14 +49,14 @@ Since 2026-12-17T00:23:25.549118+00:00 (35.3s; previous GitHub report)
 | Accounted Parquet bytes | 120.53 GiB | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
 | Failed batch tables | 281 | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
 | Held batch tables | 21 | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-17T00:24:00.867580+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-17T00:24:01.111599+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-17T00:24:01.111599+00:00 |
-| Primary free space | 2.79 GiB | -0.00 GiB | 2026-12-17T00:24:00.867170+00:00 |
-| Data-volume free space | 4.97 GiB | +0.00 GiB | 2026-12-17T00:24:00.867170+00:00 |
-| Run charges | $179.1323 | +$0.3018 | 2026-12-17T00:24:00.886139+00:00 |
-| Project charges | $237.6628 | +$0.3018 | 2026-12-17T00:24:00.886139+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-17T00:24:00.886139+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-17T00:24:31.710639+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-17T00:24:31.898584+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-17T00:24:31.898584+00:00 |
+| Primary free space | 2.79 GiB | -0.00 GiB | 2026-12-17T00:24:31.710422+00:00 |
+| Data-volume free space | 4.97 GiB | +0.00 GiB | 2026-12-17T00:24:31.710422+00:00 |
+| Run charges | $179.3170 | +$0.1846 | 2026-12-17T00:24:31.729102+00:00 |
+| Project charges | $237.8474 | +$0.1846 | 2026-12-17T00:24:31.729102+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-17T00:24:31.729102+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
