@@ -2,11 +2,11 @@
 
 ## Parquet master
 
-**State:** stopped | **Observed UTC:** 2026-12-17T00:51:45.129602+00:00
+**State:** starting | **Observed UTC:** 2026-12-17T00:52:01.569756+00:00
 
 **File processing:** ~99.67% (34870/34984); measured 2026-12-17T00:22:25.154740+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: stopped (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
+**Workers:** 0 active / 8 requested. Engineering: deterministic only.
 
 **Repair mode:** Solve blockers; **8 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
@@ -14,17 +14,17 @@
 
 **Repair policy:** read directions revision 021ccf675985406e6a50a71b9bb6db45c2572902f5ea92582d09b3f00ab712d4 at 2026-12-17T00:48:48.540301+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** BudgetExceeded: Request reservation $0.445500 exceeds the remaining allowance $0.353919..
+**Constraints:** None reported.
 
 **Controller:** next-04.3-native-recovery; owner direction read: 021ccf675985406e6a50a71b9bb6db45c2572902f5ea92582d09b3f00ab712d4.
 
-**Activity:** Apply the installed metadata reader to other matching JSON failures, then review ACS access work.
+**Activity:** starting
 
-**Issue:** BudgetExceeded: Request reservation $0.445500 exceeds the remaining allowance $0.353919.
+**Issue:** None reported
 
-**Budget:** $179.32 / $180 run; $237.85 / $250 project.
+**Budget:** $179.32 / $210 run; $237.85 / $270 project.
 
-**Unresolved request exposure:** $0.33.
+**Unresolved request exposure:** $0.00.
 
 **Engineering problems:** {'resolved': 591, 'open': 35}; queued conversions: 0.
 
@@ -32,7 +32,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-17T00:49:14.260482+00:00 (150.9s; previous GitHub report)
+Since 2026-12-17T00:51:45.129602+00:00 (16.4s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -46,14 +46,14 @@ Since 2026-12-17T00:49:14.260482+00:00 (150.9s; previous GitHub report)
 | Accounted Parquet bytes | 120.53 GiB | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
 | Failed batch tables | 281 | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
 | Held batch tables | 21 | not refreshed | 2026-12-17T00:22:22.774477+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-17T00:51:45.129782+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-17T00:51:45.343229+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-17T00:51:45.343229+00:00 |
-| Primary free space | 2.79 GiB | -0.00 GiB | 2026-12-17T00:51:45.129602+00:00 |
-| Data-volume free space | 4.97 GiB | +0.00 GiB | 2026-12-17T00:51:45.129602+00:00 |
-| Run charges | $179.3170 | +$0.0000 | 2026-12-17T00:51:45.148727+00:00 |
-| Project charges | $237.8474 | +$0.0000 | 2026-12-17T00:51:45.148727+00:00 |
-| Pending reservations | $0.3291 | +$0.0000 | 2026-12-17T00:51:45.148727+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-17T00:52:01.570135+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-17T00:52:01.894930+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-17T00:52:01.894930+00:00 |
+| Primary free space | 2.79 GiB | -0.00 GiB | 2026-12-17T00:52:01.569756+00:00 |
+| Data-volume free space | 4.97 GiB | +0.00 GiB | 2026-12-17T00:52:01.569756+00:00 |
+| Run charges | $179.3170 | +$0.0000 | 2026-12-17T00:52:01.596873+00:00 |
+| Project charges | $237.8474 | +$0.0000 | 2026-12-17T00:52:01.596873+00:00 |
+| Pending reservations | $0.3291 | +$0.0000 | 2026-12-17T00:52:01.596873+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -76,19 +76,7 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
       "total": 34984,
       "without_table_entries": 6
     },
-    "tables": {
-      "adopted_outputs": 115,
-      "blocked": 43,
-      "catalog_table_ids": 120794,
-      "completed_journal_ids_outside_catalog": 48,
-      "conflicting_asset_ids": 0,
-      "direct_link_ids_outside_catalog": 0,
-      "direct_output_links": 29,
-      "non_data_references": 18655,
-      "pending": 354,
-      "with_output_evidence": 101742,
-      "without_matching_asset": 0
-    },
+    "tables": null,
     "completed_percent": 99.67,
     "as_of": "2026-12-17T00:22:25.154740+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity."
