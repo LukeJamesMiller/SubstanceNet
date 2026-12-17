@@ -2,11 +2,11 @@
 
 ## Parquet master
 
-**State:** budget_blocked | **Observed UTC:** 2026-12-17T01:41:32.199261+00:00
+**State:** stopped | **Observed UTC:** 2026-12-17T01:43:33.948544+00:00
 
 **File processing:** ~99.75% (34897/34984); measured 2026-12-17T01:40:16.369001+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: budget_blocked (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: stopped (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
 
 **Latest conversion request** (2026-12-17T01:40:16.408797+00:00) · returned · 16 selected IDs · validated 16, failed 0, held 0, interrupted 0
 
@@ -34,7 +34,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-17T01:40:59.268278+00:00 (32.9s; previous GitHub report)
+Since 2026-12-17T01:41:32.199261+00:00 (121.7s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -48,14 +48,14 @@ Since 2026-12-17T01:40:59.268278+00:00 (32.9s; previous GitHub report)
 | Accounted Parquet bytes | 121.47 GiB | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
 | Failed batch tables | 248 | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
 | Held batch tables | 20 | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-17T01:41:32.199446+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-17T01:41:32.457289+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-17T01:41:32.457289+00:00 |
-| Primary free space | 8.49 GiB | -0.00 GiB | 2026-12-17T01:41:32.199261+00:00 |
-| Data-volume free space | 2.09 GiB | +0.00 GiB | 2026-12-17T01:41:32.199261+00:00 |
-| Run charges | $203.1863 | +$0.6947 | 2026-12-17T01:41:32.219611+00:00 |
-| Project charges | $261.7168 | +$0.6947 | 2026-12-17T01:41:32.219611+00:00 |
-| Pending reservations | $2.7128 | -$1.1212 | 2026-12-17T01:41:32.219611+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-17T01:43:33.948743+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-17T01:43:34.177285+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-17T01:43:34.177285+00:00 |
+| Primary free space | 8.49 GiB | -0.00 GiB | 2026-12-17T01:43:33.948544+00:00 |
+| Data-volume free space | 2.09 GiB | +0.00 GiB | 2026-12-17T01:43:33.948544+00:00 |
+| Run charges | $203.1863 | +$0.0000 | 2026-12-17T01:43:33.968342+00:00 |
+| Project charges | $261.7168 | +$0.0000 | 2026-12-17T01:43:33.968342+00:00 |
+| Pending reservations | $2.7128 | +$0.0000 | 2026-12-17T01:43:33.968342+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
