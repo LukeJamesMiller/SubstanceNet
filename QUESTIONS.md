@@ -402,4 +402,17 @@ Suggested answers:
 
 **Answer:** Use the [working storage directions](OVERRIDES.md#working-storage) to recover space from reproducible working files. Astra may stop excess work and redo unfinished computation from preserved originals. Keep provenance, accepted output, useful repairs, the exact queued row-56 request and the ledger. Recovery need not wait for the historical worktree trim. This answer does not approve the tracked deletions, a paid launch or any budget change. Report measured space released on each device and whether the next batch fits.
 
+### Q-061 — Additional data-volume capacity for the 244-table ACS archive
+
+**Status:** awaiting owner
+
+The installed split reader avoids a second TAR, but no guarded cleanup yielded bytes. Current plan needs at least 5,691,711,488 bytes free on the data volume while retaining primary capacity; the last measured shortfall was about 352 MB. Adding 1 GiB to the data volume would allow remeasurement and the first canonical pilot; it does not guarantee all 244 outputs fit. Independent conversions continue.
+
+Suggested answers:
+
+- Provide additional data-volume space and remeasure
+- Leave this archive pending; continue other conversion work
+
+**Answer:** 
+
 <!-- substancenet-census-questions:end -->
