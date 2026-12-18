@@ -20,6 +20,7 @@ def main():
             files = json.loads(archive.read(manifest))["files"]
             reader_tool = "runtime/tools/install_reader_dependencies.py"
             selected = [installer, manifest, "runtime/tools/reconcile_reporting.py", reader_tool, *files]
+            selected.extend(["runtime/tools/reader_merges.json", "runtime/tools/data_signatures.py"])
             selected.extend("base/" + k for k, record in files.items() if record["before"])
             selected.extend("root-base/" + k for k, record in files.items() if record.get("root_before"))
             for key in selected:

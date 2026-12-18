@@ -43,7 +43,7 @@ def kind(table):
     return None
 
 
-def extra_configurations(catalog, conditions, parameters):
+def extra_configurations(catalog, conditions, parameters, *, select=kind):
     # Inspect only the catalog subset with a new format or member class.
     query = """SELECT payload FROM records WHERE """ + ' AND '.join(conditions) + """
         AND (json_extract(payload,'$.format') IN ('xls','tab','jsonl','ndjson','psv','txt','tar','tar.gz')
@@ -59,7 +59,7 @@ def extra_configurations(catalog, conditions, parameters):
     groups = {}
     for payload, in catalog.execute(query, parameters):
         table = json.loads(payload)
-        route = kind(table)
+        route = select(table)
         if route:
             groups.setdefault((table['row'], route), set()).add(table['format'])
     return groups

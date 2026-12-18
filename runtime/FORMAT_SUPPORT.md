@@ -25,11 +25,12 @@ This change targets the installed Next Review 04 controller and the existing pri
 
 ## Recovery for a blocked reservation and reporting conflict
 
-The cumulative [Linux ZIP](SubstanceNet_Agent_Install.zip) includes the native readers, prompts, request sizing and report synchronization. Use this package on the stopped installation.
+The cumulative [Linux ZIP](SubstanceNet_Agent_Merge.zip) includes the native readers, prompts, request sizing and report synchronization. Use this package on the stopped installation.
 
-- The installer checks the four converter modules against both the root checkout and the runtime source at GitHub revision `7fa87fba70cd8130b39753bebfe55d8bee683061`, using the original runtime source at `57ac692a30304d8a278b899c663292c9eb77493d` as the pre-update baseline. It can preserve independent local edits. It prints the installed SHA-256 if an overlap prevents installation.
+- On the December 18 installation, the installer checks all four installed SHA-256 digests as a group. It applies the [reviewed edits](tools/reader_merges.json) to the installed converters in memory. The edits keep the source-specific handlers, CMS occurrence links, and local reader constants. The file contains only the changed code and line ranges. Each range uses a zero-based start and an exclusive stop.
+- The installer computes the original and updated reader fingerprints from the two versions of the actual installed module. It checks the mappings with the Parquet interpreter before writing. Existing reader keys continue to identify completed work. A subsequent installation checks the saved backup and the installed bytes before skipping the edits.
+- For earlier installations, the installer checks the four converter modules against both the root checkout and the runtime source at GitHub revision `7fa87fba70cd8130b39753bebfe55d8bee683061`, using the original runtime source at `57ac692a30304d8a278b899c663292c9eb77493d` as the pre-update baseline. It can preserve independent local edits. It prints the installed SHA-256 if an overlap prevents installation.
 - Missing reader helpers and unmodified earlier dependencies are restored from verified sources. Local variants are retained. The installer imports the staged readers and checks five routes before updating live modules.
-
 - After a refused reservation, the controller keeps the input bound and uses the installed pricing code to fit the output to the recovery, run and project limits. It reserves the full adjusted request before it sends the same output limit to the model. It keeps the original pending amounts. When the previous conversation leaves too little room for a reply, the controller can shorten the context once and retry admission.
 - The installer can synchronize report history with GitHub while the controller is stopped. It saves private copies of the affected runtime mirrors and contract, preserves non-overlapping edits, and keeps overlapping mirror edits in the printed backup folder. It stops on conflicting owner instructions, staged files or unrelated incoming changes. It does not push, reset or stash the checkout.
 
@@ -38,13 +39,13 @@ Run this in the droplet shell as `substancenet`. If the controller is active, st
 ```bash
 (
   set -e
-  cd "$(mktemp -d "$HOME/substancenet-recovery.XXXXXXXX")"
+  cd "$(mktemp -d "$HOME/substancenet-merge.XXXXXXXX")"
   echo "Installation directory $PWD"
-  curl -qfsSL --retry 3 -o SubstanceNet_Agent_Install.zip https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime/SubstanceNet_Agent_Install.zip
-  echo "d4f14060bda63e754db84d34c7611a6c7048288236e2e3ce0b5f9267d011812d  SubstanceNet_Agent_Install.zip" | sha256sum -c -
-  python3 -IB SubstanceNet_Agent_Install.zip --apply --sync-reports
+  curl -qfsSL --retry 3 -o SubstanceNet_Agent_Merge.zip https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime/SubstanceNet_Agent_Merge.zip
+  echo "a6bafe82b823ad2dc2ce764a576bdeda1fe2a4e7ad59a87623d9448bc35e71f9  SubstanceNet_Agent_Merge.zip" | sha256sum -c -
+  python3 -IB SubstanceNet_Agent_Merge.zip --apply --sync-reports
   ~/SubstanceNet/substancenet check
-  python3 -IB SubstanceNet_Agent_Install.zip --readers --apply --system-gdal
+  python3 -IB SubstanceNet_Agent_Merge.zip --readers --apply --system-gdal
 )
 ```
 

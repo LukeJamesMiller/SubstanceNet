@@ -200,6 +200,81 @@ def current(path):
     return checked(path).read_bytes() if path.exists() or path.is_symlink() else None
 
 
+CONVERTERS = tuple(f"runtime/SubstanceNet/substancenet_master_{name}.py"
+                   for name in ("batch", "coverage", "data", "dispatch"))
+
+
+def apply_reviewed_edits(key, old, recipe):
+    """Use zero-based lines of one exact source revision. Copy every untouched byte."""
+    if key not in CONVERTERS or digest(old) != recipe["sha256"] or old is None:
+        raise ValueError(f"Converter differs from the reviewed version: {key}")
+    lines = old.splitlines(keepends=True)
+    cursor = 0
+    output = []
+    for edit in recipe["edits"]:
+        start, stop = edit["start"], edit["stop"]
+        if not cursor <= start <= stop <= len(lines):
+            raise ValueError(f"Invalid converter edit range: {key}")
+        output.extend(lines[cursor:start])
+        output.append("".join(edit["insert"]).encode("utf-8"))
+        cursor = stop
+    output.extend(lines[cursor:])
+    result = b"".join(output)
+    if key.endswith("master_data.py"):
+        # With -I the script directory is deliberately outside sys.path.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            from data_signatures import pin_reader_transition
+            result = pin_reader_transition(old, result)
+        finally:
+            sys.path.pop(0)
+    compile(result, key, "exec")
+    return result
+
+
+def reviewed_converters(package, home, manifest, source):
+    """Recognize the four related versions together, including a verified repeat."""
+    if "reader_merges_sha256" not in manifest:
+        return {}
+    raw = checked(package / "runtime/tools/reader_merges.json").read_bytes()
+    if digest(raw) != manifest["reader_merges_sha256"]:
+        raise ValueError("Converter edit list differs from the package manifest.")
+    recipes = json.loads(raw)
+    if set(recipes) != set(CONVERTERS) or not set(recipes) <= manifest["files"].keys():
+        raise ValueError("Incomplete converter edit list.")
+    versions = {k: current(home / destination(k)) for k in CONVERTERS}
+    accepted = {k: v for k,v in versions.items() if digest(v) == recipes[k]["sha256"]}
+    if len(accepted) < len(recipes):
+        # A repeat must reproduce the installed bytes from a verified original.
+        # Do not accept a marker in a source file as proof of installation.
+        for folder in home.glob(BACKUP_PREFIX + "*"):
+            if folder.is_symlink() or not (folder / "backup.json").is_file():
+                continue
+            record = load(folder / "backup.json")
+            if record.get("manifest_sha256") != digest(source):
+                continue
+            for key in recipes.keys() - accepted.keys():
+                saved = record["files"].get(key)
+                if not saved or saved["after"] != digest(versions[key]):
+                    continue
+                original = current(folder / key)
+                if digest(original) == recipes[key]["sha256"]:
+                    accepted[key] = original
+    if not accepted:
+        return {}  # Other supported GitHub baselines use the standard installer.
+    if len(accepted) != len(recipes):
+        missing = ", ".join(sorted(set(recipes) - set(accepted)))
+        raise ValueError(f"Converter group has unreviewed changes. Kept all files. Check {missing}")
+    merged = {}
+    for key, original in accepted.items():
+        result = apply_reviewed_edits(key, original, recipes[key])
+        if versions[key] not in (original, result):
+            raise ValueError(f"Local converter changed after installation: {key}")
+        merged[key] = (versions[key], result)
+    print("Verified all four converter versions and prepared the reviewed edits.")
+    return merged
+
+
 def plans(package, home, rollback):
     source = checked(package / MANIFEST).read_bytes()
     manifest = json.loads(source)
@@ -214,6 +289,7 @@ def plans(package, home, rollback):
             raise ValueError("The backup belongs to a different update.")
         files = saved["files"]
 
+    reviewed = {} if rollback else reviewed_converters(package, home, manifest, source)
     conflicts = []
     for key, hashes in sorted(files.items()):
         path = checked(home / destination(key))
@@ -240,7 +316,13 @@ def plans(package, home, rollback):
                 raise ValueError(f"Package content differs from manifest: {key}")
             if installed == after:
                 continue
-            if hashes.get("companion"):
+            if key in reviewed:
+                expected, new = reviewed[key]
+                if old != expected:
+                    raise ValueError(f"Concurrent edit detected: {path}")
+                if old == new:
+                    continue
+            elif hashes.get("companion"):
                 # Optional runtime helpers are installed only when missing or
                 # identical to their verified original repository version.
                 if installed is not None and installed != before:
@@ -249,6 +331,9 @@ def plans(package, home, rollback):
                 print(f"Staging required reader helper: {path.name}")
             elif installed and installed == PREVIOUS_CONTROLLER.get(key):
                 print(f"Recognized prior controller file: {path}")
+            elif (key == "runtime/SubstanceNet/substancenet_master_formats.py"
+                  and installed and installed == hashes.get("previous_helper")):
+                print(f"Verified previous format helper: {path.name}")
             elif installed != before:
                 base = checked(package / "base" / key)
                 if not (old is not None and before and base.is_file() and digest(base.read_bytes()) == before):
@@ -328,7 +413,7 @@ sys.path[:0] = sys.argv[1:]
 import pyarrow.parquet
 from substancenet_master_parallel import private_output_mount
 from substancenet_master_format_audit import classify
-from substancenet_master_data import _FORMAT_READER_DEFINITIONS
+from substancenet_master_data import _FORMAT_READER_DEFINITIONS, _FORMAT_SIGNATURE_PAIRS, _reader_ast_signature
 from substancenet_master_coverage import CANONICAL_JOB
 from substancenet_master_native_layers import county_list_layout
 from substancenet_master_native_text import options
@@ -337,6 +422,12 @@ from substancenet_master_partitions import convert
 from substancenet_master_acs_partitions import convert
 if 'native_extra' not in _FORMAT_READER_DEFINITIONS or 'private-unresolved' not in CANONICAL_JOB:
     raise RuntimeError('Missing native reader or journal update')
+if set(_FORMAT_SIGNATURE_PAIRS) != set(_FORMAT_READER_DEFINITIONS) - {'native_extra'}:
+    raise RuntimeError('Missing compatibility mapping for existing reader')
+for fmt, (added, previous) in _FORMAT_SIGNATURE_PAIRS.items():
+    if added != _reader_ast_signature(fmt) or added == previous:
+        raise RuntimeError('Unexpected reader fingerprint for ' + fmt)
+print('Verified compatibility mappings for', len(_FORMAT_SIGNATURE_PAIRS), 'existing readers.')
 cases = [
     dict(row=3,format='xls',name='List 1'),
     dict(row=5,format='zip',archive_member='group.gdb',name='group.gdb#boundary'),
@@ -358,6 +449,7 @@ if any(len(routes.get(t['table_id'], [])) != 1 for t in cases):
             stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
         if result.returncode:
             raise ValueError("Staged reader check failed before installation. " + result.stderr[-1200:])
+        print(result.stdout.strip())
     print('Verified staged imports and five conversion routes.', flush=True)
 
 
@@ -375,7 +467,10 @@ def deploy(package, home, apply=False, rollback=None, sync_reports=False):
             finally:
                 sys.path.pop(0)
             # The repository contract may now match the incoming version.
-            changes = list(plans(package, home, rollback))
+            refreshed = list(plans(package, home, rollback))
+            if [c for c in changes if c.key != "AGENTS.md"] != [c for c in refreshed if c.key != "AGENTS.md"]:
+                raise ValueError("Installed sources changed during report synchronization. Check the working files.")
+            changes = refreshed
         operation = "restore" if rollback else "install"
         print(f"Files to {operation}: {len(changes)}")
         for item in changes:
