@@ -3,8 +3,9 @@
 Keep both originals, the entire index, all receipts and all Parquet files.
 The package pins the ordered ranges from the frozen 2017 and 2018 sidecars.
 """
-from contextlib import closing, ExitStack
+from contextlib import closing, contextmanager, ExitStack
 from datetime import datetime, timezone
+import errno
 import fcntl
 import hashlib
 import json
@@ -12,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import sqlite3
 import stat
 import tempfile
@@ -34,8 +36,50 @@ def _stat(path):
     info = _plain(path).stat()
     _require(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid(),
              'Unexpected file owner or type: ' + str(path))
+    return _identity(info)
+
+
+def _identity(info):
     return dict(device=info.st_dev, inode=info.st_ino, size=info.st_size,
                 mtime_ns=info.st_mtime_ns, ctime_ns=info.st_ctime_ns)
+
+
+@contextmanager
+def _exclusive_part(path, expected):
+    """Briefly ask the kernel for exclusive access to this exact, read-only handle."""
+    if not all(hasattr(fcntl, name) for name in ('F_SETLEASE', 'F_GETLEASE')):
+        yield None, 'file leases unavailable in this Python build'
+        return
+    with ExitStack() as stack:
+        # This single-threaded utility checks pending lease breaks with F_GETLEASE.
+        # Close the descriptor (and its lease) before restoring the SIGIO handler.
+        previous = signal.signal(signal.SIGIO, signal.SIG_IGN)
+        stack.callback(signal.signal, signal.SIGIO, previous)
+        try:
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK)
+            stack.callback(os.close, fd)
+            info = os.fstat(fd)
+            _require(_identity(info) == expected and info.st_nlink == 1
+                     and stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid(),
+                     'Transport identity changed before reader check')
+            fcntl.fcntl(fd, fcntl.F_SETLEASE, fcntl.F_WRLCK)
+        except OSError as error:
+            reason = ('file busy or lease refused' if error.errno in (errno.EAGAIN, errno.EBUSY)
+                      else 'exclusive file check unavailable')
+            yield None, f"{reason} ({errno.errorcode.get(error.errno, error.errno)})"
+        else:
+            yield fd, None
+
+
+def _reader_conflict(fd, reason):
+    if reason:
+        return reason
+    try:
+        if fcntl.fcntl(fd, fcntl.F_GETLEASE) != fcntl.F_WRLCK:
+            return 'another process requested access'
+    except OSError as error:
+        return f"cannot confirm exclusive access ({errno.errorcode.get(error.errno, error.errno)})"
+    return None
 
 
 def _validate(routes):
@@ -136,30 +180,15 @@ def _dependencies(work, parts):
                 for key, in conn.execute('SELECT DISTINCT sha256 FROM artifacts WHERE sha256 IN (' +
                                          tokens + ')', tuple(parts)):
                     keep(key, 'registered artifact in ' + family)
-    for process in Path('/proc').glob('[0-9]*'):
-        try:
-            if process.stat().st_uid != os.getuid():
-                continue
-            for descriptor in (process/'fd').iterdir():
-                try:
-                    info = descriptor.stat()
-                except FileNotFoundError:
-                    continue
-                key = inodes.get((info.st_dev, info.st_ino))
-                if key:
-                    keep(key, 'open file descriptor')
-        except (FileNotFoundError, ProcessLookupError):
-            continue
     return protected, older
 
 
-def _select(work, groups, parts, report):
+def _select(work, cache, groups, parts, report):
     """Later checks can narrow the selection, never add a part back."""
     protected, older = _dependencies(work, parts)
     reasons = report['protection_reasons']
     for key, why in protected.items():
         reasons[key] = sorted(set(reasons.get(key, ())) | why)
-    report['protected_parts'] = len(reasons)
     report['older_input_matches'] = older
     selected = []
     for route, original, members in groups:
@@ -167,6 +196,11 @@ def _select(work, groups, parts, report):
         for part in members:
             key = part['sha256']
             label = f"{route['year']} {key[:12]}"
+            if key not in reasons:
+                with _exclusive_part(cache/key, parts[key]) as guard:
+                    conflict = _reader_conflict(*guard)
+                    if conflict:
+                        reasons[key] = [conflict]
             if key in reasons:
                 print('Keep', label, '-', ', '.join(reasons[key]), flush=True)
             else:
@@ -176,6 +210,7 @@ def _select(work, groups, parts, report):
                           flush=True)
         if available:
             selected.append((route, original, available))
+    report['protected_parts'] = len(reasons)
     count = len(parts) - len(reasons)
     print(f"{count} eligible, {len(reasons)} protected.", flush=True)
     if not count:
@@ -269,7 +304,7 @@ def release(home, work, task, routes, marker, *, apply=False):
             return report
         print(f"Found {len(parts)} candidate parts ({report['candidate_allocated_bytes']/GIB:.3f} GiB allocated).",
               flush=True)
-        groups = _select(work, groups, parts, report)
+        groups = _select(work, cache, groups, parts, report)
         if not groups:
             return report
         if not apply:
@@ -278,7 +313,7 @@ def release(home, work, task, routes, marker, *, apply=False):
         for route, _, members in groups:
             _verify(cache, route, {p['sha256'] for p in members}, marker)
         db.execute('BEGIN IMMEDIATE')
-        groups = _select(work, groups, parts, report)
+        groups = _select(work, cache, groups, parts, report)
         if not groups:
             return report
         for route, original, members in groups:
@@ -302,8 +337,19 @@ def release(home, work, task, routes, marker, *, apply=False):
                          and path.stat().st_nlink == 1 and not os.path.lexists(store/'objects'/digest)
                          and not os.path.lexists(cache/'relocations'/(digest+'.json')),
                          'Cache identity changed during cleanup')
-                allocated = path.stat().st_blocks * 512
-                path.unlink()
+                with _exclusive_part(path, parts[digest]) as guard:
+                    info = path.stat(follow_symlinks=False)
+                    _require(_identity(info) == parts[digest] and info.st_nlink == 1,
+                             'Cache identity changed during reader check')
+                    _plain(marker)
+                    conflict = _reader_conflict(*guard)
+                    if conflict:
+                        report['protection_reasons'][digest] = [conflict]
+                        report['protected_parts'] += 1
+                        print('Keep', route['year'], digest[:12], '-', conflict, flush=True)
+                        continue
+                    path.unlink()
+                allocated = info.st_blocks * 512
                 _sync(cache)
                 report['removed_parts'] += 1
                 report['released_allocated_bytes'] += allocated
