@@ -13,6 +13,8 @@ from pathlib import Path
 import sqlite3
 import time
 
+import substancenet_master_acs_references as acs
+
 
 SCHEMA_VERSION = 1
 REFERENCE_ROLES = {"metadata", "documentation", "transport_part", "working_artifact"}
@@ -180,7 +182,7 @@ def _refresh_journal(connection, journal_path):
     _save_metadata(connection, "journal_counts", dict(zip(("canonical_job_rows", "ignored_pilot_rows"), counts)))
 
 
-def _refresh_direct_links(connection, path):
+def _refresh_direct_links(connection, path, occurrences=(), *, acs_refs=None):
     entries, ignored = {}, 0
     if path.is_file():
         with path.open(encoding="utf-8") as stream:
@@ -198,6 +200,17 @@ def _refresh_direct_links(connection, path):
                     continue
                 old = entries.get(str(table), (0, 0))
                 entries[str(table)] = (int(complete or old[0]), int(reference or old[1]))
+    if acs_refs is not None:
+        for key in tuple(acs_refs['tables']):
+            if (key in entries or key in occurrences or connection.execute(
+                    'SELECT 1 FROM journal_tables WHERE table_id=? AND (complete OR failed OR held)',
+                    (key,)).fetchone() or not connection.execute(
+                    'SELECT 1 FROM tables WHERE table_id=? AND asset_id=? AND NOT identity_conflict',
+                    (key, acs_refs['tables'][key]['asset_id'])).fetchone()):
+                del acs_refs['tables'][key]
+            else:
+                entries[key] = (0, 1)
+        _save_metadata(connection, 'acs_references', acs_refs)
     _replace_changed_rows(connection, "linked_tables", ("table_id", "complete", "reference"),
                           ((table, *flags) for table, flags in entries.items()))
     _save_metadata(connection, "direct_link_counts", {"linked_table_ids": len(entries), "other_reconciliation_records": ignored})
@@ -276,7 +289,9 @@ def _summary(connection):
         "journal": _metadata(connection, "journal_counts", {}),
         "denominator": "One source-qualified frozen census asset ID with native data tables or an acquired non-reference asset awaiting a table/reader mapping. Equal file weight; not content-deduplicated or byte-weighted.",
         "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity.",
+        "acs_reference_counts": {k:len(v) for k,v in _metadata(connection, "acs_references", {}).items()},
         "limitations": [
+            "ACS template archives, field dictionary and matched county subset remain references. They add no output credit.",
             "Approximate physical processing coverage from retained metadata; payloads and Parquet are not reopened or hashed.",
             "Partially completed files receive no completed-file credit. Files without native table mappings remain visible as blocked work.",
             "Known documentary/control/transport assets without data tables and explicit reference-only tables are listed separately from the data denominator.",
@@ -306,6 +321,8 @@ def collect_file_coverage(work_directory, *, force=False, refresh_interval_secon
                "direct_links": work / "output-reconciliation.jsonl"}
     signatures = {name: _signature(path, database=name != "direct_links") for name, path in sources.items()}
     signatures["journal"]["ruleset"] = JOURNAL_RULESET
+    # A ruleset transition also invalidates the asset-only template dispositions.
+    signatures["catalog"]["acs_templates"] = [1, _signature(work/"inputs/input_inventory.json")]
     signatures["direct_links"] = {"file": signatures["direct_links"], "ruleset": DIRECT_LINK_RULESET}
     cache_path = work / "file-coverage.sqlite3"
     cached = None
@@ -317,6 +334,7 @@ def collect_file_coverage(work_directory, *, force=False, refresh_interval_secon
         try:
             _initialize(connection)
             cached = _metadata(connection, "summary")
+            signatures["direct_links"]["acs"] = [signatures["catalog"], acs.dependencies(work, _signature)]
             previous = _metadata(connection, "source_signatures", {})
             if cached and signatures == previous:
                 return dict(cached, cache_state="unchanged")
@@ -332,7 +350,12 @@ def collect_file_coverage(work_directory, *, force=False, refresh_interval_secon
                 if not cached or signatures["journal"] != previous.get("journal"):
                     _refresh_journal(connection, sources["journal"])
                 if not cached or signatures["direct_links"] != previous.get("direct_links"):
-                    _refresh_direct_links(connection, sources["direct_links"])
+                    refs = acs.references(work)
+                    if catalog_changed:
+                        connection.executemany(
+                            "UPDATE assets SET reference_without_tables=1 WHERE asset_id=? AND source_row=47",
+                            ((key,) for key in refs['templates']))
+                    _refresh_direct_links(connection, sources["direct_links"], (), acs_refs=refs)
                 changed_files = _refresh_files(connection, all_assets=catalog_changed)
                 result = _summary(connection)
                 result.update(cache_state="refreshed", refreshed_files=changed_files)

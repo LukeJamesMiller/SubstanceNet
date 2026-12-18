@@ -2,6 +2,74 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## Remaining FCC observations
+
+Use [SubstanceNet_FCC_Remaining.zip](SubstanceNet_FCC_Remaining.zip) with SHA-256 `30702a6c917df9586a9b5fe0e6746255c6a2da6cca3900346755122837accfab` after the successful pilot. Use the existing owner shell and verified ZIP.
+
+```bash
+~/SubstanceNet/substancenet stop
+~/substancenet-parquet/bin/python -IB SubstanceNet_FCC_Remaining.zip --run
+```
+
+Omit `--run` to read the stopped journal without running conversion, integrating Git history or releasing cache files. The runner checks the installed FCC readers, retained workspace, 12 metadata jobs and smallest validated observation archive. It skips all accepted observations and uses only the remaining row 50 observation table IDs. It makes no model requests. It stops on an owner interruption, ambiguous state, incomplete group or capacity limit.
+
+The 11 archives following the pilot list 565,681,656 observations. Together with the 17,945,833 pilot observations they account for 583,627,489 rows. The 12 metadata rows are separate. Each archive retains its own native schema. The reader uses the same Parquet destinations, member ranges and source positions described in the pilot section below. Conversion leaves final assembly for a separate request.
+
+The runner attempts to integrate GitHub main under the stopped controller locks. It makes a private backup of overlapping review copies and keeps local edits outside the merge commit. The installed converter stays in place. If the checkout cannot be reconciled, the runner reports the issue and can still process local work. The controller handles ordinary GitHub publication.
+
+Before staging data, the runner measures disk use. If projected capacity is insufficient, it checks only the two restored ACS 2017 and 2018 cache assemblies. Each release requires all accepted independent outputs, matching current cache and registry identities, a frozen split manifest, and four accessible GitHub release parts with matching identifiers, names, sizes and digests. It keeps recovery receipts in the existing task's `next-agent/storage` directory. A failed check retains that copy. GitHub originals, accepted Parquet, maps and spending records stay in place.
+
+The controller receives at most four archives per group. Each reservation allows the full TAR, sidecar and twice the TAR size plus 64 MiB for output. The runner checks device space again before each group. It releases a temporary FCC TAR only when it was absent at group start, both outputs validate, the cache identity still matches, and exclusive access is available. It leaves pre-existing inputs untouched. A rerun reads the current journal and never requests a failed-job retry.
+
+## FCC archive pilot
+
+Use [SubstanceNet_FCC.zip](SubstanceNet_FCC.zip) with SHA-256 `a8feb3c37805a7b140772e73261ce28754415fdadc016fbee1aafeebb3903329` after the ACS reference update. Run the verified ZIP in the droplet shell with the Parquet interpreter.
+
+```bash
+~/SubstanceNet/substancenet stop
+~/substancenet-parquet/bin/python -IB SubstanceNet_FCC.zip --pilot
+```
+
+The installer checks the 24 retained selectors for source 50 and the previous reader implementation. It backs up changed code and keeps local reader changes in the supported installation. The pilot runs the existing deterministic controller with up to three workers. It selects the 12 sidecar identities and only the smallest observation archive. It makes no model requests.
+
+| Input | Records | Stored output and row association |
+| --- | ---: | --- |
+| 12 frozen `*.tar.sidecar.json` files | 12 metadata objects | Each selector reads the actual Git sidecar at `/metadata_identity`. Store the exact JSON tokens for `columns`, `dataset_id` and `rowsUpdatedAt` in a separate Parquet table. |
+| `fcc-whue-6pnt-api-pages-0002.tar` | 17,945,833 observations across 459 pages | Store the Socrata `:id` and all 15 native fields in page order. Keep the TAR identity, member name and one-based native ordinal ranges. Page row equals ordinal minus range start plus one. |
+
+The other 11 archives are outside this pilot. The two FCC readers use `row-50-native-fcc-identity-batch` and `row-50-native-fcc-pages-batch` under the selected master output root. Read the exact paths from the journal's `output_root`, the relative `manifest` path and the manifest's `data_files[].relative_path`. A source value of JSON null remains the token `null`. An omitted property becomes an Arrow null. The agent checks page digests and row counts before accepting the table. Each output keeps its own source association. The pilot leaves the assembled companion unchanged.
+
+The command stops the controller after conversion and reports both pilot outcomes, total validated sidecars, output bytes and free space. Only a newly staged temporary copy of the 472,442,880-byte pilot TAR is eligible for removal after both associated outputs validate. Ambiguous, changed, linked, pre-existing or busy inputs stay in place. The original GitHub release and the accepted Parquet stay in place.
+
+Use `--check` for a preview, `--apply` to install without conversion, or `--finish-pilot` to repeat the stopped pilot report and conditional cleanup. To restore the code use `--rollback "$BACKUP" --apply` with the printed backup directory. Rollback preserves the data and journal.
+
+## ACS reference links and FCC inventory
+
+Use [SubstanceNet_ACS_References.zip](SubstanceNet_ACS_References.zip) on the stopped master after the ACS conversion pass. Its SHA-256 is `bc2ce90537f2189549ca259d28349364d618a91d11c7e4d0b4323693581bb62b`. Verify the ZIP before installation. Run the following in its directory.
+
+```bash
+~/SubstanceNet/substancenet stop
+~/substancenet-parquet/bin/python -IB SubstanceNet_ACS_References.zip --apply
+```
+
+The installer verifies the installed code against the [manifest](tools/ACS_REFERENCE_MANIFEST.json). It backs up changed modules and leaves the controller stopped. Omit `--apply` for a preview. To restore the code and refresh the previous coverage rules, run the same ZIP with `--rollback "$BACKUP" --apply` using the printed backup directory. The private row link remains on disk. The old code ignores it.
+
+The installer also accepts the retained controller module with SHA-256 `88727fda5fe4a38f0188b77f15740c6660da15bf1b54968476f8dad7b72e7238`. It checks the method signature on the droplet and keeps the existing implementation. The agent uses the installed decisions first. It then looks up missing ACS references. The installer checks that removing its change restores the input bytes. After applying the change, it checks that the controller can read the projected ACS IDs.
+
+The read-only FCC inventory runs before the source compatibility check in apply mode. An FCC report alone does not indicate that the ACS update installed. Look for the ACS reference counts and the stopped-controller message.
+
+The agent keeps the original files, conversion journal, Parquet and spending ledger. The following dispositions affect the file coverage denominator only when the retained evidence matches.
+
+| Source | Treatment | Recorded evidence |
+| --- | --- | --- |
+| 2016 through 2020 ACS summary file templates | Five layout archives with no observation tables | Frozen asset IDs, checksums, archive paths and census dispositions |
+| `2020-2024/shared/table-catalog.json` | Variable dictionary for 1,199 tables, with 56,427 definitions | Frozen asset and catalog entry |
+| `2012-2016/ak/geography` | Two table IDs for one derived CSV | The 29 county rows match all 53 fields in `geo/g20165ak.csv` in the accepted national geography output |
+
+The receipt `acs-2016-alaska-county-reference.json` in the existing master work directory lists the one-based native record ordinal for each data row in CSV order. It excludes the header. A changed accepted job, manifest or Parquet file identity invalidates the link. The coverage cache records the dispositions under `metadata.acs_references` in `file-coverage.sqlite3`. No additional completed files, journal jobs or Parquet rows are credited. The assembled master source map is unchanged.
+
+The FCC report compares the 3,356 catalog IDs with retained jobs. A match requires the December 2017 CSV and 3,331 one-row JSON results, with no accepted, linked or active TAR selectors. The inventory counts each archive once. Cache counts require a matching receipt and current file identity. The check downloads no archive and makes no model call.
+
 ## ACS storage and row 34 repairs
 
 Use [SubstanceNet_Agent_ACS.zip](SubstanceNet_Agent_ACS.zip) on the stopped December 18 installation after the deterministic scheduler update. Its SHA-256 is `356a40135d4c001721b7e19062534d7f393db414a6f9b6e1cdb541657a013bef`. The package keeps the current run, policies and paid settings. It performs no model calls.

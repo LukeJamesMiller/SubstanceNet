@@ -173,6 +173,16 @@ class OriginalReferences:
         return accepted
 
     def resolved(self, ids, validated):
+        """Keep installed outcomes and add only missing ACS reference IDs."""
+        accepted = self._retained_outcomes(ids, validated)
+        if not ids or not any(str(key).startswith('row-47-table-') for key in ids):
+            return accepted
+        from substancenet_master_acs_references import outcomes
+        missing = set(ids).difference(accepted)
+        extra = outcomes(self.work, missing, validated)
+        return {**extra, **accepted} if extra else accepted
+
+    def _retained_outcomes(self, ids, validated):
         """Return exact original IDs with explicit reference evidence only."""
         if not ids or not self.catalog.is_file():
             return {}

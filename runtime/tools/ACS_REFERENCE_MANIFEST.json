@@ -1,0 +1,99 @@
+{
+  "files": {
+    "runtime/SubstanceNet/substancenet_master_acs_references.py": {
+      "after": "cfadcc14928f596775e86039563e48aab258b98208ca467ead9a91f2ac3283cf",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_coverage.py": {
+      "after": "1f7b05057b36db0ec8898d77b158a980577c92bd1c7e809e97b1dc30e5f6b661",
+      "before": "8b5235ff3cde93ff9d20f016a59cb288a3ae35bd29791ff5b46b1158739e7ca2",
+      "variants": [
+        {
+          "after": "dd37835655e7fca6cc78fb20776f660f63a82d0d06cf3c944bdc3a3f19b989b2",
+          "before": "66214b1deece7c47010bd9a08318e3ad0e4142e3d59d56128e6d529f109a5624",
+          "edits": [
+            {
+              "insert": [
+                "\n",
+                "import substancenet_master_acs_references as acs\n"
+              ],
+              "start": 14,
+              "stop": 14
+            },
+            {
+              "insert": [
+                "def _refresh_direct_links(connection, path, occurrences=(), *, acs_refs=None):\n"
+              ],
+              "start": 184,
+              "stop": 185
+            },
+            {
+              "insert": [
+                "    if acs_refs is not None:\n",
+                "        for key in tuple(acs_refs['tables']):\n",
+                "            if (key in entries or key in occurrences or connection.execute(\n",
+                "                    'SELECT 1 FROM journal_tables WHERE table_id=? AND (complete OR failed OR held)',\n",
+                "                    (key,)).fetchone() or not connection.execute(\n",
+                "                    'SELECT 1 FROM tables WHERE table_id=? AND asset_id=? AND NOT identity_conflict',\n",
+                "                    (key, acs_refs['tables'][key]['asset_id'])).fetchone()):\n",
+                "                del acs_refs['tables'][key]\n",
+                "            else:\n",
+                "                entries[key] = (0, 1)\n",
+                "        _save_metadata(connection, 'acs_references', acs_refs)\n"
+              ],
+              "start": 205,
+              "stop": 205
+            },
+            {
+              "insert": [
+                "        \"acs_reference_counts\": {k:len(v) for k,v in _metadata(connection, \"acs_references\", {}).items()},\n"
+              ],
+              "start": 284,
+              "stop": 284
+            },
+            {
+              "insert": [
+                "            \"ACS template archives, field dictionary and matched county subset remain references. They add no output credit.\",\n"
+              ],
+              "start": 285,
+              "stop": 285
+            },
+            {
+              "insert": [
+                "    # A ruleset transition also invalidates the asset-only template dispositions.\n",
+                "    signatures[\"catalog\"][\"acs_templates\"] = [1, _signature(work/\"inputs/input_inventory.json\")]\n"
+              ],
+              "start": 314,
+              "stop": 314
+            },
+            {
+              "insert": [
+                "            signatures[\"direct_links\"][\"acs\"] = [signatures[\"catalog\"], acs.dependencies(work, _signature)]\n"
+              ],
+              "start": 328,
+              "stop": 328
+            },
+            {
+              "insert": [
+                "                    refs = acs.references(work)\n",
+                "                    if catalog_changed:\n",
+                "                        connection.executemany(\n",
+                "                            \"UPDATE assets SET reference_without_tables=1 WHERE asset_id=? AND source_row=47\",\n",
+                "                            ((key,) for key in refs['templates']))\n",
+                "                    _refresh_direct_links(connection, sources[\"direct_links\"], read_occurrences(work), acs_refs=refs)\n"
+              ],
+              "start": 343,
+              "stop": 344
+            }
+          ]
+        }
+      ]
+    },
+    "runtime/SubstanceNet_Next_Review_04/next_agent/original_outcomes.py": {
+      "after": "48a68ce9fd493428450ceebd5024ab4e844d199fa69c71114b1ff6fdad927bd5",
+      "before": "bb627a8824ff0f9df0aac2557cc27f51f25b63a537dabd4f4930fb9417472b63",
+      "preserve_before": "88727fda5fe4a38f0188b77f15740c6660da15bf1b54968476f8dad7b72e7238"
+    }
+  },
+  "version": 1
+}

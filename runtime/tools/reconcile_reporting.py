@@ -33,7 +33,7 @@ def replace(path, expected, data, mode):
         Path(name).unlink(missing_ok=True)
 
 
-def reconcile(home):
+def reconcile(home, *, retain_conflicting_mirrors=False):
     home = Path(home).resolve()
     repo = home/'SubstanceNet'
     if repo.is_symlink() or not (repo/'.git').is_dir():
@@ -111,7 +111,13 @@ def reconcile(home):
             if merge.returncode:
                 if name == CONTRACT:
                     raise ValueError('Overlapping owner instructions. Kept the existing contract.')
-                print(f'{name}: overlapping mirror edits retained in the private backup only.')
+                if retain_conflicting_mirrors:
+                    # The merge commit uses only tracked upstream bytes. Restore
+                    # this unstaged review copy exactly after integrating main.
+                    resolved = ours
+                    print(f'Preserving overlapping mirror edits in checkout and backup | {name}', flush=True)
+                else:
+                    print(f'{name}: overlapping mirror edits retained in the private backup only.')
             else:
                 resolved = merge.stdout
                 if name.endswith('.py'):
