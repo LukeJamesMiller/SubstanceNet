@@ -182,9 +182,12 @@ class OriginalReferences:
 
         index = self._index(_RECONCILIATION, lambda r: r.get('table_id'), supported)
         candidates = set(ids).intersection(index)
-        if not candidates:
-            return {}
         accepted = {}
+        if any(str(t).startswith('row-47-table-') for t in ids):
+            from substancenet_master_acs_references import outcomes
+            accepted.update(outcomes(self.work, ids, validated))
+        if not candidates:
+            return accepted
         fhwa = None
         with readonly(self.catalog) as db:
             for identity in sorted(candidates):

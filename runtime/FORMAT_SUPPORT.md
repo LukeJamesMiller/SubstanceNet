@@ -2,6 +2,29 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## ACS reference links and FCC inventory
+
+Use [SubstanceNet_ACS_References.zip](SubstanceNet_ACS_References.zip) on the stopped master after the ACS conversion pass. Its SHA-256 is `80e6ebf0088077707fa570b08d4e02db54710c394c8aaebd3bbe0a007b050588`. Verify the ZIP before installation. Run the following in its directory.
+
+```bash
+~/SubstanceNet/substancenet stop
+~/substancenet-parquet/bin/python -IB SubstanceNet_ACS_References.zip --apply
+```
+
+The installer verifies the installed code against the [manifest](tools/ACS_REFERENCE_MANIFEST.json). It backs up changed modules and leaves the controller stopped. Omit `--apply` for a preview. To restore the code and refresh the previous coverage rules, run the same ZIP with `--rollback "$BACKUP" --apply` using the printed backup directory. The private row link remains on disk. The old code ignores it.
+
+The agent keeps the original files, conversion journal, Parquet and spending ledger. The following dispositions affect the file coverage denominator only when the retained evidence matches.
+
+| Source | Treatment | Recorded evidence |
+| --- | --- | --- |
+| 2016 through 2020 ACS summary file templates | Five layout archives with no observation tables | Frozen asset IDs, checksums, archive paths and census dispositions |
+| `2020-2024/shared/table-catalog.json` | Variable dictionary for 1,199 tables, with 56,427 definitions | Frozen asset and catalog entry |
+| `2012-2016/ak/geography` | Two table IDs for one derived CSV | The 29 county rows match all 53 fields in `geo/g20165ak.csv` in the accepted national geography output |
+
+The receipt `acs-2016-alaska-county-reference.json` in the existing master work directory lists the one-based native record ordinal for each data row in CSV order. It excludes the header. A changed accepted job, manifest or Parquet file identity invalidates the link. The coverage cache records the dispositions under `metadata.acs_references` in `file-coverage.sqlite3`. No additional completed files, journal jobs or Parquet rows are credited. The assembled master source map is unchanged.
+
+The FCC report compares the 3,356 catalog IDs with retained jobs. A match requires the December 2017 CSV and 3,331 one-row JSON results, with no accepted, linked or active TAR selectors. The inventory counts each archive once. Cache counts require a matching receipt and current file identity. The check downloads no archive and makes no model call.
+
 ## ACS storage and row 34 repairs
 
 Use [SubstanceNet_Agent_ACS.zip](SubstanceNet_Agent_ACS.zip) on the stopped December 18 installation after the deterministic scheduler update. Its SHA-256 is `356a40135d4c001721b7e19062534d7f393db414a6f9b6e1cdb541657a013bef`. The package keeps the current run, policies and paid settings. It performs no model calls.

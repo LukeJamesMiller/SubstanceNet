@@ -109,7 +109,7 @@ def check_geography(work):
     first, last = runs[0]
     require(len(table['data_files']) == 1, 'Expected one retained geography Parquet file')
     data = inside(root, table['data_files'][0]['relative_path'])
-    counties = []
+    counties, locators = [], {}
     with parquet.ParquetFile(data) as source:
         require(source.schema_arrow.names == cols, 'Physical columns differ from the accepted manifest')
         offset = 0
@@ -127,13 +127,16 @@ def check_geography(work):
                             'Native ordinal or jurisdiction does not match the Alaska member')
                     if row[3:5] == ('050','00'):
                         counties.append(row[1:])
+                        locators[row[5]] = expected
             offset += length
         require(offset >= last, 'Truncated geography Parquet')
     require(len(counties) == 29 and all(isinstance(v,str) for r in counties for v in r)
             and digest(sorted(counties)) == COUNTIES,
             f'Alaska content differs from the 29-row derived file. Found {len(counties)} county records.')
     print(f'AK MATCH | 29 county rows x 53 fields | {MEMBER} | complete member ordinals {first} through {last}')
-    print('The accepted table contains the derived Alaska rows. No data or coverage changed.')
+    # The frozen CSV is ordered by LOGRECNO from 0000013 to 0000041.
+    # Use the actual native ordinal, which need not equal LOGRECNO.
+    return [locators[f'{code:07d}'] for code in range(13,42)]
 
 
 if __name__ == '__main__':
