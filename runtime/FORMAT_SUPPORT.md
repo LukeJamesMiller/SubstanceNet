@@ -4,7 +4,7 @@ This change targets the installed Next Review 04 controller and the existing pri
 
 ## ACS reference links and FCC inventory
 
-Use [SubstanceNet_ACS_References.zip](SubstanceNet_ACS_References.zip) on the stopped master after the ACS conversion pass. Its SHA-256 is `80e6ebf0088077707fa570b08d4e02db54710c394c8aaebd3bbe0a007b050588`. Verify the ZIP before installation. Run the following in its directory.
+Use [SubstanceNet_ACS_References.zip](SubstanceNet_ACS_References.zip) on the stopped master after the ACS conversion pass. Its SHA-256 is `bc2ce90537f2189549ca259d28349364d618a91d11c7e4d0b4323693581bb62b`. Verify the ZIP before installation. Run the following in its directory.
 
 ```bash
 ~/SubstanceNet/substancenet stop
@@ -12,6 +12,10 @@ Use [SubstanceNet_ACS_References.zip](SubstanceNet_ACS_References.zip) on the st
 ```
 
 The installer verifies the installed code against the [manifest](tools/ACS_REFERENCE_MANIFEST.json). It backs up changed modules and leaves the controller stopped. Omit `--apply` for a preview. To restore the code and refresh the previous coverage rules, run the same ZIP with `--rollback "$BACKUP" --apply` using the printed backup directory. The private row link remains on disk. The old code ignores it.
+
+The installer also accepts the retained controller module with SHA-256 `88727fda5fe4a38f0188b77f15740c6660da15bf1b54968476f8dad7b72e7238`. It checks the method signature on the droplet and keeps the existing implementation. The agent uses the installed decisions first. It then looks up missing ACS references. The installer checks that removing its change restores the input bytes. After applying the change, it checks that the controller can read the projected ACS IDs.
+
+The read-only FCC inventory runs before the source compatibility check in apply mode. An FCC report alone does not indicate that the ACS update installed. Look for the ACS reference counts and the stopped-controller message.
 
 The agent keeps the original files, conversion journal, Parquet and spending ledger. The following dispositions affect the file coverage denominator only when the retained evidence matches.
 

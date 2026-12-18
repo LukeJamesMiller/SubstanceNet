@@ -1,5 +1,6 @@
 """Preview or install the ACS reference rules while the existing master is stopped."""
 import argparse
+import ast
 import json
 import os
 from pathlib import Path
@@ -20,6 +21,50 @@ COVERAGE = 'runtime/SubstanceNet/substancenet_master_coverage.py'
 REFERENCES = 'runtime/SubstanceNet/substancenet_master_acs_references.py'
 OUTCOMES = f'runtime/{AGENT}/next_agent/original_outcomes.py'
 KEYS = (REFERENCES, COVERAGE, OUTCOMES)
+
+
+# This controller was edited on the droplet. Only its original digest is
+# available here. Never substitute the repository copy for its implementation.
+PRIVATE_OUTCOMES = '88727fda5fe4a38f0188b77f15740c6660da15bf1b54968476f8dad7b72e7238'
+METHOD = b'    def resolved('
+INNER = b'    def _retained_outcomes('
+
+
+def extend_resolver(original, public, pinned):
+    """Retain the installed resolver in place behind the same public entry point."""
+    if public.count(METHOD) != 1 or public.count(INNER) != 1:
+        raise ValueError('Unexpected ACS resolver implementation')
+    extension = public[public.index(METHOD):public.index(INNER)+len(INNER)]
+    if original.count(extension) == 1:
+        before = original.replace(extension, METHOD, 1)
+        if digest(before) == pinned and extend_resolver(before, public, pinned) == original:
+            return original
+    if digest(original) != pinned:
+        raise ValueError(f'Unrecognized version. Kept {OUTCOMES} with SHA-256 {digest(original)}')
+    classes = [n for n in ast.parse(original).body
+               if isinstance(n, ast.ClassDef) and n.name == 'OriginalReferences']
+    if len(classes) != 1 or b'_retained_outcomes' in original:
+        raise ValueError('Could not isolate the installed OriginalReferences class')
+    methods = [n for n in classes[0].body
+               if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == 'resolved']
+    if len(methods) != 1 or methods[0].decorator_list or not isinstance(methods[0], ast.FunctionDef):
+        raise ValueError('Could not isolate the installed reference method')
+    method = methods[0]
+    args = method.args
+    positional = args.posonlyargs + args.args
+    if (len(positional) != 3 or args.defaults or args.vararg or args.kwarg or args.kwonlyargs
+            or method.col_offset != 4):
+        raise ValueError('Installed reference method has an incompatible call signature')
+    lines = original.splitlines(keepends=True)
+    index = method.lineno - 1
+    if not lines[index].startswith(METHOD):
+        raise ValueError('Unexpected reference method declaration')
+    lines[index] = lines[index].replace(METHOD, extension, 1)
+    merged = b''.join(lines)
+    if merged.count(extension) != 1 or merged.replace(extension, METHOD, 1) != original:
+        raise ValueError('Could not preserve the installed outcome implementation')
+    compile(merged, OUTCOMES, 'exec')
+    return merged
 
 
 def workspace(home):
@@ -49,6 +94,10 @@ def replacement(archive, key, spec, old):
         return old
     if installed == spec['before'] and (old is not None or key == REFERENCES):
         return source
+    if key == OUTCOMES and old is not None and spec.get('preserve_before') == PRIVATE_OUTCOMES:
+        merged = extend_resolver(old, source, PRIVATE_OUTCOMES)
+        print('Verified retained outcome resolver. ACS checks run after existing rules.', flush=True)
+        return merged
     if versions and old is not None and installed == versions[0]['before']:
         new = apply_reviewed_edits(key, old, dict(sha256=installed, edits=versions[0]['edits']))
         if digest(new) == versions[0]['after']:
@@ -104,7 +153,7 @@ next_agent.__path__.insert(0, str(stage/agent/'next_agent'))
 from next_agent.original_outcomes import OriginalReferences
 from substancenet_master_coverage import collect_file_coverage, _readonly, _metadata
 if sys.argv[5] in ('preview', 'apply'):
-    from substancenet_master_acs_references import bind_subset
+    from substancenet_master_acs_references import bind_subset, NATIVE, CATALOG, ALIASES
     from inspect_remaining import check_geography
 if sys.argv[5] == 'apply':
     if bind_subset(work, check_geography) is False:
@@ -117,6 +166,12 @@ if sys.argv[5] != 'preview':
     if sys.argv[5] == 'apply':
         with _readonly(work/'file-coverage.sqlite3') as db:
             refs = _metadata(db, 'acs_references', {})
+        reviewed = set(refs.get('tables', {}))
+        if reviewed:
+            retained = OriginalReferences(work)
+            resolved = retained.resolved(reviewed, lambda identity: identity == NATIVE)
+            if not reviewed.issubset(resolved) or not reviewed.issubset({CATALOG, *ALIASES}):
+                raise ValueError('Controller could not resolve the measured ACS reference IDs')
         print('ACS references |', len(refs.get('templates', {})), 'templates,',
               len(refs.get('tables', {})), 'table IDs')
     print(f"Files | {files['completed']:,}/{files['total']:,} complete, "
@@ -147,6 +202,13 @@ def deploy(archive, home, apply=False, rollback=None):
     package = Path(archive.filename).resolve(strict=True)
     with stopped(home, wait_seconds=45) as marker:
         work = workspace(home)
+        if apply and not rollback:
+            try:
+                import fcc_inventory
+                fcc_inventory.report(work)
+            except Exception as error:
+                print('FCC inventory unavailable.', str(error)[:200])
+            sys.stdout.flush()
         changes = plan(archive, home, raw, rollback)
         if not rollback:
             probe(home, work, 'preview', package, changes)
@@ -182,12 +244,6 @@ def deploy(archive, home, apply=False, rollback=None):
                     print('Restored coverage refresh failed.', error, file=sys.stderr)
             raise
         print('Controller remains stopped. No conversion requested.', flush=True)
-        if not rollback:
-            try:
-                import fcc_inventory
-                fcc_inventory.report(work)
-            except Exception as error:
-                print('FCC inventory unavailable. ACS update retained.', str(error)[:200])
 
 
 def main():
