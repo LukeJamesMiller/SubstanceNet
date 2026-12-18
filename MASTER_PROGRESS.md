@@ -2,13 +2,13 @@
 
 ## Parquet master
 
-**State:** conversion_attention | **Observed UTC:** 2026-12-18T21:12:49.306713+00:00
+**State:** running | **Observed UTC:** 2026-12-18T21:59:43.065241+00:00
 
-**File processing:** ~99.89% (34944/34984); measured 2026-12-18T21:12:45.866495+00:00.
+**File processing:** ~99.91% (34944/34977); measured 2026-12-18T21:44:00.057704+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: deterministic only.
+**Workers:** 0 active / 3 requested. Engineering: deterministic only.
 
-**Latest conversion request** (2026-12-18T21:12:45.905850+00:00) · returned · dispatcher selection  · validated 81, failed 0, held 0, interrupted 0, 2 pilots, 5 spot checks, 0 mismatches
+**Latest conversion request** (2026-12-18T21:59:39.162371+00:00) · running · 13 selected IDs
 
 **Repair mode:** Solve blockers; **6 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
@@ -16,46 +16,46 @@
 
 **Repair policy:** read directions revision 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3 at 2026-12-17T01:26:02.055791+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** None reported.
+**Constraints:** Recovering completed receipts: row-27-json.
 
 **Controller:** next-04.3-native-recovery; owner direction read: 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3.
 
-**Activity:** conversion_attention
+**Activity:** Recovering completed receipts: row-27-json
 
-**Issue:** None reported
+**Issue:** Recovering completed receipts: row-27-json
 
 **Budget:** $205.82 / $210 run; $264.35 / $270 project.
 
 **Unresolved request exposure:** $0.00.
 
-**Engineering problems:** {'resolved': 626, 'open': 26}; queued conversions: 0.
+**Engineering problems:** {'resolved': 629, 'open': 23}; queued conversions: 0.
 
 **Final assembly:** prepared; completion uses conversion receipts and the row-to-source map.
 
 ## Advancement since previous report
 
-Since 2026-12-18T21:09:12.445509+00:00 (216.9s; previous GitHub report)
+Since 2026-12-18T21:12:49.306713+00:00 (2813.8s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,944 | +1 | 2026-12-18T21:12:45.866495+00:00 |
-| Pending source files | 26 | +0 | 2026-12-18T21:12:45.866495+00:00 |
-| Partial source files | 2 | -1 | 2026-12-18T21:12:45.866495+00:00 |
-| Blocked source files | 12 | +0 | 2026-12-18T21:12:45.866495+00:00 |
-| File coverage | 99.89% | +0.0029 pp | 2026-12-18T21:12:45.866495+00:00 |
-| Validated batch tables | 102,233 | +22 | 2026-12-18T21:12:41.731327+00:00 |
-| Output records | 9,513,263,544 | +6,263,664 | 2026-12-18T21:12:41.731327+00:00 |
-| Accounted Parquet bytes | 134.39 GiB | +1.93 GiB | 2026-12-18T21:12:41.731327+00:00 |
-| Failed batch tables | 248 | +0 | 2026-12-18T21:12:41.731327+00:00 |
-| Held batch tables | 20 | +0 | 2026-12-18T21:12:41.731327+00:00 |
-| Active conversion workers | 0 | -8 | 2026-12-18T21:12:49.306922+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-18T21:12:49.447000+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-18T21:12:49.447000+00:00 |
-| Primary free space | 7.79 GiB | -1.59 GiB | 2026-12-18T21:12:49.306713+00:00 |
-| Data-volume free space | 2.09 GiB | +0.00 GiB | 2026-12-18T21:12:49.306713+00:00 |
-| Run charges | $205.8234 | +$0.0000 | 2026-12-18T21:12:49.326694+00:00 |
-| Project charges | $264.3539 | +$0.0000 | 2026-12-18T21:12:49.326694+00:00 |
-| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T21:12:49.326694+00:00 |
+| Completed source files | 34,944 | +0 | 2026-12-18T21:44:00.057704+00:00 |
+| Pending source files | 25 | -1 | 2026-12-18T21:44:00.057704+00:00 |
+| Partial source files | 2 | +0 | 2026-12-18T21:44:00.057704+00:00 |
+| Blocked source files | 6 | -6 | 2026-12-18T21:44:00.057704+00:00 |
+| File coverage | 99.91% | baseline | 2026-12-18T21:44:00.057704+00:00 |
+| Validated batch tables | 102,233 | +0 | 2026-12-18T21:59:41.890262+00:00 |
+| Output records | 9,513,263,544 | +0 | 2026-12-18T21:59:41.890262+00:00 |
+| Accounted Parquet bytes | 134.39 GiB | +0.00 GiB | 2026-12-18T21:59:41.890262+00:00 |
+| Failed batch tables | 248 | +0 | 2026-12-18T21:59:41.890262+00:00 |
+| Held batch tables | 20 | +0 | 2026-12-18T21:59:41.890262+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-18T21:59:41.890262+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-18T21:59:43.203343+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-18T21:59:43.203343+00:00 |
+| Primary free space | 7.79 GiB | -0.00 GiB | 2026-12-18T21:59:43.065241+00:00 |
+| Data-volume free space | 2.09 GiB | -0.00 GiB | 2026-12-18T21:59:43.065241+00:00 |
+| Run charges | $205.8234 | +$0.0000 | 2026-12-18T21:59:43.092482+00:00 |
+| Project charges | $264.3539 | +$0.0000 | 2026-12-18T21:59:43.092482+00:00 |
+| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T21:59:43.092482+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
@@ -67,32 +67,32 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
 {
   "coverage": {
     "files": {
-      "completed": 34944,
-      "partial": 2,
-      "pending": 26,
-      "blocked": 12,
-      "total": 34984,
-      "non_data_references": 31621,
+      "blocked": 6,
       "catalog_asset_ids": 66605,
-      "without_table_entries": 6,
-      "missing_reader_or_table_mapping": 12,
-      "partial_with_blocked_tables": 1
+      "completed": 34944,
+      "missing_reader_or_table_mapping": 6,
+      "non_data_references": 31628,
+      "partial": 2,
+      "partial_with_blocked_tables": 1,
+      "pending": 25,
+      "total": 34977,
+      "without_table_entries": 1
     },
     "tables": {
-      "catalog_table_ids": 120794,
-      "with_output_evidence": 102090,
-      "non_data_references": 18655,
-      "blocked": 9,
       "adopted_outputs": 115,
-      "direct_output_links": 29,
-      "pending": 40,
-      "without_matching_asset": 0,
-      "conflicting_asset_ids": 0,
+      "blocked": 8,
+      "catalog_table_ids": 120794,
       "completed_journal_ids_outside_catalog": 48,
-      "direct_link_ids_outside_catalog": 0
+      "conflicting_asset_ids": 0,
+      "direct_link_ids_outside_catalog": 0,
+      "direct_output_links": 29,
+      "non_data_references": 18658,
+      "pending": 38,
+      "with_output_evidence": 102090,
+      "without_matching_asset": 0
     },
-    "completed_percent": 99.89,
-    "as_of": "2026-12-18T21:12:45.866495+00:00",
+    "completed_percent": 99.91,
+    "as_of": "2026-12-18T21:44:00.057704+00:00",
     "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity."
   },
   "counts": {
@@ -113,14 +113,14 @@ File coverage uses cached census-to-output metadata; “not refreshed” is not 
   },
   "resources": {
     "active_workers": 0,
-    "configured_workers": null,
-    "requested_workers": null,
-    "throttling_reason": null,
+    "configured_workers": 8,
+    "requested_workers": 3,
+    "throttling_reason": "Recovering completed receipts: row-27-json",
     "resource_deferred": null,
-    "disk_free_bytes": null,
-    "available_bytes": null
+    "disk_free_bytes": 2242666496,
+    "available_bytes": 7544737792
   },
-  "worker_checkpoint_utc": "2026-12-18T21:12:41.731327+00:00",
+  "worker_checkpoint_utc": "2026-12-18T21:59:41.890262+00:00",
   "spending": {
     "run_usd": 205.8233808,
     "project_usd": 264.3538588,
