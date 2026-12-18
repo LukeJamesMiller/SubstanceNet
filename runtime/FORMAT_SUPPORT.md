@@ -2,6 +2,22 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## Final FCC observation archive
+
+Use [SubstanceNet_FCC_Last.zip](SubstanceNet_FCC_Last.zip) with SHA-256 `85dce6f2afb21c738095855e4ec3aec86c70e982260440edd67b2251bd052895` on the stopped master after the FCC group command returns. Leave the installed readers and the private master in place. Omit `--run` to inspect the journal only.
+
+```bash
+~/substancenet-parquet/bin/python -IB SubstanceNet_FCC_Last.zip --run
+```
+
+The command accepts only `fcc-ehbi-rr4z-api-pages-0001.tar` as the last pending FCC archive. All twelve metadata selectors and the other eleven observation tables must already have validated. If all twelve observation tables are complete, it exits without staging or dispatching. It runs one deterministic worker on source 50, table `row-50-table-da9b274a699a40f78755d252`. It uses the existing FCC reader and its row-to-source mapping. The expected result is 69,548,702 additional observations across 1,391 pages and a total of 583,627,489 observations in the twelve TARs.
+
+The runner checks both volumes before transfer and again before dispatch. With the default 512 MiB reserve and 128 MiB margin per device, the primary volume needs 3,444,461,605 available bytes for the full Parquet reservation and possible sidecar. The data volume needs 2,021,539,840 bytes for the 1,350,451,200-byte TAR and free space. Larger configured reserves take precedence. The runner downloads GitHub release asset 863912179 directly into the verified cache on the data volume. It checks the size and SHA-256 while streaming. The controller reads the cache receipt and writes through the existing primary output mount. For this invocation, `--target-free-gib 0` skips automatic cache relocation. Worker disk and memory reserves still apply.
+
+An existing verified input is reused and retained. A new temporary copy may be released only by the same process after both selectors validate and the independent outputs and input identity match. The command prints the measured release. If free space is insufficient or no result was recorded, the command reports the deferral and leaves the outstanding table pending. It does not retry failed jobs, request model work or update installed code.
+
+Rebuild with `python3 runtime/tools/build_fcc_last.py`. Run the offline checks from the repository root with `PYTHONPATH=runtime/SubstanceNet python3 -B runtime/tools/test_fcc_last.py`.
+
 ## FBI NIBRS archive associations
 
 Use [SubstanceNet_FBI.zip](SubstanceNet_FBI.zip) with SHA-256 `a7cec1b543617e4560aa373cfe6a14151a55f39b27f309d1e80d74bc373ad61a`. Wait for the FCC command to return to the droplet prompt. Leave the controller stopped. Run the verified ZIP with the installed Parquet Python.
