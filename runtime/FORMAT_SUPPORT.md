@@ -2,6 +2,35 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## FBI NIBRS archive associations
+
+Use [SubstanceNet_FBI.zip](SubstanceNet_FBI.zip) with SHA-256 `a7cec1b543617e4560aa373cfe6a14151a55f39b27f309d1e80d74bc373ad61a`. Wait for the FCC command to return to the droplet prompt. Leave the controller stopped. Run the verified ZIP with the installed Parquet Python.
+
+```bash
+~/substancenet-parquet/bin/python -IB SubstanceNet_FBI.zip --apply
+```
+
+The installer checks the run, locks, stop marker and FCC receipts. It will also accept a terminal disk deferral from the pinned FCC runner if the log and remaining counts agree. All outstanding FCC IDs stay pending. Omit `--apply` for a preview. The first installation prints the path of a private code backup. To restore that version, use `--apply --rollback "$BACKUP"` with the printed path. This restores the code and refreshes coverage. Saved FBI associations stay available for reinstallation.
+
+The census describes eight whole archives without a CSV member selector. Each archive already has separate derived Parquet parts in the same frozen catalog. The repair binds those exact accepted outputs to the original ZIP, member and one-based data record. It keeps all part IDs, namespaces and column values. It writes no new observation rows or conversion jobs. An absent, changed or ambiguous part stays pending.
+
+| Archive | Original CSV member | Retained columns | Parquet parts | Records |
+| --- | --- | ---: | ---: | ---: |
+| CA-2024.zip | NIBRS_SUSPECTED_DRUG.csv | 32 | 1 | 91,687 |
+| CA-2025.zip | NIBRS_SUSPECTED_DRUG.csv | 32 | 2 | 105,031 |
+| TX-2020.zip | TX/NIBRS_SUSPECTED_DRUG.csv | 24 | 2 | 116,812 |
+| TX-2021.zip | NIBRS_SUSPECTED_DRUG.csv | 23 | 2 | 153,756 |
+| TX-2022.zip | NIBRS_SUSPECTED_DRUG.csv | 23 | 2 | 156,494 |
+| TX-2023.zip | TX/NIBRS_SUSPECTED_DRUG.csv | 32 | 2 | 156,998 |
+| TX-2024.zip | NIBRS_SUSPECTED_DRUG.csv | 32 | 2 | 160,320 |
+| TX-2025.zip | NIBRS_SUSPECTED_DRUG.csv | 32 | 2 | 162,125 |
+
+The five 32-column outputs retain explicit `source_record_number` values. For TX 2020–2022 the installer checks the existing file cache, then retrieves the exact GitHub release ZIP when needed. It processes one legacy archive at a time and discards only its own temporary downloads. Match the unmodified text of `data_year`, `suspected_drug_type_id`, `property_id`, `est_drug_qty`, `drug_measure_type_id` and `nibrs_suspected_drug_id`. Count CSV data records starting at one after the header. Missing matches and ambiguous keys block the affected ZIP. The layout archive `asr-help.zip` is retained as a reference after checking its two PDF and two DOC files.
+
+The local companion `fbi-archive-associations-v1.json` lives in the existing master work directory. Each part has a first position and row count. A nonsequential match also stores the exact permutation. The next ordinary assembly attaches `fbi_source` to matched locators. The trace interface also supports earlier map generations with matching record namespaces and build fingerprints. This command leaves the current assembled generation intact. Run it again to resume after an interruption. A partial result prints the pending names and returns code 3.
+
+Use `python3 runtime/tools/build_fbi.py` to reproduce the ZIP from the repository, then `python3 runtime/tools/test_fbi.py` to check the release contents, terminal conditions and part ranges.
+
 ## Remaining FCC observations
 
 Use [SubstanceNet_FCC_Remaining.zip](SubstanceNet_FCC_Remaining.zip) with SHA-256 `30702a6c917df9586a9b5fe0e6746255c6a2da6cca3900346755122837accfab` after the successful pilot. Use the existing owner shell and verified ZIP.

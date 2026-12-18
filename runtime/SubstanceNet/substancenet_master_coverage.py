@@ -14,6 +14,7 @@ import sqlite3
 import time
 
 import substancenet_master_acs_references as acs
+import substancenet_master_fbi_links as fbi
 
 
 SCHEMA_VERSION = 1
@@ -182,7 +183,57 @@ def _refresh_journal(connection, journal_path):
     _save_metadata(connection, "journal_counts", dict(zip(("canonical_job_rows", "ignored_pilot_rows"), counts)))
 
 
-def _refresh_direct_links(connection, path, occurrences=(), *, acs_refs=None):
+def _fbi_links(connection, entries, references):
+    """Link ZIPs to accepted parts without adding jobs or counting their rows twice."""
+    from substancenet_master_fbi_bindings import BINDINGS, HELP_ID
+
+    def covered(part):
+        row = connection.execute('''SELECT t.asset_id,j.complete FROM tables t JOIN assets a USING(asset_id)
+            LEFT JOIN journal_tables j USING(table_id)
+            WHERE t.table_id=? AND a.source_row=46 AND NOT t.identity_conflict''', (part,)).fetchone()
+        return row and (row[1] == 1 or entries.get(part) == (1, 0))
+
+    # References have already been matched to the frozen inventory and receipts.
+    # Require the same targets to have coverage in this exact metadata snapshot.
+    links, documents = {}, {}
+    owners = {}
+    for key, proof in references['tables'].items():
+        for part in proof['parts']:
+            owners.setdefault(part['table_id'], set()).add(key)
+    for key, proof in references['tables'].items():
+        asset = proof['asset_id']
+        binding = BINDINGS.get(asset)
+        parts = [part['table_id'] for part in proof['parts']]
+        if (binding is None or binding.table_id != key or proof['source_row'] != 46
+                or proof['state'] != 'retained_archive_association' or proof['rows'] != binding.rows
+                or len(set(parts)) != len(parts) or len(parts) != len(binding.parts)
+                or key in entries or any(part in references['tables'] or len(owners[part]) != 1
+                                         or not covered(part) for part in parts)
+                or connection.execute('SELECT 1 FROM journal_tables WHERE table_id=?', (key,)).fetchone()
+                or not connection.execute('''SELECT 1 FROM tables t JOIN assets a USING(asset_id)
+                    WHERE t.table_id=? AND t.asset_id=? AND a.source_row=46 AND t.schema_complete=1
+                    AND NOT t.identity_conflict''', (key, asset)).fetchone()):
+            continue
+        links[key] = proof
+    entries.update((key, (1, 0)) for key in links)
+
+    # This specific archive has only layouts. Revoke the disposition if its
+    # evidence disappears. Tableless assets cannot enter the per-table delta.
+    if HELP_ID in references['documents']:
+        result = connection.execute('''UPDATE assets SET reference_without_tables=1,state='non_data_reference'
+            WHERE asset_id=? AND source_row=46 AND role='original'
+            AND NOT EXISTS (SELECT 1 FROM tables WHERE asset_id=?)
+            AND NOT EXISTS (SELECT 1 FROM ambiguous_tables WHERE asset_id=?)''', (HELP_ID, HELP_ID, HELP_ID))
+        if result.rowcount == 1:
+            documents[HELP_ID] = references['documents'][HELP_ID]
+    elif HELP_ID in _metadata(connection, 'fbi_references', {}).get('documents', {}):
+        connection.execute('''UPDATE assets SET reference_without_tables=0,state='blocked'
+            WHERE asset_id=? AND source_row=46 AND role='original' AND state='non_data_reference'
+            AND table_count=0''', (HELP_ID,))
+    _save_metadata(connection, 'fbi_references', dict(tables=links, documents=documents))
+
+
+def _refresh_direct_links(connection, path, occurrences=(), *, acs_refs=None, fbi_refs=None):
     entries, ignored = {}, 0
     if path.is_file():
         with path.open(encoding="utf-8") as stream:
@@ -211,6 +262,8 @@ def _refresh_direct_links(connection, path, occurrences=(), *, acs_refs=None):
             else:
                 entries[key] = (0, 1)
         _save_metadata(connection, 'acs_references', acs_refs)
+    if fbi_refs is not None:
+        _fbi_links(connection, entries, fbi_refs)
     _replace_changed_rows(connection, "linked_tables", ("table_id", "complete", "reference"),
                           ((table, *flags) for table, flags in entries.items()))
     _save_metadata(connection, "direct_link_counts", {"linked_table_ids": len(entries), "other_reconciliation_records": ignored})
@@ -289,6 +342,7 @@ def _summary(connection):
         "journal": _metadata(connection, "journal_counts", {}),
         "denominator": "One source-qualified frozen census asset ID with native data tables or an acquired non-reference asset awaiting a table/reader mapping. Equal file weight; not content-deduplicated or byte-weighted.",
         "basis": "Exact census table_id to asset_id join. A file is complete when every non-reference native table has a retained canonical validated receipt or an existing reconciled output link. Private-pilot attempts add no coverage; canonical adoptions retain the same task identity.",
+        "fbi_reference_counts": {k:len(v) for k,v in _metadata(connection, "fbi_references", {}).items()},
         "acs_reference_counts": {k:len(v) for k,v in _metadata(connection, "acs_references", {}).items()},
         "limitations": [
             "ACS template archives, field dictionary and matched county subset remain references. They add no output credit.",
@@ -322,6 +376,7 @@ def collect_file_coverage(work_directory, *, force=False, refresh_interval_secon
     signatures = {name: _signature(path, database=name != "direct_links") for name, path in sources.items()}
     signatures["journal"]["ruleset"] = JOURNAL_RULESET
     # A ruleset transition also invalidates the asset-only template dispositions.
+    signatures["catalog"]["fbi_layout_ruleset"] = 1
     signatures["catalog"]["acs_templates"] = [1, _signature(work/"inputs/input_inventory.json")]
     signatures["direct_links"] = {"file": signatures["direct_links"], "ruleset": DIRECT_LINK_RULESET}
     cache_path = work / "file-coverage.sqlite3"
@@ -335,6 +390,7 @@ def collect_file_coverage(work_directory, *, force=False, refresh_interval_secon
             _initialize(connection)
             cached = _metadata(connection, "summary")
             signatures["direct_links"]["acs"] = [signatures["catalog"], acs.dependencies(work, _signature)]
+            signatures["direct_links"]["fbi"] = [fbi.journal_signature(work), fbi.signature(work, _signature)]
             previous = _metadata(connection, "source_signatures", {})
             if cached and signatures == previous:
                 return dict(cached, cache_state="unchanged")
@@ -355,7 +411,7 @@ def collect_file_coverage(work_directory, *, force=False, refresh_interval_secon
                         connection.executemany(
                             "UPDATE assets SET reference_without_tables=1 WHERE asset_id=? AND source_row=47",
                             ((key,) for key in refs['templates']))
-                    _refresh_direct_links(connection, sources["direct_links"], (), acs_refs=refs)
+                    _refresh_direct_links(connection, sources["direct_links"], (), acs_refs=refs, fbi_refs=fbi.references(work))
                 changed_files = _refresh_files(connection, all_assets=catalog_changed)
                 result = _summary(connection)
                 result.update(cache_state="refreshed", refreshed_files=changed_files)
