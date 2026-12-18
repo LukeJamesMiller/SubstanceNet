@@ -2,6 +2,25 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## Remaining FCC observations
+
+Use [SubstanceNet_FCC_Remaining.zip](SubstanceNet_FCC_Remaining.zip) with SHA-256 `30702a6c917df9586a9b5fe0e6746255c6a2da6cca3900346755122837accfab` after the successful pilot. Use the existing owner shell and verified ZIP.
+
+```bash
+~/SubstanceNet/substancenet stop
+~/substancenet-parquet/bin/python -IB SubstanceNet_FCC_Remaining.zip --run
+```
+
+Omit `--run` to read the stopped journal without running conversion, integrating Git history or releasing cache files. The runner checks the installed FCC readers, retained workspace, 12 metadata jobs and smallest validated observation archive. It skips all accepted observations and uses only the remaining row 50 observation table IDs. It makes no model requests. It stops on an owner interruption, ambiguous state, incomplete group or capacity limit.
+
+The 11 archives following the pilot list 565,681,656 observations. Together with the 17,945,833 pilot observations they account for 583,627,489 rows. The 12 metadata rows are separate. Each archive retains its own native schema. The reader uses the same Parquet destinations, member ranges and source positions described in the pilot section below. Conversion leaves final assembly for a separate request.
+
+The runner attempts to integrate GitHub main under the stopped controller locks. It makes a private backup of overlapping review copies and keeps local edits outside the merge commit. The installed converter stays in place. If the checkout cannot be reconciled, the runner reports the issue and can still process local work. The controller handles ordinary GitHub publication.
+
+Before staging data, the runner measures disk use. If projected capacity is insufficient, it checks only the two restored ACS 2017 and 2018 cache assemblies. Each release requires all accepted independent outputs, matching current cache and registry identities, a frozen split manifest, and four accessible GitHub release parts with matching identifiers, names, sizes and digests. It keeps recovery receipts in the existing task's `next-agent/storage` directory. A failed check retains that copy. GitHub originals, accepted Parquet, maps and spending records stay in place.
+
+The controller receives at most four archives per group. Each reservation allows the full TAR, sidecar and twice the TAR size plus 64 MiB for output. The runner checks device space again before each group. It releases a temporary FCC TAR only when it was absent at group start, both outputs validate, the cache identity still matches, and exclusive access is available. It leaves pre-existing inputs untouched. A rerun reads the current journal and never requests a failed-job retry.
+
 ## FCC archive pilot
 
 Use [SubstanceNet_FCC.zip](SubstanceNet_FCC.zip) with SHA-256 `a8feb3c37805a7b140772e73261ce28754415fdadc016fbee1aafeebb3903329` after the ACS reference update. Run the verified ZIP in the droplet shell with the Parquet interpreter.
