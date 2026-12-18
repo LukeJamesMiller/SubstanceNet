@@ -15,6 +15,9 @@ def kind(table):
     row, fmt = table.get('row'), table.get('format')
     name = table.get('name') or ''
     member = (table.get('archive_member') or '').lower()
+    if row == 50 and fmt == 'tar':
+        from substancenet_master_fcc_pages import route_for
+        return route_for(table)
     if fmt == 'xls' and not member:
         return 'xls'
     if fmt in {'tab', 'jsonl', 'ndjson', 'psv'} or (
@@ -68,6 +71,8 @@ def extra_configurations(catalog, conditions, parameters, *, select=kind):
 def prepare(table, fields, route):
     if not route or route != kind(table):
         raise ValueError('Source format or selector changed since planning')
+    if route == 'fcc_identity':
+        raise ValueError('The FCC identity must use its bound sidecar JSON object')
     name = table['name']
     member = table.get('archive_member')
     if member and (PurePosixPath(member).is_absolute() or '..' in PurePosixPath(member).parts
@@ -130,7 +135,7 @@ def locator(reader):
         return 'one_based_census_json_record'
     if reader['kind'] == 'xml':
         return 'one_based_xml_document'
-    if reader['kind'] in {'geography', 'acs_partitions'}:
+    if reader['kind'] in {'geography', 'acs_partitions', 'fcc_pages'}:
         return 'one_based_logical_record_across_ordered_native_members'
     if reader.get('layout') in {'json_lines','noaa_county'}:
         return 'one_based_original_text_line'
@@ -145,6 +150,8 @@ def convert(descriptor, staging):
         from substancenet_master_native_layers import convert
     elif route == 'native_json':
         from substancenet_master_native_json import convert
+    elif route == 'fcc_pages':
+        from substancenet_master_fcc_pages import convert
     elif route == 'acs_partitions':
         from substancenet_master_acs_partitions import convert
     elif route in {'geography', 'xml'}:

@@ -2,6 +2,28 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## FCC archive pilot
+
+Use [SubstanceNet_FCC.zip](SubstanceNet_FCC.zip) with SHA-256 `a8feb3c37805a7b140772e73261ce28754415fdadc016fbee1aafeebb3903329` after the ACS reference update. Run the verified ZIP in the droplet shell with the Parquet interpreter.
+
+```bash
+~/SubstanceNet/substancenet stop
+~/substancenet-parquet/bin/python -IB SubstanceNet_FCC.zip --pilot
+```
+
+The installer checks the 24 retained selectors for source 50 and the previous reader implementation. It backs up changed code and keeps local reader changes in the supported installation. The pilot runs the existing deterministic controller with up to three workers. It selects the 12 sidecar identities and only the smallest observation archive. It makes no model requests.
+
+| Input | Records | Stored output and row association |
+| --- | ---: | --- |
+| 12 frozen `*.tar.sidecar.json` files | 12 metadata objects | Each selector reads the actual Git sidecar at `/metadata_identity`. Store the exact JSON tokens for `columns`, `dataset_id` and `rowsUpdatedAt` in a separate Parquet table. |
+| `fcc-whue-6pnt-api-pages-0002.tar` | 17,945,833 observations across 459 pages | Store the Socrata `:id` and all 15 native fields in page order. Keep the TAR identity, member name and one-based native ordinal ranges. Page row equals ordinal minus range start plus one. |
+
+The other 11 archives are outside this pilot. The two FCC readers use `row-50-native-fcc-identity-batch` and `row-50-native-fcc-pages-batch` under the selected master output root. Read the exact paths from the journal's `output_root`, the relative `manifest` path and the manifest's `data_files[].relative_path`. A source value of JSON null remains the token `null`. An omitted property becomes an Arrow null. The agent checks page digests and row counts before accepting the table. Each output keeps its own source association. The pilot leaves the assembled companion unchanged.
+
+The command stops the controller after conversion and reports both pilot outcomes, total validated sidecars, output bytes and free space. Only a newly staged temporary copy of the 472,442,880-byte pilot TAR is eligible for removal after both associated outputs validate. Ambiguous, changed, linked, pre-existing or busy inputs stay in place. The original GitHub release and the accepted Parquet stay in place.
+
+Use `--check` for a preview, `--apply` to install without conversion, or `--finish-pilot` to repeat the stopped pilot report and conditional cleanup. To restore the code use `--rollback "$BACKUP" --apply` with the printed backup directory. Rollback preserves the data and journal.
+
 ## ACS reference links and FCC inventory
 
 Use [SubstanceNet_ACS_References.zip](SubstanceNet_ACS_References.zip) on the stopped master after the ACS conversion pass. Its SHA-256 is `bc2ce90537f2189549ca259d28349364d618a91d11c7e4d0b4323693581bb62b`. Verify the ZIP before installation. Run the following in its directory.

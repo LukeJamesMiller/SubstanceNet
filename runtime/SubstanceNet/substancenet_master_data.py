@@ -559,6 +559,24 @@ def _code_digest(path: Path) -> str:
     return _small_code_digest(str(path), stat.st_size, stat.st_mtime_ns)
 
 
+# Only the new FCC routes use the added dependencies. Retain exact pre-FCC
+# receipts for the unchanged native readers under this reviewed transition.
+_FCC_NATIVE_EXTRA = {
+    "formats_sha256": "627e8c3408e3554b8e320af0dc62103da99ac00db2b73a92b481b0e5fd8190fb",
+    "fcc_pages_sha256": "aa0b2799a00573246fa4549bf90a157f33f7acfc4dd9ef68c0285fc9ddb00dc5",
+    "fcc_bindings_sha256": "1271690ac6b1c6c9fd094a5dc48945988886ea15a99ad4585228b4f5288a5bc0",
+    "fcc_decode_sha256": "763c09b867f5a064e66d889c16a11dd767eead5efb9c31fcbed831d82d0c61dc",
+}
+
+
+def _pre_fcc_implementation(current):
+    if any(current.get(k) != v for k, v in _FCC_NATIVE_EXTRA.items()):
+        return current
+    previous = {k: v for k, v in current.items() if k not in _FCC_NATIVE_EXTRA}
+    previous["formats_sha256"] = "db021ea942885a89d46493f78ced365577f8ae4b44d629e098922fdf78956ced"
+    return previous
+
+
 def _reader_implementation(reader_format: str) -> dict[str, Any]:
     arrow, _, _ = _arrow()
     implementation = {"core_version": CORE_VERSION, "reader_fingerprint_schema": READER_FINGERPRINT_SCHEMA,
@@ -572,6 +590,9 @@ def _reader_implementation(reader_format: str) -> dict[str, Any]:
         implementation["acs_sequence_code_sha256"] = _code_digest(Path(__file__).with_name("substancenet_master_acs_sequence.py"))
     if reader_format == "native_extra":
         from importlib import metadata
+        for module in ("fcc_pages", "fcc_bindings", "fcc_decode"):
+            implementation[module + "_sha256"] = _code_digest(Path(__file__).with_name(
+                "substancenet_master_" + module + ".py"))
         for name in ("formats", "native_json", "native_text", "native_layers", "irs_xls", "acs_partitions", "partitions"):
             implementation[name + "_sha256"] = _code_digest(Path(__file__).with_name(
                 "substancenet_master_" + name + ".py"))
@@ -590,6 +611,10 @@ def _reader_implementation(reader_format: str) -> dict[str, Any]:
 def _compatible_implementations(reader_format: str) -> list[dict[str, Any]]:
     current = _reader_implementation(reader_format)
     candidates = [current]
+    if reader_format == "native_extra":
+        previous_fcc = _pre_fcc_implementation(current)
+        if previous_fcc != current:
+            candidates.append(previous_fcc)
     signature = current["reader_code_sha256"]
     for predecessor in (_pre_formats_signature, _pre_irs_xls_signature, _pre_asr_signature, _pre_index_path_signature):
         prior = predecessor(reader_format, signature)
@@ -658,6 +683,8 @@ def _pre_index_path_signature(reader_format, signature):
 def reader_compatibility_key(reader_format: str) -> str:
     """Stable per-format reader/dependency marker for the coordinator job journal."""
     implementation = _reader_implementation(reader_format)
+    if reader_format == "native_extra":
+        implementation = _pre_fcc_implementation(implementation)
     implementation["reader_code_sha256"] = _pre_index_path_signature(
         reader_format, _pre_asr_signature(reader_format,
             _pre_irs_xls_signature(reader_format,

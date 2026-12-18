@@ -1,0 +1,149 @@
+{
+  "files": {
+    "runtime/SubstanceNet/substancenet_master_batch.py": {
+      "after": "7f19942f7c8f4352fc52939e88dfdbba90105c6b05790395295df4d3f8246a19",
+      "before": "5d4082c30d35335a838178894ff14a7d439e51491f803a179f27102498879bf0",
+      "merged": {
+        "after": "6baf826391ecbcdaf631121b82e24bd8b2a515597a8d4858e8f9aba3e5fa163a",
+        "after_lines": [
+          315,
+          320,
+          358,
+          1236,
+          1352,
+          1353,
+          1358
+        ],
+        "before": "684be12d4be07450a0d4b2f6de053e051841c0969c95cf946f43e6144d4a668b",
+        "before_lines": [
+          315,
+          320,
+          358,
+          1228,
+          1344,
+          1345,
+          1350
+        ],
+        "edits": [
+          {
+            "insert": [
+              "        if route in ('fcc_pages', 'fcc_identity'):\n",
+              "            from substancenet_master_fcc_pages import describe\n",
+              "            if not selected_table(table, self.configuration):\n",
+              "                raise HeldTable('FCC archive selector changed during planning')\n",
+              "            descriptor = describe(table, asset, schema, store, resolver)\n",
+              "            emit_worker_event('input_ready', input_identity=descriptor['artifact']['sha256'],\n",
+              "                              asset_id=asset['asset_id'])\n",
+              "            return descriptor\n"
+            ],
+            "start": 889,
+            "stop": 889
+          },
+          {
+            "insert": [
+              "        if configuration.get('extra_reader') in ('fcc_pages', 'fcc_identity'):\n",
+              "            from substancenet_master_fcc_pages import reservation\n",
+              "            return reservation(jobs, asset, configuration['extra_reader'], cache)\n"
+            ],
+            "start": 1702,
+            "stop": 1702
+          }
+        ]
+      }
+    },
+    "runtime/SubstanceNet/substancenet_master_data.py": {
+      "after": "1cf91a3596ded12507e76c6c0517c6b32ca88a5b0d2f74668a06259f19ce10f1",
+      "before": "934a926544a1d830f432423e5707c5bb03061c1dcb7e3880cb98c3bd3319024c",
+      "merged": {
+        "after": "d420268bd52945d149f1f76a8023c5299347dfd49ddb44784043605b52145c01",
+        "after_lines": [
+          934,
+          935,
+          2030,
+          2660
+        ],
+        "before": "5da890b12765d78387d187b0f442981d51e361bce8a8c1684c75aa516457ac91",
+        "before_lines": [
+          909,
+          910,
+          2003,
+          2633
+        ],
+        "edits": [
+          {
+            "insert": [
+              "# Only the new FCC routes use the added dependencies. Retain exact pre-FCC\n",
+              "# receipts for the unchanged native readers under this reviewed transition.\n",
+              "_FCC_NATIVE_EXTRA = {\n",
+              "    \"formats_sha256\": \"627e8c3408e3554b8e320af0dc62103da99ac00db2b73a92b481b0e5fd8190fb\",\n",
+              "    \"fcc_pages_sha256\": \"aa0b2799a00573246fa4549bf90a157f33f7acfc4dd9ef68c0285fc9ddb00dc5\",\n",
+              "    \"fcc_bindings_sha256\": \"1271690ac6b1c6c9fd094a5dc48945988886ea15a99ad4585228b4f5288a5bc0\",\n",
+              "    \"fcc_decode_sha256\": \"763c09b867f5a064e66d889c16a11dd767eead5efb9c31fcbed831d82d0c61dc\",\n",
+              "}\n",
+              "\n",
+              "\n",
+              "def _pre_fcc_implementation(current):\n",
+              "    if any(current.get(k) != v for k, v in _FCC_NATIVE_EXTRA.items()):\n",
+              "        return current\n",
+              "    previous = {k: v for k, v in current.items() if k not in _FCC_NATIVE_EXTRA}\n",
+              "    previous[\"formats_sha256\"] = \"db021ea942885a89d46493f78ced365577f8ae4b44d629e098922fdf78956ced\"\n",
+              "    return previous\n",
+              "\n",
+              "\n"
+            ],
+            "start": 742,
+            "stop": 742
+          },
+          {
+            "insert": [
+              "        for module in (\"fcc_pages\", \"fcc_bindings\", \"fcc_decode\"):\n",
+              "            implementation[module + \"_sha256\"] = _code_digest(Path(__file__).with_name(\n",
+              "                \"substancenet_master_\" + module + \".py\"))\n"
+            ],
+            "start": 763,
+            "stop": 763
+          },
+          {
+            "insert": [
+              "    if reader_format == \"native_extra\":\n",
+              "        previous_fcc = _pre_fcc_implementation(current)\n",
+              "        if previous_fcc != current:\n",
+              "            candidates.append(previous_fcc)\n"
+            ],
+            "start": 874,
+            "stop": 874
+          },
+          {
+            "insert": [
+              "    if reader_format == \"native_extra\":\n",
+              "        implementation = _pre_fcc_implementation(implementation)\n"
+            ],
+            "start": 980,
+            "stop": 980
+          }
+        ]
+      }
+    },
+    "runtime/SubstanceNet/substancenet_master_fcc_bindings.py": {
+      "after": "1271690ac6b1c6c9fd094a5dc48945988886ea15a99ad4585228b4f5288a5bc0",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_fcc_decode.py": {
+      "after": "763c09b867f5a064e66d889c16a11dd767eead5efb9c31fcbed831d82d0c61dc",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_fcc_pages.py": {
+      "after": "aa0b2799a00573246fa4549bf90a157f33f7acfc4dd9ef68c0285fc9ddb00dc5",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_formats.py": {
+      "after": "627e8c3408e3554b8e320af0dc62103da99ac00db2b73a92b481b0e5fd8190fb",
+      "before": "db021ea942885a89d46493f78ced365577f8ae4b44d629e098922fdf78956ced"
+    },
+    "runtime/SubstanceNet/substancenet_master_reconcile.py": {
+      "after": "6ba3226726d94506c066373fc281846c0a7b1eb96e9ec96f1960ed88fe3ddbf9",
+      "before": "9a5fc915ce182143288b9fcac681ee06f1fe9c491c64bc10bc903e691e51fb7c"
+    }
+  },
+  "version": 1
+}

@@ -18,7 +18,7 @@ from substancenet_master_outcomes import (associate_existing_output, original_ta
 
 EXPANDED_SCHEMA_SUFFIXES = {
     1: {'-historical-unpivot-schema-v1'},
-    50: {FCC_TERMINAL_SCHEMA_SUFFIX},
+    50: {FCC_TERMINAL_SCHEMA_SUFFIX, '-fcc-pages-v1', '-fcc-sidecar-v1'},
     55: {'-commuting-unpivot-schema-v1', '-physical-worksheet-v1'},
 }
 

@@ -554,6 +554,14 @@ class BatchWorkerContext:
         store, resolver, layouts = self.store, self.resolver, self.layouts
         asset = lookup('assets', table['asset_id'])
         schema = lookup('schemas', table['schema_id'])
+        if route in ('fcc_pages', 'fcc_identity'):
+            from substancenet_master_fcc_pages import describe
+            if not selected_table(table, self.configuration):
+                raise HeldTable('FCC archive selector changed during planning')
+            descriptor = describe(table, asset, schema, store, resolver)
+            emit_worker_event('input_ready', input_identity=descriptor['artifact']['sha256'],
+                              asset_id=asset['asset_id'])
+            return descriptor
         if self.configuration.get('family') == fcc_terminal.FAMILY:
             if self.fcc_terminal_bindings is None:
                 self.fcc_terminal_bindings = fcc_terminal.load_bindings(self.work)
@@ -1171,6 +1179,9 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
             # One object, not a manifest-sized array per census table.
             output = max(8 * MIB, size * 2)
         checksum = asset.get('sha256')
+        if configuration.get('extra_reader') in ('fcc_pages', 'fcc_identity'):
+            from substancenet_master_fcc_pages import reservation
+            return reservation(jobs, asset, configuration['extra_reader'], cache)
         disk_bytes = output * len(jobs)
         if family == acs_native.FAMILY:
             checksum, size = acs_native.SHA256, acs_native.SIZE
