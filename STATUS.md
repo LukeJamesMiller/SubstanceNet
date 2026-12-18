@@ -3,11 +3,11 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** starting | **Observed UTC:** 2026-12-18T18:36:29.075199+00:00
+**State:** budget_blocked | **Observed UTC:** 2026-12-18T18:36:56.292763+00:00
 
 **File processing:** ~99.75% (34897/34984); measured 2026-12-17T01:40:16.369001+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: deterministic only.
+**Workers:** 0 active / 8 requested. Engineering: 0 active, 0 returned; supervisor: budget_blocked (gpt-6.2-astra, effort low); ordinary engineering: gpt-6.2-sol.
 
 **Repair mode:** Solve blockers; **7 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
@@ -15,17 +15,17 @@
 
 **Repair policy:** read directions revision 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3 at 2026-12-17T01:26:02.055791+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** None reported.
+**Constraints:** BudgetExceeded: Unresolved exposure $2.712845 plus new reservation $2.380360 exceeds recovery limit $5.000000. Pending liabilities retained..
 
 **Controller:** next-04.3-native-recovery; owner direction read: 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3.
 
-**Activity:** starting
+**Activity:** Read the 16 outcomes and remaining output headroom before admitting more ACS sequences. No separate reader investigation is needed for this batch.
 
-**Issue:** None reported
+**Issue:** BudgetExceeded: Unresolved exposure $2.712845 plus new reservation $2.380360 exceeds recovery limit $5.000000. Pending liabilities retained.
 
 **Budget:** $203.19 / $210 run; $261.72 / $270 project.
 
-**Unresolved request exposure:** $0.00.
+**Unresolved request exposure:** $2.71.
 
 **Engineering problems:** {'resolved': 612, 'open': 14}; queued conversions: 0.
 
@@ -33,7 +33,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-17T01:43:33.948544+00:00 (147175.1s; previous GitHub report)
+Since 2026-12-17T01:43:33.948544+00:00 (147202.3s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -47,14 +47,14 @@ Since 2026-12-17T01:43:33.948544+00:00 (147175.1s; previous GitHub report)
 | Accounted Parquet bytes | 121.47 GiB | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
 | Failed batch tables | 248 | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
 | Held batch tables | 20 | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-18T18:36:29.075423+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-18T18:36:29.276493+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-18T18:36:29.276493+00:00 |
-| Primary free space | 8.50 GiB | +0.01 GiB | 2026-12-18T18:36:29.075199+00:00 |
-| Data-volume free space | 2.09 GiB | -0.00 GiB | 2026-12-18T18:36:29.075199+00:00 |
-| Run charges | $203.1863 | +$0.0000 | 2026-12-18T18:36:29.095011+00:00 |
-| Project charges | $261.7168 | +$0.0000 | 2026-12-18T18:36:29.095011+00:00 |
-| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T18:36:29.095011+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-18T18:36:56.292991+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-18T18:36:56.661905+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-18T18:36:56.661905+00:00 |
+| Primary free space | 8.50 GiB | +0.01 GiB | 2026-12-18T18:36:56.292763+00:00 |
+| Data-volume free space | 2.09 GiB | -0.00 GiB | 2026-12-18T18:36:56.292763+00:00 |
+| Run charges | $203.1863 | +$0.0000 | 2026-12-18T18:36:56.324052+00:00 |
+| Project charges | $261.7168 | +$0.0000 | 2026-12-18T18:36:56.324052+00:00 |
+| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T18:36:56.324052+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
