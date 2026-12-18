@@ -12,9 +12,20 @@ Run `python3 -IB SubstanceNet_Agent_ACS.zip --apply --sync-reports` in the stopp
 
 ### Release verified transport copies
 
-The independent `--preview-parts` mode checks candidate identities and dependencies without removing files. Run `python3 -IB SubstanceNet_Agent_ACS.zip --release-parts` while stopped to release up to eight redundant transport files for the **2017 and 2018 ACS archives**. Both complete archives stay in place. The 2016 input, source maps, conversion outputs, cache index and spending ledger are outside the removal list.
+If the agent update is already installed, use [SubstanceNet_ACS_Cache.zip](SubstanceNet_ACS_Cache.zip) for cleanup. Its SHA-256 is `894429b3641e182ca863191a2e3992aecfe6925b7bf77af9f2c41eec85d01bcf`. This replaces the cleanup command in the earlier ZIP. It leaves the installed code and run settings unchanged. Run the following from the folder containing the verified ZIP.
 
-The [manifest](tools/ACS_REPAIR_MANIFEST.json) contains the ordered ranges from the frozen sidecars. The two sets total 13,860,957,658 logical bytes. Before removal the utility checks file identities, locks, dependencies and active readers. It compares the part bytes to the assembled originals, checks the SHA-256 of every range and both participating archives, and rechecks dependencies. It records recovery offsets, hashes and removals in the private task directory under `next-agent/storage/`. It prints actual free space before and after. If interrupted, repeat the command to handle surviving parts.
+```bash
+~/SubstanceNet/substancenet stop
+python3 -IB SubstanceNet_ACS_Cache.zip --release-parts
+```
+
+Omit `--release-parts` for a preview. The utility checks only the eight split downloads for the **2017 and 2018 ACS archives**. Both complete archives stay in place. The 2016 input, source maps, conversion outputs, cache index and spending ledger are outside the removal list.
+
+Run the utility as the account that owns the cache. It requires no sudo or access to other processes in `/proc`. Each eligible part must pass an exclusive [Linux file lease](https://man7.org/linux/man-pages/man2/F_SETLEASE.2const.html) check before and after verification. The utility takes a final lease on a read-only handle, confirms the file identity and checks for pending access requests just before removal. It keeps any part that is busy or whose exclusive access it cannot confirm. If file leases are unavailable, all parts remain in place.
+
+A materialization records the input path and file identity for a table build. The utility protects each part separately. It reports matching input names, live paths, uncertain identities, registered artifact hashes and file access conflicts. It discounts a historical device and inode match only when the recorded absolute path has another name and no longer resolves to that part, the recorded size differs and both recorded times are older. Protected parts remain excluded on the final check. An unreadable registry, failed integrity check or controller lock conflict stops the operation.
+
+The [manifest](tools/ACS_REPAIR_MANIFEST.json) pins the ranges from the frozen sidecars. The two sets total 13,860,957,658 logical bytes. The utility compares each eligible part with its range in the complete archive and verifies the SHA-256 of every range and the participating archive. It rechecks dependencies and identities before removal. It records recovery offsets, hashes, exclusions and removals in the private task directory under `next-agent/storage/`. It prints measured free space before and after. If interrupted, repeat the command to check surviving parts. Release mode returns code 3 if it removed nothing and code 4 if measured free space did not increase. In either case, inspect the log before resuming.
 
 ### Resume local work
 
