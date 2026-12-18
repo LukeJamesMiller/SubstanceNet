@@ -54,6 +54,10 @@ class BudgetUnavailable(Exception):
     """The existing accounting implementation refused a request."""
 
 
+class ContextUnaffordable(BudgetUnavailable):
+    """The complete input leaves too little room for a response."""
+
+
 class LedgerGateway:
     """Serialize the installed ledger on one thread, including construction.
 
@@ -264,6 +268,43 @@ class ResponsesBackend:
     def validate_model(self, model):
         self.accounting.price(model, {'input_tokens': 1, 'output_tokens': 1})
 
+    def _reserve_response(self, model, role, bound, requested):
+        """Downsize only a refused, unsent request. Keep the ledger authoritative."""
+        gateway = self.accounting
+        try:
+            return gateway.reserve(model, role, bound, requested), requested
+        except BudgetUnavailable as refusal:
+            if not isinstance(gateway, LedgerGateway) or not gateway._bounded_ledger:
+                raise
+            totals = gateway.totals()
+            available = totals.get('remaining_usd')
+            exposure = totals['unreconciled_exposure_usd']
+            limit = totals['unreconciled_exposure_limit_usd']
+            if (not all(type(n) in (int, float) and math.isfinite(n) for n in (available, exposure, limit))
+                    or available <= 0 or exposure < 0 or (exposure and exposure >= limit)):
+                raise
+
+            def fits(tokens):
+                price = max(.000001, gateway.price(model, {'input_tokens': bound, 'output_tokens': tokens}))
+                # remaining_usd already accounts for pending run and project reservations.
+                return price <= available and (not exposure or exposure + price <= limit)
+
+            if fits(requested):
+                raise  # No evidence that the rejection was due to the request size.
+            # Avoid spending a large input charge for a token fragment. Prefer a
+            # compact context when even a small working reply cannot be reserved.
+            lo, hi = min(1024, requested), requested - 1
+            if not fits(lo):
+                raise ContextUnaffordable(str(refusal)) from refusal
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                if fits(mid):
+                    lo = mid
+                else:
+                    hi = mid - 1
+            # Another worker may have reserved funds. Re-check atomically, once.
+            return gateway.reserve(model, role, bound, lo), lo
+
     def respond(self, messages, tools, model, effort, role, on_reservation,
                 *, on_response=None, output_tokens=None):
         # Count the exact submitted input and tools before reserving inference.
@@ -292,8 +333,8 @@ class ResponsesBackend:
             bound = len(json.dumps([messages, tools], ensure_ascii=False).encode('utf8')) + 4096
         if type(bound) is not int or bound <= 0:
             raise RequestRejected('Invalid input token reservation bound; no request sent')
-        allowance = self.max_output_tokens if output_tokens is None else output_tokens
-        reservation = self.accounting.reserve(model, role, bound, allowance)
+        requested = self.max_output_tokens if output_tokens is None else output_tokens
+        reservation, allowance = self._reserve_response(model, role, bound, requested)
         try:
             options = {'max_retries': 0}
             if self.api_timeout is not None:
@@ -332,6 +373,7 @@ class ResponsesBackend:
             raise RequestUncertain(f'Request {reservation}: {type(error).__name__}: {error}') from error
         details = getattr(response, 'incomplete_details', None)
         receipt = {'reservation': reservation, 'response_id': response.id,
+                   'requested_max_output_tokens': requested,
                    'usage': response.usage.model_dump(mode='json') if response.usage is not None else None,
                    'max_output_tokens': allowance, 'input_token_count': bound, 'input_count_basis': count_basis, 'status': getattr(response, 'status', None),
                    'incomplete_reason': getattr(details, 'reason', None), 'accounting_state': 'pending'}

@@ -18,6 +18,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 
 
 STATE = Path(".substancenet-runtime/e9ec1268e482f85d")
@@ -64,7 +65,7 @@ def load(path):
 
 
 @contextmanager
-def stopped(home):
+def stopped(home, wait_seconds=0):
     """Hold the same locks as the launcher. Do not change any owner controls."""
     state = home / STATE
     master = state / "parquet-master"
@@ -79,13 +80,22 @@ def stopped(home):
             work_lock = Path(task["work_directory"]) / ".parallel-coordinator.lock"
             if checked(work_lock).exists():
                 locks.append(work_lock)
+    deadline = time.monotonic() + wait_seconds
     with ExitStack() as stack:
         for path in locks:
             handle = stack.enter_context(checked(path).open("rb"))
-            try:
-                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                raise ValueError(f"Controller or conversion busy: {path.name}") from None
+            waiting = False
+            while True:
+                try:
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline or not checked(stop).is_file():
+                        raise ValueError(f"Controller or conversion busy: {path.name}") from None
+                    if not waiting:
+                        print(f"Waiting for the stopped controller to release {path.name}", flush=True)
+                        waiting = True
+                    time.sleep(1)
         if not checked(stop).is_file():
             raise ValueError("Stop the controller first with ~/SubstanceNet/substancenet stop")
         yield stop
@@ -265,9 +275,19 @@ def commit(item):
         Path(name).unlink(missing_ok=True)
 
 
-def deploy(package, home, apply=False, rollback=None):
-    with stopped(home) as marker:
+def deploy(package, home, apply=False, rollback=None, sync_reports=False):
+    with stopped(home, wait_seconds=120 if apply and sync_reports else 0) as marker:
         changes = list(plans(package, home, rollback))
+        if sync_reports and apply and not rollback:
+            # Run the verified helper from this package, never from the checkout.
+            sys.path.insert(0, str(package / 'runtime/tools'))
+            try:
+                from reconcile_reporting import reconcile
+                reconcile(home)
+            finally:
+                sys.path.pop(0)
+            # The repository contract may now match the incoming version.
+            changes = list(plans(package, home, rollback))
         operation = "restore" if rollback else "install"
         print(f"Files to {operation}: {len(changes)}")
         for item in changes:
@@ -302,6 +322,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="write the changes")
     mode.add_argument("--check", action="store_true", help="dry run (default)")
+    parser.add_argument("--sync-reports", action="store_true", help="integrate the GitHub report branch during installation")
     parser.add_argument("--rollback", type=Path, metavar="BACKUP")
     args = parser.parse_args()
     home = Path.home().resolve()
@@ -310,7 +331,7 @@ def main():
         if not args.rollback:
             dependencies(home)
         directory = args.rollback.expanduser().absolute() if args.rollback else None
-        deploy(Path(__file__).resolve().parents[2], home, args.apply, directory)
+        deploy(Path(__file__).resolve().parents[2], home, args.apply, directory, args.sync_reports)
     except (OSError, ValueError, TypeError, KeyError, SyntaxError, subprocess.SubprocessError) as error:
         sys.exit(f"Update stopped: {error}")
 

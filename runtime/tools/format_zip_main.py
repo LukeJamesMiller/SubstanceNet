@@ -18,7 +18,7 @@ def main():
         root = Path(folder)
         with zipfile.ZipFile(sys.argv[0]) as archive:
             files = json.loads(archive.read(manifest))["files"]
-            selected = [installer, manifest, *files]
+            selected = [installer, manifest, "runtime/tools/reconcile_reporting.py", *files]
             selected.extend("base/" + k for k, record in files.items() if record["before"])
             for key in selected:
                 path = root / key

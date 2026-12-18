@@ -23,22 +23,31 @@ This change targets the installed Next Review 04 controller and the existing pri
 | PDF | Inspect page text and identify supporting documents or HTTP metadata. Table extraction from an arbitrary PDF requires a confirmed layout. |
 | Parquet and SQLite | Read Parquet schema and file counts. Inspect local SQLite catalogs read-only. Use retained evidence for accepted tables. |
 
-## Installation
+## Recovery for a blocked reservation and reporting conflict
 
-Sign in to the droplet as `substancenet`. Keep the agent stopped. Download the [Linux update ZIP](SubstanceNet_Agent_Update.zip) directly from GitHub. This archive includes the deployed sources from `73274a908926c5c1b4f23756780258f69c8909b7` and the merge bases from `57ac692a30304d8a278b899c663292c9eb77493d`. The ZIP entry point is [format_zip_main.py](tools/format_zip_main.py).
+The cumulative [recovery ZIP](SubstanceNet_Agent_Recovery.zip) includes the native readers, prompts and two fixes.
+
+- After a refused reservation, the controller keeps the input bound and uses the installed pricing code to fit the output to the recovery, run and project limits. It reserves the full adjusted request before it sends the same output limit to the model. It keeps the original pending amounts. When the previous conversation leaves too little room for a reply, the controller can shorten the context once and retry admission.
+- The installer can synchronize report history with GitHub while the controller is stopped. It saves private copies of the affected runtime mirrors and contract, preserves non-overlapping edits, and keeps overlapping mirror edits in the printed backup folder. It stops on conflicting owner instructions, staged files or unrelated incoming changes. It does not push, reset or stash the checkout.
+
+Run this in the existing droplet shell as `substancenet`. If the controller occupies the terminal, open a second SSH session.
 
 ```bash
 (
   set -e
-  cd "$(mktemp -d "$HOME/substancenet-update.XXXXXXXX")"
+  cd "$(mktemp -d "$HOME/substancenet-recovery.XXXXXXXX")"
   echo "Installation directory $PWD"
-  curl -qfsSL --retry 3 -o SubstanceNet_Agent_Update.zip https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime/SubstanceNet_Agent_Update.zip
-  echo "5e0bef46f1b5b933ea2a03b89642e9ffbe97e90d3e500d27f0dfe3fbb930396d  SubstanceNet_Agent_Update.zip" | sha256sum -c -
-  python3 -IB SubstanceNet_Agent_Update.zip --apply
+  curl -qfsSL --retry 3 -o SubstanceNet_Agent_Recovery.zip https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime/SubstanceNet_Agent_Recovery.zip
+  echo "9f8c2563fee0ebe96ec445ab94a6afe8e06503d8873f973277ed57a1087248a4  SubstanceNet_Agent_Recovery.zip" | sha256sum -c -
+  ~/SubstanceNet/substancenet stop
+  python3 -IB SubstanceNet_Agent_Recovery.zip --apply --sync-reports
+  ~/SubstanceNet/substancenet check
 )
 ```
 
-Replace `--apply` with `--check` for a dry run. Keep the printed backup path. Pass `--rollback /absolute/backup/path --apply` to restore that backup. The installer checks the stop marker, controller locks, file hashes and Python syntax. It saves each replaced file before writing. It rejects conflicting local edits and leaves owner controls, data, receipts and spending unchanged.
+The installer waits up to two minutes for the stop locks. It leaves the controller stopped. Keep the printed backup paths. Run `~/SubstanceNet/substancenet resume` to resume the same run after a successful check. The resume command permits paid work within the existing limits.
+
+For a local file preview, run the same ZIP with `--check`. To undo the deployed source changes, run it with `--rollback /absolute/path/to/format-backup --apply`. Restoring deployed sources leaves the Git history intact.
 
 ## Dependencies
 

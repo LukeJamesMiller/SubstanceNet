@@ -16,7 +16,7 @@ import uuid
 
 from .jobs import Jobs
 from .problems import ProblemDeferred
-from .models import AccountingFault, BudgetUnavailable, ContextTooLarge, RequestRejected, RequestUncertain, RetryableRequest
+from .models import AccountingFault, BudgetUnavailable, ContextTooLarge, ContextUnaffordable, RequestRejected, RequestUncertain, RetryableRequest
 from .state import clipped, key, now, read, write
 
 
@@ -710,7 +710,11 @@ class Session:
             if receipt.get('incomplete_reason') == 'max_output_tokens':
                 current = receipt.get('max_output_tokens') or self.state.get('output_tokens') or 25000
                 baseline = self.state.get('output_tokens') or getattr(self.runtime.backend, 'max_output_tokens', 25000)
-                if current < baseline * 4:
+                if receipt.get('requested_max_output_tokens', current) > current:
+                    self.state.pop('temporary_output_tokens', None)
+                    self.state['messages'].append({'role':'user','content':
+                        'The ledger allowed a shorter reply. Split the task. Return one complete action.'})
+                elif current < baseline * 4:
                     self.state['temporary_output_tokens'] = min(current * 2, baseline * 4)
                 else:
                     self.state.pop('temporary_output_tokens', None)
@@ -828,6 +832,11 @@ class Session:
                 continue
             except BudgetUnavailable as error:
                 self.record_attempt_issue(error)
+                if (isinstance(error, ContextUnaffordable) and not context_rejected
+                        and self.state.get('segment_calls', 0) > 0):
+                    context_rejected = True
+                    self.new_context('Reduce input cost. Keep the run, unresolved charges and saved results.')
+                    continue
                 # An increased output allowance is adjustable; try the prior
                 # affordable allocation if one was raised after truncation.
                 requested = self.state.get('temporary_output_tokens') or self.state.get('output_tokens')
