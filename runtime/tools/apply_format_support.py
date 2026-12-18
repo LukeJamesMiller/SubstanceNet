@@ -144,16 +144,44 @@ def dependencies(home):
             print(f"Unavailable: {driver} preview. Install gdal-bin with the {driver} driver.")
 
 
-def merge(path, base, incoming):
+def merge(path, base, incoming, *, alternate=None):
     """Git reports conflicts without editing any participant."""
     if not base.is_file() or not incoming.is_file():
         raise ValueError("Missing merge input")
-    result = subprocess.run(["git", "merge-file", "-p", "--", str(path), str(base), str(incoming)],
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-    if result.returncode:
-        raise ValueError(f"Conflict. Keep the installed version and reconcile {path}")
-    print(f"Preserving local edits: {path}")
-    return result.stdout
+    old = path.read_bytes()
+    bases = [('runtime',base)]
+    if alternate is not None:
+        bases.append(('repository root',alternate))
+    for label, candidate in bases:
+        if old == candidate.read_bytes():
+            print(f"Verified {label} baseline: {path.name}")
+            return incoming.read_bytes()
+    for label, candidate in bases:
+        result = subprocess.run(["git", "merge-file", "-p", "--", str(path), str(candidate), str(incoming)],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+        if result.returncode == 0:
+            print(f"Preserving local edits using {label} baseline: {path}")
+            return result.stdout
+        if result.returncode < 0 or result.returncode > 127:
+            raise ValueError(f"Git could not read the merge inputs for {path}")
+    # An older optimization intentionally stopped reserving two copies of the
+    # ACS archive. Retain it for the existing route. Size the new route separately.
+    if alternate and path.name == 'substancenet_master_batch.py':
+        ordinary = (b'        # Split restoration caches the ordered parts as well as the reassembled input.\n'
+                    b'        input_bytes = size * (2 if family == acs_sequence.FAMILY else 1) if cached is None else 0\n')
+        efficient = (b'        # A split restore stages one assembled input. The content lock shares\n'
+                     b'        # that reservation across tables; a partial never counts as a cache hit.\n'
+                     b'        input_bytes = size if cached is None else 0\n')
+        changed = ordinary.replace(b'acs_sequence.FAMILY', b"acs_sequence.FAMILY or configuration.get('extra_reader') == 'acs_partitions'")
+        combined = efficient.replace(b'input_bytes = size if', b"input_bytes = size * (2 if configuration.get('extra_reader') == 'acs_partitions' else 1) if")
+        if (old.count(efficient) + old.count(combined) == 1
+                and base.read_bytes().count(ordinary) == incoming.read_bytes().count(changed) == 1):
+            with tempfile.TemporaryDirectory() as tmp:
+                left, right = Path(tmp)/'old', Path(tmp)/'new'
+                left.write_bytes(base.read_bytes().replace(ordinary,efficient))
+                right.write_bytes(incoming.read_bytes().replace(changed,combined))
+                return merge(path,left,right)
+    raise ValueError(f"Conflict. Local edits retained at {path}. SHA-256 {digest(old)}")
 
 
 @dataclass
@@ -212,15 +240,27 @@ def plans(package, home, rollback):
                 raise ValueError(f"Package content differs from manifest: {key}")
             if installed == after:
                 continue
-            if installed and installed == PREVIOUS_CONTROLLER.get(key):
+            if hashes.get("companion"):
+                # Optional runtime helpers are installed only when missing or
+                # identical to their verified original repository version.
+                if installed is not None and installed != before:
+                    print(f"Retaining installed helper: {path.name}")
+                    continue
+                print(f"Staging required reader helper: {path.name}")
+            elif installed and installed == PREVIOUS_CONTROLLER.get(key):
                 print(f"Recognized prior controller file: {path}")
             elif installed != before:
                 base = checked(package / "base" / key)
                 if not (old is not None and before and base.is_file() and digest(base.read_bytes()) == before):
                     conflicts.append(f"Unexpected local version or missing verified merge base: {path}")
                     continue
+                alternate = None
+                if hashes.get("root_before"):
+                    alternate = checked(package / 'root-base' / key)
+                    if digest(alternate.read_bytes()) != hashes['root_before']:
+                        raise ValueError(f"Invalid repository merge base for {key}")
                 try:
-                    new = merge(path, base, incoming)
+                    new = merge(path, base, incoming, alternate=alternate)
                 except ValueError as error:
                     conflicts.append(str(error))
                     continue
@@ -275,9 +315,57 @@ def commit(item):
         Path(name).unlink(missing_ok=True)
 
 
+def verify_readers(package, home, changes):
+    """Load the staged readers with unchanged installed imports, without opening a dataset."""
+    if not any(v.get('root_before') for v in load(package / MANIFEST)['files'].values()):
+        return
+    repo = home / 'SubstanceNet'
+    interpreter = home / 'substancenet-parquet/bin/python'
+    probe = """
+import sys
+from pathlib import Path
+sys.path[:0] = sys.argv[1:]
+import pyarrow.parquet
+from substancenet_master_parallel import private_output_mount
+from substancenet_master_format_audit import classify
+from substancenet_master_data import _FORMAT_READER_DEFINITIONS
+from substancenet_master_coverage import CANONICAL_JOB
+from substancenet_master_native_layers import county_list_layout
+from substancenet_master_native_text import options
+from substancenet_master_native_json import convert
+from substancenet_master_partitions import convert
+from substancenet_master_acs_partitions import convert
+if 'native_extra' not in _FORMAT_READER_DEFINITIONS or 'private-unresolved' not in CANONICAL_JOB:
+    raise RuntimeError('Missing native reader or journal update')
+cases = [
+    dict(row=3,format='xls',name='List 1'),
+    dict(row=5,format='zip',archive_member='group.gdb',name='group.gdb#boundary'),
+    dict(row=6,format='zip',archive_member='gazetteer.txt',name='gazetteer.txt'),
+    dict(row=18,format='jsonl',name='records.jsonl'),
+    dict(row=51,format='tab',name='county.tab')]
+for i, table in enumerate(cases):
+    table.update(schema_complete=True,table_id='sample-'+str(i),asset_id='file-'+str(i))
+routes = classify(cases,Path.cwd())
+if any(len(routes.get(t['table_id'], [])) != 1 for t in cases):
+    raise RuntimeError('Missing or ambiguous conversion route: '+str(routes))
+"""
+    with tempfile.TemporaryDirectory(dir=home, prefix='.sn-verify-') as tmp:
+        for item in changes:
+            if item.path.parent == repo and item.path.suffix == '.py':
+                (Path(tmp)/item.path.name).write_bytes(item.new)
+        result = subprocess.run([str(interpreter), '-IB', '-c', probe, tmp, str(repo),
+                                 str(home/'substancenet-runtime')], cwd=tmp,
+            stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+        if result.returncode:
+            raise ValueError("Staged reader check failed before installation. " + result.stderr[-1200:])
+    print('Verified staged imports and five conversion routes.', flush=True)
+
+
 def deploy(package, home, apply=False, rollback=None, sync_reports=False):
     with stopped(home, wait_seconds=120 if apply and sync_reports else 0) as marker:
         changes = list(plans(package, home, rollback))
+        if not rollback:
+            verify_readers(package, home, changes)
         if sync_reports and apply and not rollback:
             # Run the verified helper from this package, never from the checkout.
             sys.path.insert(0, str(package / 'runtime/tools'))

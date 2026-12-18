@@ -25,23 +25,26 @@ This change targets the installed Next Review 04 controller and the existing pri
 
 ## Recovery for a blocked reservation and reporting conflict
 
-The cumulative [recovery ZIP](SubstanceNet_Agent_Recovery.zip) includes the native readers, prompts and two fixes.
+The cumulative [Linux ZIP](SubstanceNet_Agent_Install.zip) includes the native readers, prompts, request sizing and report synchronization. Use this package on the stopped installation.
+
+- The installer checks the four converter modules against both the root checkout and the runtime source at GitHub revision `7fa87fba70cd8130b39753bebfe55d8bee683061`, using the original runtime source at `57ac692a30304d8a278b899c663292c9eb77493d` as the pre-update baseline. It can preserve independent local edits. It prints the installed SHA-256 if an overlap prevents installation.
+- Missing reader helpers and unmodified earlier dependencies are restored from verified sources. Local variants are retained. The installer imports the staged readers and checks five routes before updating live modules.
 
 - After a refused reservation, the controller keeps the input bound and uses the installed pricing code to fit the output to the recovery, run and project limits. It reserves the full adjusted request before it sends the same output limit to the model. It keeps the original pending amounts. When the previous conversation leaves too little room for a reply, the controller can shorten the context once and retry admission.
 - The installer can synchronize report history with GitHub while the controller is stopped. It saves private copies of the affected runtime mirrors and contract, preserves non-overlapping edits, and keeps overlapping mirror edits in the printed backup folder. It stops on conflicting owner instructions, staged files or unrelated incoming changes. It does not push, reset or stash the checkout.
 
-Run this in the existing droplet shell as `substancenet`. If the controller occupies the terminal, open a second SSH session.
+Run this in the droplet shell as `substancenet`. If the controller is active, stop it first with `~/SubstanceNet/substancenet stop` in a second SSH session.
 
 ```bash
 (
   set -e
   cd "$(mktemp -d "$HOME/substancenet-recovery.XXXXXXXX")"
   echo "Installation directory $PWD"
-  curl -qfsSL --retry 3 -o SubstanceNet_Agent_Recovery.zip https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime/SubstanceNet_Agent_Recovery.zip
-  echo "9f8c2563fee0ebe96ec445ab94a6afe8e06503d8873f973277ed57a1087248a4  SubstanceNet_Agent_Recovery.zip" | sha256sum -c -
-  ~/SubstanceNet/substancenet stop
-  python3 -IB SubstanceNet_Agent_Recovery.zip --apply --sync-reports
+  curl -qfsSL --retry 3 -o SubstanceNet_Agent_Install.zip https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime/SubstanceNet_Agent_Install.zip
+  echo "d4f14060bda63e754db84d34c7611a6c7048288236e2e3ce0b5f9267d011812d  SubstanceNet_Agent_Install.zip" | sha256sum -c -
+  python3 -IB SubstanceNet_Agent_Install.zip --apply --sync-reports
   ~/SubstanceNet/substancenet check
+  python3 -IB SubstanceNet_Agent_Install.zip --readers --apply --system-gdal
 )
 ```
 
@@ -51,6 +54,6 @@ For a local file preview, run the same ZIP with `--check`. To undo the deployed 
 
 ## Dependencies
 
-The installer reports available readers. It makes no changes to installed packages. The data interpreter is `~/substancenet-parquet/bin/python`. The production environment uses PyArrow 20.0.0 and xlrd 2.0.2. The preview tools use openpyxl and pypdf. FileGDB needs GDAL with OpenFileGDB in the data interpreter or in `/usr/bin/python3`. GIS preview uses `ogrinfo` from gdal-bin. Resolve any missing dependency before processing the affected format.
+The source installer reports available readers. The separate `--readers --apply` command installs missing openpyxl and pypdf wheels in the existing Parquet environment. Adding `--system-gdal` requests the missing system GIS packages through apt using sudo. Run only the apt command as an administrator. If sudo is unavailable, the helper prints the exact administrator command. Use `--readers` alone to verify the result. The data interpreter is `~/substancenet-parquet/bin/python`. The production environment uses PyArrow 20.0.0 and xlrd 2.0.2. The preview tools use openpyxl and pypdf. FileGDB needs GDAL with OpenFileGDB in the data interpreter or in `/usr/bin/python3`. GIS preview uses `ogrinfo` from gdal-bin. Resolve any missing dependency before processing the affected format.
 
 Run the offline tests with the existing data environment, controller modules and unchanged repository modules on the Python path. Use the runtime modules first. The disposable installer tests require Linux. The bind-mount integration check needs an isolated mount namespace and a separate filesystem.

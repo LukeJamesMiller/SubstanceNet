@@ -18,8 +18,10 @@ def main():
         root = Path(folder)
         with zipfile.ZipFile(sys.argv[0]) as archive:
             files = json.loads(archive.read(manifest))["files"]
-            selected = [installer, manifest, "runtime/tools/reconcile_reporting.py", *files]
+            reader_tool = "runtime/tools/install_reader_dependencies.py"
+            selected = [installer, manifest, "runtime/tools/reconcile_reporting.py", reader_tool, *files]
             selected.extend("base/" + k for k, record in files.items() if record["before"])
+            selected.extend("root-base/" + k for k, record in files.items() if record.get("root_before"))
             for key in selected:
                 path = root / key
                 if not path.resolve().is_relative_to(root) or path.resolve() != path:
@@ -27,6 +29,8 @@ def main():
                 path.parent.mkdir(parents=True,exist_ok=True)
                 with path.open("xb") as output:
                     output.write(archive.read(key))
+        if sys.argv[1:2] == ["--readers"]:
+            return subprocess.run([sys.executable, "-IB", str(root / reader_tool), *sys.argv[2:]]).returncode
         return subprocess.run([sys.executable, "-IB", str(root / installer), *sys.argv[1:]],
                               stdin=subprocess.DEVNULL).returncode
 
