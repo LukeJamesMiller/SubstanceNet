@@ -223,6 +223,45 @@ def _add_locator(index, locator, document, alternate=None):
                       (alternate["record_namespace"], locator["table_id"], _json(alternate)))
 
 
+def _check_fbi_locator(locator, link):
+    if (locator["source_row"] != 46 or locator["reader"]["format"] != "parquet"
+            or locator["first_native_ordinal"] != 1 or locator.get("ordinal_runs")
+            or locator["table_id"] != link["table_id"]
+            or locator["record_namespace"] != link["record_namespace"]
+            or locator["build_fingerprint"] != link["build_fingerprint"]
+            or locator["row_count"] != link["rows"]):
+        raise MasterDataError("FBI archive link does not match the retained part")
+
+
+def _fbi_archives(work, index, *, attach=False):
+    """Bind the already selected parts. Never add another scan or namespace."""
+    from substancenet_master_fbi_bindings import BINDINGS
+    from substancenet_master_fbi_links import source_links
+    archives = {}
+    for task, link in source_links(work).items():
+        row = index.execute("SELECT payload FROM tables WHERE table_id=?", (task,)).fetchone()
+        if row is None or task != link["table_id"]:
+            raise MasterDataError("Missing accepted FBI part in the companion index")
+        locator = json.loads(row[0])
+        _check_fbi_locator(locator, link)
+        if attach:
+            locator["fbi_source"] = link
+            index.execute("UPDATE tables SET payload=? WHERE table_id=?", (_json(locator), task))
+        elif locator.get("fbi_source") != link:
+            raise MasterDataError("The mapped FBI archive association changed")
+        key = link["archive_table_id"]
+        archives.setdefault(key, []).append((link["first"], link["rows"], task))
+    bindings = {b.table_id: b for b in BINDINGS.values()}
+    for key, members in archives.items():
+        members.sort()
+        binding = bindings.get(key)
+        if (binding is None or [(first, count) for first, count, task in members] !=
+                [(p.first, p.rows) for p in binding.parts]
+                or index.execute("SELECT 1 FROM tables WHERE table_id=?", (key,)).fetchone()):
+            raise MasterDataError("Incomplete or duplicate FBI archive association")
+    return {key: [task for first, count, task in members] for key, members in archives.items()}
+
+
 def _input_revision(work):
     inventory = work / "inputs/input_inventory.json"
     if not inventory.is_file():
@@ -257,6 +296,9 @@ def build_source_document_map(work_directory):
         input_revision = _input_revision(work)
         active_bindings = LEHD_SOURCE_PAIRS if input_revision == EVIDENCE_REVISION else {}
         signatures = _source_signatures(work, active_bindings)
+        if _input_revision(work) == EVIDENCE_REVISION:
+            from substancenet_master_fbi_links import signature as fbi_signature
+            signatures["fbi_archive_links"] = fbi_signature(work, _signature)
         output_volume = private_output_mount(work)
         if output_volume is not None:
             # Availability is checked even on cache hits; don't publish a new
@@ -344,6 +386,12 @@ def build_source_document_map(work_directory):
                         preference_error = "; ".join(filter(None, [preference_error, *dict.fromkeys(errors)]))
                     if preference_error:
                         issues.append({"table_id": task, "reason": preference_error[:500]})
+                fbi_archives = {}
+                if input_revision == EVIDENCE_REVISION:
+                    fbi_archives = _fbi_archives(work, index, attach=True)
+                    if signatures["fbi_archive_links"] != fbi_signature(work, _signature):
+                        raise MasterDataError("FBI associations changed during assembly")
+                    index.execute("INSERT INTO metadata VALUES ('fbi_archive_links',?)", (_json(fbi_archives),))
                 index.execute("INSERT INTO metadata VALUES ('input_revision',?)", (_json(input_revision),))
                 index.execute("INSERT INTO metadata VALUES ('generation',?)", (_json(generation),))
             documents_path = directory / "source-documents.jsonl"
@@ -383,6 +431,8 @@ def build_source_document_map(work_directory):
                              "unresolved_tables": len(issues), "ignored_outside_catalog": ignored,
                              "alternate_namespaces": alternate_count},
                   "input_revision": input_revision, "public_release_ready": False, "cache_state": "refreshed"}
+        if fbi_archives:
+            result["counts"]["fbi_archive_associations"] = len(fbi_archives)
         manifest = {"version": VERSION, "kind": "private_master_source_documents", "generation": generation,
                     "created_utc": _utc_now(), "input_revision": input_revision, "expected_input_revision": EVIDENCE_REVISION,
                     "scope": "Existing source-native Parquet tables and a sibling document/row-locator index; originals and public upload packaging remain separate.",
@@ -459,6 +509,18 @@ class MasterSourceInterface:
         result = table.trace(record_id, field)
         result["source_document_id"] = locator["source_document_id"]
         result["source_document"] = document
+        if (self.manifest.get("input_revision") == EVIDENCE_REVISION
+                and locator["source_row"] == 46 and locator["reader"]["format"] == "parquet"):
+            from substancenet_master_fbi_links import locate, source_links
+            link = locator.get("fbi_source")
+            if link is None and "fbi_archive_links" not in self.manifest.get("source_signatures", {}):
+                # Earlier companion generations remain immutable. Match their exact build.
+                if not hasattr(self, "_fbi_retained_parts"):
+                    self._fbi_retained_parts = source_links(self.work)
+                link = self._fbi_retained_parts.get(locator["table_id"])
+            if link is not None:
+                _check_fbi_locator(locator, link)
+                result["fbi_source"] = locate(link, int(ordinal))
         return result
 
     def scan(self, table_id, *, columns=None, filters=None, batch_size=32768, include_record_id=True):
@@ -496,6 +558,8 @@ def verify_master_product(work_directory):
     missing, bad_members = 0, 0
     with _readonly(interface.index_path) as index:
         mapped = {row[0] for row in index.execute("SELECT table_id FROM tables")}
+        if result["input_revision"] == EVIDENCE_REVISION:
+            mapped.update(_fbi_archives(work, index))
         cache_path = work / "file-coverage.sqlite3"
         if cache_path.is_file():
             with _readonly(cache_path) as inventory:
