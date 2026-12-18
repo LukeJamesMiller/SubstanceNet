@@ -3,13 +3,13 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** conversion_attention | **Observed UTC:** 2026-12-18T20:14:58.462161+00:00
+**State:** running | **Observed UTC:** 2026-12-18T20:35:20.615152+00:00
 
 **File processing:** ~99.88% (34942/34984); measured 2026-12-18T20:14:55.170662+00:00.
 
-**Workers:** 0 active / 8 requested. Engineering: deterministic only.
+**Workers:** 0 active / 2 requested. Engineering: deterministic only.
 
-**Latest conversion request** (2026-12-18T20:14:55.206218+00:00) · returned · dispatcher selection  · validated 0, failed 0, held 0, interrupted 0, 0 pilots, 0 spot checks, 0 mismatches
+**Latest conversion request** (2026-12-18T20:35:16.449081+00:00) · running · 2 selected IDs
 
 **Repair mode:** Solve blockers; **6 pending fixes** (switch at 15, resume at 5). Active workers: 0 conversion, 0 repair.
 
@@ -17,13 +17,13 @@
 
 **Repair policy:** read directions revision 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3 at 2026-12-17T01:26:02.055791+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** None reported.
+**Constraints:** Importing retained conversion receipts.
 
 **Controller:** next-04.3-native-recovery; owner direction read: 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3.
 
-**Activity:** conversion_attention
+**Activity:** Importing retained conversion receipts
 
-**Issue:** None reported
+**Issue:** Importing retained conversion receipts
 
 **Budget:** $205.82 / $210 run; $264.35 / $270 project.
 
@@ -35,28 +35,23 @@
 
 ## Advancement since previous report
 
-Since 2026-12-18T20:14:53.800631+00:00 (4.7s; previous GitHub report)
+Since 2026-12-18T20:14:58.462161+00:00 (1222.2s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,942 | +0 | 2026-12-18T20:14:55.170662+00:00 |
-| Pending source files | 26 | +0 | 2026-12-18T20:14:55.170662+00:00 |
-| Partial source files | 4 | +0 | 2026-12-18T20:14:55.170662+00:00 |
-| Blocked source files | 12 | +0 | 2026-12-18T20:14:55.170662+00:00 |
-| File coverage | 99.88% | +0.0000 pp | 2026-12-18T20:14:55.170662+00:00 |
-| Validated batch tables | 102,150 | not refreshed | 2026-12-18T20:14:52.795908+00:00 |
-| Output records | 9,490,201,860 | not refreshed | 2026-12-18T20:14:52.795908+00:00 |
-| Accounted Parquet bytes | 128.67 GiB | not refreshed | 2026-12-18T20:14:52.795908+00:00 |
-| Failed batch tables | 250 | not refreshed | 2026-12-18T20:14:52.795908+00:00 |
-| Held batch tables | 20 | not refreshed | 2026-12-18T20:14:52.795908+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-18T20:14:58.462335+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-18T20:14:58.586337+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-18T20:14:58.586337+00:00 |
-| Primary free space | 0.68 GiB | +0.00 GiB | 2026-12-18T20:14:58.462161+00:00 |
-| Data-volume free space | 2.09 GiB | +0.00 GiB | 2026-12-18T20:14:58.462161+00:00 |
-| Run charges | $205.8234 | +$0.0000 | 2026-12-18T20:14:58.480528+00:00 |
-| Project charges | $264.3539 | +$0.0000 | 2026-12-18T20:14:58.480528+00:00 |
-| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T20:14:58.480528+00:00 |
+| Completed source files | 34,942 | not refreshed | 2026-12-18T20:14:55.170662+00:00 |
+| Pending source files | 26 | not refreshed | 2026-12-18T20:14:55.170662+00:00 |
+| Partial source files | 4 | not refreshed | 2026-12-18T20:14:55.170662+00:00 |
+| Blocked source files | 12 | not refreshed | 2026-12-18T20:14:55.170662+00:00 |
+| File coverage | 99.88% | not refreshed | 2026-12-18T20:14:55.170662+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-18T20:35:16.684660+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-18T20:35:20.766120+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-18T20:35:20.766120+00:00 |
+| Primary free space | 0.68 GiB | -0.00 GiB | 2026-12-18T20:35:20.615152+00:00 |
+| Data-volume free space | 2.09 GiB | -0.00 GiB | 2026-12-18T20:35:20.615152+00:00 |
+| Run charges | $205.8234 | +$0.0000 | 2026-12-18T20:35:20.642639+00:00 |
+| Project charges | $264.3539 | +$0.0000 | 2026-12-18T20:35:20.642639+00:00 |
+| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T20:35:20.642639+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
