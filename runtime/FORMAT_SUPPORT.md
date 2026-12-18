@@ -12,9 +12,18 @@ Run `python3 -IB SubstanceNet_Agent_ACS.zip --apply --sync-reports` in the stopp
 
 ### Release verified transport copies
 
-The independent `--preview-parts` mode checks candidate identities and dependencies without removing files. Run `python3 -IB SubstanceNet_Agent_ACS.zip --release-parts` while stopped to release up to eight redundant transport files for the **2017 and 2018 ACS archives**. Both complete archives stay in place. The 2016 input, source maps, conversion outputs, cache index and spending ledger are outside the removal list.
+If the agent update is already installed, use [SubstanceNet_ACS_Cache.zip](SubstanceNet_ACS_Cache.zip) for cleanup. Its SHA-256 is `fdb3cb47f93320ff54abc384deec3c7d9c243adfa252210735051c416b46638d`. This replaces the cleanup command in the earlier ZIP. It leaves the installed code and run settings unchanged. Run the following from the folder containing the verified ZIP.
 
-The [manifest](tools/ACS_REPAIR_MANIFEST.json) contains the ordered ranges from the frozen sidecars. The two sets total 13,860,957,658 logical bytes. Before removal the utility checks file identities, locks, dependencies and active readers. It compares the part bytes to the assembled originals, checks the SHA-256 of every range and both participating archives, and rechecks dependencies. It records recovery offsets, hashes and removals in the private task directory under `next-agent/storage/`. It prints actual free space before and after. If interrupted, repeat the command to handle surviving parts.
+```bash
+~/SubstanceNet/substancenet stop
+python3 -IB SubstanceNet_ACS_Cache.zip --release-parts
+```
+
+Omit `--release-parts` for a preview. The utility checks only the eight split downloads for the **2017 and 2018 ACS archives**. Both complete archives stay in place. The 2016 input, source maps, conversion outputs, cache index and spending ledger are outside the removal list.
+
+A materialization records the input path and file identity for a table build. The old utility stopped the entire operation at the first matching input name or device and inode. The new utility protects each part separately. It reports matching input names, live paths, uncertain identities, registered artifact hashes and open file descriptors for the account. It discounts a historical device and inode match only when the recorded absolute path has another name and no longer resolves to that part, the recorded size differs and both recorded times are older. Protected parts remain excluded on the final check. An unreadable registry, failed integrity check or lock conflict stops the operation.
+
+The [manifest](tools/ACS_REPAIR_MANIFEST.json) pins the ranges from the frozen sidecars. The two sets total 13,860,957,658 logical bytes. The utility compares each eligible part with its range in the complete archive and verifies the SHA-256 of every range and the participating archive. It rechecks dependencies and identities before removal. It records recovery offsets, hashes, exclusions and removals in the private task directory under `next-agent/storage/`. It prints measured free space before and after. If interrupted, repeat the command to check surviving parts. Release mode returns code 3 if it removed nothing and code 4 if measured free space did not increase. In either case, inspect the log before resuming.
 
 ### Resume local work
 

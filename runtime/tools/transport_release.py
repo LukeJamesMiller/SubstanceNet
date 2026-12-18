@@ -76,9 +76,33 @@ def _registered(db, cache, item, *, part):
     return identity
 
 
-def _unused(work, parts):
-    """Protect direct inputs, adopted files and readers, including mount aliases."""
-    inodes = {(v['device'], v['inode']) for v in parts.values()}
+def _older_input(path, saved, current):
+    """An old inode number alone is inconclusive. Require independent differences."""
+    return (os.path.isabs(path)
+            and all(type(saved.get(k)) is int for k in ('size', 'mtime_ns', 'ctime_ns'))
+            and 0 <= saved['size'] != current['size']
+            and 0 < saved['mtime_ns'] < current['mtime_ns']
+            and 0 < saved['ctime_ns'] < current['ctime_ns'])
+
+
+def _dependencies(work, parts):
+    """Identify individual dependencies. Registry errors still stop the operation."""
+    inodes = {(v['device'], v['inode']): key for key, v in parts.items()}
+    protected, older, resolved = {}, {}, {}
+
+    def keep(key, reason):
+        protected.setdefault(key, set()).add(reason)
+
+    def live_target(path):
+        if path not in resolved:
+            try:
+                item = os.stat(path)
+            except FileNotFoundError:
+                resolved[path] = None
+            else:
+                resolved[path] = inodes.get((item.st_dev, item.st_ino))
+        return resolved[path]
+
     for root in (work, work/'private-staging', work/'private-staging/home-output'):
         if not root.exists():
             continue
@@ -87,19 +111,31 @@ def _unused(work, parts):
             if not directory.name.endswith('-batch') or not directory.is_dir():
                 continue
             registry = directory / 'provenance.sqlite'
-            if not registry.exists():
+            if not os.path.lexists(registry):
                 _require(not (directory/'MANIFEST.json').exists(), 'Missing active output registry')
                 continue
             uri = _plain(registry).as_uri() + '?mode=ro'
+            family = directory.name
             with closing(sqlite3.connect(uri, uri=True, timeout=30)) as conn:
                 for path, raw in conn.execute('SELECT input_path,stat_json FROM materializations'):
                     info = json.loads(raw)
-                    _require(os.path.basename(path) not in parts
-                             and (info.get('device'), info.get('inode')) not in inodes,
-                             'A materialization uses a transport part')
+                    _require(path and isinstance(info, dict), 'Invalid input record in ' + family)
+                    name = os.path.basename(path)
+                    if name in parts:
+                        keep(name, 'saved input name in ' + family)
+                    live = live_target(path)
+                    if live:
+                        keep(live, 'live input in ' + family)
+                    key = inodes.get((info.get('device'), info.get('inode')))
+                    if key and key not in (name, live):
+                        if _older_input(path, info, parts[key]):
+                            older[key] = older.get(key, 0) + 1
+                        else:
+                            keep(key, 'matching or uncertain input identity in ' + family)
                 tokens = ','.join('?' for _ in parts)
-                _require(not conn.execute('SELECT 1 FROM artifacts WHERE sha256 IN (' +
-                    tokens + ') LIMIT 1', tuple(parts)).fetchone(), 'A retained artifact uses a transport part')
+                for key, in conn.execute('SELECT DISTINCT sha256 FROM artifacts WHERE sha256 IN (' +
+                                         tokens + ')', tuple(parts)):
+                    keep(key, 'registered artifact in ' + family)
     for process in Path('/proc').glob('[0-9]*'):
         try:
             if process.stat().st_uid != os.getuid():
@@ -109,9 +145,42 @@ def _unused(work, parts):
                     info = descriptor.stat()
                 except FileNotFoundError:
                     continue
-                _require((info.st_dev, info.st_ino) not in inodes, 'A transport part has an open reader')
+                key = inodes.get((info.st_dev, info.st_ino))
+                if key:
+                    keep(key, 'open file descriptor')
         except (FileNotFoundError, ProcessLookupError):
             continue
+    return protected, older
+
+
+def _select(work, groups, parts, report):
+    """Later checks can narrow the selection, never add a part back."""
+    protected, older = _dependencies(work, parts)
+    reasons = report['protection_reasons']
+    for key, why in protected.items():
+        reasons[key] = sorted(set(reasons.get(key, ())) | why)
+    report['protected_parts'] = len(reasons)
+    report['older_input_matches'] = older
+    selected = []
+    for route, original, members in groups:
+        available = []
+        for part in members:
+            key = part['sha256']
+            label = f"{route['year']} {key[:12]}"
+            if key in reasons:
+                print('Keep', label, '-', ', '.join(reasons[key]), flush=True)
+            else:
+                available.append(part)
+                if key in older:
+                    print(label, '-', older[key], 'older input records with a different path, size and times.',
+                          flush=True)
+        if available:
+            selected.append((route, original, available))
+    count = len(parts) - len(reasons)
+    print(f"{count} eligible, {len(reasons)} protected.", flush=True)
+    if not count:
+        print('All remaining parts are protected. No files removed.', flush=True)
+    return selected
 
 
 def _verify(cache, route, members, marker):
@@ -171,7 +240,8 @@ def release(home, work, task, routes, marker, *, apply=False):
     store = work/'inputs/cache'
     database = _plain(store/'cache.sqlite3')
     before = shutil.disk_usage(cache).free
-    report = dict(candidate_parts=0, removed_parts=0, candidate_allocated_bytes=0,
+    report = dict(candidate_parts=0, removed_parts=0, protected_parts=0, protection_reasons={},
+                  candidate_allocated_bytes=0,
                   released_allocated_bytes=0, primary_free_before=before, primary_free_after=before)
     groups, parts = [], {}
     with ExitStack() as stack:
@@ -197,15 +267,20 @@ def release(home, work, task, routes, marker, *, apply=False):
         if not parts:
             print('No matching split parts remain on the primary volume.')
             return report
-        print(f"Found {len(parts)} candidate parts ({report['candidate_allocated_bytes']/GIB:.3f} GiB allocated).")
-        _unused(work, parts)
+        print(f"Found {len(parts)} candidate parts ({report['candidate_allocated_bytes']/GIB:.3f} GiB allocated).",
+              flush=True)
+        groups = _select(work, groups, parts, report)
+        if not groups:
+            return report
         if not apply:
             print('Preview only. Content checks run before removal.')
             return report
         for route, _, members in groups:
             _verify(cache, route, {p['sha256'] for p in members}, marker)
         db.execute('BEGIN IMMEDIATE')
-        _unused(work, parts)
+        groups = _select(work, groups, parts, report)
+        if not groups:
+            return report
         for route, original, members in groups:
             _require(_registered(db, cache, route, part=False) == original, 'Retained archive changed')
             for part in members:
@@ -213,6 +288,8 @@ def release(home, work, task, routes, marker, *, apply=False):
         timestamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
         receipt = task/'next-agent/storage'/('acs-parts-'+timestamp+'.json')
         evidence = dict(verified_utc=timestamp, cache=str(cache), routes=routes, identities=parts,
+                        protection_reasons=report['protection_reasons'],
+                        older_input_matches=report['older_input_matches'],
                         originals={r['sha256']:o for r,o,_ in groups}, removed=[])
         _write(receipt, evidence)
         print('Verified both source and transport identities. Local receipt:', receipt, flush=True)
@@ -236,6 +313,6 @@ def release(home, work, task, routes, marker, *, apply=False):
     after = shutil.disk_usage(cache).free
     report.update(primary_free_after=after, primary_free_delta_bytes=after-before, receipt=str(receipt))
     _write(receipt, dict(evidence, result=report))
-    print(f"Released {len(parts)} verified split parts. Primary free {before/GIB:.3f} -> {after/GIB:.3f} GiB "
+    print(f"Released {report['removed_parts']} verified split parts. Primary free {before/GIB:.3f} -> {after/GIB:.3f} GiB "
           f"(measured change {(after-before)/GIB:+.3f} GiB). Retained both assembled archives.", flush=True)
     return report
