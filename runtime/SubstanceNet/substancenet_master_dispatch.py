@@ -24,6 +24,7 @@ import substancenet_master_fcc_terminal as fcc_terminal
 import substancenet_master_asr as asr
 import substancenet_master_cms_qies_pages as qies_pages
 import substancenet_master_irs_xls as irs_xls
+import substancenet_master_formats as extra
 
 
 def discover_configurations(catalog, repo, work, *, source_rows=(), table_ids=()):
@@ -78,6 +79,13 @@ def discover_configurations(catalog, repo, work, *, source_rows=(), table_ids=()
             configurations[family] = configuration
         if fmt not in configuration['native_formats']:
             configuration['native_formats'].append(fmt)
+    for (source_row, route), formats in extra.extra_configurations(catalog, conditions, parameters).items():
+        family = f'row-{source_row:02d}-native-' + route.removeprefix('native_').replace('_', '-')
+        configurations[family] = dict(repo=str(repo), work=str(work),
+            output=str(work / (family + '-batch')), family=family, source_row=source_row,
+            crosswalk_only=False, workbook_only=False, json_only=False, gzip_only=False,
+            zip_csv_only=False, census_dispatch=True, native_formats=sorted(formats),
+            extra_reader=route, table_ids=table_ids)
     if not source_rows or qies_pages.SOURCE_ROW in source_rows:
         candidates = catalog.execute("SELECT payload FROM records WHERE " + ' AND '.join(conditions)
             + " AND source_row=29 AND asset_id=?", [*parameters, qies_pages.ASSET_ID])

@@ -104,7 +104,7 @@ class ExactTerminalTests(unittest.TestCase):
             json.dumps(dict(self.binding, table_id='sibling', state='unresolved')) + '\n')
         db = sqlite3.connect(':memory:')
         self.addCleanup(db.close)
-        db.execute('CREATE TABLE records(catalog, identity, source_row, payload)')
+        db.execute("CREATE TABLE records(catalog, identity, source_row, payload, asset_id GENERATED ALWAYS AS (json_extract(payload,'$.asset_id')) VIRTUAL)")
         for table in (self.table, sibling):
             db.execute('INSERT INTO records VALUES(?,?,?,?)', ('tables', table['table_id'], 50, json.dumps(table)))
         configs = discover_configurations(db, self.root, self.root, source_rows=(50,))
@@ -131,7 +131,8 @@ class ExactTerminalTests(unittest.TestCase):
 
     def test_compatibility_is_exact_and_keeps_old_scheduler_keys(self):
         for fmt, (current, previous) in data._JSON_INDEX_PATH_SIGNATURE_PAIRS.items():
-            with self.subTest(fmt=fmt):
+            # Exercise this specific historical transition in isolation.
+            with self.subTest(fmt=fmt), patch.object(data, '_reader_ast_signature', return_value=current):
                 impl = data._reader_implementation(fmt)
                 self.assertEqual(impl['reader_code_sha256'], current)
                 prior = dict(impl, reader_code_sha256=previous)

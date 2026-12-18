@@ -72,7 +72,7 @@ class ASRTests(unittest.TestCase):
                     dict(self.table, table_id='wrong-folder', archive_member='asr-2017/'+self.member,
                          name='asr-2017/'+self.table['name'])]
         with sqlite3.connect(':memory:') as db:
-            db.execute('CREATE TABLE records(catalog, identity, source_row, payload)')
+            db.execute("CREATE TABLE records(catalog, identity, source_row, payload, asset_id GENERATED ALWAYS AS (json_extract(payload,'$.asset_id')) VIRTUAL)")
             for table in [self.table, *siblings]:
                 db.execute('INSERT INTO records VALUES (?,?,?,?)', ('tables', table['table_id'], 46, json.dumps(table)))
             conf, = discover_configurations(db, self.work, self.work, source_rows=(46,))

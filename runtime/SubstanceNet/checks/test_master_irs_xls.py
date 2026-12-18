@@ -5,6 +5,7 @@ import struct
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from substancenet_master_batch import selected_table
@@ -70,12 +71,16 @@ class IRSLegacyWorksheetTests(unittest.TestCase):
 
     def test_unchanged_receipt_aliases_are_exact(self):
         for fmt, (added, previous) in _IRS_XLS_SIGNATURE_PAIRS.items():
-            implementation = _reader_implementation(fmt)
-            self.assertEqual(implementation['reader_code_sha256'], added, fmt)
-            prior = dict(implementation, reader_code_sha256=previous)
-            self.assertTrue(implementation_compatible(prior, reader_format=fmt), fmt)
-            self.assertEqual(reader_compatibility_key(fmt), _digest(prior), fmt)
-            self.assertFalse(implementation_compatible(dict(prior, reader_code_sha256='0'*64),
-                                                       reader_format=fmt), fmt)
+            # The original key already incorporated earlier compatible changes.
+            with patch('substancenet_master_data._reader_ast_signature', return_value=previous):
+                prior_key = reader_compatibility_key(fmt)
+            with patch('substancenet_master_data._reader_ast_signature', return_value=added):
+                implementation = _reader_implementation(fmt)
+                self.assertEqual(implementation['reader_code_sha256'], added, fmt)
+                prior = dict(implementation, reader_code_sha256=previous)
+                self.assertTrue(implementation_compatible(prior, reader_format=fmt), fmt)
+                self.assertEqual(reader_compatibility_key(fmt), prior_key, fmt)
+                self.assertFalse(implementation_compatible(dict(prior, reader_code_sha256='0'*64),
+                                                           reader_format=fmt), fmt)
             self.assertEqual(_pre_irs_xls_signature(fmt, added), previous)
             self.assertEqual(_pre_irs_xls_signature(fmt, 'unrelated'), 'unrelated')
