@@ -1,0 +1,289 @@
+{
+  "files": {
+    "runtime/SubstanceNet/substancenet_master_checked.py": {
+      "after": "166c9126eed35fd69c7dd98d55aba108e9fcad0ec114373c167a8235290801a8",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_dispatch.py": {
+      "after": "bec213e06a6e1e9d86eb9de7bfd86a942185d9d09fa2001537313140544e1ac7",
+      "before": "73777735fdb539f29201fdbaa98a9f4860997f8206cfefbdb4602a1aacb0f154",
+      "variants": [
+        {
+          "after": "91bf78ed27dcb9ff21b92548695501ece835174a39a98a5b6147c12ee48865b7",
+          "before": "97ac6bb051ec2103bee8d460ac21b265cbfaccb0ae5ce3a5633678cca4990ee0",
+          "edits": [
+            {
+              "insert": [
+                "from collections import defaultdict\n",
+                "from substancenet_master_drain import pending_catalog, bind_families, drain_families\n",
+                "from substancenet_master_ready_index import ReadyIndex\n",
+                "from substancenet_master_receipt_map import open_map\n",
+                "from substancenet_master_checked import CheckedCoordinator, OutputMismatch\n",
+                "from substancenet_master_batch import selected_table\n"
+              ],
+              "start": 3,
+              "stop": 3
+            },
+            {
+              "insert": [
+                "def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=None, drain=False,\n"
+              ],
+              "start": 235,
+              "stop": 236
+            },
+            {
+              "insert": [
+                "    if drain and (table_ids or retry_failed or retry_held or limit is not None or chunk_tables != 1):\n",
+                "        raise ValueError('Use normal dispatch for exact task lists, retries, limits or multi-table chunks')\n"
+              ],
+              "start": 256,
+              "stop": 256
+            },
+            {
+              "insert": [
+                "    started_at = time.monotonic()\n",
+                "    checks = defaultdict(dict)\n",
+                "    rejected = set()\n",
+                "    timing = dict(worker_seconds=0.0, input_seconds=0.0, commit_seconds=0.0)\n",
+                "    task_starts = {}\n",
+                "    quality = dict(outputs=0, pilots=0, spot_checks=0, mismatches=0)\n",
+                "\n"
+              ],
+              "start": 257,
+              "stop": 257
+            },
+            {
+              "insert": [
+                "    invocation = dict(timing=timing, quality=quality, validated_tables=0, resumed_tables=0, adopted_tables=0,\n"
+              ],
+              "start": 260,
+              "stop": 261
+            },
+            {
+              "insert": [
+                "        timing['elapsed_seconds'] = round(time.monotonic()-started_at,3)\n",
+                "        schedule = invocation.get('drain') or {}\n",
+                "        if not activity and schedule.get('current'):\n",
+                "            complete = invocation['validated_tables']-schedule['starting_validated']\n",
+                "            activity = (f\"{schedule['phase']} for {schedule['current']} | \"\n",
+                "                        f\"{complete}/{schedule['family_size']} validated | \"\n",
+                "                        f\"{quality['pilots']} pilots, {quality['spot_checks']} spot checks, \"\n",
+                "                        f\"{quality['mismatches']} mismatches this run\")\n"
+              ],
+              "start": 266,
+              "stop": 266
+            },
+            {
+              "insert": [
+                "        receipt_map = open_map(journal.connection, work, _receipt_root)\n"
+              ],
+              "start": 300,
+              "stop": 300
+            },
+            {
+              "insert": [
+                "        planning_db = pending_catalog(stack,work,catalog,journal,source_rows,invocation,controls) if drain else catalog\n",
+                "        configurations = discover_configurations(planning_db, repo, work,\n"
+              ],
+              "start": 306,
+              "stop": 307
+            },
+            {
+              "insert": [
+                "        if drain:\n",
+                "            configurations = bind_families(planning_db,configurations,selected_table,invocation)\n"
+              ],
+              "start": 308,
+              "stop": 308
+            },
+            {
+              "insert": [
+                "                coordinators[key] = stack.enter_context(CheckedCoordinator(output, journal, quality))\n"
+              ],
+              "start": 322,
+              "stop": 323
+            },
+            {
+              "insert": [
+                "        startup_progress('Recovering interrupted outputs using the journal index')\n",
+                "        validated_by_root = ReadyIndex(journal.connection,work,_receipt_root)\n"
+              ],
+              "start": 333,
+              "stop": 340
+            },
+            {
+              "insert": [
+                "                    **_source_mapping(dict(descriptor=record['recovered_descriptor'],\n",
+                "                                           record_identity=record['recovered_identity'])),\n",
+                "                    batch_check=record.get('batch_check',{}), build_fingerprint=record['build_fingerprint'],\n"
+              ],
+              "start": 356,
+              "stop": 357
+            },
+            {
+              "insert": [
+                "                \"SELECT family,payload FROM jobs WHERE task_id=? AND +state='validated' AND family<>? ORDER BY updated_utc DESC,family\",\n"
+              ],
+              "start": 365,
+              "stop": 366
+            },
+            {
+              "insert": [
+                "        planners = [(configuration, plan_table_chunks(planning_db, cache, journal, configuration['family'], configuration,\n"
+              ],
+              "start": 421,
+              "stop": 422
+            },
+            {
+              "insert": [
+                "        def planned_chunks(items):\n",
+                "            for chunk in round_robin_chunks(items, limit=limit):\n"
+              ],
+              "start": 426,
+              "stop": 428
+            },
+            {
+              "insert": [
+                "                    if retry_held or retry_failed:\n",
+                "                        prior = journal.get(chunk['family'], task) or {}\n",
+                "                        last_check = prior.get('batch_check') or {}\n",
+                "                        if last_check.get('layout'):\n",
+                "                            checks[task]['layout'] = last_check['layout']\n",
+                "                        if last_check.get('sample') or prior.get('hold_kind')=='quality_check':\n",
+                "                            checks[task]['sample'] = last_check.get('sample') or 'spot'\n",
+                "                    checks[task].update(asset=chunk['asset_id'],row=chunk['source_row'])\n"
+              ],
+              "start": 433,
+              "stop": 433
+            },
+            {
+              "insert": [
+                "                    journal.record(task_families[task], task, 'planned', batch_check=checks[task], pid=event['pid'], chunk_id=event['chunk_id'])\n"
+              ],
+              "start": 439,
+              "stop": 440
+            },
+            {
+              "insert": [
+                "                task_starts[event['pid']] = event.get('monotonic',time.monotonic())\n"
+              ],
+              "start": 442,
+              "stop": 442
+            },
+            {
+              "insert": [
+                "            elif kind == 'input_ready' and event.get('pid') in task_starts:\n",
+                "                timing['input_seconds'] += max(0,event.get('monotonic',time.monotonic())-task_starts[event['pid']])\n"
+              ],
+              "start": 443,
+              "stop": 443
+            },
+            {
+              "insert": [
+                "                start = task_starts.pop(event.get('pid'),None)\n",
+                "                if start is not None:\n",
+                "                    timing['worker_seconds'] += max(0,event.get('monotonic',time.monotonic())-start)\n"
+              ],
+              "start": 444,
+              "stop": 444
+            },
+            {
+              "insert": [
+                "                    before_commit = time.monotonic()\n",
+                "                    try:\n",
+                "                        committed = coordinator_for(output).accept(event, checks[task])\n",
+                "                    except OutputMismatch as error:\n",
+                "                        if checks[task].get('layout'):\n",
+                "                            rejected.add(checks[task]['layout'])\n",
+                "                        journal.record(family,task,'held',hold_kind='quality_check',message=str(error),\n",
+                "                                       batch_check=dict(checks[task],passed=False))\n",
+                "                        invocation['held_tables'] += 1\n",
+                "                        return\n",
+                "                    finally:\n",
+                "                        timing['commit_seconds'] += time.monotonic()-before_commit\n",
+                "                    details['batch_check'] = dict(checks[task],passed=True)\n"
+              ],
+              "start": 455,
+              "stop": 456
+            },
+            {
+              "insert": [
+                "        timing['startup_seconds'] = round(time.monotonic()-started_at,3)\n",
+                "        def execute(stream):\n",
+                "            return run_process_pool(stream, work=work, initializer=initialize_batch_worker,\n",
+                "                worker=execute_table_chunk, finalizer=close_batch_worker,\n",
+                "                configuration=dict(repo=str(repo), work=str(work)), on_event=event_received,\n",
+                "                on_progress=write_progress, workers=workers, max_workers=max_workers,\n",
+                "                resource_sampler=resource_sampler, idle_callback=checkpoint, output_disk_path=output_volume,\n",
+                "                heartbeat_seconds=heartbeat_seconds, stop_grace_seconds=stop_grace_seconds)\n",
+                "        if drain:\n",
+                "            stats = drain_families(planners,planned_chunks,execute,controls,invocation,\n",
+                "                lambda message:startup_progress(message,force=True),planning_db,journal,checks,rejected)\n",
+                "        else:\n",
+                "            startup_progress('Dispatching selected original tasks',force=True)\n",
+                "            stats = execute(planned_chunks(planners))\n"
+              ],
+              "start": 470,
+              "stop": 477
+            },
+            {
+              "insert": [
+                "        invocation['source_map'] = receipt_map.finish()\n",
+                "        if quality['mismatches']:\n",
+                "            stats['deferred_reason'] = 'Output check failed. Inspect the affected layout.'\n"
+              ],
+              "start": 479,
+              "stop": 501
+            },
+            {
+              "insert": [
+                "            **stats), [], 'Census conversion dispatch interrupted' if stats['stopped'] else 'Resource-deferred work remains' if stats.get('resource_deferred') else 'Output check failed. Inspect the affected layout.' if quality['mismatches'] else 'Eligible census conversion queue drained')\n"
+              ],
+              "start": 504,
+              "stop": 505
+            },
+            {
+              "insert": [
+                "            status='interrupted' if stats['stopped'] else 'resource_deferred' if stats.get('resource_deferred') else 'completed_with_failures' if invocation['failed_tables'] else 'quality_hold' if quality['mismatches'] else 'drained',\n"
+              ],
+              "start": 506,
+              "stop": 507
+            },
+            {
+              "insert": [
+                "        drain=not (args.table_id or args.retry_failed or args.retry_held or args.limit is not None or args.chunk_tables!=1),\n"
+              ],
+              "start": 528,
+              "stop": 528
+            }
+          ]
+        }
+      ]
+    },
+    "runtime/SubstanceNet/substancenet_master_drain.py": {
+      "after": "bd8de81cf17cdfd7c0a5d7e311c4e69c387c09b5503d3a5486612f8a667afd14",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_ready_index.py": {
+      "after": "72f419444e1a94a2b1556a337d6df99c4311165c56afd6549869aacb651fa0b1",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_receipt_map.py": {
+      "after": "013876aa05db0e522fe879c290aeff2d9045624eac4c5075f24a6bd82530fbdd",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_spot.py": {
+      "after": "96a3eb9cdb51f35beb3506af989aadad6ed47d774ccc5add58d9a1190c0fa1ab",
+      "before": null
+    },
+    "runtime/SubstanceNet_Next_Review_04/AGENTS.md": {
+      "after": "af9cf0c88c15ceeaa958e03711872e5216651099699888c5b57acde453e43358",
+      "before": "60d1a6dd0f180f4f19ab7fb2f65fd884e007f666ecf09f9dac0b20dcaf580781"
+    },
+    "runtime/SubstanceNet_Next_Review_04/next_agent/supervisor.py": {
+      "after": "119acf557c048d54a5308c41e2affc4723157db1c403309f2ee5d5efcfe4991b",
+      "before": "0efbc40a2a7c4619116416a08205d3b41052efeb6355793108564c70f11606e0"
+    }
+  },
+  "version": 1
+}

@@ -2,6 +2,29 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## Local conversion and batch checks
+
+Install [SubstanceNet_Agent_Drain.zip](SubstanceNet_Agent_Drain.zip) after the December 18 reader merge. Run the installer on the stopped machine. Use the pinned GitHub download and verify its SHA-256. This update keeps the existing run, local readers, outputs and spending limits. It does not start work.
+
+```bash
+echo "84d3611d06464caebb4de77fd5bda4f2ec548c8955f8b3b8320011455dcdc764  SubstanceNet_Agent_Drain.zip" | sha256sum -c -
+python3 -IB SubstanceNet_Agent_Drain.zip --apply --sync-reports
+~/SubstanceNet/substancenet check
+```
+
+After a successful check, run `~/SubstanceNet/substancenet convert --workers 8` in the droplet shell. This command runs in the foreground without paid model requests. It uses the existing readers. The agent needs a separate engineering session for any missing reader or unresolved interpretation. Use `substancenet status` in a second shell. The existing pause and stop commands still apply. Run the same convert command again to continue eligible work.
+
+1. The scheduler selects unfinished census tables with one matching reader. It prioritizes families that cover more files. It runs one family at a time and respects memory limits, disk reservations and owner deferrals. Explicit table requests and repair retries keep their original scope.
+2. For each matching layout the pool tries one small pilot table. ACS estimate and margin sequences use separate groups by edition. The reader still binds each sequence to its own schema. A failed pilot leaves its peers pending. Other eligible groups can run.
+3. Check every new output against its task, source occurrence, source row, schema, Parquet footer, declared counts and native row locator metadata. Each accepted table keeps its own receipt. A table can represent one part of an archive or workbook.
+4. Decode samples on the pilot and one table in each subsequent set of up to 20 for that layout. Use a reproducible hash of the task ID to choose the table. Spot checks run as workers finish. Normally the sample covers up to three records from each of the first, middle and last nonempty row groups and up to three native columns plus the row locator.
+5. Compare original values only when a suitable unchanged input is still local. For plain CSV and TSV files, use up to three source records from a 64 KiB prefix. For standalone BIFF8 worksheets up to 2 MiB and 200,000 cells, use the first, middle and last data rows when known and up to three columns. Otherwise use the worksheet extent. Other formats receive structural and locator checks. Counts in the final report show actual comparisons. A sample can miss rare errors and a systematically wrong interpretation.
+6. A mismatch holds the affected output. The scheduler stops feeding that layout to the pool. Already buffered or active work may finish. Review the affected layout, including accepted peers, before relying on the group. A restart preserves the hold. Disk and memory deferrals stay separate from reader failures. A drained queue alone does not establish full coverage.
+
+The first launch indexes existing job receipts and initializes the source-map snapshot. Later runs refresh changed table entries. When needed the exporter streams unchanged entries into one atomic replacement of `conversion-source-map.json` at the end of the dispatch. The journal and per-table manifests support restart after interruption. Summed worker time can exceed elapsed time. Input time is part of worker time. Startup and commit timings include their local metadata work.
+
+The installer checks the previous source hashes and stages an import test. It prints a private backup path. To undo this code change, stop the controller and run `python3 -IB SubstanceNet_Agent_Drain.zip --rollback "$BACKUP" --apply` with BACKUP set to that path. Rollback restores the installed code. It leaves published Git history, ledger entries, receipts and accepted outputs in place.
+
 ## Agent actions
 
 1. Run `format_coverage`. Compare unresolved table IDs with saved jobs and the actual conversion dispatcher. Reuse accepted outputs.

@@ -1,6 +1,12 @@
 """Dispatch retained census tables across source families in one bounded pool."""
 
 import argparse
+from collections import defaultdict
+from substancenet_master_drain import pending_catalog, bind_families, drain_families
+from substancenet_master_ready_index import ReadyIndex
+from substancenet_master_receipt_map import open_map
+from substancenet_master_checked import CheckedCoordinator, OutputMismatch
+from substancenet_master_batch import selected_table
 from collections import deque
 from contextlib import ExitStack
 import json
@@ -186,7 +192,7 @@ def _source_mapping(manifest):
         native_locator_convention=manifest['record_identity']['locator_convention'])
 
 
-def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=None,
+def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=None, drain=False,
         chunk_tables=1, limit=None, retry_failed=False, retry_held=False, pending_only=False,
         resource_sampler=None, progress_observer=None, heartbeat_seconds=1.0, stop_grace_seconds=10.0):
     """Drain eligible census work with shared admission and coordinator writes.
@@ -207,16 +213,33 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
     sample = resource_sampler or sample_resources
     controls = ParallelControls(work, workers, max_workers)
     operation_id = os.environ.get('SUBSTANCENET_MASTER_OPERATION_ID')
+    if drain and (table_ids or retry_failed or retry_held or limit is not None or chunk_tables != 1):
+        raise ValueError('Use normal dispatch for exact task lists, retries, limits or multi-table chunks')
     journal = None
+    started_at = time.monotonic()
+    checks = defaultdict(dict)
+    rejected = set()
+    timing = dict(worker_seconds=0.0, input_seconds=0.0, commit_seconds=0.0)
+    task_starts = {}
+    quality = dict(outputs=0, pilots=0, spot_checks=0, mismatches=0)
+
     configurations, current_workers, recovery_issues = [], [], []
     current_resources = {}
     last_progress = 0.0
-    invocation = dict(validated_tables=0, resumed_tables=0, adopted_tables=0,
+    invocation = dict(timing=timing, quality=quality, validated_tables=0, resumed_tables=0, adopted_tables=0,
         failed_tables=0, held_tables=0, interrupted_tables=0, recovered_tables=0)
 
     def write_progress(resources, active_workers, activity=None):
         nonlocal current_resources, current_workers, last_progress
         current_resources, current_workers = dict(resources), list(active_workers)
+        timing['elapsed_seconds'] = round(time.monotonic()-started_at,3)
+        schedule = invocation.get('drain') or {}
+        if not activity and schedule.get('current'):
+            complete = invocation['validated_tables']-schedule['starting_validated']
+            activity = (f"{schedule['phase']} for {schedule['current']} | "
+                        f"{complete}/{schedule['family_size']} validated | "
+                        f"{quality['pilots']} pilots, {quality['spot_checks']} spot checks, "
+                        f"{quality['mismatches']} mismatches this run")
         report = dict(stage=3, activity=activity or 'Converting eligible retained census tables across source families',
             updated_utc=utc_now(), operation_id=operation_id, coordinator_pid=os.getpid(),
             family='census-dispatch', source_rows=sorted({item['source_row'] for item in configurations}),
@@ -251,14 +274,18 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
         startup_progress('Importing retained conversion receipts', force=True)
         journal = BatchJournal(work)
         stack.callback(journal.close)
+        receipt_map = open_map(journal.connection, work, _receipt_root)
         journal.import_existing(lambda name, count: startup_progress('Importing retained receipts: ' + name))
         inputs = work / 'inputs'
         cache = VerifiedFileCache(inputs / 'cache')
         stack.callback(cache.close)
         catalog = sqlite3.connect(f'file:{inputs / "catalog.sqlite3"}?mode=ro', uri=True)
         stack.callback(catalog.close)
-        configurations = discover_configurations(catalog, repo, work,
+        planning_db = pending_catalog(stack,work,catalog,journal,source_rows,invocation,controls) if drain else catalog
+        configurations = discover_configurations(planning_db, repo, work,
             source_rows=source_rows, table_ids=table_ids)
+        if drain:
+            configurations = bind_families(planning_db,configurations,selected_table,invocation)
         if output_volume is not None:
             for item in configurations:
                 output = output_volume / (item['family'] + '-batch')
@@ -273,7 +300,7 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             output = _workspace_root(work, output)
             key = str(output)
             if key not in coordinators:
-                coordinators[key] = stack.enter_context(MasterCommitCoordinator(output))
+                coordinators[key] = stack.enter_context(CheckedCoordinator(output, journal, quality))
             return coordinators[key]
 
         # Recover every existing output root once, including private pilots.
@@ -284,13 +311,8 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             patterns.append(output_volume.relative_to(work).as_posix() + '/*-batch')
         roots = sorted({_workspace_root(work, path) for pattern in patterns
                         for path in work.glob(pattern) if path.is_dir()})
-        validated_by_root = {}
-        for row in journal.connection.execute("SELECT family,payload FROM jobs WHERE state='validated'"):
-            receipt = json.loads(row['payload'])
-            if receipt.get('manifest'):
-                output = _receipt_root(work, row['family'], receipt).resolve()
-                validated_by_root.setdefault(str(output), set()).add(receipt['manifest'])
-            startup_progress('Indexing retained validated output references')
+        startup_progress('Recovering interrupted outputs using the journal index')
+        validated_by_root = ReadyIndex(journal.connection,work,_receipt_root)
         for output in roots:
             family = output.name.removesuffix('-batch')
             startup_progress('Recovering completed receipts: ' + family)
@@ -307,7 +329,9 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
                     output_root=str(output.relative_to(work)), ready_receipt=record['ready_receipt'],
                     rows=record['row_count'], bytes_written=record['bytes_written'],
                     disposition=record['disposition'], request_fingerprint=record['request_fingerprint'],
-                    source_row=record['source_row'], build_fingerprint=record['build_fingerprint'],
+                    **_source_mapping(dict(descriptor=record['recovered_descriptor'],
+                                           record_identity=record['recovered_identity'])),
+                    batch_check=record.get('batch_check',{}), build_fingerprint=record['build_fingerprint'],
                     packaging='private_review_pending' if output.is_relative_to(work / 'private-staging') else 'pending',
                     resumed=True, message=None, hold_kind=None)
                 invocation['recovered_tables'] += 1
@@ -316,7 +340,7 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
 
         def reuse_existing(family, table):
             candidates = journal.connection.execute(
-                "SELECT family,payload FROM jobs WHERE task_id=? AND state='validated' AND family<>? ORDER BY updated_utc DESC,family",
+                "SELECT family,payload FROM jobs WHERE task_id=? AND +state='validated' AND family<>? ORDER BY updated_utc DESC,family",
                 (table['table_id'], family)).fetchall()
             if not candidates:
                 return False
@@ -372,29 +396,43 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             write_progress(resources, current_workers)
 
         task_families = {}
-        planners = [(configuration, plan_table_chunks(catalog, cache, journal, configuration['family'], configuration,
+        planners = [(configuration, plan_table_chunks(planning_db, cache, journal, configuration['family'], configuration,
             chunk_tables=chunk_tables, retry_failed=retry_failed, retry_held=retry_held,
             pending_only=pending_only, planning_progress=planning_progress, reuse_existing=reuse_existing))
             for configuration in configurations]
 
-        def planned_chunks():
-            for chunk in round_robin_chunks(planners, limit=limit):
+        def planned_chunks(items):
+            for chunk in round_robin_chunks(items, limit=limit):
                 for job in chunk['jobs']:
                     task = job['task_id']
                     if task in task_families:
                         raise ValueError('Census table selected more than once in this dispatch: ' + task)
                     task_families[task] = chunk['family']
+                    if retry_held or retry_failed:
+                        prior = journal.get(chunk['family'], task) or {}
+                        last_check = prior.get('batch_check') or {}
+                        if last_check.get('layout'):
+                            checks[task]['layout'] = last_check['layout']
+                        if last_check.get('sample') or prior.get('hold_kind')=='quality_check':
+                            checks[task]['sample'] = last_check.get('sample') or 'spot'
+                    checks[task].update(asset=chunk['asset_id'],row=chunk['source_row'])
                 yield chunk
 
         def event_received(event):
             kind = event['event']
             if kind == 'chunk_admitted':
                 for task in event['tasks']:
-                    journal.record(task_families[task], task, 'planned', pid=event['pid'], chunk_id=event['chunk_id'])
+                    journal.record(task_families[task], task, 'planned', batch_check=checks[task], pid=event['pid'], chunk_id=event['chunk_id'])
             elif kind == 'task_started':
                 task = event['task_id']
+                task_starts[event['pid']] = event.get('monotonic',time.monotonic())
                 journal.record(task_families[task], task, 'running', pid=event['pid'], chunk_id=event['chunk_id'])
+            elif kind == 'input_ready' and event.get('pid') in task_starts:
+                timing['input_seconds'] += max(0,event.get('monotonic',time.monotonic())-task_starts[event['pid']])
             elif kind == 'task_result':
+                start = task_starts.pop(event.get('pid'),None)
+                if start is not None:
+                    timing['worker_seconds'] += max(0,event.get('monotonic',time.monotonic())-start)
                 state, task = event['state'], event['task_id']
                 family = task_families[task]
                 configuration = configurations_by_family[family]
@@ -406,7 +444,19 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
                 journal.record(family, task, state, **details)
                 if state == 'output_written':
                     output = Path(configuration['output'])
-                    committed = coordinator_for(output).commit(event['ready_receipt'])
+                    before_commit = time.monotonic()
+                    try:
+                        committed = coordinator_for(output).accept(event, checks[task])
+                    except OutputMismatch as error:
+                        if checks[task].get('layout'):
+                            rejected.add(checks[task]['layout'])
+                        journal.record(family,task,'held',hold_kind='quality_check',message=str(error),
+                                       batch_check=dict(checks[task],passed=False))
+                        invocation['held_tables'] += 1
+                        return
+                    finally:
+                        timing['commit_seconds'] += time.monotonic()-before_commit
+                    details['batch_check'] = dict(checks[task],passed=True)
                     journal.record(family, task, 'validated', **details,
                         output_root=str(output.relative_to(work)), source_row=configuration['source_row'],
                         build_fingerprint=committed['build_fingerprint'],
@@ -421,43 +471,31 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
             for coordinator in coordinators.values():
                 coordinator.checkpoint()
 
-        startup_progress('Dispatching independent census source families', force=True)
-        stats = run_process_pool(planned_chunks(), work=work, initializer=initialize_batch_worker,
-            worker=execute_table_chunk, finalizer=close_batch_worker,
-            configuration=dict(repo=str(repo), work=str(work)), on_event=event_received,
-            on_progress=write_progress, workers=workers, max_workers=max_workers,
-            resource_sampler=resource_sampler, idle_callback=checkpoint, output_disk_path=output_volume,
-            heartbeat_seconds=heartbeat_seconds, stop_grace_seconds=stop_grace_seconds)
+        timing['startup_seconds'] = round(time.monotonic()-started_at,3)
+        def execute(stream):
+            return run_process_pool(stream, work=work, initializer=initialize_batch_worker,
+                worker=execute_table_chunk, finalizer=close_batch_worker,
+                configuration=dict(repo=str(repo), work=str(work)), on_event=event_received,
+                on_progress=write_progress, workers=workers, max_workers=max_workers,
+                resource_sampler=resource_sampler, idle_callback=checkpoint, output_disk_path=output_volume,
+                heartbeat_seconds=heartbeat_seconds, stop_grace_seconds=stop_grace_seconds)
+        if drain:
+            stats = drain_families(planners,planned_chunks,execute,controls,invocation,
+                lambda message:startup_progress(message,force=True),planning_db,journal,checks,rejected)
+        else:
+            startup_progress('Dispatching selected original tasks',force=True)
+            stats = execute(planned_chunks(planners))
         for coordinator in coordinators.values():
             coordinator.checkpoint(force=True)
-        # TABLE.json already contains the immutable namespace, native row
-        # convention, every field locator and exact artifact reference. This
-        # sibling index links those existing maps; it does not invent new rows.
-        mappings = {}
-        for row in journal.connection.execute("SELECT family,task_id,payload FROM jobs WHERE state='validated' ORDER BY updated_utc,family"):
-            if row['family'].endswith(('-private-pilot', '-private-unresolved')):
-                continue
-            receipt = json.loads(row['payload'])
-            if not receipt.get('manifest'):
-                continue
-            output = _receipt_root(work, row['family'], receipt)
-            mappings[row['task_id']] = dict(table_id=row['task_id'], family=row['family'],
-                output_root=str(output.relative_to(work)), manifest=receipt['manifest'],
-                source_row=receipt.get('source_row'), source_occurrence_id=receipt.get('source_occurrence_id'),
-                retained_source_reference=receipt.get('source_path'), record_namespace=receipt.get('record_namespace'),
-                native_locator_convention=receipt.get('native_locator_convention'),
-                row_mapping='TABLE.json: record_identity and descriptor.artifact',
-                field_mapping='TABLE.json: descriptor.fields', adopted_from_family=receipt.get('adopted_from_family'))
-        _write_json(work / 'conversion-source-map.json', dict(
-            schema_version='substancenet-conversion-source-map-v1', updated_utc=utc_now(),
-            scope='Existing canonical table receipts; upstream lineage and release eligibility are recorded in sibling TABLE manifests',
-            tables=[mappings[task] for task in sorted(mappings)]))
+        invocation['source_map'] = receipt_map.finish()
+        if quality['mismatches']:
+            stats['deferred_reason'] = 'Output check failed. Inspect the affected layout.'
         write_progress(dict(current_resources, active_workers=0, process_pool_workers=0,
             runnable_tasks=0, idle_eligible_workers=0,
             throttling_reason='Interrupted; retained completed outputs are reusable' if stats['stopped'] else stats.get('deferred_reason'),
-            **stats), [], 'Census conversion dispatch interrupted' if stats['stopped'] else 'Resource-deferred work remains' if stats.get('resource_deferred') else 'Eligible census conversion queue drained')
+            **stats), [], 'Census conversion dispatch interrupted' if stats['stopped'] else 'Resource-deferred work remains' if stats.get('resource_deferred') else 'Output check failed. Inspect the affected layout.' if quality['mismatches'] else 'Eligible census conversion queue drained')
         result = dict(journal.totals(), invocation=invocation, parallel=stats,
-            status='interrupted' if stats['stopped'] else 'resource_deferred' if stats.get('resource_deferred') else 'completed_with_failures' if invocation['failed_tables'] else 'drained',
+            status='interrupted' if stats['stopped'] else 'resource_deferred' if stats.get('resource_deferred') else 'completed_with_failures' if invocation['failed_tables'] else 'quality_hold' if quality['mismatches'] else 'drained',
             exit_code=2 if stats['stopped'] or invocation['interrupted_tables'] else 1 if invocation['failed_tables'] else 0)
         print(json.dumps(result))
         return result
@@ -479,6 +517,7 @@ def main():
     args = parser.parse_args()
     result = run(args.repo, args.work, source_rows=args.source_row, table_ids=args.table_id,
         workers=args.workers, chunk_tables=args.chunk_tables, limit=args.limit,
+        drain=not (args.table_id or args.retry_failed or args.retry_held or args.limit is not None or args.chunk_tables!=1),
         pending_only=args.pending_only, retry_failed=args.retry_failed, retry_held=args.retry_held)
     return result['exit_code']
 
