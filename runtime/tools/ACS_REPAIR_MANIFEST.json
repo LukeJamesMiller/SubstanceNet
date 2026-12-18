@@ -1,0 +1,141 @@
+{
+  "files": {
+    "runtime/SubstanceNet/substancenet_master_archive_variants.py": {
+      "after": "2990364c9a9a39f29110c62da9b10a70182538a32c8d5e60f99466a19daf7f5b",
+      "before": null
+    },
+    "runtime/SubstanceNet/substancenet_master_batch.py": {
+      "after": "5d4082c30d35335a838178894ff14a7d439e51491f803a179f27102498879bf0",
+      "before": "71417c217e850dab7cc730ef9618bf9f8acb9a76aa3f84b5024d7b12ae462778",
+      "merged": {
+        "after": "684be12d4be07450a0d4b2f6de053e051841c0969c95cf946f43e6144d4a668b",
+        "before": "98cad19563737ce5ba522aceff2d2ec1ff3526bbf785994e17c9ea87147ee3fe",
+        "edits": [
+          {
+            "insert": [
+              "            if route == 'archive_json':\n",
+              "                from substancenet_master_archive_variants import bind_archive_variants\n",
+              "                bind_archive_variants(table, fields, reader, path)\n"
+            ],
+            "start": 1380,
+            "stop": 1380
+          }
+        ],
+        "preserve_lines": [
+          315,
+          320,
+          358,
+          1228,
+          1344,
+          1345,
+          1350
+        ]
+      }
+    },
+    "runtime/SubstanceNet/substancenet_master_dispatch.py": {
+      "after": "b534ea295426023339a6c84d089a6e223e0c1273bf4890fe1ce02e5892c5a20f",
+      "before": "bec213e06a6e1e9d86eb9de7bfd86a942185d9d09fa2001537313140544e1ac7",
+      "merged": {
+        "after": "96715bd26f3a27dddbe1dbb4384f23ee171202f682fe6049bfc2de1db9b88bde",
+        "before": "91bf78ed27dcb9ff21b92548695501ece835174a39a98a5b6147c12ee48865b7",
+        "edits": [
+          {
+            "insert": [
+              "        def registered_chunks(stream):\n",
+              "            # A worker can see the new SQLite file before the materializations\n",
+              "            # table exists. Finish registry setup before exposing any job for\n",
+              "            # this output root to the pool. Recovery has opened existing roots.\n",
+              "            initialized = set()\n",
+              "            for chunk in stream:\n",
+              "                output = chunk['configuration']['output']\n",
+              "                if output not in initialized:\n",
+              "                    coordinator_for(output)\n",
+              "                    initialized.add(output)\n",
+              "                yield chunk\n",
+              "\n"
+            ],
+            "start": 521,
+            "stop": 521
+          },
+          {
+            "insert": [
+              "            return run_process_pool(registered_chunks(stream), work=work, initializer=initialize_batch_worker,\n"
+            ],
+            "start": 522,
+            "stop": 523
+          }
+        ]
+      }
+    }
+  },
+  "input_revision": "6dd302787fbf6995ac15d32c2b5fc8e37192d8e3",
+  "routes": [
+    {
+      "parts": [
+        {
+          "offset": 0,
+          "release_asset_id": 862474819,
+          "sha256": "c6589811bbd5178c2b9db43e4b7ef127576bbeb6c22a70b6c516a8ae75a64cda",
+          "size": 1900000000
+        },
+        {
+          "offset": 1900000000,
+          "release_asset_id": 862478656,
+          "sha256": "5cf6123778de7b7c703feebcf353b111568ab6186847d89973b0ac757cf7c7bb",
+          "size": 1900000000
+        },
+        {
+          "offset": 3800000000,
+          "release_asset_id": 862481734,
+          "sha256": "49ae1571722c1680214d24defbc13cf36e952c8fa05858c9c4c960d19a8dada5",
+          "size": 1900000000
+        },
+        {
+          "offset": 5700000000,
+          "release_asset_id": 862485164,
+          "sha256": "29e7090535ef8c9c45bfe43bce1aa45cb6c3a79d69c69e5b735b2fe8420f58f2",
+          "size": 1213402880
+        }
+      ],
+      "sha256": "ac982a853aeb48a464320e132abe039447245cedab5162538363732bde9a63e8",
+      "sidecar": "snapshots/first-2025-12/row_47/native-originals/2017/All_Geographies_Not_Tracts_Block_Groups.tar.sidecar.json",
+      "sidecar_sha256": "02d3c575ce3a622627ff946ca5deb86fb2183fe72aaf5582b9dada7618dde9cf",
+      "size": 6913402880,
+      "year": 2017
+    },
+    {
+      "parts": [
+        {
+          "offset": 0,
+          "release_asset_id": 862490910,
+          "sha256": "8963ff5086925c08489759c0f8e7dc0bd37d15224e28632d34fe1460d6adb45f",
+          "size": 1900000000
+        },
+        {
+          "offset": 1900000000,
+          "release_asset_id": 862493616,
+          "sha256": "5b5b861eb6ca351514d6b3d7b716a464c1bac787aa275734304f2652388a6daf",
+          "size": 1900000000
+        },
+        {
+          "offset": 3800000000,
+          "release_asset_id": 862497211,
+          "sha256": "179fdaf84c6f9aecc7813ad87be7044a944e3b170f0a8962825402ca432f1e9c",
+          "size": 1900000000
+        },
+        {
+          "offset": 5700000000,
+          "release_asset_id": 862500952,
+          "sha256": "3d62ecf3b949b6b72b22a6901f4512f6053aeb1529398293b2d36d5adf92d093",
+          "size": 1247554778
+        }
+      ],
+      "sha256": "300cd29148ef64ea0246c0ca2acfd4606427ee9182cce6bf76b0ab35228bc487",
+      "sidecar": "snapshots/first-2025-12/row_47/native-originals/2018/All_Geographies_Not_Tracts_Block_Groups.zip.sidecar.json",
+      "sidecar_sha256": "565ea30a0ddd24cfadec34ef55e0a594ba10c84fb0b5651fb42186d83d466888",
+      "size": 6947554778,
+      "year": 2018
+    }
+  ],
+  "version": 1
+}

@@ -907,6 +907,9 @@ class BatchWorkerContext:
                 provenance_gaps.append('Retained dispensing upstream receipt: ' + str(error))
         if route:
             reader = extra.prepare(table, fields, route)
+            if route == 'archive_json':
+                from substancenet_master_archive_variants import bind_archive_variants
+                bind_archive_variants(table, fields, reader, path)
         schema_id = table['schema_id']
         if fmt == 'xlsx' and source_row == 55:
             layout_path = 'snapshots/first-2025-12/row_55/flow-layouts.json'

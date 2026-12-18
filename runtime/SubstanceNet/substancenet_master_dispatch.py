@@ -472,8 +472,20 @@ def run(repo, work, *, source_rows=(), table_ids=(), workers=None, max_workers=N
                 coordinator.checkpoint()
 
         timing['startup_seconds'] = round(time.monotonic()-started_at,3)
+        def registered_chunks(stream):
+            # A worker can see the new SQLite file before the materializations
+            # table exists. Finish registry setup before exposing any job for
+            # this output root to the pool. Recovery has opened existing roots.
+            initialized = set()
+            for chunk in stream:
+                output = chunk['configuration']['output']
+                if output not in initialized:
+                    coordinator_for(output)
+                    initialized.add(output)
+                yield chunk
+
         def execute(stream):
-            return run_process_pool(stream, work=work, initializer=initialize_batch_worker,
+            return run_process_pool(registered_chunks(stream), work=work, initializer=initialize_batch_worker,
                 worker=execute_table_chunk, finalizer=close_batch_worker,
                 configuration=dict(repo=str(repo), work=str(work)), on_event=event_received,
                 on_progress=write_progress, workers=workers, max_workers=max_workers,

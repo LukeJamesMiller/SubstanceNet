@@ -2,6 +2,31 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## ACS storage and row 34 repairs
+
+Use [SubstanceNet_Agent_ACS.zip](SubstanceNet_Agent_ACS.zip) on the stopped December 18 installation after the deterministic scheduler update. Its SHA-256 is `356a40135d4c001721b7e19062534d7f393db414a6f9b6e1cdb541657a013bef`. The package keeps the current run, policies and paid settings. It performs no model calls.
+
+The code change initializes each SQLite registry before its first worker can open it. When an archived JSON array has multiple fully measured object layouts, the reader checks the exact field union and variant frequencies against the original member. A missing field becomes an Arrow null. An explicit JSON null retains its native text. Unknown properties and incompatible layouts stop that conversion.
+
+Run `python3 -IB SubstanceNet_Agent_ACS.zip --apply --sync-reports` in the stopped droplet shell. The installer verifies the previous dispatcher and batch code, preserves seven private lines byte for byte on the merged installation, backs up changes and imports the staged modules. The installer leaves the controller stopped. Use `~/SubstanceNet/substancenet check` after installation. To restore installed source files only, use `--rollback "$BACKUP" --apply` with the printed backup directory. Rollback leaves the data and storage receipts intact.
+
+### Release verified transport copies
+
+The independent `--preview-parts` mode checks candidate identities and dependencies without removing files. Run `python3 -IB SubstanceNet_Agent_ACS.zip --release-parts` while stopped to release up to eight redundant transport files for the **2017 and 2018 ACS archives**. Both complete archives stay in place. The 2016 input, source maps, conversion outputs, cache index and spending ledger are outside the removal list.
+
+The [manifest](tools/ACS_REPAIR_MANIFEST.json) contains the ordered ranges from the frozen sidecars. The two sets total 13,860,957,658 logical bytes. Before removal the utility checks file identities, locks, dependencies and active readers. It compares the part bytes to the assembled originals, checks the SHA-256 of every range and both participating archives, and rechecks dependencies. It records recovery offsets, hashes and removals in the private task directory under `next-agent/storage/`. It prints actual free space before and after. If interrupted, repeat the command to handle surviving parts.
+
+### Resume local work
+
+Retry only the two failed archive members with the exact IDs below. Then use the existing 2016 ACS reader for eligible row 47 tables. Neither command uses paid inference.
+
+```bash
+~/SubstanceNet/substancenet convert --workers 2 --retry-failed \
+  --table-id row-34-table-e4efc00c63a22ba46cc59e61 \
+  --table-id row-34-table-2e9686d5802bd60a0dcba3ee
+~/SubstanceNet/substancenet convert --workers 8 --source-row 47
+```
+
 ## Local conversion and batch checks
 
 Install [SubstanceNet_Agent_Drain.zip](SubstanceNet_Agent_Drain.zip) after the December 18 reader merge. Run the installer on the stopped machine. Use the pinned GitHub download and verify its SHA-256. This update keeps the existing run, local readers, outputs and spending limits. It does not start work.
