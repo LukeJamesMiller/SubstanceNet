@@ -355,8 +355,13 @@ class Session:
         self.workspace = runtime.workspace if role == 'supervisor' else self.directory / 'workspace'
         self.workspace.mkdir(parents=True, exist_ok=True)
         self.state = read(self.path)
-        self.tools = deepcopy(BASE_TOOLS + (SUPERVISOR_TOOLS + [item[0] for item in runtime.domain_tools.values()]
-                                   if role == 'supervisor' else []))
+        if role == 'supervisor':
+            extra_tools = SUPERVISOR_TOOLS + [item[0] for item in runtime.domain_tools.values()]
+        else:
+            # Give the engineer the same bounded source reader. Only the supervisor can queue work.
+            extra_tools = [spec for spec, _ in runtime.domain_tools.values()
+                           if spec['name'] == 'inspect_source']
+        self.tools = deepcopy(BASE_TOOLS + extra_tools)
         if role == 'supervisor' and runtime.problem_service is not None:
             for definition in self.tools:
                 if definition['name']=='select_model':
@@ -395,9 +400,15 @@ class Session:
         if self.role == 'supervisor':
             role = 'You are Astra. Supervise the current run.\n' + self.runtime.supervisor_prompt
         else:
+            inspection = (
+                'Use inspect_source on the assigned file. Select the exact member, sheet or layer. '
+                'Check where the data starts and ends. Treat titles and notes as metadata. '
+                if 'inspect_source' in self.runtime.domain_tools else '')
             role = (
                 'You are the assigned engineer. Solve only the assigned defect. '
                 'Work in your own directory. The system does not isolate it. '
+                + inspection +
+                'If the reader is missing or wrong, implement the fix. Test the failing layout and a different layout. '
                 'Read the supplied evidence. Test the cause. Return a patch or a specific action. '
                 'Include checks, results, original IDs and limits. If the repair fails, report the evidence. '
                 'Do not repeat an unchanged repair. Never edit shared files, run production, '

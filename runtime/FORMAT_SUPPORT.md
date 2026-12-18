@@ -5,7 +5,7 @@ This change targets the installed Next Review 04 controller and the existing pri
 ## Agent actions
 
 1. Run `format_coverage`. Compare unresolved table IDs with saved jobs and the actual conversion dispatcher. Reuse accepted outputs.
-2. Check the reader for the selected source. Run `inspect_source` on a retained input if its layout is unclear. Select a member by its exact name. Use `!` between nested names.
+2. Both Astra and Sol can inspect the assigned file. Only Astra can start a production conversion. Run `inspect_source` on a retained input if its layout is unclear. Select a member by its exact name. Use `!` between nested names.
 3. Queue eligible table IDs through `start_conversion`. Use normal admission for a missing job. Retry only the failed or held IDs in the same group. Resume an existing request by its receipt.
 4. Keep the native fields, identifiers and positions. Write Parquet and the direct source map. A preview or a planned job earns no completion credit.
 5. For ambiguous tables, compare the source, archive members and retained receipts. Correct the binding or reader. Record a specific blocker when evidence is missing. Use the existing five-attempt rule.
@@ -25,7 +25,7 @@ This change targets the installed Next Review 04 controller and the existing pri
 
 ## Installation
 
-Use the owner installer on the stopped machine. For a source checkout, stage the changes below in a separate directory. Use the parent commit for the merge bases. This does not switch the working tree.
+Use the owner installer on the stopped machine. For a source checkout, stage the changes below in a separate directory. Use the reviewed baseline for the merge bases. This does not switch the working tree.
 
 ```bash
 set -eu
@@ -35,7 +35,7 @@ rev=$(git -C "$repo" rev-parse FETCH_HEAD)
 stage=$(mktemp -d)
 mkdir "$stage/base"
 git -C "$repo" archive "$rev" AGENTS.md FORMAT_MANIFEST.json runtime | tar -x -C "$stage"
-git -C "$repo" archive "$rev^" AGENTS.md runtime | tar -x -C "$stage/base"
+git -C "$repo" archive 57ac692a30304d8a278b899c663292c9eb77493d AGENTS.md runtime | tar -x -C "$stage/base"
 python3 "$stage/runtime/tools/apply_format_support.py" --check
 ```
 

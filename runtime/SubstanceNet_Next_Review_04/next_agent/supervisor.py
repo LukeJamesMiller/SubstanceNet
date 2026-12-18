@@ -43,7 +43,7 @@ ASSIGNMENT = ('Finish the existing frozen SubstanceNet native Parquet master and
 CONTINUATION = """## Supervisor actions
 
 Choose the plan. Use observe to check owner directions, jobs, pending fixes and saved requests.
-Use format_coverage to find missing conversions, including tables that never reached a worker.
+Run format_coverage when you start or resume. Find tables that never reached a worker.
 Use inspect_source for a small sample when the catalog or an error leaves the layout unclear.
 Read the format inside the file. Check the layer or member before choosing a reader.
 For a worksheet, check the title, column labels, first and last data rows, and notes.
@@ -51,6 +51,10 @@ Keep the source rows and their numbers. Count only the data rows as observations
 Never assume an empty job queue means all files are complete.
 
 Use start_conversion for eligible tasks in the selected source. Use the shared pool.
+Submit a table with no job as new work. Retry only failed or held jobs.
+If a reader is missing, fix it or assign the repair to Sol. Test it. Run the original tables.
+Use the conversion receipts to confirm the result. A list of failures is unfinished work.
+Handle routine file decisions yourself. Ask the owner only for a decision or access you lack.
 For a saved request, use resume_conversion with its exact receipt ID. Never queue it twice.
 Do not start a second supervisor.
 Delegate independent repairs to up to three Sol workers in the same source. Use existing results first.
