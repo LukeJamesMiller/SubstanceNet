@@ -25,21 +25,20 @@ This change targets the installed Next Review 04 controller and the existing pri
 
 ## Installation
 
-Use the owner installer on the stopped machine. For a source checkout, stage the changes below in a separate directory. Use the reviewed baseline for the merge bases. This does not switch the working tree.
+Sign in to the droplet as `substancenet`. Keep the agent stopped. Download the [Linux update ZIP](SubstanceNet_Agent_Update.zip) directly from GitHub. This archive includes the deployed sources from `73274a908926c5c1b4f23756780258f69c8909b7` and the merge bases from `57ac692a30304d8a278b899c663292c9eb77493d`. The ZIP entry point is [format_zip_main.py](tools/format_zip_main.py).
 
 ```bash
-set -eu
-repo="$HOME/SubstanceNet"
-git -C "$repo" fetch origin refs/heads/codex/native-format-support
-rev=$(git -C "$repo" rev-parse FETCH_HEAD)
-stage=$(mktemp -d)
-mkdir "$stage/base"
-git -C "$repo" archive "$rev" AGENTS.md FORMAT_MANIFEST.json runtime | tar -x -C "$stage"
-git -C "$repo" archive 57ac692a30304d8a278b899c663292c9eb77493d AGENTS.md runtime | tar -x -C "$stage/base"
-python3 "$stage/runtime/tools/apply_format_support.py" --check
+(
+  set -e
+  cd "$(mktemp -d "$HOME/substancenet-update.XXXXXXXX")"
+  echo "Installation directory $PWD"
+  curl -qfsSL --retry 3 -o SubstanceNet_Agent_Update.zip https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/runtime/SubstanceNet_Agent_Update.zip
+  echo "5e0bef46f1b5b933ea2a03b89642e9ffbe97e90d3e500d27f0dfe3fbb930396d  SubstanceNet_Agent_Update.zip" | sha256sum -c -
+  python3 -IB SubstanceNet_Agent_Update.zip --apply
+)
 ```
 
-Use `--apply` on the same installer to install. Keep the printed backup path. Pass `--rollback /absolute/backup/path --apply` to restore that backup. The installer checks the stop marker, controller locks, file hashes and Python syntax. It saves each replaced file before writing. It rejects conflicting local edits and leaves owner controls, data, receipts and spending unchanged.
+Replace `--apply` with `--check` for a dry run. Keep the printed backup path. Pass `--rollback /absolute/backup/path --apply` to restore that backup. The installer checks the stop marker, controller locks, file hashes and Python syntax. It saves each replaced file before writing. It rejects conflicting local edits and leaves owner controls, data, receipts and spending unchanged.
 
 ## Dependencies
 
