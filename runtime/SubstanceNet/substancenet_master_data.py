@@ -191,6 +191,8 @@ _FORMAT_READER_DEFINITIONS = {
     "jsonl": ("_DigestReader", "_open_text_payload", "_convert_text_table", "_json_object_records", "_json_line_records"),
     "xlsx": ("_convert_workbook", "_write_workbook"),
     "xls": ("_convert_irs_xls",),
+    "native_extra": ("_convert_native_extra", "_DigestReader", "_open_text_payload",
+                     "_convert_text_table", "_json_line_records", "_json_object_records"),
     "parquet": ("_adopt_parquet_table",),
 }
 
@@ -290,8 +292,8 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
             raise MasterDataError("artifact.sha256 must be an actual 64-character SHA-256; object_id is not a digest")
 
     reader = normalized.get("reader")
-    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "fbi_asr", "json_object", "json_array", "jsonl", "xlsx", "xls", "parquet", "acs_sequence"}:
-        raise MasterDataError("reader.format must be csv, tsv, fixed_width, fbi_asr, json_object, json_array, jsonl, xlsx, xls, acs_sequence, or parquet; other reader families remain pending")
+    if not isinstance(reader, dict) or reader.get("format") not in {"csv", "tsv", "fixed_width", "fbi_asr", "json_object", "json_array", "jsonl", "xlsx", "xls", "parquet", "acs_sequence", "native_extra"}:
+        raise MasterDataError("reader.format must be csv, tsv, fixed_width, fbi_asr, json_object, json_array, jsonl, xlsx, xls, native_extra, acs_sequence, or parquet")
     reader.setdefault("batch_rows", 32768)
     reader.setdefault("batch_bytes", 8 * 1024 * 1024)
     for key in ("batch_rows", "batch_bytes"):
@@ -394,6 +396,12 @@ def _normalize_descriptor(descriptor: Mapping[str, Any]) -> dict[str, Any]:
         except ValueError as error:
             raise MasterDataError(str(error)) from error
         reader.setdefault("compression", "zstd")
+    elif reader["format"] == "native_extra":
+        from substancenet_master_formats import normalize
+        try:
+            normalize(normalized)
+        except (KeyError, TypeError, ValueError) as error:
+            raise MasterDataError(f"Invalid native reader binding: {error}") from error
     elif reader["format"] == "xls":
         from substancenet_master_irs_xls import validate_descriptor
 
@@ -562,6 +570,15 @@ def _reader_implementation(reader_format: str) -> dict[str, Any]:
         implementation["asr_code_sha256"] = _code_digest(Path(asr.__file__))
     if reader_format == "acs_sequence":
         implementation["acs_sequence_code_sha256"] = _code_digest(Path(__file__).with_name("substancenet_master_acs_sequence.py"))
+    if reader_format == "native_extra":
+        from importlib import metadata
+        for name in ("formats", "native_json", "native_text", "native_layers", "irs_xls", "acs_partitions", "partitions"):
+            implementation[name + "_sha256"] = _code_digest(Path(__file__).with_name(
+                "substancenet_master_" + name + ".py"))
+        try:
+            implementation["xlrd_version"] = metadata.version("xlrd")
+        except metadata.PackageNotFoundError:
+            implementation["xlrd_version"] = "absent"
     if reader_format == "xls":
         from substancenet_master_irs_xls import decoder
 
@@ -574,7 +591,7 @@ def _compatible_implementations(reader_format: str) -> list[dict[str, Any]]:
     current = _reader_implementation(reader_format)
     candidates = [current]
     signature = current["reader_code_sha256"]
-    for predecessor in (_pre_irs_xls_signature, _pre_asr_signature, _pre_index_path_signature):
+    for predecessor in (_pre_formats_signature, _pre_irs_xls_signature, _pre_asr_signature, _pre_index_path_signature):
         prior = predecessor(reader_format, signature)
         if prior != signature:
             candidates.append(dict(current, reader_code_sha256=prior))
@@ -591,6 +608,36 @@ def _compatible_implementations(reader_format: str) -> list[dict[str, Any]]:
             legacy["reader_code_sha256"] = code_hash
             candidates.append(legacy)
     return candidates
+
+
+# Only the new reader branch changed. Pin both ends of the reviewed transition.
+_FORMAT_SIGNATURE_PAIRS = {'acs_sequence': ('e88c85d2b01d9a3c5760a9b8f41aaf94c687360cb6af8a4754301b36e2795ea8',
+                  'd4febb742f3518309d689bf55bded4eb449625e71f722347211e9f052f3d0116'),
+ 'csv': ('940b264f51a9973890d4a5c57cc9bbee98cd33bbc0c2cc24b60d230cfcf7107f',
+         '0221af9477fe6aa7ffcf0d5a86c10c891cc8cbbc715644c4edddec7f9098baba'),
+ 'fbi_asr': ('9c32fb6a6ae60ee47efbc0cdc90bc11dbd0a11643a265783430333ab7789dd06',
+             'a36e9b6f01367751214a9b947e982cf91f1089d1873dab49d5bf4037e3a2a4ae'),
+ 'fixed_width': ('1046f314f5f9df25a78c9c7d8ef090012762a021321a1c27cdfa7b9678ce533a',
+                 'b3b926414de16fd9e855582f5691e75f85de5019624fe7019b389ed8312dcc68'),
+ 'json_array': ('322408259af1ab8122c9e9d77193527c4f0ea44b912f84bae9f3ae43fc2ff3f5',
+                '056d61fa1b73edbb069d93277b1847de4b4f6f32771365b2b35d88a73d621565'),
+ 'json_object': ('322408259af1ab8122c9e9d77193527c4f0ea44b912f84bae9f3ae43fc2ff3f5',
+                 '056d61fa1b73edbb069d93277b1847de4b4f6f32771365b2b35d88a73d621565'),
+ 'jsonl': ('72530dacf63fd77426db6aa1d08c62b6126afacc51ffcf8ac0a2635ac513b543',
+           '178119917286731a77a52d4ed29ca551830a2ada5ca9d3485901f0d4cae9e7d4'),
+ 'parquet': ('fb5368a9a88ebad8c11dedf17be3ef244748886d821e3ea9cb1ab67b6d638b6e',
+             '34613964d9365470342cbd5baf9cae7823937e7bf6b50ce5f41de35c22ab4d26'),
+ 'tsv': ('940b264f51a9973890d4a5c57cc9bbee98cd33bbc0c2cc24b60d230cfcf7107f',
+         '0221af9477fe6aa7ffcf0d5a86c10c891cc8cbbc715644c4edddec7f9098baba'),
+ 'xls': ('534cd865468c443bb82fab991262ccfe9decc0583016fe7a51e0d2a30a38f0cb',
+         'd348d298f0feee3cadade84a6974e45cbd35955e281910db993889d50c1c7f8b'),
+ 'xlsx': ('2e65b39ae69440459e9287e59f23f65a14b4142d457b7533139d8c187c44934f',
+          'd228e457e0382b083d915120cdfe2116b76955ebd2441c7cbe4d87724dca7252')}
+
+
+def _pre_formats_signature(reader_format, signature):
+    pair = _FORMAT_SIGNATURE_PAIRS.get(reader_format)
+    return pair[1] if pair and pair[0] == signature else signature
 
 
 def _pre_irs_xls_signature(reader_format, signature):
@@ -613,7 +660,8 @@ def reader_compatibility_key(reader_format: str) -> str:
     implementation = _reader_implementation(reader_format)
     implementation["reader_code_sha256"] = _pre_index_path_signature(
         reader_format, _pre_asr_signature(reader_format,
-            _pre_irs_xls_signature(reader_format, implementation["reader_code_sha256"])))
+            _pre_irs_xls_signature(reader_format,
+                _pre_formats_signature(reader_format, implementation["reader_code_sha256"]))))
     return _digest(implementation)
 
 
@@ -1407,6 +1455,11 @@ def _adopt_parquet_table(descriptor: dict[str, Any], staging: Path) -> dict[str,
                            "pages_reencoded": False}}
 
 
+def _convert_native_extra(descriptor, staging):
+    from substancenet_master_formats import convert
+    return convert(descriptor, staging)
+
+
 def _convert_irs_xls(descriptor, staging):
     from substancenet_master_irs_xls import convert
 
@@ -1486,6 +1539,9 @@ def _write_workbook(descriptor, staging, path, digest):
 
 
 def _record_locator_convention(reader):
+    if reader["format"] == "native_extra":
+        from substancenet_master_formats import locator
+        return locator(reader)
     if reader["format"] == "acs_sequence":
         return "one_based_logical_record_across_ordered_nested_acs_members"
     if reader["format"] == "json_object" and any(type(key) is int for key in reader.get("json_path") or ()):
@@ -1502,7 +1558,11 @@ def _record_locator_convention(reader):
 def _record_identity(descriptor: Mapping[str, Any]) -> dict[str, Any]:
     reader = descriptor["reader"]
     convention = _record_locator_convention(reader)
-    if reader["format"] in {"csv", "tsv"}:
+    if reader["format"] == "native_extra":
+        context = {key: reader[key] for key in ("kind", "sheet", "layer", "zip_member", "tar_member",
+            "encoding", "layout", "byte_offsets", "delimiter", "header_records") if key in reader}
+        first_ordinal = reader.get("header_records", 0) + 1
+    elif reader["format"] in {"csv", "tsv"}:
         context = {key: reader[key] for key in ("encoding", "delimiter", "quotechar", "escapechar", "doublequote")}
         for selector in ("zip_member", "tar_member"):
             if selector in reader:
@@ -1804,6 +1864,7 @@ def build_table(descriptor: Mapping[str, Any], output_root: str | Path, *, resum
     staging = Path(tempfile.mkdtemp(prefix="table-", dir=staging_parent))
     try:
         converted = (_adopt_parquet_table(normalized, staging) if normalized["reader"]["format"] == "parquet"
+                     else _convert_native_extra(normalized, staging) if normalized["reader"]["format"] == "native_extra"
                      else _convert_irs_xls(normalized, staging) if normalized["reader"]["format"] == "xls"
                      else _convert_workbook(normalized, staging) if normalized["reader"]["format"] == "xlsx"
                      else _convert_asr_table(normalized, staging) if normalized["reader"]["format"] == "fbi_asr"

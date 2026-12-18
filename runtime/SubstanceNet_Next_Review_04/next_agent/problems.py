@@ -7,9 +7,11 @@ interrupted work remain open. Owner release creates another five-attempt window,
 never erases the prior evidence. The shared supervisor is the sole writer.
 """
 from collections import Counter
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import re
+import sqlite3
 import threading
 
 from .state import key, now, read, write, clipped
@@ -31,6 +33,60 @@ def signature(message):
     return re.sub(r'\b(position|record|line|offset) \d+', r'\1 <n>', str(message or 'Unclassified engineering defect'))
 
 
+def _format_family(catalog, table_id):
+    """Read two small fields by indexed identity. Do not open the original."""
+    if catalog is None:
+        return "unknown"
+    row = catalog.execute("""
+        SELECT json_extract(payload,'$.format'), json_extract(payload,'$.archive_member')
+        FROM records WHERE catalog='tables' AND identity=? LIMIT 1
+    """, (table_id,)).fetchone()
+    if not row:
+        return "unknown"
+    fmt, member = row
+    fmt = str(fmt or "unknown").lower()
+    if re.fullmatch(r"\d+-\d{8}", fmt):
+        fmt = "fixed-width"
+    if member:
+        fmt += "-" + (Path(str(member)).suffix.lstrip(".").lower() or "member")
+    return re.sub(r"[^-a-z0-9.]+", "-", fmt)[:48]
+
+
+def _coverage_rows(db, work):
+    """Read the untruncated exact gap list once per measured coverage snapshot."""
+    catalog = work / 'inputs/catalog.sqlite3'
+    tables = {}
+    assets = {}
+    rows = db.execute("""
+        SELECT t.table_id, a.source_row, t.schema_complete,
+               (t.identity_conflict OR a.asset_id IS NULL)
+        FROM tables t LEFT JOIN assets a ON a.asset_id=t.asset_id
+                      LEFT JOIN journal_tables j ON j.table_id=t.table_id
+                      LEFT JOIN linked_tables l ON l.table_id=t.table_id
+        WHERE j.table_id IS NULL AND NOT COALESCE(l.complete,0)
+              AND NOT COALESCE(l.reference,0)
+        ORDER BY a.source_row,t.table_id
+    """)
+    with readonly(catalog) if catalog.is_file() else nullcontext(None) as records:
+        for table, source, complete, missing in rows:
+            prefix = f"census-row-{source:02d}" if source is not None else "census-unbound"
+            fmt = _format_family(records, table)
+            if missing:
+                kind, issue = "source-binding", "Identify the original file for this table."
+            elif complete != 1:
+                kind, issue = "reader", "The schema is incomplete. Check the reader or reference binding."
+            else:
+                kind, issue = "unadmitted", "No conversion job exists. Check dispatch and run the original IDs."
+            tables[table] = (f"{prefix}-{fmt}-{kind}", issue, kind)
+    for asset, source in db.execute("""
+        SELECT asset_id, source_row FROM assets WHERE table_count=0
+        AND NOT reference_without_tables AND state!='non_data_reference' ORDER BY asset_id
+    """):
+        family = f"census-row-{source:02d}-table-mapping" if source is not None else "census-unbound-table-mapping"
+        assets.setdefault(family, []).append(asset)
+    return tables, assets
+
+
 class Problems:
     def __init__(self, path, references=None):
         self.references = references
@@ -38,6 +94,11 @@ class Problems:
         self.lock = threading.RLock()
         self.data = read(self.path, {'version': 1, 'problems': {}})
         self.records = self.data['problems']
+        self._coverage_cache = None
+        self.gap_tables = set()
+        self.completed_tables = set()
+        self.live_failures = {}
+        self.coverage_issue = None
 
     def save(self):
         write(self.path, self.data)
@@ -72,26 +133,105 @@ class Problems:
             self.save()
             return identity
 
-    def discover(self, journal):
-        """Use the complete indexed job journal, not the last 30 issue messages."""
-        if not Path(journal).is_file():
+    def _coverage_gaps(self, work):
+        with self.lock:
+            tracked = {a for p in self.records.values() if p['state'] != 'resolved'
+                       for a in p.get('assets', ())}
+        path = work / "file-coverage.sqlite3"
+        self.coverage_issue = None
+        if not path.is_file():
+            self._coverage_cache = None
+            return {}, {}, {}
+        try:
+            with readonly(path) as db:
+                db.execute("BEGIN")
+                row = db.execute("SELECT value FROM metadata WHERE key='summary'").fetchone()
+                summary = json.loads(row[0]) if row else {}
+                if summary.get("state") != "measured" or not summary.get("as_of"):
+                    raise ValueError("No measured coverage snapshot")
+                stamp = (path, summary["as_of"])
+                if not self._coverage_cache or self._coverage_cache[0] != stamp:
+                    self._coverage_cache = (stamp, _coverage_rows(db, work))
+                # Disappearance from the worklist does not prove completion.
+                # An asset must still exist with a table mapping or reference.
+                mapped = {}
+                for asset in tracked:
+                    outcome = db.execute("""SELECT state,table_count FROM assets WHERE asset_id=?
+                        AND (state='non_data_reference' OR (state='completed' AND table_count>0))""",
+                        (asset,)).fetchone()
+                    if outcome:
+                        mapped[asset] = {'state': outcome[0], 'table_count': outcome[1],
+                                         'as_of': summary['as_of']}
+                return (*self._coverage_cache[1], mapped)
+        except (sqlite3.Error, OSError, ValueError) as error:
+            self.coverage_issue = "Cannot read the coverage index: " + type(error).__name__
+            self._coverage_cache = None
+            return {}, {}, {}
+
+    def discover(self, journal, *, include_unadmitted=True):
+        """Join current canonical jobs with gaps in saved, measured file coverage."""
+        journal = Path(journal)
+        gaps, missing_assets, mapped = self._coverage_gaps(journal.parent)
+        if not journal.is_file() and not (gaps or missing_assets or mapped):
+            self.gap_tables = set()
+            self.completed_tables = set()
+            self.live_failures = {}
             return
-        with readonly(journal) as db:
-            rows = db.execute(f"""SELECT family,task_id,state,json_extract(payload,'$.message'),json_extract(payload,'$.hold_kind')
-                FROM jobs j WHERE state IN ('failed','held')
-                AND {CANONICAL_JOB}
-                AND NOT EXISTS(SELECT 1 FROM jobs v WHERE v.task_id=j.task_id AND v.state='validated'
-                AND {CANONICAL_JOB})""").fetchall()
-            complete = {r[0] for r in db.execute(f"SELECT DISTINCT task_id FROM jobs WHERE state='validated' AND {CANONICAL_JOB}")}
+        # A conversion can enter the journal before the next coverage refresh.
+        # A live job takes precedence, including running and resource-held jobs.
+        admitted = set()
+        rows, complete = [], set()
+        if journal.is_file():
+            with readonly(journal) as db:
+                db.execute("BEGIN")
+                ids = list(gaps)
+                for start in range(0, len(ids), 500):
+                    batch = ids[start:start + 500]
+                    query = f"SELECT task_id FROM jobs WHERE task_id IN ({','.join('?' for _ in batch)}) AND {CANONICAL_JOB}"
+                    admitted.update(r[0] for r in db.execute(query, batch))
+                rows = db.execute(f"""SELECT family,task_id,state,json_extract(payload,'$.message'),json_extract(payload,'$.hold_kind')
+                    FROM jobs j WHERE state IN ('failed','held')
+                    AND {CANONICAL_JOB}
+                    AND NOT EXISTS(SELECT 1 FROM jobs v WHERE v.task_id=j.task_id AND v.state='validated'
+                    AND {CANONICAL_JOB})""").fetchall()
+                complete = {r[0] for r in db.execute(f"SELECT DISTINCT task_id FROM jobs WHERE state='validated' AND {CANONICAL_JOB}")}
         with self.lock:
             refs = self.references or OriginalReferences(Path(journal).parent)
-            unresolved = ({r[1] for r in rows} |
+            unresolved = ({r[1] for r in rows} | gaps.keys() |
                           {t for p in self.records.values() for t in p['tables']}) - complete
             references = refs.resolved(unresolved, complete.__contains__)
             complete.update(references)
             by_table = {t:p['id'] for p in self.records.values() for t in p['tables']}
             by_group = {(p['family'],p['signature']):p['id'] for p in self.records.values()}
             changed = False
+            self.gap_tables = gaps.keys() - admitted - complete
+            self.completed_tables = by_table.keys() & complete
+            # A gap can become a real reader failure. Keep the original problem
+            # and its attempt window, but select retries by the native job.
+            self.live_failures = {}
+            for family, table, state, message, kind in rows:
+                if state == 'failed' and table not in complete and not resource_hold(message, kind):
+                    self.live_failures.setdefault(table, {})[family] = signature(message)
+            for table in sorted(self.gap_tables):
+                family, message, kind = gaps[table]
+                if kind == 'unadmitted' and not include_unadmitted:
+                    continue
+                # Existing table assignments take precedence over new group labels.
+                if table not in by_table:
+                    rows.append((family, table, 'census', message, kind))
+            for family, asset_ids in missing_assets.items():
+                message = "These files have no table mapping. Check the source and register its native tables or reference disposition."
+                identity = 'P-' + key(family+'\0'+message)[:12]
+                if identity not in self.records:
+                    self.records[identity] = {'id':identity,'family':family,'signature':message,
+                        'tables':[],'assets':[],'state':'open','attempts':[],'grants':[],'failures':0,'created_utc':now()}
+                p = self.records[identity]
+                merged = sorted(set(p['assets']).union(asset_ids))
+                if merged != p['assets']:
+                    p['assets'] = merged
+                    if p['state'] == 'resolved':
+                        p['state'] = 'deferred' if p['failures'] >= LIMIT else 'open'
+                    changed = True
             for family, table, state, message, kind in rows:
                 if table in complete or resource_hold(message,kind): continue
                 sig = signature(message)
@@ -102,6 +242,8 @@ class Problems:
                     by_group[(family,sig)] = identity
                     changed = True
                 p = self.records[identity]
+                if state == 'census':
+                    p['coverage_gap'] = kind
                 if table not in p['tables']:
                     p['tables'].append(table); by_table[table]=identity; changed=True
                 if p['state']=='resolved':
@@ -109,11 +251,19 @@ class Problems:
                     p.pop('reference_outcomes', None)
             for p in self.records.values():
                 # Real canonical outcomes, not a child claiming success.
-                if p['tables'] and set(p['tables']) <= complete and p['state']!='resolved':
+                if p['state'] == 'resolved':
+                    continue
+                if p.get('assets'):
+                    if not set(p['assets']) <= mapped.keys():
+                        continue
+                    p['mapping_outcomes'] = {a: mapped[a] for a in p['assets']}
+                if (p['tables'] or p.get('assets')) and set(p['tables']) <= complete:
                     a=self.active(p)
                     scoped_refs = {t: references[t] for t in sorted(p['tables']) if t in references}
                     result = ('All scoped original IDs have canonical validated jobs or explicit reference dispositions'
                               if scoped_refs else 'All scoped original table IDs validated')
+                    if p.get('assets'):
+                        result = 'Coverage records a completed source mapping or reference for each asset'
                     if scoped_refs:
                         p['reference_outcomes'] = scoped_refs
                     if a:
@@ -174,8 +324,8 @@ class Problems:
             a=next((a for a in p['attempts'] if a['id']==attempt),None)
             if a is None:raise ValueError('Unknown attempt')
             if a['state']!='active':return dict(p)
-            if resolved and p['tables']:
-                raise ValueError('Table resolution requires verified canonical original-task outcomes; refresh problem evidence')
+            if resolved and (p['tables'] or p.get('assets')):
+                raise ValueError('Table or asset resolution requires canonical outcomes. Refresh problem evidence.')
             a.update(state='resolved' if resolved else 'inconclusive' if inconclusive else 'failed',finished_utc=now(),result=str(result),evidence=list(evidence))
             if resolved:p.update(state='resolved',resolved_utc=now())
             elif not inconclusive:
@@ -248,7 +398,21 @@ class Problems:
         with self.lock:
             def short(p):
                 a=self.active(p)
-                return {'id':p['id'],'family':p['family'],'problem':clipped(p['signature'],400),'state':p['state'],'failed_attempts':p['failures'],'limit':LIMIT,'affected_tables':len(p['tables']),'sample_tables':p['tables'][:5],'question_id':p.get('question_id'),'active_attempt':a and {'id':a['id'],'approach':clipped(a['approach'],400),'links':a['links']}}
+                extra = {}
+                if p.get('assets'):
+                    extra.update(affected_assets=len(p['assets']), sample_assets=p['assets'][:5])
+                if p.get('coverage_gap'):
+                    pending = sorted(self.gap_tables.intersection(p['tables']))
+                    remaining = sorted(set(p['tables']) - self.completed_tables)
+                    extra.update(coverage_gap=p['coverage_gap'], unadmitted_count=len(pending),
+                                 sample_unadmitted=pending[:5], remaining_count=len(remaining),
+                                 sample_remaining=remaining[:5])
+                    failures = [(t, f, m) for t in remaining for f,m in self.live_failures.get(t, {}).items()]
+                    if failures:
+                        table, family, message = failures[0]
+                        extra.update(current_failed_jobs=len(failures), sample_failure={
+                            'table_id':table, 'family':family, 'signature':clipped(message, 240)})
+                return {**extra,'id':p['id'],'family':p['family'],'problem':clipped(p['signature'],400),'state':p['state'],'failed_attempts':p['failures'],'limit':LIMIT,'affected_tables':len(p['tables']),'sample_tables':p['tables'][:5],'question_id':p.get('question_id'),'active_attempt':a and {'id':a['id'],'approach':clipped(a['approach'],400),'links':a['links']}}
             open_=[p for p in self.records.values() if p['state']=='open']
             deferred=[p for p in self.records.values() if p['state']=='deferred']
             # Repeated member-specific errors can fill the entire observation.
@@ -264,7 +428,8 @@ class Problems:
             sample=[group[0] for _,group in ranked[:maximum]]
             if len(sample)<maximum:
                 sample.extend(p for _,group in ranked for p in group[1:])
-            return {'counts':dict(Counter(p['state'] for p in self.records.values())),
+            return {**({'coverage_issue':self.coverage_issue} if self.coverage_issue else {}),
+                    'counts':dict(Counter(p['state'] for p in self.records.values())),
                     'open':[short(p) for p in sample[:maximum]],'open_families':totals,
                     'open_family_count':len(families),
                     'deferred':[short(p) for p in deferred[:maximum]],'full_worklist':str(self.path)}

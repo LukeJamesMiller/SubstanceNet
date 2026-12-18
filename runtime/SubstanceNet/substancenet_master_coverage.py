@@ -20,6 +20,10 @@ REFERENCE_STATES = {"archive_metadata_reference", "request_metadata_reference", 
                     "variable_dictionary_reference"}
 # Invalidate only the reconciliation projection when its interpretation changes.
 DIRECT_LINK_RULESET = 2
+# Keep the same canonical job scope as the active controller. Rebuild only
+# this projection when upgrading an existing file coverage database.
+JOURNAL_RULESET = 2
+CANONICAL_JOB = "family NOT LIKE '%-private-pilot' AND family NOT LIKE '%-private-unresolved'"
 SCOPE = "frozen_census_file_processing"
 
 
@@ -164,15 +168,15 @@ def _refresh_journal(connection, journal_path):
         _save_metadata(connection, "journal_counts", {"canonical_job_rows": 0, "ignored_pilot_rows": 0})
         return
     with _readonly(journal_path) as source:
-        rows = source.execute("""
+        rows = source.execute(f"""
             SELECT task_id,MAX(state='validated'),MAX(state='failed'),MAX(state='held' AND COALESCE(json_extract(payload,'$.hold_kind'),'') <> 'resource'),
                 MAX(state='validated' AND (json_extract(payload,'$.association_receipt') IS NOT NULL
                     OR json_extract(payload,'$.adopted_from_family') IS NOT NULL))
-            FROM jobs WHERE family NOT LIKE '%-private-pilot' GROUP BY task_id
+            FROM jobs WHERE {CANONICAL_JOB} GROUP BY task_id
         """)
         _replace_changed_rows(connection, "journal_tables", ("table_id", "complete", "failed", "held", "adopted"), rows)
-        counts = source.execute("""SELECT COALESCE(SUM(family NOT LIKE '%-private-pilot'),0),
-            COALESCE(SUM(family LIKE '%-private-pilot'),0) FROM jobs""").fetchone()
+        counts = source.execute(f"""SELECT COALESCE(SUM({CANONICAL_JOB}),0),
+            COALESCE(SUM(NOT ({CANONICAL_JOB})),0) FROM jobs""").fetchone()
     _save_metadata(connection, "journal_counts", dict(zip(("canonical_job_rows", "ignored_pilot_rows"), counts)))
 
 
@@ -301,6 +305,7 @@ def collect_file_coverage(work_directory, *, force=False, refresh_interval_secon
     sources = {"catalog": catalog, "journal": work / "parallel_batches.sqlite3",
                "direct_links": work / "output-reconciliation.jsonl"}
     signatures = {name: _signature(path, database=name != "direct_links") for name, path in sources.items()}
+    signatures["journal"]["ruleset"] = JOURNAL_RULESET
     signatures["direct_links"] = {"file": signatures["direct_links"], "ruleset": DIRECT_LINK_RULESET}
     cache_path = work / "file-coverage.sqlite3"
     cached = None

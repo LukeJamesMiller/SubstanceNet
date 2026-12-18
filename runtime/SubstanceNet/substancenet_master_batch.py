@@ -20,6 +20,7 @@ import substancenet_master_cms_qies_pages as qies_pages
 import substancenet_master_fcc_terminal as fcc_terminal
 import substancenet_master_asr as asr
 import substancenet_master_irs_xls as irs_xls
+import substancenet_master_formats as extra
 from substancenet_master_parallel import (BatchJournal, GIB, MIB, ParallelControls,
     WorkerInterrupted, coordinator_lock, emit_worker_event, run_process_pool,
     sample_resources, utc_now, worker_stopping)
@@ -545,6 +546,7 @@ class BatchWorkerContext:
         gzip_only = self.configuration['gzip_only']
         zip_csv_only = self.configuration['zip_csv_only']
         task, fmt = table['table_id'], table['format']
+        route = self.configuration.get('extra_reader')
         feature_page = source_row == 59 and self.configuration['json_only'] and fmt == 'zip'
         nested = fmt == 'zip' and self.configuration['workbook_only']
         lookup = self.lookup
@@ -661,7 +663,7 @@ class BatchWorkerContext:
                          table['name'] in {'csv_profile', 'tsv_profile'} and not table.get('archive_member'))
         cms_profile = (source_row == 18 and fmt == 'csv' and table['name'] == 'csv_profile'
                        and not table.get('archive_member'))
-        if fmt not in ('xlsx', 'xls', 'json', 'parquet') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only and not feature_page and not asr_layout and not acs_2024 and not qies_page:
+        if not route and fmt not in ('xlsx', 'xls', 'json', 'parquet') and table['name'] != asset['path'] and not profile_alias and not zip_csv_only and not feature_page and not asr_layout and not acs_2024 and not qies_page:
             raise ValueError('CSV selector is not the whole asset')
         pos_native = (row29_native_csv_profile(store, source, asset, table, schema, digest, size)
                       if source_row == 29 and fmt == 'csv' and task in _ROW29_POS_SIDECARS else None)
@@ -677,7 +679,12 @@ class BatchWorkerContext:
         except SourceReferenceError as error:
             if acs_2024 or private_occurrence or not str(error).startswith('No cleanup preservation receipt'):
                 raise
-            if source_row == 2:
+            if route in {'filegdb', 'geography', 'acs_partitions', 'xml'}:
+                path = extra.restore_archive(store, resolver, table, source, digest, size)
+            elif route and source.startswith('snapshots/first-2025-12/'):
+                # Only the pinned Git blob is eligible. The store verifies size and digest.
+                path = store.file(restore_source, sha256=digest, size_bytes=size)
+            elif source_row == 2:
                 path = restore_population_split(resolver, source, digest, size)
             elif source_row == 35:
                 if self.qcew_manifest is None:
@@ -765,12 +772,16 @@ class BatchWorkerContext:
         elif qies_page:
             reader = qies_pages.reader(table)
             fmt = 'json'
-        elif fmt == 'json':
+        elif fmt == 'json' and not route:
             container = table['json_container']
             if source_row == 5 and asset['path'] == 'cart-boundary-rosters.json':
                 if (not re.fullmatch(r'[0-9]{4}/[0-9]{4}-[0-9]{2}-[0-9]{2}', container)
                         or [f['native_name'] for f in fields] != ['$value']):
                     raise HeldTable('Invalid frozen CART boundary roster layout')
+                reader = dict(format='json_array', encoding=table['sampling']['encoding'],
+                              json_path=[container], string_scalar_array=True)
+            elif (source_row == 27 and container == 'reused_capture_timestamps'
+                  and [f['native_name'] for f in fields] == ['$value']):
                 reader = dict(format='json_array', encoding=table['sampling']['encoding'],
                               json_path=[container], string_scalar_array=True)
             elif source_row == 5:
@@ -818,7 +829,7 @@ class BatchWorkerContext:
         if cms_positional:
             reader = dict(format='jsonl', encoding='utf-8', input_compression='gzip',
                           positional_string_arrays=True, header_records=1)
-        if fmt not in ('xlsx', 'xls', 'json', 'jsonl.gz', 'parquet') and source_row not in (1, 2, 55):
+        if not route and fmt not in ('xlsx', 'xls', 'json', 'jsonl.gz', 'parquet') and source_row not in (1, 2, 55):
             sampling = table.get('sampling') or {}
             if pos_native:
                 reader.update(pos_native[0])
@@ -894,6 +905,8 @@ class BatchWorkerContext:
                 lineage = dispensing_map_derivative(catalog, store, task, source)
             except (ValueError, KeyError, SourceReferenceError) as error:
                 provenance_gaps.append('Retained dispensing upstream receipt: ' + str(error))
+        if route:
+            reader = extra.prepare(table, fields, route)
         schema_id = table['schema_id']
         if fmt == 'xlsx' and source_row == 55:
             layout_path = 'snapshots/first-2025-12/row_55/flow-layouts.json'
@@ -946,6 +959,12 @@ class BatchWorkerContext:
                 release_eligible=False,
                 **({'grouped_census_schema': schema, 'frozen_layout': layout, 'frozen_layout_path': layout_path} if fmt == 'xlsx' and source_row == 55 else {}),
                 **({'private_input_review_pending': True} if private_occurrence else {})))
+        if route:
+            descriptor['native_table'] = dict(
+                kind={'xls': 'worksheet', 'filegdb': 'layer', 'archive_json': 'json_container', 'native_json': 'json_container',
+                      'geography': 'archive_partitions', 'acs_partitions': 'archive_partitions'}.get(
+                          route, 'archive_member' if table.get('archive_member') else 'whole_file'),
+                name=table['name'])
         if acs_2024:
             source_provenance['exact_archive_binding'] = dict(receipt_path=acs_native.RECEIPT,
                 edition='2020–2024 ACS 5-Year Estimates', coverage_start='2020-01-01',
@@ -1048,6 +1067,12 @@ def selected_table(table, configuration):
         return False
     fmt = table.get('format')
     source_row = configuration['source_row']
+    route = configuration.get('extra_reader')
+    if route:
+        return (source_row == table.get('row') and fmt in configuration['native_formats']
+                and extra.kind(table) == route)
+    if configuration.get('census_dispatch') and extra.kind(table):
+        return False  # One canonical reader per selector.
     if source_row == 45 and is_variable_dictionary(table):
         return False
     if source_row == qies_pages.SOURCE_ROW:
@@ -1131,6 +1156,11 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
         # materialized by the existing exact reader, so reserve expansion space.
         memory = max(512 * MIB, size * 6) if fmt == 'json' else 768 * MIB if fmt == 'xlsx' or configuration['workbook_only'] else 384 * MIB
         output = max(128 * MIB, size * 2) if fmt in {'csv', 'tsv'} else 128 * MIB if fmt == 'zip' else 512 * MIB
+        if configuration.get('extra_reader'):
+            # Include GDAL/Arrow buffers and the decoded BIFF workbook.
+            memory = max(memory, 768 * MIB, size * 12 if fmt == 'xls' else 0)
+            output = (512 * MIB if configuration['extra_reader'] == 'acs_partitions'
+                      else max(256 * MIB, size * 3))
         if family == qies_pages.FAMILY:
             # One bounded JSON page per worker; the immutable ZIP is shared.
             memory, output = 512 * MIB, 32 * MIB
@@ -1149,7 +1179,7 @@ def plan_table_chunks(catalog, cache, journal, family, configuration, *, chunk_t
             disk_bytes = 384 * MIB * len(jobs)
         cached = cache.lookup('artifact:' + checksum, checksum, size) if checksum else None
         # Split restoration caches the ordered parts as well as the reassembled input.
-        input_bytes = size * (2 if family == acs_sequence.FAMILY else 1) if cached is None else 0
+        input_bytes = size * (2 if family == acs_sequence.FAMILY or configuration.get('extra_reader') == 'acs_partitions' else 1) if cached is None else 0
         return {'jobs': list(jobs), 'asset_id': current_asset,
                 'memory_bytes': memory, 'disk_bytes': disk_bytes,
                 'input_identity': checksum or current_asset,

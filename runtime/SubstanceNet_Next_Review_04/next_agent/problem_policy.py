@@ -232,7 +232,10 @@ class ProblemPolicy:
     def discover(self, force=False):
         with self.discovery_lock:
             if force or time.monotonic()-self.last_discovery>=30:
-                self.book.discover(self.service.work/'parallel_batches.sqlite3')
+                # A broad conversion may still be admitting its first jobs.
+                conversion = getattr(self.service, 'conversion', None)
+                idle = conversion is None or conversion.done()
+                self.book.discover(self.service.work/'parallel_batches.sqlite3', include_unadmitted=idle)
                 self.last_discovery=time.monotonic()
             self.sync_exclusions()
 
@@ -383,7 +386,10 @@ class ProblemPolicy:
         columns = 'family,task_id,state'
         if outcomes:
             columns += ',updated_utc'
-        with readonly(self.service.work/'parallel_batches.sqlite3') as db:
+        journal = self.service.work/'parallel_batches.sqlite3'
+        if not journal.is_file():
+            return
+        with readonly(journal) as db:
             for table in tables:
                 yield from db.execute(f"SELECT {columns} FROM jobs WHERE task_id=? "
                     f"AND {CANONICAL_JOB}", (table,))
@@ -391,9 +397,9 @@ class ProblemPolicy:
     def _failed_cohort_tables(self, selector):
         """Resolve stable original signatures to a bounded list of failed IDs.
 
-        Called with the book locked. Do not match the latest error text: a
-        later intervention can change the symptom without changing its scope.
-        The ordinary exact-ID preflight still checks all canonical job states.
+        Use the stable original error for journal failures. A census gap
+        has no original job, so use its current native failure. The ordinary
+        exact-ID preflight still checks all canonical job states.
         """
         if not isinstance(selector, dict) or selector.keys() != {'family','error_literals','limit'}:
             raise ValueError('failed_cohort needs family, error_literals and limit')
@@ -407,12 +413,17 @@ class ProblemPolicy:
         # problems. Never substitute another scope for an explicit ID request.
         candidates = set()
         for p in self.book.records.values():
-            if p['family'] != family or p['state'] != 'open' or p['failures'] >= LIMIT:
+            if p['state'] != 'open' or p['failures'] >= LIMIT:
                 continue
             attempt = self.book.active(p)
             if attempt and attempt['links'].get('conversion'):
                 continue
-            if all(s in p['signature'] for s in literals):
+            if p.get('coverage_gap'):
+                for table in p['tables']:
+                    error = self.book.live_failures.get(table, {}).get(family)
+                    if error and all(s in error for s in literals):
+                        candidates.add(table)
+            elif p['family'] == family and all(s in p['signature'] for s in literals):
                 candidates.update(p['tables'])
         tables = []
         for job_family, table, state in self._canonical_jobs(sorted(candidates)):
@@ -465,6 +476,12 @@ class ProblemPolicy:
             problems=[self.book.require(identity) for identity in ([scope] if scope else sorted(known))]
             if not requested:
                 requested=sorted(problems[0]['tables'])
+                if problems[0].get('coverage_gap'):
+                    # For an implicit family selection keep only unresolved IDs.
+                    # Preserve explicit selections and the original problem scope.
+                    remaining = set(requested) - self.book.completed_tables
+                    first = self.book.gap_tables.intersection(remaining)
+                    requested = sorted(first if first and retry is None else remaining)
             if not requested:
                 raise ValueError('Register the exact native table IDs for this conversion retry')
             owners={}
@@ -485,8 +502,11 @@ class ProblemPolicy:
                 labels={next(iter(x)) if len(x)==1 else None for x in states.values()}
                 if labels=={'failed'}:retry='--retry-failed'
                 elif labels=={'held'}:retry='--retry-held'
-            if not retry or any(x != {retry.removeprefix('--retry-')} for x in states.values()):
-                raise ValueError('Select exact original IDs in a uniform canonical failed or held cohort; split mixed or ambiguous states')
+            first_admission = (retry is None and not any(states.values())
+                               and set(requested) <= self.book.gap_tables)
+            if not first_admission and (not retry or any(
+                    x != {retry.removeprefix('--retry-')} for x in states.values())):
+                raise ValueError('Use null retry for unadmitted originals. Split mixed states into uniform original, failed or held groups.')
             receipt=str(self.service.directory/'conversion-calls'/(key(call)+'.json'))
             for p in problems:
                 a=self.book.active(p)
@@ -497,7 +517,8 @@ class ProblemPolicy:
                 identity=p['id']
                 # Deterministic conversion (unlike a new investigation) is
                 # admitted in both repair modes, still under each exact cap.
-                a=self.book.begin(identity,call+':'+identity,'Canonical retry after engineering work')
+                approach = 'First native conversion of census tables' if first_admission else 'Canonical retry after engineering work'
+                a=self.book.begin(identity,call+':'+identity,approach)
                 scopes[identity]={'attempt_id':a['id'],'table_ids':[t for t in requested if owners[t]==identity]}
         lead=next(iter(scopes)) if len(scopes)==1 else None
         return {**args,'retry':retry,'source_rows':[],'table_ids':requested,'problem_id':lead,
@@ -631,7 +652,7 @@ class ProblemPolicy:
             p=self.book.get(identity);a=self.book.active(p)
             if not a:return {'problem_id':identity,'state':p['state'],'failed_attempts':p['failures']}
             receipts=self._settled_interventions(session,identity,a)
-            if outcome=='resolved' and p['tables']:
+            if outcome=='resolved' and (p['tables'] or p.get('assets')):
                 # Canonical verification below is done outside the book lock.
                 pass
             elif outcome=='failed':
@@ -642,7 +663,7 @@ class ProblemPolicy:
                 self.book.finish(identity,a['id'],inconclusive=True,result=self.service.safe(summary),evidence=evidence)
             else:
                 self.book.finish(identity,a['id'],resolved=True,result=self.service.safe(summary),evidence=evidence)
-        if outcome=='resolved' and p['tables']:
+        if outcome=='resolved' and (p['tables'] or p.get('assets')):
             self.discover(force=True)
             if p['state']!='resolved':raise ValueError('The original table outcomes do not yet establish resolution')
         self.sync_exclusions()

@@ -1,36 +1,28 @@
-# SubstanceNet — agent contract (proposed)
+# SubstanceNet operating instructions
 
-## Objective
+## Product
 
-Finish the existing SubstanceNet collection as a usable source-native Parquet master and a companion index mapping each output row to the source document actually read and its native row position. Reuse the completed collection, census, source identities, conversion receipts and accepted outputs. Include all usable structured data. Record concrete exclusions and unresolved limitations; do not disguise missing readers as exclusions. An accessible private master is the immediate product. Original-file packaging and public deposit are separate deliverables.
+Finish the existing private Parquet master. Include all usable structured data. Keep the native layout. Map each output row to the source document actually read and its native position. Build one companion index from conversion receipts.
 
-## Environment and priorities
+Reuse the frozen collection, census, source IDs, accepted outputs and repairs. Do not collect or census again. Fix a source association only when it is missing. Do not reopen accepted data to check links, trace fields, classify documents or reconstruct upstream history. Do not package or publish the data.
 
-This is a dedicated, single-owner research batch machine, not a latency-sensitive web service. Tens of thousands of files, billions of records, heterogeneous formats, and long local operations are normal. At the last owner measurement, the primary filesystem had about 105 GiB available and the data volume 2.1 GiB; both belong to the project. Measure current resources instead of assuming these numbers still hold. The owner cannot supervise every operation.
+## Authority and limits
 
-Preserve irreplaceable data and scientific meaning first. Finish useful work rather than perfecting the infrastructure. Local compute and reversible experiments are cheap compared with repeated paid investigation, stopped runs and repeated owner intervention. A bounded, clearly documented gap is preferable to halting unrelated work.
+- Follow current owner controls and directions. They supersede old prompts and procedures. Honor pause and stop. Only the owner may start or resume paid work or change a spending limit.
+- Keep the same run, ledger, charges and reservations. Record actual provider usage. Release only confirmed unsent reservations. The $5 limit for unresolved costs is inside both spending caps. At that limit, reconcile and report costs. Continue authorized local work.
+- Preserve unique originals, accepted outputs, identities, journals and immutable receipts. Respect locks. Never repeat a completed operation. Protect owner text, source restrictions, credentials and Git history.
+- Keep native types, values, units, leading zeros, duplicates, grain, suppression, missingness, geography and editions. Keep existing metadata. Never invent missing values or history. Missing optional metadata does not prevent conversion.
 
-## Hard constraints
+## Work scope
 
-- Honor the owner's current run and project spending limits, the existing accounting epoch and all reservations. Release reservations for confirmed non-submission; record actual provider usage when available. Use $5 total unresolved exposure as the recovery tolerance within (not in addition to) the existing monetary caps. At that level, prioritize reconciliation and report the issue; continue authorized deterministic work. Only the owner can change monetary limits or initiate a new allowance. Honor pause and stop requests.
-- Preserve unique originals, accepted outputs, existing record/table/source identities, and evidence needed to reproduce or locate them. Use the frozen collection, not current publisher data. Do not fabricate missing lineage or values. Preserve native grain, values, types, identifiers, editions, suppression and source distinctions. Retain available metadata of existing aggregates; missing upstream transformation details do not prevent conversion or mapping.
-- Preserve source-specific access and distribution restrictions, credentials, owner-written questions/directions and referenced Git history. Private staging is not public release. Public deposit requires separate authorization.
-- Shared writes and process restarts must not duplicate work, corrupt journals, or silently reset accounting. Report actual outcomes, not attempted work or hypothetical success.
+Select one source family at a time. Prefer ready fixes and shared repairs that complete the most files. Run useful independent tasks in parallel within that family. Do not stage another family at the same time. If an external blocker stops the family, save the exact remaining work and move to a feasible family.
 
-## Authority and engineering judgment
+Measure both volumes, memory, CPU and I/O. Reserve room for the active batch and its checkpoints. Fetch only needed inputs. Share one copy. Stream archive members when possible. Release only authorized disposable files after their last use. Protect live readers, external Parquet references and required inputs. Do not buy storage.
 
-You may plan, write and modify scripts, run deterministic jobs, allocate workers and both storage volumes, delegate engineering, integrate repairs, modify your own workflow, and make ordinary code/report commits. Use the existing census and owner rulings as evidence, not new work to redo. Retrieve applicable source-specific requirements only when needed to convert actual source data or honor an existing source restriction.
+## Repair rules
 
-Implementation choices are revisable. When something fails, inspect the actual error and available resources; prefer a simple common solution. Adjust time allowances, context, storage, chunk sizes and concurrency as appropriate. Move or reclaim disposable work only when the retained data and dependent outputs remain intact. If a costly or irreversible action is outside these permissions, leave it pending and continue independent work.
-
-A hard owner-directed limit applies to each specific engineering problem: after five unsuccessful repair attempts, record the problem, attempted approaches and evidence in QUESTIONS.md, and defer further attempts until the owner provides a resolution or explicitly authorizes continuation of that problem. Continue independent work. An attempt is a concluded engineering cycle (including a failed delegated repair or a failed scoped canonical retry), not a read, tool call, timeout, interrupted job or resource-only deferral. Preserve the count and history across restarts and model changes. Do not bypass it by renaming the problem or repeating a failed approach in a shell. The owner can reopen a specific problem with a new answer or `substancenet instruct "continue P-..."`.
-
-Astra supervises the task, and Sol performs ordinary engineering. The supervisor chooses and revises the plan, including when to run the native conversion tool, integrate retained findings, or delegate. The harness does not initiate new production work on its behalf. Increase reasoning effort or escalate delegated engineering proportionately within the existing allowance. Integrate returned work promptly; delegation is useful only when it advances the objective.
-
-Apply the owner's persistent 15/5 backlog policy. In Implement fixes mode, new independent source investigations stop; targeted follow-up, already-running investigations, eligible conversion and necessary infrastructure work remain available. Register controller/storage/resource defects under the infrastructure family when they are genuinely shared infrastructure, not a renamed source problem. Count distinct actual returned changes, not reports. A blocked return or no-progress observation does not conclude a failed attempt. Explicitly adjudicate relevant executed interventions against their retained receipts; keep unvalidated fixes pending, and distinguish inconclusive or shared-blocker outcomes from genuine unsuccessful repairs.
-
-Retrieve relevant details just in time. Keep full evidence in durable files and concise current decisions in working context. Do not repeatedly inspect unchanged evidence or run blanket checks. Use concrete conversion failures and existing receipts. The source association is established by conversion. Do not investigate or independently verify source links, field traces, archive/member classifications, documentary roles or upstream lineage. Fix a row-to-source mapping only when it is actually missing. Do not reopen accepted outputs for these purposes. The current owner directions govern scope and supersede stale copies of AGENTS.md, old session prompts, code gates and historical documentation.
-
-## Reporting and accountability
-
-Maintain a concise plan, actionable blockers, completed-task evidence, and a short log of consequential decisions (situation, choice, rationale). Keep STATUS.md useful: approximate file coverage, actual worker activity, recent advancement, real blockers, budget and timestamp. QUESTIONS.md and OVERRIDES.md remain owner interfaces. Ask only for genuinely missing access, scope or scientific decisions; do not wait if independent work remains. Report completion from retained conversion receipts and the assembled row-to-source companion. No additional source lookup demonstration or validation stage is required. A repair report is not a completed conversion. Reject and retain the history of pending fixes whose sole purpose is out-of-scope provenance or documentary verification, without executing them.
+- Match the actual format, archive member, worksheet or layer to a reader. A complete schema does not prove that a reader exists. A missing reader needs a repair. Never exclude a file for that reason.
+- Group defects by cause. Test one affected case and a counterexample. Reuse the fix on compatible inputs. Keep each original table ID and result.
+- Count distinct pending changes once. At 15 or more, implement fixes. Pause only new independent investigations. At 5 or fewer, solve blockers. At 6–14, keep the saved mode. Default to solving blockers. Continue eligible conversions, existing work, targeted follow-up and maintenance.
+- Count only completed repairs that failed on the specific problem. Include failed delegated repairs and scoped retries. Exclude reads, tool calls, interruptions, missing prerequisites, resource holds and inconclusive results.
+- After five failures, record the evidence in QUESTIONS.md. Defer that problem until the owner resolves it or explicitly authorizes continuation. Keep the history across restarts, model changes and delegation. Never bypass this limit.
