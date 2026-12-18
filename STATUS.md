@@ -3,27 +3,27 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** running | **Observed UTC:** 2026-12-18T20:04:25.890134+00:00
+**State:** running | **Observed UTC:** 2026-12-18T20:09:26.759481+00:00
 
-**File processing:** ~99.88% (34942/34984); measured 2026-12-18T19:59:28.680417+00:00.
+**File processing:** ~99.88% (34942/34984); measured 2026-12-18T20:04:31.482305+00:00.
 
-**Workers:** 5 active / 8 requested. Engineering: deterministic only.
+**Workers:** 1 active / 8 requested. Engineering: deterministic only.
 
 **Latest conversion request** (2026-12-18T19:54:22.627428+00:00) · running · dispatcher selection 
 
-**Repair mode:** Solve blockers; **6 pending fixes** (switch at 15, resume at 5). Active workers: 5 conversion, 0 repair.
+**Repair mode:** Solve blockers; **6 pending fixes** (switch at 15, resume at 5). Active workers: 1 conversion, 0 repair.
 
 **Fixes since previous report:** 0 integrated, 0 validated.
 
 **Repair policy:** read directions revision 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3 at 2026-12-17T01:26:02.055791+00:00; first enforced 2026-12-16T05:38:03.964259+00:00; last transition 2026-12-16T17:43:46.265159+00:00.
 
-**Constraints:** Resource admission: memory headroom 1474297856 bytes, next minimum 319098880; output headroom 364556516 bytes, next minimum 390420334; cache headroom 364556516 bytes, next minimum 0; journal filesystem headroom 1679347712 bytes.
+**Constraints:** Resource admission: memory headroom 2739638272 bytes, next minimum 303161344; output headroom 170242762 bytes, next minimum 191855950; cache headroom 170242762 bytes, next minimum 0; journal filesystem headroom 1679196160 bytes.
 
 **Controller:** next-04.3-native-recovery; owner direction read: 907294baab43b3ce658cbe493af1ea462a0fb070f94747113dcb86a994677aa3.
 
-**Activity:** Converting and spot-checking for row-47-acs-2016-flat-sequence | 76/196 validated | 26 pilots, 16 spot checks, 0 mismatches this run
+**Activity:** Converting and spot-checking for row-47-acs-2016-flat-sequence | 107/196 validated | 26 pilots, 18 spot checks, 0 mismatches this run
 
-**Issue:** Resource admission: memory headroom 1474297856 bytes, next minimum 319098880; output headroom 364556516 bytes, next minimum 390420334; cache headroom 364556516 bytes, next minimum 0; journal filesystem headroom 1679347712 bytes
+**Issue:** Resource admission: memory headroom 2739638272 bytes, next minimum 303161344; output headroom 170242762 bytes, next minimum 191855950; cache headroom 170242762 bytes, next minimum 0; journal filesystem headroom 1679196160 bytes
 
 **Budget:** $205.82 / $210 run; $264.35 / $270 project.
 
@@ -35,28 +35,28 @@
 
 ## Advancement since previous report
 
-Since 2026-12-18T19:59:22.865494+00:00 (303.0s; previous GitHub report)
+Since 2026-12-18T20:04:25.890134+00:00 (300.9s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
-| Completed source files | 34,942 | +45 | 2026-12-18T19:59:28.680417+00:00 |
-| Pending source files | 26 | -46 | 2026-12-18T19:59:28.680417+00:00 |
-| Partial source files | 4 | +1 | 2026-12-18T19:59:28.680417+00:00 |
-| Blocked source files | 12 | +0 | 2026-12-18T19:59:28.680417+00:00 |
-| File coverage | 99.88% | +0.1286 pp | 2026-12-18T19:59:28.680417+00:00 |
-| Validated batch tables | 102,111 | +39 | 2026-12-18T20:04:25.391211+00:00 |
-| Output records | 9,479,098,092 | +11,103,768 | 2026-12-18T20:04:25.391211+00:00 |
-| Accounted Parquet bytes | 126.63 GiB | +2.69 GiB | 2026-12-18T20:04:25.391211+00:00 |
-| Failed batch tables | 250 | +0 | 2026-12-18T20:04:25.391211+00:00 |
-| Held batch tables | 20 | +0 | 2026-12-18T20:04:25.391211+00:00 |
-| Active conversion workers | 5 | -3 | 2026-12-18T20:04:25.391211+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-18T20:04:26.250115+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-18T20:04:26.250115+00:00 |
-| Primary free space | 2.60 GiB | -2.58 GiB | 2026-12-18T20:04:25.890134+00:00 |
-| Data-volume free space | 2.06 GiB | -0.00 GiB | 2026-12-18T20:04:25.890134+00:00 |
-| Run charges | $205.8234 | +$0.0000 | 2026-12-18T20:04:25.936776+00:00 |
-| Project charges | $264.3539 | +$0.0000 | 2026-12-18T20:04:25.936776+00:00 |
-| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T20:04:25.936776+00:00 |
+| Completed source files | 34,942 | +0 | 2026-12-18T20:04:31.482305+00:00 |
+| Pending source files | 26 | +0 | 2026-12-18T20:04:31.482305+00:00 |
+| Partial source files | 4 | +0 | 2026-12-18T20:04:31.482305+00:00 |
+| Blocked source files | 12 | +0 | 2026-12-18T20:04:31.482305+00:00 |
+| File coverage | 99.88% | +0.0000 pp | 2026-12-18T20:04:31.482305+00:00 |
+| Validated batch tables | 102,142 | +31 | 2026-12-18T20:09:26.183922+00:00 |
+| Output records | 9,487,924,164 | +8,826,072 | 2026-12-18T20:09:26.183922+00:00 |
+| Accounted Parquet bytes | 128.51 GiB | +1.88 GiB | 2026-12-18T20:09:26.183922+00:00 |
+| Failed batch tables | 250 | +0 | 2026-12-18T20:09:26.183922+00:00 |
+| Held batch tables | 20 | +0 | 2026-12-18T20:09:26.183922+00:00 |
+| Active conversion workers | 1 | -4 | 2026-12-18T20:09:26.183922+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-18T20:09:26.930129+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-18T20:09:26.930129+00:00 |
+| Primary free space | 0.84 GiB | -1.76 GiB | 2026-12-18T20:09:26.759481+00:00 |
+| Data-volume free space | 2.06 GiB | -0.00 GiB | 2026-12-18T20:09:26.759481+00:00 |
+| Run charges | $205.8234 | +$0.0000 | 2026-12-18T20:09:26.784446+00:00 |
+| Project charges | $264.3539 | +$0.0000 | 2026-12-18T20:09:26.784446+00:00 |
+| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T20:09:26.784446+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
