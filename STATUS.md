@@ -3,7 +3,7 @@
 <!-- substancenet-master:start -->
 ## Parquet master
 
-**State:** budget_blocked | **Observed UTC:** 2026-12-18T18:37:57.314373+00:00
+**State:** budget_blocked | **Observed UTC:** 2026-12-18T18:38:27.386626+00:00
 
 **File processing:** ~99.75% (34897/34984); measured 2026-12-17T01:40:16.369001+00:00.
 
@@ -33,7 +33,7 @@
 
 ## Advancement since previous report
 
-Since 2026-12-17T01:43:33.948544+00:00 (147263.4s; previous GitHub report)
+Since 2026-12-17T01:43:33.948544+00:00 (147293.4s; previous GitHub report)
 
 | Metric | Current | Change | Measured UTC |
 |---|---:|---:|---|
@@ -47,14 +47,14 @@ Since 2026-12-17T01:43:33.948544+00:00 (147263.4s; previous GitHub report)
 | Accounted Parquet bytes | 121.47 GiB | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
 | Failed batch tables | 248 | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
 | Held batch tables | 20 | not refreshed | 2026-12-17T01:40:10.349168+00:00 |
-| Active conversion workers | 0 | +0 | 2026-12-18T18:37:57.314549+00:00 |
-| Active repair agents | 0 | +0 | 2026-12-18T18:37:57.604879+00:00 |
-| Returned repairs | 0 | +0 | 2026-12-18T18:37:57.604879+00:00 |
-| Primary free space | 8.50 GiB | +0.01 GiB | 2026-12-18T18:37:57.314373+00:00 |
-| Data-volume free space | 2.09 GiB | -0.00 GiB | 2026-12-18T18:37:57.314373+00:00 |
-| Run charges | $203.1863 | +$0.0000 | 2026-12-18T18:37:57.335460+00:00 |
-| Project charges | $261.7168 | +$0.0000 | 2026-12-18T18:37:57.335460+00:00 |
-| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T18:37:57.335460+00:00 |
+| Active conversion workers | 0 | +0 | 2026-12-18T18:38:27.386841+00:00 |
+| Active repair agents | 0 | +0 | 2026-12-18T18:38:27.608586+00:00 |
+| Returned repairs | 0 | +0 | 2026-12-18T18:38:27.608586+00:00 |
+| Primary free space | 8.50 GiB | +0.01 GiB | 2026-12-18T18:38:27.386626+00:00 |
+| Data-volume free space | 2.09 GiB | -0.00 GiB | 2026-12-18T18:38:27.386626+00:00 |
+| Run charges | $203.1863 | +$0.0000 | 2026-12-18T18:38:27.406565+00:00 |
+| Project charges | $261.7168 | +$0.0000 | 2026-12-18T18:38:27.406565+00:00 |
+| Pending reservations | $2.7128 | +$0.0000 | 2026-12-18T18:38:27.406565+00:00 |
 
 File coverage uses cached census-to-output metadata; “not refreshed” is not zero advancement. Batch counts include retained/adopted outputs and are not unique file counts. Negative deltas record actual corrections or reclassification.
 
