@@ -131,6 +131,28 @@ def discover_configurations(catalog, repo, work, *, source_rows=(), table_ids=()
                 output=str(work / (family + '-batch')), family=family, source_row=47,
                 crosswalk_only=False, workbook_only=False, json_only=False, gzip_only=False,
                 zip_csv_only=False, census_dispatch=True, native_formats=['tar', 'zip'], table_ids=table_ids)
+    if not source_rows or set(source_rows).intersection((5, 11, 36, 49, 61)):
+        import substancenet_master_profiles as profiles
+        candidates = [key for key, binding in profiles.BINDINGS.items()
+                      if (not source_rows or binding.row in source_rows) and (not table_ids or key in table_ids)]
+        if candidates:
+            slots = ','.join('?' for _ in candidates)
+            selected = defaultdict(list)
+            for row, key, raw in catalog.execute(
+                    f"SELECT source_row,identity,payload FROM records WHERE catalog='tables' AND identity IN ({slots})",
+                    candidates):
+                table = json.loads(raw)
+                if row == table.get('row') and key == table.get('table_id') and profiles.selects(table):
+                    selected[row].append(key)
+            for row, identities in selected.items():
+                if len(identities) != len(set(identities)):
+                    raise ValueError('Ambiguous frozen profile identity')
+                family = profiles.family(row)
+                configurations[family] = dict(repo=str(repo), work=str(work),
+                    output=str(work / (family + '-batch')), family=family, source_row=row,
+                    crosswalk_only=False, workbook_only=False, json_only=False, gzip_only=False,
+                    zip_csv_only=False, census_dispatch=True, retained_profile=True,
+                    native_formats=['json'], table_ids=tuple(sorted(identities)))
     if not source_rows or 27 in source_rows:
         import substancenet_master_hrsa as hrsa
         candidates = sorted(set(hrsa.BINDINGS).intersection(table_ids) if table_ids else hrsa.BINDINGS)

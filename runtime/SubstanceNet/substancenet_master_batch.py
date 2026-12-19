@@ -554,6 +554,14 @@ class BatchWorkerContext:
         store, resolver, layouts = self.store, self.resolver, self.layouts
         asset = lookup('assets', table['asset_id'])
         schema = lookup('schemas', table['schema_id'])
+        if self.configuration.get('retained_profile'):
+            from substancenet_master_profiles import describe
+            if not selected_table(table, self.configuration):
+                raise HeldTable('Profile selector changed during planning')
+            descriptor = describe(table, asset, schema, store, index)
+            emit_worker_event('input_ready', input_identity=descriptor['artifact']['sha256'],
+                              asset_id=asset['asset_id'])
+            return descriptor
         if self.configuration.get('family') == 'row-27-hrsa-headers':
             from substancenet_master_hrsa import describe
             if not selected_table(table, self.configuration):
@@ -1086,6 +1094,10 @@ def selected_table(table, configuration):
         return False
     fmt = table.get('format')
     source_row = configuration['source_row']
+    if configuration.get('retained_profile'):
+        import substancenet_master_profiles as profiles
+        return (source_row == table.get('row') and configuration['family'] == profiles.family(source_row)
+                and profiles.selects(table))
     if configuration.get('family') == 'row-27-hrsa-headers':
         from substancenet_master_hrsa import selects
         return source_row == 27 and selects(table)

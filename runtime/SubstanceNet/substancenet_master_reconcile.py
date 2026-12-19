@@ -24,6 +24,14 @@ EXPANDED_SCHEMA_SUFFIXES = {
 
 
 def matches_schema(desc, table, source, schema):
+    if source in (5, 11, 36) and desc['schema_id'] == table + '-profile-v1':
+        from substancenet_master_profiles import BINDINGS, selects
+        original = desc.get('metadata', {}).get('census_table', {})
+        binding = BINDINGS.get(table)
+        return (binding is not None and binding.row == source and binding.schema_id == schema
+                and original.get('table_id') == table and selects(original)
+                and desc.get('source_occurrence_id') == binding.asset_id
+                and desc.get('artifact', {}).get('sha256') == binding.sha256)
     if desc['schema_id'] == schema:
         return True
     original = desc.get('metadata', {}).get('census_table', {})

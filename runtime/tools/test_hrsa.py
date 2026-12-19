@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
+from profile_routes import before_profiles
 from hrsa_routes import BATCH, DISPATCH, READER, EDITS, extend
 import run_hrsa as run
 from substancenet_master_hrsa import BINDINGS, selects
@@ -45,7 +46,8 @@ class Bindings(unittest.TestCase):
             self.assertEqual(archive.read(READER),(ROOT/'SubstanceNet'/READER).read_bytes())
             self.assertEqual(archive.read('__main__.py'),Path(run.__file__).read_bytes())
             for name,entry in json.loads(archive.read('HRSA_MANIFEST.json')).items():
-                self.assertEqual(run.digest((ROOT/'SubstanceNet'/name).read_bytes()),entry['after'])
+                baseline = before_profiles(name,(ROOT/'SubstanceNet'/name).read_bytes())
+                self.assertEqual(run.digest(baseline),entry['after'])
 
 
 class Journal(unittest.TestCase):

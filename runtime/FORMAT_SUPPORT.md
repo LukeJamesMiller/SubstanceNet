@@ -2,6 +2,30 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## Retained profiles, dictionaries and headers
+
+After the HRSA pass, leave the controller stopped and use [SubstanceNet_Profiles.zip](SubstanceNet_Profiles.zip) with SHA-256 `3b324a9b4fab1d09b8c6972b7785ba6a91c6fa0c72d47aa08a84f08d83ac9be1`. Omit `--run` for a preview. The command checks the current workspace and the live list of unfinished table IDs. It stages the reader and checks the routing of all nine selectors before installing changes. It backs up local code and uses the existing GitHub reporting integration.
+
+```bash
+~/substancenet-parquet/bin/python -IB SubstanceNet_Profiles.zip --run
+```
+
+Only the exact catalog IDs in [the profile reader](SubstanceNet/substancenet_master_profiles.py) qualify. Each selector writes one source-native JSON object to Parquet. The normal JSON reader preserves each property as its original JSON value text. Arrays and nested objects stay intact. The agent processes one source at a time, skips validated work and leaves the controller stopped. No model requests or source payload scans are needed.
+
+| Source | Selected JSON metadata | Rows | Properties per row |
+|---|---|---:|---:|
+| 05 HUD | `national-archive-profile.json`, the 2023, 2024 and 2025 layer objects with `fields` and `geometries` | 3 | 2 |
+| 11 CDC | `psx4-wq38.profile.json`, complete publisher profile for each of two catalog occurrences | 2 | 43 |
+| 49 USDA | `variables-2013.json` and `variables-2023.json`, complete variable dictionaries | 2 | 6 |
+| 36 BEA | `layout.json` for `CAINC35__ALL_AREAS_1969_2022.csv`, preserving header, trailer, input digest and member | 1 | 4 |
+| 61 NOAA | `climdiv-tmpccy-v1.0.0-20261207.sidecar.json`, only `/request/headers` | 1 | 3 |
+
+All nine rows are metadata. They add no county, climate, boundary or health observations. CDC's two occurrences share identical bytes and retain separate source IDs. The private occurrence requires the matching restoration receipt. The BEA and NOAA rows identify their JSON sources separately from the parent archive and climate file.
+
+HUD, CDC and BEA describe data with a different schema from their metadata. Keep the original census schema and use a separate physical schema named by the table ID plus `-profile-v1`. USDA and NOAA retain the original field IDs. The existing master stores each output under the journal's `output_root` for `row-NN-retained-profile`. Resolve the journal's relative `manifest` and its `data_files[].relative_path` under that root. Per-table source associations are recorded during conversion. The final lines report file and table coverage, existing map size and free space. The command leaves the assembled map unchanged.
+
+Build with `python3 -B runtime/tools/build_profiles.py`. Run offline checks with `PYTHONPATH=runtime/SubstanceNet python3 -B runtime/tools/test_profiles.py`. The preceding HRSA ZIP can still be rebuilt byte for byte.
+
 ## HRSA historical capture metadata
 
 Run [SubstanceNet_HRSA.zip](SubstanceNet_HRSA.zip) on the stopped master once all twelve FCC observation tables and their twelve metadata selectors have validated. The ZIP SHA-256 is `9ea07fc2c43328204d51736d2bcadaa940de9ce37a6ef441d9f81ea070ecddfd`. Omit `--run` for an import and selector preview.

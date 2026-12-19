@@ -4,6 +4,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import hashlib
 import json
 
+from profile_routes import before_profiles
 from hrsa_routes import BATCH, DISPATCH, READER, EDITS, extend
 
 
@@ -25,7 +26,7 @@ def build():
         files[name] = (master/name).read_bytes()
     hashes = {READER:dict(after=sha(files[READER]))}
     for name in (BATCH,DISPATCH):
-        updated = (master/name).read_bytes()
+        updated = before_profiles(name,(master/name).read_bytes())
         prior = updated
         for _,anchor,insert in EDITS[name]:
             block = (insert+anchor).encode()
