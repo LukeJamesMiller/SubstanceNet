@@ -131,6 +131,19 @@ def discover_configurations(catalog, repo, work, *, source_rows=(), table_ids=()
                 output=str(work / (family + '-batch')), family=family, source_row=47,
                 crosswalk_only=False, workbook_only=False, json_only=False, gzip_only=False,
                 zip_csv_only=False, census_dispatch=True, native_formats=['tar', 'zip'], table_ids=table_ids)
+    if not source_rows or 27 in source_rows:
+        import substancenet_master_hrsa as hrsa
+        candidates = sorted(set(hrsa.BINDINGS).intersection(table_ids) if table_ids else hrsa.BINDINGS)
+        if candidates:
+            slots = ','.join('?' for _ in candidates)
+            bound = tuple(sorted(identity for identity, raw in catalog.execute(
+                f"SELECT identity,payload FROM records WHERE catalog='tables' AND source_row=27 AND identity IN ({slots})",
+                candidates) if hrsa.selects(json.loads(raw))))
+            if bound:
+                configurations[hrsa.FAMILY] = dict(repo=str(repo), work=str(work),
+                    output=str(work / (hrsa.FAMILY + '-batch')), family=hrsa.FAMILY, source_row=27,
+                    crosswalk_only=False, workbook_only=False, json_only=False, gzip_only=False,
+                    zip_csv_only=False, census_dispatch=True, native_formats=['pdf'], table_ids=bound)
     if not source_rows or 50 in source_rows:
         bound = frozenset(fcc_terminal.load_bindings(work))
         if table_ids:

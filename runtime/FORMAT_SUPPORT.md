@@ -2,6 +2,31 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## HRSA historical capture metadata
+
+Run [SubstanceNet_HRSA.zip](SubstanceNet_HRSA.zip) on the stopped master once all twelve FCC observation tables and their twelve metadata selectors have validated. The ZIP SHA-256 is `9ea07fc2c43328204d51736d2bcadaa940de9ce37a6ef441d9f81ea070ecddfd`. Omit `--run` for an import and selector preview.
+
+```bash
+~/substancenet-parquet/bin/python -IB SubstanceNet_HRSA.zip --run
+```
+
+The four open PDF catalog entries select HTTP response headers. Read the exact Git sidecar at `snapshots/first-2025-12/row_27/historical-evidence/<capture>/<filename>.sidecar.json`, pointer `/retrieval_receipt/headers`. Each output keeps the six original field IDs and JSON values for `content-length`, `content-type`, `date`, `memento-datetime`, `x-archive-orig-content-length` and `x-archive-src`. Each row points to its JSON source. The retained PDF asset remains identifiable separately.
+
+| Archive capture | Document | Census table |
+|---|---|---|
+| 20240303095511 | Primary care | `row-27-table-bfea569dab309a6454f9eeaa` |
+| 20240303095514 | Mental health | `row-27-table-a2cc8b7c02c87b5af34dbaac` |
+| 20240929000210 | Primary care | `row-27-table-eb41c36f9ac78677db9ca16a` |
+| 20240929062104 | Mental health | `row-27-table-7f2a26519c3b738863cb41cf` |
+
+The capture report has a separate four-element string array at `/reused_capture_timestamps`. The existing JSON reader writes its values in order under `$value` for `row-27-table-f2cd5001828b5786551e08d0`. Only that ID can receive a failed-job retry. Retain the two previously converted report tables. The output families are `row-27-hrsa-headers` and `row-27-json`. Use the existing master journal and per-table source associations.
+
+These eight records describe archive retrieval. Keep all four original PDFs. Their shortage-area listings remain outside these metadata tables. No verified observation date binds the four captures. Do not use HTTP or archive timestamps as observation dates.
+
+The runner checks the active run and stop locks, stages the reader imports, backs up changes and preserves local edits. It attempts the existing GitHub reporting synchronization, then requests only the missing row 27 metadata selectors. Each conversion uses the deterministic controller and returns to a stopped state. A failed header, a held job or an ambiguous journal requires review. A rerun skips validated tables.
+
+Rebuild with `python3 -B runtime/tools/build_hrsa.py`. Run offline tests with `PYTHONPATH=runtime/SubstanceNet python3 -B runtime/tools/test_hrsa.py`.
+
 ## Final FCC observation archive
 
 Use [SubstanceNet_FCC_Last.zip](SubstanceNet_FCC_Last.zip) with SHA-256 `85dce6f2afb21c738095855e4ec3aec86c70e982260440edd67b2251bd052895` on the stopped master after the FCC group command returns. Leave the installed readers and the private master in place. Omit `--run` to inspect the journal only.
