@@ -2,6 +2,22 @@
 
 This change targets the installed Next Review 04 controller and the existing private master. The runtime paths mirror the owner's home directory. The supervisor keeps the existing assignment ID and ledger. The instructions take effect when the owner next starts the controller.
 
+## Final assembly and private Google Drive delivery
+
+[SubstanceNet_Master_Drive.zip](SubstanceNet_Master_Drive.zip) has SHA-256 `235ddb98488dc1df4c530e7c4c11010f447762032c3182b4b2f592ccd29b7268`. Use the existing Parquet interpreter with the controller stopped. Keep the current output and source map mounts in place.
+
+```bash
+~/substancenet-parquet/bin/python -IBu SubstanceNet_Master_Drive.zip --drive
+```
+
+Use `--assemble-only` to finalize locally without accessing Drive. The runner holds the stopped controller and conversion locks. It uses the installed builder, the retained conversion receipts, and the mappings to 15 FBI parts for eight archives. The runner requires full coverage of the 34,976 files and 102,136 credited catalog IDs. It checks the required IDs against the assembled index. It does not launch a controller, read original documents again, call a model, change the ledger, or prepare a public release.
+
+The installed storage helper uses the existing `substancenet_drive` remote. The destination is a new owner-only folder `SubstanceNet-Master-first-2025-12-118f5e67` under the approved root. The log includes the private folder URL and exact planned bytes. The uploader checks capacity when Drive reports it. It only reads selected master files. It preserves every Parquet payload byte, including adopted files kept by reference. It streams independent TAR volumes by source row, targeting 2 GiB per data volume and 256 MiB per manifest volume. A large individual member stays whole. The source index, document CSV, original metadata, portable list, reader, and [reading instructions](tools/master_drive_readme.txt) accompany the master.
+
+Keep the private transfer state in `~/.substancenet-private/drive-master-517bfebe48b5ebafe1c6/`. A file named `PAUSE` there requests a stop at the next transfer boundary. Remove only that pause marker before resuming. Run the same ZIP and command again to resume. The runner checks saved Drive object IDs against remote size and digests. An interrupted object can restart. The program does not overwrite unrelated files or remove local data. The last upload is `COMPLETE.json` with the file inventory and checksums. Wait for the terminal `COMPLETE |` line before treating the transfer as finished.
+
+Rebuild with `python3 -B runtime/tools/build_master_drive.py`. Run the offline delivery tests with `PYTHONPATH=runtime/tools python3 -B -m unittest test_master_finalization test_master_volumes test_master_drive test_read_master`.
+
 ## Retained profiles, dictionaries and headers
 
 After the HRSA pass, leave the controller stopped and use [SubstanceNet_Profiles.zip](SubstanceNet_Profiles.zip) with SHA-256 `3b324a9b4fab1d09b8c6972b7785ba6a91c6fa0c72d47aa08a84f08d83ac9be1`. Omit `--run` for a preview. The command checks the current workspace and the live list of unfinished table IDs. It stages the reader and checks the routing of all nine selectors before installing changes. It backs up local code and uses the existing GitHub reporting integration.
