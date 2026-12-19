@@ -4,11 +4,15 @@ This change targets the installed Next Review 04 controller and the existing pri
 
 ## Final assembly and private Google Drive delivery
 
-[SubstanceNet_Master_Drive.zip](SubstanceNet_Master_Drive.zip) has SHA-256 `235ddb98488dc1df4c530e7c4c11010f447762032c3182b4b2f592ccd29b7268`. Use the existing Parquet interpreter with the controller stopped. Keep the current output and source map mounts in place.
+[SubstanceNet_Master_Drive.zip](SubstanceNet_Master_Drive.zip) has SHA-256 `b7d15d65d7bdd4432d84985374c58cb14aac39cee2ecd18acdeec513f189e0ee`. Use the existing Parquet interpreter with the controller stopped. Keep the current output and source map mounts in place.
 
 ```bash
 ~/substancenet-parquet/bin/python -IBu SubstanceNet_Master_Drive.zip --drive
 ```
+
+This revision repairs the 20 missing Medicare Part D table links from the first assembly. The completed catalog contains 102,108 scan tables, eight FBI archive associations and 20 private CMS occurrences. Each CMS production copy matches a registered JSONL.GZ part by restoration SHA-256, byte count, schema, edition, partition and row count. The ten 2017 parts contain 1,162,898 records. The ten 2018 parts contain 1,204,935. These 2,367,833 records already have Parquet output.
+
+Before installation, the runner compares the actual gap with the exact 20 expected IDs and exercises all links against the existing source index. It preserves the active map builder in a private backup and adds the CMS resolver without replacing unrelated edits. The new map signature triggers assembly even if the conversion journal has stayed unchanged. The metadata key `cms_occurrence_links`, the `cms_occurrence` field on the 20 matching locators and the exported `cms-occurrences.csv` preserve the relationships. Either table ID selects the same Parquet part. Record namespaces, native line numbers and the source document actually read stay unchanged.
 
 Use `--assemble-only` to finalize locally without accessing Drive. The runner holds the stopped controller and conversion locks. It uses the installed builder, the retained conversion receipts, and the mappings to 15 FBI parts for eight archives. The runner requires full coverage of the 34,976 files and 102,136 credited catalog IDs. It checks the required IDs against the assembled index. It does not launch a controller, read original documents again, call a model, change the ledger, or prepare a public release.
 
@@ -16,7 +20,7 @@ The installed storage helper uses the existing `substancenet_drive` remote. The 
 
 Keep the private transfer state in `~/.substancenet-private/drive-master-517bfebe48b5ebafe1c6/`. A file named `PAUSE` there requests a stop at the next transfer boundary. Remove only that pause marker before resuming. Run the same ZIP and command again to resume. The runner checks saved Drive object IDs against remote size and digests. An interrupted object can restart. The program does not overwrite unrelated files or remove local data. The last upload is `COMPLETE.json` with the file inventory and checksums. Wait for the terminal `COMPLETE |` line before treating the transfer as finished.
 
-Rebuild with `python3 -B runtime/tools/build_master_drive.py`. Run the offline delivery tests with `PYTHONPATH=runtime/tools python3 -B -m unittest test_master_finalization test_master_volumes test_master_drive test_read_master`.
+Rebuild with `python3 -B runtime/tools/build_master_drive.py`. Run the offline delivery tests with `PYTHONPATH=runtime/tools:runtime/SubstanceNet python3 -B -m unittest test_cms_occurrence_map test_master_finalization test_master_volumes test_master_drive test_read_master`.
 
 ## Retained profiles, dictionaries and headers
 

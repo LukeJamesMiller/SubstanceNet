@@ -296,6 +296,10 @@ def build_source_document_map(work_directory):
         input_revision = _input_revision(work)
         active_bindings = LEHD_SOURCE_PAIRS if input_revision == EVIDENCE_REVISION else {}
         signatures = _source_signatures(work, active_bindings)
+        import substancenet_master_cms_links as cms_links
+        cms_parts = cms_links.bindings(work) if input_revision == EVIDENCE_REVISION else {}
+        if cms_parts:
+            signatures[cms_links.KEY] = cms_links.signature(cms_parts)
         if _input_revision(work) == EVIDENCE_REVISION:
             from substancenet_master_fbi_links import signature as fbi_signature
             signatures["fbi_archive_links"] = fbi_signature(work, _signature)
@@ -392,6 +396,10 @@ def build_source_document_map(work_directory):
                     if signatures["fbi_archive_links"] != fbi_signature(work, _signature):
                         raise MasterDataError("FBI associations changed during assembly")
                     index.execute("INSERT INTO metadata VALUES ('fbi_archive_links',?)", (_json(fbi_archives),))
+                if cms_parts:
+                    if cms_links.bindings(work) != cms_parts:
+                        raise MasterDataError("CMS occurrence identities changed during assembly")
+                    cms_links.connect(index, cms_parts, attach=True)
                 index.execute("INSERT INTO metadata VALUES ('input_revision',?)", (_json(input_revision),))
                 index.execute("INSERT INTO metadata VALUES ('generation',?)", (_json(generation),))
             documents_path = directory / "source-documents.jsonl"
@@ -433,6 +441,8 @@ def build_source_document_map(work_directory):
                   "input_revision": input_revision, "public_release_ready": False, "cache_state": "refreshed"}
         if fbi_archives:
             result["counts"]["fbi_archive_associations"] = len(fbi_archives)
+        if cms_parts:
+            result["counts"]["cms_occurrence_associations"] = len(cms_parts)
         manifest = {"version": VERSION, "kind": "private_master_source_documents", "generation": generation,
                     "created_utc": _utc_now(), "input_revision": input_revision, "expected_input_revision": EVIDENCE_REVISION,
                     "scope": "Existing source-native Parquet tables and a sibling document/row-locator index; originals and public upload packaging remain separate.",
@@ -484,6 +494,12 @@ class MasterSourceInterface:
                         (identifier, identifier)).fetchall()
             else:
                 found = index.execute("SELECT payload FROM tables WHERE table_id=? OR master_table_id=?", (identifier, identifier)).fetchall()
+                if not found and self.manifest["counts"].get("cms_occurrence_associations"):
+                    from substancenet_master_cms_links import read as read_cms_links
+                    association = read_cms_links(index).get(identifier)
+                    if association:
+                        found = index.execute("SELECT payload FROM tables WHERE table_id=? AND record_namespace=?",
+                                              (association["table_id"], association["record_namespace"])).fetchall()
             if len(found) != 1:
                 raise MasterDataError("Table/record identity is absent or ambiguous in this private master")
             locator = json.loads(found[0][0])
@@ -509,6 +525,8 @@ class MasterSourceInterface:
         result = table.trace(record_id, field)
         result["source_document_id"] = locator["source_document_id"]
         result["source_document"] = document
+        if locator.get("cms_occurrence"):
+            result["cms_occurrence"] = locator["cms_occurrence"]
         if (self.manifest.get("input_revision") == EVIDENCE_REVISION
                 and locator["source_row"] == 46 and locator["reader"]["format"] == "parquet"):
             from substancenet_master_fbi_links import locate, source_links
@@ -560,6 +578,8 @@ def verify_master_product(work_directory):
         mapped = {row[0] for row in index.execute("SELECT table_id FROM tables")}
         if result["input_revision"] == EVIDENCE_REVISION:
             mapped.update(_fbi_archives(work, index))
+            import substancenet_master_cms_links as cms_links
+            mapped.update(cms_links.connect(index, cms_links.bindings(work)))
         cache_path = work / "file-coverage.sqlite3"
         if cache_path.is_file():
             with _readonly(cache_path) as inventory:

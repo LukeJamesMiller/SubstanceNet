@@ -1,4 +1,4 @@
-"""Build a deterministic executable ZIP. The installed agent remains unchanged."""
+"""Build a deterministic executable ZIP. Include the additive CMS source-map repair."""
 import hashlib
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -8,7 +8,8 @@ def build():
     tools = Path(__file__).resolve().parent
     target = tools.parent/'SubstanceNet_Master_Drive.zip'
     paths = {'__main__.py':'finalize_master.py','README.txt':'master_drive_readme.txt'}
-    for name in ('master_drive','master_volumes','read_master','apply_format_support'):
+    paths['substancenet_master_cms_links.py']='../SubstanceNet/substancenet_master_cms_links.py'
+    for name in ('cms_source_update','master_drive','master_volumes','read_master','apply_format_support'):
         paths[name+'.py'] = name+'.py'
     with ZipFile(target,'w') as z:
         for name,source in sorted(paths.items()):

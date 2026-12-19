@@ -23,7 +23,7 @@ def require(condition, message):
 
 
 def lookup(root, table, record):
-    namespace = ordinal = None
+    namespace = ordinal = association = None
     if record is not None:
         match = re.fullmatch(r'snmr-v1:([0-9a-f]{64}):([1-9][0-9]*)', record)
         require(match, 'Expected snmr-v1:<64 lowercase hex digits>:<positive native ordinal>')
@@ -37,6 +37,12 @@ def lookup(root, table, record):
         else:
             results = db.execute('SELECT payload,0 FROM tables WHERE table_id=? OR master_table_id=?',
                                  (table, table)).fetchall()
+            if not results and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='metadata'").fetchone():
+                saved = db.execute("SELECT value FROM metadata WHERE key='cms_occurrence_links'").fetchone()
+                association = json.loads(saved[0]).get(table) if saved else None
+                if association:
+                    results = db.execute('SELECT payload,0 FROM tables WHERE table_id=? AND record_namespace=?',
+                                         (association['table_id'],association['record_namespace'])).fetchall()
         require(len(results) == 1, 'Unknown or ambiguous table or record namespace')
         payload, alternate = results[0]
         loc = json.loads(payload)
@@ -60,6 +66,12 @@ def lookup(root, table, record):
               'record_namespace', 'first_native_ordinal', 'native_table', 'locator_convention')}
     result.update(canonical_namespace=canonical[0], alternate=bool(alternate), source_document=json.loads(doc[0]),
                   files=files)
+    if association:
+        require(association==loc.get('cms_occurrence') and association['occurrence_table_id']==table,
+                'Incorrect CMS occurrence target')
+        result['requested_table_id'] = table
+    if loc.get('cms_occurrence'):
+        result['cms_occurrence'] = loc['cms_occurrence']
     return result, loc, ordinal
 
 

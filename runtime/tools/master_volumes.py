@@ -183,6 +183,10 @@ def prepare(home,work,directory,entry,required,checkpoint,*,include_report=True)
         require(details['generation']==entry['generation'] and details['input_revision']==entry['input_revision'],
                 'Master and source map disagree')
         direct = details['fbi_archive_links']
+        cms = details.get('cms_occurrence_links',{})
+        attached = {}
+        require(len(cms)==entry['counts'].get('cms_occurrence_associations',0),
+                'Wrong number of CMS occurrence links')
         require(len(direct)==8 and sum(len(parts) for parts in direct.values())==15,
                 'Expected 8 FBI archive links to 15 existing parts')
         out = csv.writer(f,lineterminator='\n')
@@ -200,6 +204,16 @@ def prepare(home,work,directory,entry,required,checkpoint,*,include_report=True)
                     'Invalid namespace or table '+task)
             if not alt:
                 mapped.add(task)
+                link = loc.get('cms_occurrence')
+                if link:
+                    alias = link['occurrence_table_id']
+                    require(alias not in attached and link==cms.get(alias) and row==18
+                            and link['record_namespace']==namespace and link['table_id']==task
+                            and link['source_document_id']==loc['source_document_id']
+                            and link['rows']==loc['row_count'] and link['first_native_ordinal']==loc['first_native_ordinal']
+                            and link['private_sha256']==link['source_sha256'],
+                            'CMS link does not resolve to the accepted part '+task)
+                    attached[alias]=link
                 last_id,parts = task,{}
                 totals['tables']+=1
                 totals['rows']+=loc['row_count']
@@ -231,7 +245,17 @@ def prepare(home,work,directory,entry,required,checkpoint,*,include_report=True)
                 'Incomplete or duplicate FBI link')
         require(all(totals[k]==entry['counts'][k] for k in ('tables','alternate_namespaces'))
                 and totals['parquet_members']==entry['counts']['data_files'],'Map counts changed')
-        missing = required-mapped-direct.keys()
+        require(attached==cms and not (cms.keys() & (mapped|direct.keys())) and cms.keys()<=required,
+                'Missing, extra or duplicate CMS association')
+        totals['cms_occurrence_associations']=len(cms)
+        if cms:
+            report = directory/'cms-occurrences.csv'
+            with report.open('w',encoding='utf-8',newline='') as stream:
+                writer=csv.DictWriter(stream,fieldnames=sorted(next(iter(cms.values()))),lineterminator='\n')
+                writer.writeheader()
+                writer.writerows(cms[k] for k in sorted(cms))
+            objects.append(one_file(report))
+        missing = required-mapped-direct.keys()-cms.keys()
         require(not missing,f'{len(missing)} converted tables missing from map. First IDs {sorted(missing)[:4]}')
         require(not (mapped-required) and set(direct)<=required,'Uncredited table in map. No Drive upload.')
         totals['mapped_catalog_ids']=len(required)

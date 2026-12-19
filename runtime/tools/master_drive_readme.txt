@@ -53,3 +53,13 @@ files. Original paths and file signatures describe the source machine.
 Use members.csv for the portable locations. The data are source-native.
 The master does not harmonize fields, impute values or duplicate the original
 collection. Keep this private with the project's existing access restrictions.
+
+CMS Part D prescriber addresses
+------------------------------
+cms-occurrences.csv maps 20 retained production copies from 2017 and 2018
+to the 20 registered JSONL.GZ parts. Look up either table ID with --table.
+The source document and record namespace belong to the part actually read.
+Each copy uses the same native JSONL line numbers, including the header
+offset. The SQLite metadata key cms_occurrence_links and the cms_occurrence
+field of each affected locator carry the same links. The 2,367,833 records
+are already in the canonical scan tables. Do not add them again.

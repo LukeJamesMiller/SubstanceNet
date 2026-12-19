@@ -86,7 +86,7 @@ def assemble(home,work,directory,sources,active):
                 'Inputs or published map changed since assembly. Existing Drive files kept.')
         print('Map | reusing the assembled generation')
     else:
-        require(volume>=size*3//2+512*MIB,'Insufficient space to replace the source map safely')
+        require(volume>=size+704*MIB,'Insufficient space to replace the source map safely')
         print('Assembling the row-to-source map from existing receipts. Controller stopped.',flush=True)
         # The older implementation of verify_master_product did field tracing.
         # Never invoke that version. The portable inventory checks IDs and sizes below.
@@ -141,7 +141,8 @@ def finalize(home,work,directory,record,active,package,upload):
     summary = dict(run=RUN,revision=REV,generation=entry['generation'],complete_files=FILES,
                    documents=entry['counts']['documents'],**totals)
     print(f'MASTER READY | {FILES:,} files | {TABLES:,} catalog IDs | {totals["tables"]:,} scan tables '
-          f'| {totals["fbi_archive_associations"]} FBI archive links | {totals["rows"]:,} mapped rows',flush=True)
+          f'| {totals["fbi_archive_associations"]} FBI archive links | {totals["cms_occurrence_associations"]} CMS links '
+          f'| {totals["rows"]:,} mapped rows',flush=True)
     for name in ('read_master.py','README.txt'):
         target = directory/name
         target.write_bytes(package.read(name))
@@ -185,7 +186,16 @@ def main():
     with ZipFile(sys.argv[0]) as package, stopped(home,wait_seconds=45) as marker:
         work = workspace(home)
         active = checkpoint(home,marker,directory)
+        import cms_source_update
+        active()
+        cms_source_update.preflight(work,coverage(work),load(work/'master-entrypoint.json'))
+        cms_source_update.install(home,package,active)
+        import importlib
+        importlib.invalidate_caches()
         import substancenet_master_sources as sources
+        sources = importlib.reload(sources)
+        require('cms_parts' in sources.build_source_document_map.__code__.co_varnames,
+                'The updated source map module did not load')
         require(sources.EVIDENCE_REVISION==REV and hasattr(sources,'_fbi_archives'),
                 'The installed source-map builder lacks the accepted FBI associations')
         record = assemble(home,work,directory,sources,active)
