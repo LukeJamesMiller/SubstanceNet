@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "substancenet-reader"
-version = "0.1.0"
-description = "Read-only native table access to a portable private SubstanceNet master"
+version = "0.2.0"
+description = "Read-only native table access to a portable local or public Google Drive SubstanceNet master"
 requires-python = ">=3.10"
 dependencies = ["pyarrow>=14"]
 

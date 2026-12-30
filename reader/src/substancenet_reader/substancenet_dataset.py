@@ -1,7 +1,6 @@
-"""Read source-native tables from the portable private SubstanceNet master.
+"""Read source-native tables from a local or public Google Drive master.
 
 This is the native access layer, not the scientific SubstanceNet builder.
-All input paths are resolved relative to an explicit master directory.
 """
 from __future__ import annotations
 
@@ -18,10 +17,10 @@ from weakref import finalize
 
 if __package__:
     from .read_master import (MEMBER_COLUMNS, MasterIntegrityError, MasterLookupError,
-                              archive_path, lookup, member_stream, read, read_manifest)
+                              archive_path, locate, lookup, member_stream, read_manifest)
 else:
     from read_master import (MEMBER_COLUMNS, MasterIntegrityError, MasterLookupError,
-                             archive_path, lookup, member_stream, read, read_manifest)
+                             archive_path, locate, lookup, member_stream, read_manifest)
 
 
 RECORD_ID_COLUMN = "__substancenet_master_record_id"
@@ -174,7 +173,7 @@ class _MemberIndex:
 
 
 class SubstanceNetMaster:
-    """Read-only entry point to one local or mounted portable master."""
+    """Read-only entry point to a local or public Drive portable master."""
 
     def __init__(self, root: str | Path):
         self.root = Path(root).expanduser().resolve()
@@ -182,6 +181,62 @@ class SubstanceNetMaster:
             if not (self.root / filename).is_file():
                 raise FileNotFoundError(self.root / filename)
         self._members = _MemberIndex(self.root / "members.csv")
+        self._remote_members = None
+        self._transport = None
+        self._remote_cleanup = None
+        self._remote_closed = False
+
+    @classmethod
+    def from_public_drive(cls, folder_url=None, *, api_key=None, receipt_id=None,
+                          cache_dir=None, timeout=60, attempts=3):
+        """Open a shared master directly, without Google sign-in or Drive mounting.
+
+        With no folder_url, use the published SubstanceNet snapshot. The receipt
+        and two native metadata indexes are cached locally; archive content is
+        read by member-relative byte ranges. The optional cache_dir is a parent
+        for snapshot-specific metadata directories; leave None for a temporary
+        cache that is removed at close. A Google Drive API key may be supplied
+        if the public download service does not honor Range requests.
+        """
+        from .drive_transport import PUBLIC_MASTER_FOLDER_URL, PublicDriveTransport
+        from .remote_members import RemoteMembers
+
+        folder_url = PUBLIC_MASTER_FOLDER_URL if folder_url is None else folder_url
+        transport = PublicDriveTransport(folder_url, api_key=api_key,
+                                         receipt_id=receipt_id, timeout=timeout,
+                                         attempts=attempts)
+        temporary = None
+        try:
+            # Probe one range before fetching the much larger metadata indexes.
+            archives = [(name, entry["bytes"]) for name, entry in transport.files.items()
+                        if name.endswith(".tar") and entry["bytes"] >= 512]
+            if not archives:
+                raise MasterIntegrityError("Transfer receipt contains no TAR volumes")
+            name, _ = min(archives, key=lambda entry: (entry[1], entry[0]))
+            transport.read_range(name, 0, 512)
+            if cache_dir is None:
+                temporary = TemporaryDirectory(prefix="substancenet-drive-")
+                root = Path(temporary.name)
+            else:
+                # A receipt-specific directory prevents mixing indexes from snapshots.
+                signature = hashlib.sha256(json.dumps(
+                    transport.receipt, sort_keys=True, separators=(",", ":")
+                ).encode("utf-8")).hexdigest()
+                root = Path(cache_dir).expanduser().resolve() / signature
+                root.mkdir(parents=True, exist_ok=True)
+            for filename in ("COMPLETE.json", "members.csv", "source-documents.sqlite3"):
+                transport.download_metadata(filename, root / filename)
+            master = cls(root)
+            master._remote_members = RemoteMembers(master.root, transport)
+            master._transport = transport
+            if temporary is not None:
+                master._remote_cleanup = finalize(master, temporary.cleanup)
+            return master
+        except BaseException:
+            transport.close()
+            if temporary is not None:
+                temporary.cleanup()
+            raise
 
     def __enter__(self):
         return self
@@ -190,11 +245,41 @@ class SubstanceNetMaster:
         self.close()
 
     def close(self):
-        """Delete the disposable local member index. The master is untouched."""
+        """Release local indexes and temporary caches. The master is untouched."""
         self._members.close()
+        if self._transport is not None and not self._remote_closed:
+            self._remote_closed = True
+            self._remote_members.close()
+            self._transport.close()
+            if self._remote_cleanup is not None:
+                self._remote_cleanup()
+                self._remote_cleanup = None
+
+    def _ensure_open(self):
+        if self._remote_closed:
+            raise ValueError("Public Drive reader is closed; open a new reader instance")
+
+    def has_archive(self, archive: str) -> bool:
+        """Check whether an archive is listed (remote) or present (local)."""
+        self._ensure_open()
+        path = archive_path(self.root, archive)
+        if self._remote_members is not None:
+            return self._remote_members.has_archive(archive)
+        return path.is_file()
+
+    @contextmanager
+    def _member_stream(self, archive, member):
+        if not self.has_archive(archive):
+            raise MissingVolumeError("Required master volume is missing: " + archive)
+        manager = (self._remote_members.member_stream(archive, member)
+                   if self._remote_members is not None else
+                   member_stream(self.root, archive, member))
+        with manager as stream:
+            yield stream
 
     @contextmanager
     def _catalog(self):
+        self._ensure_open()
         uri = (self.root / "source-documents.sqlite3").as_uri() + "?mode=ro&immutable=1"
         with closing(sqlite3.connect(uri, uri=True)) as database:
             yield database
@@ -315,6 +400,7 @@ class SubstanceNetMaster:
         raise MasterLookupError("Unknown table identity: " + table_id)
 
     def _lookup(self, table_id):
+        self._ensure_open()
         try:
             return lookup(self.root, table_id, None, member_rows=self._members)
         except MasterLookupError as error:
@@ -339,7 +425,7 @@ class SubstanceNetMaster:
     def manifest(self, table_id: str) -> dict:
         """Return the original, identity-checked TABLE.json and field metadata."""
         result, locator, _ = self._lookup(table_id)
-        manifest, _ = read_manifest(self.root, result, locator)
+        manifest, _ = read_manifest(self.root, result, locator, open_member=self._member_stream)
         return manifest
 
     def required_archives(self, table_id: str, *, include_manifest: bool = False) -> list[str]:
@@ -354,12 +440,16 @@ class SubstanceNetMaster:
 
     def trace(self, record_id: str) -> dict:
         """Resolve a stable record ID to the actual source and native row position."""
-        return read(self.root, record=record_id, member_rows=self._members)
+        self._ensure_open()
+        result, locator, ordinal = lookup(self.root, None, record_id, member_rows=self._members)
+        manifest, _ = read_manifest(self.root, result, locator, open_member=self._member_stream)
+        result.update(record_id=record_id, selector=locate(locator, manifest["record_identity"], ordinal))
+        return result
 
     def _selected_files(self, table_id):
         details = self.describe(table_id)
         missing = list(dict.fromkeys(member["archive"] for member in details["files"]
-                       if not archive_path(self.root, member["archive"]).is_file()))
+                       if not self.has_archive(member["archive"])))
         if missing:
             raise MissingVolumeError("Required master volumes are missing: " + ", ".join(missing))
         return details
@@ -374,7 +464,7 @@ class SubstanceNetMaster:
             expected = row["sha256"]
             if not expected:
                 raise MasterIntegrityError("Missing recorded member digest: " + row["member"])
-            with member_stream(self.root, row["archive"], row["member"]) as stream:
+            with self._member_stream(row["archive"], row["member"]) as stream:
                 digest, size = hashlib.sha256(), 0
                 while block := stream.read(1024 * 1024):
                     digest.update(block)
@@ -403,7 +493,7 @@ class SubstanceNetMaster:
     def _open_parquet(self, member):
         import pyarrow.parquet as pq
 
-        with member_stream(self.root, member["archive"], member["member"]) as stream:
+        with self._member_stream(member["archive"], member["member"]) as stream:
             if stream.seek(0, 2) != int(member["size_bytes"]):
                 raise MasterIntegrityError(f"Unexpected Parquet size: {member['archive']} / {member['member']}")
             stream.seek(0)
@@ -519,7 +609,14 @@ def main(argv=None):
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", required=True, type=Path, help="Portable master directory")
+    location = parser.add_mutually_exclusive_group(required=True)
+    location.add_argument("--root", type=Path, help="Portable local master directory")
+    location.add_argument("--public-drive", action="store_true",
+                          help="Published public Google Drive master")
+    parser.add_argument("--folder-url", help="Alternative public master folder URL or ID")
+    parser.add_argument("--cache-dir", type=Path,
+                        help="Parent for snapshot-specific public Drive metadata cache")
+    parser.add_argument("--receipt-id", help="Public COMPLETE.json file ID for a different master")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sources")
     tables = sub.add_parser("tables")
@@ -539,7 +636,15 @@ def main(argv=None):
     trace.add_argument("record_id")
     args = parser.parse_args(argv)
     try:
-        with SubstanceNetMaster(args.root) as master:
+        import os
+        if args.root is not None and any(value is not None for value in
+                (args.cache_dir, args.receipt_id, args.folder_url)):
+            parser.error("--cache-dir, --receipt-id and --folder-url require --public-drive")
+        opened = (SubstanceNetMaster(args.root) if args.root is not None else
+                  SubstanceNetMaster.from_public_drive(args.folder_url,
+                    api_key=os.environ.get("GOOGLE_DRIVE_API_KEY"),
+                    receipt_id=args.receipt_id, cache_dir=args.cache_dir))
+        with opened as master:
             if args.command == "sources":
                 result = master.list_sources()
             elif args.command == "tables":

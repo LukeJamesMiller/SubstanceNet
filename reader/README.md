@@ -2,7 +2,7 @@
 
 ## Scope
 
-The reader accesses one immutable, portable, private master. It preserves
+The reader accesses one immutable, portable master (public Drive or local directory). It preserves
 source-native tables; it does not create harmonized county/month features,
 infer geography or time, impute suppressed values, allocate data, or write to
 the master. Those are separate scientific dataset construction decisions.
@@ -14,18 +14,55 @@ Install the small reader wheel in the Python environment you already use
 (Python 3.10 or newer):
 
 ```bash
-python -m pip install https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/releases/substancenet_reader-0.1.0-py3-none-any.whl
+python -m pip install https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/releases/substancenet_reader-0.2.0-py3-none-any.whl
 ```
 
-In Colab use the same URL with `%pip install`. PyArrow is the only runtime
+In Colab use the [acceptance notebook](../notebooks/Validate_SubstanceNet_Reader.ipynb), which verifies the release wheel's SHA-256 before installing it. PyArrow is the only runtime
 dependency. No repository checkout is needed. The canonical source package is `reader/src/substancenet_reader/`. The older standalone module URLs under `runtime/tools/` remain frozen compatibility copies.
 
-## Point the reader at the master
+## Connect directly to the public master
+
+```python
+from substancenet_reader import SubstanceNetMaster
+
+with SubstanceNetMaster.from_public_drive(cache_dir=".substancenet-cache") as master:
+    sources = master.list_sources()
+    tables = master.list_tables(source_row=46, limit=20)
+    table_id = tables[0]["table_id"]
+    details = master.describe(table_id)
+    schema = master.schema(table_id)
+```
+
+The default is the [published master folder](https://drive.google.com/drive/folders/11gdn4YkowKsgS-al0WyPjhE-J1w_z2Nn).
+No account, OAuth credential or Drive mount is needed. The reader downloads
+`COMPLETE.json`, `members.csv` and `source-documents.sqlite3` (approximately
+592 MB total) to a local cache on first use, checking the two metadata indexes
+against the receipt's size and SHA-256. An explicit `cache_dir` allows reuse of
+the verified snapshot-specific metadata. Omit it for temporary metadata that
+is removed when the reader closes.
+
+The remote backend reconstructs TAR member offsets from the original
+deterministic assembly order. It checks archive sizes against the receipt,
+validates each selected TAR header, then provides a seekable stream over
+only that member's bytes. Small members (up to 1 MiB) are fetched in one range
+and reused from a bounded 16 MiB/128-entry in-memory cache. Larger members
+are streamed in ranges up to 1 MiB. Arrow can read selected row groups/columns
+without retrieving the other members or entire TAR. Google may impose download
+quotas, or stop honoring byte ranges. Refused ranges raise an error rather
+than silently downloading the volume. If necessary, supply `api_key=`
+from an environment variable or notebook secret to use the official Drive
+v3 API. A project API key does not authenticate access to a user's Drive.
+Do not commit credentials.
+
+For another compatible public snapshot, pass `folder_url=` and either
+`receipt_id=` (the public file ID of its COMPLETE.json) or a Google Drive API
+key. Only use snapshots created by the same deterministic packer.
+
+## Point the reader at an existing local master
 
 Supply the directory containing `members.csv` and
 `source-documents.sqlite3`. This can be a local or mounted Drive directory.
-The reader does not authenticate, download files, or locate the master
-automatically. Only the TAR volumes required by the selected operation
+The local constructor does not authenticate, download files, or locate the master automatically. Only the TAR volumes required by the selected operation
 need to be present.
 
 ```python
@@ -103,6 +140,7 @@ An early-stopped batch iterator has not checked whole-table record counts.
 `COMPLETE.json` pertains to the full transfer; it is not required for a
 partial local copy.
 
+Public reads also raise `DriveTransportError` or `DriveRangeError` for transport or range failures.
 Expect `MasterLookupError` for unknown or ambiguous identities,
 `MissingVolumeError` for missing selected data TARs, and
 `MasterIntegrityError` for mismatched metadata, counts, schemas or content.
@@ -111,7 +149,9 @@ underlying library errors.
 
 ## Actual-master acceptance
 
-For a mounted Google Drive master, run the [Colab acceptance notebook](https://colab.research.google.com/github/LukeJamesMiller/SubstanceNet/blob/main/notebooks/Validate_SubstanceNet_Reader.ipynb). It installs the pinned reader wheel, automatically selects bounded canonical tables, and writes a local JSON test report without changing the master.
+For the public Google Drive master, run the [Colab acceptance notebook](https://colab.research.google.com/github/LukeJamesMiller/SubstanceNet/blob/main/notebooks/Validate_SubstanceNet_Reader.ipynb). It installs the versioned reader wheel, connects directly without mounting a Drive, automatically selects bounded canonical tables, and writes a local JSON test report without changing the master.
+
+The public CLI can use a persistent cache: `substancenet-reader --public-drive --cache-dir .substancenet-cache sources`. The optional `GOOGLE_DRIVE_API_KEY` environment variable selects the official Drive API.
 
 The installed command supports `sources`, `tables`, `search`, `describe`,
 `manifest`, `resolve`, `trace`, `smoke`, and `verify`.
@@ -128,7 +168,7 @@ The smoke command reads the schema and at most one row without printing
 native values. Verification reads all selected member bytes, so run it only
 when wanted. First run the metadata-only commands, then a smoke read for a
 small converted table and an adopted/multipart table with available volumes.
-Actual private Drive data are not included in the offline fixtures or package.
+Actual Drive data are not included in the offline fixtures or package.
 
 ## Development
 

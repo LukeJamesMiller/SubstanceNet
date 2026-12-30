@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "run_at_utc": "2026-12-30T19:59:23.077141+00:00",
+  "reader_version": "0.2.0",
+  "reader_release_url": "https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/releases/substancenet_reader-0.2.0-py3-none-any.whl",
+  "reader_wheel_sha256": "4f546811bc05c78ddf2058206bd2945af8f7ff252053689e4ee92879a0e962d8",
+  "pyarrow_version": "25.0.1",
+  "python_version": "3.12.16",
+  "master_folder": "SubstanceNet-Master-first-2025-12-118f5e67",
+  "master_source": "https://drive.google.com/drive/folders/11gdn4YkowKsgS-al0WyPjhE-J1w_z2Nn",
+  "limits": {
+    "max_table_mib": 8,
+    "max_table_rows": 20000,
+    "batch_rows": 512,
+    "candidates_per_case": 24,
+    "selected_sha256_enabled": true
+  },
+  "selected_tables": {
+    "converted": {
+      "table_id": "row-09-table-009619c83ca2a5cdbed67cec",
+      "source_row": 9,
+      "format": "json_array",
+      "parts": 1,
+      "rows": 2,
+      "parquet_bytes": 1412
+    },
+    "adopted": {
+      "table_id": "row-47-table-7379eec41ad50b92323f07f8",
+      "source_row": 47,
+      "format": "parquet",
+      "parts": 1,
+      "rows": 18,
+      "parquet_bytes": 3088
+    }
+  },
+  "checks": [
+    {
+      "test": "Connect and prepare metadata",
+      "required": true,
+      "seconds": 7.666,
+      "status": "PASS",
+      "metrics": {
+        "mode": "public_drive"
+      }
+    },
+    {
+      "test": "Transfer receipt (metadata only)",
+      "required": false,
+      "seconds": 0.001,
+      "status": "PASS",
+      "metrics": {
+        "receipt_state": "complete",
+        "listed_files": 166,
+        "note": "Receipt inspected, not reverified."
+      }
+    },
+    {
+      "test": "Canonical discovery, pagination, exact lookups",
+      "required": true,
+      "seconds": 10.222,
+      "status": "PASS",
+      "metrics": {
+        "canonical_tables": 102108,
+        "represented_sources": 54,
+        "multipart_tables": 0,
+        "lookup_table": "row-01-table-06a190431f4878d40e76ef4d"
+      }
+    },
+    {
+      "test": "CMS occurrence alias",
+      "required": false,
+      "seconds": 0.005,
+      "status": "PASS",
+      "metrics": {
+        "tested_alias": "row-18-table-04a3180d569ad09280d69c27",
+        "canonical_table": "row-18-table-34f7b80c907ea0066931eaef",
+        "catalog_aliases": 20
+      }
+    },
+    {
+      "test": "FBI archive group resolution",
+      "required": false,
+      "seconds": 0.003,
+      "status": "PASS",
+      "metrics": {
+        "tested_group": "row-46-table-217d3ea8e468c95fe2223620",
+        "canonical_parts": 2,
+        "catalog_groups": 8
+      }
+    },
+    {
+      "test": "Converted Parquet acceptance",
+      "required": true,
+      "seconds": 33.481,
+      "status": "PASS",
+      "metrics": {
+        "table_id": "row-09-table-009619c83ca2a5cdbed67cec",
+        "format": "json_array",
+        "parts": 1,
+        "rows": 2,
+        "compressed_bytes": 1412,
+        "projected_columns": 2,
+        "trace_checks": 2,
+        "eager_matches_stream": true
+      }
+    },
+    {
+      "test": "Adopted Parquet acceptance",
+      "required": true,
+      "seconds": 8.37,
+      "status": "PASS",
+      "metrics": {
+        "table_id": "row-47-table-7379eec41ad50b92323f07f8",
+        "format": "parquet",
+        "parts": 1,
+        "rows": 18,
+        "compressed_bytes": 3088,
+        "projected_columns": 1,
+        "trace_checks": 2,
+        "eager_matches_stream": true
+      }
+    },
+    {
+      "test": "Multipart Parquet acceptance",
+      "required": false,
+      "status": "SKIP",
+      "seconds": 0,
+      "reason": "This snapshot contains no multipart canonical tables; offline regression tests cover multipart reading."
+    },
+    {
+      "test": "SHA-256: row-09-table-009619c83ca2a5cdbed67cec",
+      "required": false,
+      "seconds": 0.008,
+      "status": "PASS",
+      "metrics": {
+        "table_id": "row-09-table-009619c83ca2a5cdbed67cec",
+        "verified_members": 1,
+        "verified_bytes": 1412,
+        "manifest_checked": true
+      }
+    },
+    {
+      "test": "SHA-256: row-47-table-7379eec41ad50b92323f07f8",
+      "required": false,
+      "seconds": 0.005,
+      "status": "PASS",
+      "metrics": {
+        "table_id": "row-47-table-7379eec41ad50b92323f07f8",
+        "verified_members": 1,
+        "verified_bytes": 3088,
+        "manifest_checked": true
+      }
+    }
+  ],
+  "execution_environment": "Isolated Python process running the notebook code cells; Colab-specific wheel installation and report download omitted. Exact SHA-256-pinned wheel installed locally.",
+  "successful_archive_range_requests": 5,
+  "successful_archive_range_bytes": 41794
+}

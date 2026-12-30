@@ -183,9 +183,13 @@ def extract(root, destination, files, raw, manifest):
         raise
 
 
-def read_manifest(root, result, loc):
+def read_manifest(root, result, loc, *, open_member=None):
     row = result['files'][0]
-    with member_stream(root, row['manifest_archive'], row['manifest_member']) as stream:
+    if open_member is None:
+        manager = member_stream(root, row['manifest_archive'], row['manifest_member'])
+    else:
+        manager = open_member(row['manifest_archive'], row['manifest_member'])
+    with manager as stream:
         raw = stream.read()
     manifest = json.loads(raw)
     identity = manifest['record_identity']

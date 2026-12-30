@@ -11,3 +11,7 @@ dist/
 *.egg-info/
 .pytest_cache/
 substancenet_reader_acceptance.json
+
+# Local public-master metadata cache
+.substancenet-cache/
+substancenet_reader_cache/
