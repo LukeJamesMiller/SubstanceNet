@@ -113,6 +113,8 @@ underlying library errors.
 
 ## Actual-master acceptance
 
+For a mounted Google Drive master, run the [Colab acceptance notebook](https://colab.research.google.com/github/LukeJamesMiller/SubstanceNet/blob/main/runtime/tools/Validate_SubstanceNet_Reader.ipynb). It installs the pinned reader wheel, automatically selects bounded canonical tables, and writes a local JSON test report without changing the master.
+
 The installed command supports `sources`, `tables`, `search`, `describe`,
 `manifest`, `resolve`, `trace`, `smoke`, and `verify`.
 
