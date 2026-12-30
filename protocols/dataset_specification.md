@@ -1,6 +1,6 @@
 # SubstanceNet dataset specification
 
-> **Current phase — December 16, 2026:** Collection, native-data census and storage cleanup for `first-2025-12` are complete. The active private product is source-native Parquet plus a row-to-source-document mapping under [AGENTS.md](../AGENTS.md), [current owner directions](../OVERRIDES.md#current-owner-directions) and the [master handoff](parquet_master_handoff.md). The source list and applicable source conditions below remain binding. Historical access tests, collection and publication instructions, validation/phase gates, and future scientific construction requirements are reference material for this stage. Do not repeat them or turn them into conversion blockers. [STATUS.md](../STATUS.md) reports the stopped run and unfinished work.
+> **Current phase — December 30, 2026:** The owner reported completion of the private portable master backup. Reader development and bounded actual-master acceptance are the current stage; scientific dataset construction remains separate. The source list, scientific requirements, and applicable source conditions below remain binding. Earlier collection, conversion, and publication procedures are retained historical evidence in the [master-conversion archive](../history/README.md). They do not authorize operational restarts.
 
 This file defines scientific source and dataset-construction requirements. The current master preserves native data for later builders; it does not silently apply county attribution, temporal allocation or other future scientific choices. `protocols/candidate_sources.md` remains part of this specification and is unchanged. [Standing rules](standing_rules.md) provide supporting conventions.
 
@@ -40,33 +40,33 @@ The access test finds every route, every barrier, and every data issue before an
 6. Write the access record.
 7. Write a question for each thing the source needs from Luke.
 
-For every source ([Q-001](../QUESTIONS.md#q-001-ruled)):
+For every source ([Q-001](../history/master-conversion/QUESTIONS.md#q-001-ruled)):
 
 - When one route passes and needs nothing from Luke, the source is Ready. Record every other route and its terms. Ask about another route only when it holds data that the passing route lacks.
 - When a request carries a key or a token, record the name of the environment variable in place of the value. A key in the request address does not block a route.
 
-For every source ([Q-002](../QUESTIONS.md#q-002-ruled), replacing the third rule of Q-001):
+For every source ([Q-002](../history/master-conversion/QUESTIONS.md#q-002-ruled), replacing the third rule of Q-001):
 
 - Read robots replies under RFC 9309. Follow the rules the host serves. Status 400 through 499, or a reply with no robots rules, means the host sets no robots rule. Status 500 through 599 or a failed connection blocks the host until a later request succeeds. Record every reply.
 - Send `SubstanceNet-collector (research dataset; University of Missouri-Kansas City)` as the User-Agent with every request.
 
-For row 2, do not authorize the alternate Census Data API agreement. If a vintage in the collection period exists only through the API, write a new question ([Q-001](../QUESTIONS.md#q-001-ruled)).
+For row 2, do not authorize the alternate Census Data API agreement. If a vintage in the collection period exists only through the API, write a new question ([Q-001](../history/master-conversion/QUESTIONS.md#q-001-ruled)).
 
-For row 4, Luke registered at HUD User and accepted the HUD User API Terms of Service ([Q-002](../QUESTIONS.md#q-002-ruled)). His registration and acceptance satisfy the owner approval for the HUD-USPS ZIP Code Crosswalk API. Use `HUD_API_TOKEN` from the environment in the Authorization header. Make the smallest ZIP Code-and-quarter test and check quarterly coverage. Luke authorizes use and public redistribution of the returned crosswalk data. Treat the unavailable terms and documentation as documentation gaps; their empty replies do not require browser copies or another permission request. Record the actual API response, available attribution and rate-limit information, and any remaining technical access problems ([Q-006](../QUESTIONS.md#q-006-ruled)).
+For row 4, Luke registered at HUD User and accepted the HUD User API Terms of Service ([Q-002](../history/master-conversion/QUESTIONS.md#q-002-ruled)). His registration and acceptance satisfy the owner approval for the HUD-USPS ZIP Code Crosswalk API. Use `HUD_API_TOKEN` from the environment in the Authorization header. Make the smallest ZIP Code-and-quarter test and check quarterly coverage. Luke authorizes use and public redistribution of the returned crosswalk data. Treat the unavailable terms and documentation as documentation gaps; their empty replies do not require browser copies or another permission request. Record the actual API response, available attribution and rate-limit information, and any remaining technical access problems ([Q-006](../history/master-conversion/QUESTIONS.md#q-006-ruled)).
 
-For row 5, test the three national HUD Continuum of Care boundary file links for 2023, 2024 and 2025 that Luke found on the HUD Exchange GIS Tools page ([Q-003](../QUESTIONS.md#q-003-ruled)). Luke authorizes access, use and public redistribution of those three archives at the identified addresses ([Q-007](../QUESTIONS.md#q-007-ruled)). Record the existing successful header checks and the available source notices. The unavailable HUD Exchange pages are documentation gaps; no further permission or manual page copy is required. Each archive exceeds 10 MB. Keep the access tests header-only. Full downloads belong to the collection phase.
+For row 5, test the three national HUD Continuum of Care boundary file links for 2023, 2024 and 2025 that Luke found on the HUD Exchange GIS Tools page ([Q-003](../history/master-conversion/QUESTIONS.md#q-003-ruled)). Luke authorizes access, use and public redistribution of those three archives at the identified addresses ([Q-007](../history/master-conversion/QUESTIONS.md#q-007-ruled)). Record the existing successful header checks and the available source notices. The unavailable HUD Exchange pages are documentation gaps; no further permission or manual page copy is required. Each archive exceeds 10 MB. Keep the access tests header-only. Full downloads belong to the collection phase.
 
-For row 7, request the CDC classification page, the reuse policy, and the 2023 CSV and 2013 workbook named in [Q-004](../QUESTIONS.md#q-004-ruled). Luke authorizes download, use and public redistribution of the identified 2013 workbook and 2023 CSV ([Q-008](../QUESTIONS.md#q-008-ruled)). Test and validate the two county assignment files. Record their classification years, coverage, citations and release information. The HTTP 403 documentation failures are documentation gaps. No browser copies or further permission are needed before fetching these two files. Do not substitute classes from a health outcome table.
+For row 7, request the CDC classification page, the reuse policy, and the 2023 CSV and 2013 workbook named in [Q-004](../history/master-conversion/QUESTIONS.md#q-004-ruled). Luke authorizes download, use and public redistribution of the identified 2013 workbook and 2023 CSV ([Q-008](../history/master-conversion/QUESTIONS.md#q-008-ruled)). Test and validate the two county assignment files. Record their classification years, coverage, citations and release information. The HTTP 403 documentation failures are documentation gaps. No browser copies or further permission are needed before fetching these two files. Do not substitute classes from a health outcome table.
 
-For row 9, accept CDC's data-use terms and test the county web form for overdose deaths by drug type, alcohol-induced deaths and suicides ([Q-005](../QUESTIONS.md#q-005-ruled)). Luke authorizes use of released mortality data for health statistical analysis, forecasting and machine-learning research. He interprets the robots.txt AI-training language as applying to website content, not those uses of released data. Public redistribution is authorized subject to CDC's data-use conditions. Preserve suppression and reliability flags, citations, footnotes and caveats. Never reconstruct or disclose suppressed counts. Record each release's coverage and provisional or final status. Do not infer an Open Database License requirement solely from catalog metadata. Report any technical failure in the access record and `STATUS.md` and continue other unblocked work.
+For row 9, accept CDC's data-use terms and test the county web form for overdose deaths by drug type, alcohol-induced deaths and suicides ([Q-005](../history/master-conversion/QUESTIONS.md#q-005-ruled)). Luke authorizes use of released mortality data for health statistical analysis, forecasting and machine-learning research. He interprets the robots.txt AI-training language as applying to website content, not those uses of released data. Public redistribution is authorized subject to CDC's data-use conditions. Preserve suppression and reliability flags, citations, footnotes and caveats. Never reconstruct or disclose suppressed counts. Record each release's coverage and provisional or final status. Do not infer an Open Database License requirement solely from catalog metadata. Report any technical failure in the access record and `STATUS.md` and continue other unblocked work.
 
-For row 9, use the three supplied CDC WONDER exports and their provenance as external browser access-test evidence under Q-005 ([Q-010](../QUESTIONS.md#q-010-ruled)). Validate the files and their SHA-256 hashes and register them in the access record. No further owner export is needed for these tests. The county, year and drug type are test inputs only. Retain the droplet HTTP 403 results. Record unattended droplet access and complete 2017–2025 coverage as separate technical tasks, not conclusions of the browser test. Continue other unblocked work.
+For row 9, use the three supplied CDC WONDER exports and their provenance as external browser access-test evidence under Q-005 ([Q-010](../history/master-conversion/QUESTIONS.md#q-010-ruled)). Validate the files and their SHA-256 hashes and register them in the access record. No further owner export is needed for these tests. The county, year and drug type are test inputs only. Retain the droplet HTTP 403 results. Record unattended droplet access and complete 2017–2025 coverage as separate technical tasks, not conclusions of the browser test. Continue other unblocked work.
 
 Under Q-039, publish unchanged CDC WONDER originals with explicitly released zero counts. The general agreement says “nine or fewer”; Luke interprets this in light of the May 2023 dataset-specific policy suppressing counts of one through nine. This is an owner interpretation, not a separate CDC clarification or waiver. Preserve source suppression, reliability flags, citations and caveats. Never infer zero from a blank, missing row or suppression marker or reconstruct suppressed values.
 
-For row 10, Luke authorizes access, analysis, redistribution and publication of CDC table `gb4e-yj24`, VSRR Provisional County-Level Drug Overdose Death Counts ([Q-009](../QUESTIONS.md#q-009-ruled)). Include the source citation. Do not imply endorsement by CDC, NCHS or another government agency. Preserve provisional labels, suppression markers, completeness information and caveats. Test one county for one 12-month-ending period and check coverage. Record the results in `STATUS.md` and the row 10 access record. No further approval for attribution or non-endorsement is needed.
+For row 10, Luke authorizes access, analysis, redistribution and publication of CDC table `gb4e-yj24`, VSRR Provisional County-Level Drug Overdose Death Counts ([Q-009](../history/master-conversion/QUESTIONS.md#q-009-ruled)). Include the source citation. Do not imply endorsement by CDC, NCHS or another government agency. Preserve provisional labels, suppression markers, completeness information and caveats. Test one county for one 12-month-ending period and check coverage. Record the results in `STATUS.md` and the row 10 access record. No further approval for attribution or non-endorsement is needed.
 
-For row 14 ([Q-011](../QUESTIONS.md#q-011-ruled)), Luke ruled:
+For row 14 ([Q-011](../history/master-conversion/QUESTIONS.md#q-011-ruled)), Luke ruled:
 
 > Approved. I authorize access, analysis, machine-learning use, and redistribution of CDC’s published county opioid dispensing aggregates for SubstanceNet. Accept the supplied browser documentation and proceed with the row-14 access test. Official CDC Archive pages are authorized for historical editions, with their archive status recorded.
 
@@ -76,7 +76,7 @@ For row 14 ([Q-011](../QUESTIONS.md#q-011-ruled)), Luke ruled:
 
 > Register the documentation, perform the access test, and record results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited, a separate IQVIA license is absent from the page, or the droplet cannot read a documentation page.
 
-For row 15 ([Q-012](../QUESTIONS.md#q-012-ruled)), Luke ruled:
+For row 15 ([Q-012](../history/master-conversion/QUESTIONS.md#q-012-ruled)), Luke ruled:
 
 > Approved. I authorize access, analysis, machine-learning use, and redistribution of CDC’s published state buprenorphine and naloxone dispensing aggregates for SubstanceNet. Accept the supplied browser documentation and perform the two access tests separately.
 
@@ -86,53 +86,53 @@ For row 15 ([Q-012](../QUESTIONS.md#q-012-ruled)), Luke ruled:
 
 > Register the documentation and record test results and technical failures in STATUS.md and the access record. Do not reopen this permission question solely because IQVIA is credited or a separate IQVIA license is absent from the page.
 
-For row 21 ([Q-013](../QUESTIONS.md#q-013-ruled)): Publish the signed-out NFLIS-Drug public archives without charge. Retain the DEA citation and restriction on distribution for a fee. Grant no broader rights. The held 2022 ZIP may be published after evidence checks. Do not use the registered query system.
+For row 21 ([Q-013](../history/master-conversion/QUESTIONS.md#q-013-ruled)): Publish the signed-out NFLIS-Drug public archives without charge. Retain the DEA citation and restriction on distribution for a fee. Grant no broader rights. The held 2022 ZIP may be published after evidence checks. Do not use the registered query system.
 
-For row 23 ([Q-014](../QUESTIONS.md#q-014-ruled)): If selected, Luke will supply the original FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary with public addresses and retrieval times. No download is due during access testing.
+For row 23 ([Q-014](../history/master-conversion/QUESTIONS.md#q-014-ruled)): If selected, Luke will supply the original FY19–FY22 and FY20–FY23 CSVs and December 2022 dictionary with public addresses and retrieval times. No download is due during access testing.
 
-For row 24 ([Q-015](../QUESTIONS.md#q-015-ruled)): Test the county-year HIV diagnosis and state-year acute hepatitis C exports and publish their released values. Preserve observations, geography, periods, labels, suppression and unavailability markers, and caveats. Retain attribution, nonendorsement and the notice of free originals from CDC. Label derived outputs separately as SubstanceNet calculations.
+For row 24 ([Q-015](../history/master-conversion/QUESTIONS.md#q-015-ruled)): Test the county-year HIV diagnosis and state-year acute hepatitis C exports and publish their released values. Preserve observations, geography, periods, labels, suppression and unavailability markers, and caveats. Retain attribution, nonendorsement and the notice of free originals from CDC. Label derived outputs separately as SubstanceNet calculations.
 
-For row 27 ([Q-016](../QUESTIONS.md#q-016-ruled)): Apply the HRSA Data Warehouse Open Database License 1.0 to the primary care and mental health designation files. Retain its notices and comply with share-alike where applicable.
+For row 27 ([Q-016](../history/master-conversion/QUESTIONS.md#q-016-ruled)): Apply the HRSA Data Warehouse Open Database License 1.0 to the primary care and mental health designation files. Retain its notices and comply with share-alike where applicable.
 
-For row 48 ([Q-026](../QUESTIONS.md#q-026-ruled)): Test the small direct 2022 District of Columbia county file. Publication is authorized under the stated CDC conditions. Preserve observations, geography, notices and edition-specific attribution, including applicable LandScan attribution. Note that originals are available free from CDC. Identify derived outputs as SubstanceNet calculations. Do not retrieve systematically from Esri or extend LandScan’s license to the whole file.
+For row 48 ([Q-026](../history/master-conversion/QUESTIONS.md#q-026-ruled)): Test the small direct 2022 District of Columbia county file. Publication is authorized under the stated CDC conditions. Preserve observations, geography, notices and edition-specific attribution, including applicable LandScan attribution. Note that originals are available free from CDC. Identify derived outputs as SubstanceNet calculations. Do not retrieve systematically from Esri or extend LandScan’s license to the whole file.
 
-For row 58 ([Q-025](../QUESTIONS.md#q-025-ruled)): Retain the original county-pair product through its final 2016–2020 edition for the fixed-list proposal. Leave later county pairs absent; do not substitute previous-state identifiers or carry values forward.
+For row 58 ([Q-025](../history/master-conversion/QUESTIONS.md#q-025-ruled)): Retain the original county-pair product through its final 2016–2020 edition for the fixed-list proposal. Leave later county pairs absent; do not substitute previous-state identifiers or carry values forward.
 
-For row 36 ([Q-017](../QUESTIONS.md#q-017-ruled)): Retain discontinued CAINC35 as a historical candidate. Investigate permitted archive access and actual coverage. Leave unpublished later periods absent. Do not substitute total transfers.
+For row 36 ([Q-017](../history/master-conversion/QUESTIONS.md#q-017-ruled)): Retain discontinued CAINC35 as a historical candidate. Investigate permitted archive access and actual coverage. Leave unpublished later periods absent. Do not substitute total transfers.
 
-For row 46 ([Q-019](../QUESTIONS.md#q-019-ruled)): For the specified Arrest Master File and Vermont incident archive tests, follow temporary links issued by the FBI download service. Keep signed queries in memory. Record the unsigned broker request, destination host and path, retrieval time and a redaction label. Do not use the embedded API key. The 10 MB limit applies.
+For row 46 ([Q-019](../history/master-conversion/QUESTIONS.md#q-019-ruled)): For the specified Arrest Master File and Vermont incident archive tests, follow temporary links issued by the FBI download service. Keep signed queries in memory. Record the unsigned broker request, destination host and path, retrieval time and a redaction label. Do not use the embedded API key. The 10 MB limit applies.
 
-For row 59 ([Q-022](../QUESTIONS.md#q-022-ruled)): Test and distribute the May 2024 and August 2025 vintages only with the complete original vintage metadata unchanged in each full or partial distribution. Preserve the required acknowledgment. Test one feature.
+For row 59 ([Q-022](../history/master-conversion/QUESTIONS.md#q-022-ruled)): Test and distribute the May 2024 and August 2025 vintages only with the complete original vintage metadata unchanged in each full or partial distribution. Preserve the required acknowledgment. Test one feature.
 
-For row 45 ([Q-018](../QUESTIONS.md#q-018-ruled)): Accept the signed-out browser capture for the county inventory and public notices as documentation only. This does not accept an unknown license or authorize a data download.
+For row 45 ([Q-018](../history/master-conversion/QUESTIONS.md#q-018-ruled)): Accept the signed-out browser capture for the county inventory and public notices as documentation only. This does not accept an unknown license or authorize a data download.
 
-For row 51 ([Q-020](../QUESTIONS.md#q-020-ruled)): Luke may perform the signed-out guestbook download personally if he accepts the displayed terms. Verify the original version 17 returns file ID 13256842 (at most 10 MB), terms and retrieval provenance. Keep the test pending until the correct original is received and validated. Do not submit personal information on his behalf, register an account or accept a separate API agreement.
+For row 51 ([Q-020](../history/master-conversion/QUESTIONS.md#q-020-ruled)): Luke may perform the signed-out guestbook download personally if he accepts the displayed terms. Verify the original version 17 returns file ID 13256842 (at most 10 MB), terms and retrieval provenance. Keep the test pending until the correct original is received and validated. Do not submit personal information on his behalf, register an account or accept a separate API agreement.
 
-For row 53 ([Q-021](../QUESTIONS.md#q-021-ruled)): Follow the official package redirects for its license and README only after checking destination rules. Keep signed queries in memory. Record the public request, destination host and path, time, hash and withheld-query label. Read and report the terms. This does not accept the license or authorize a county-data download.
+For row 53 ([Q-021](../history/master-conversion/QUESTIONS.md#q-021-ruled)): Follow the official package redirects for its license and README only after checking destination rules. Keep signed queries in memory. Record the public request, destination host and path, time, hash and withheld-query label. Read and report the terms. This does not accept the license or authorize a county-data download.
 
-For row 60 ([Q-023](../QUESTIONS.md#q-023-ruled)): Follow the January 2026 signed redirect in memory for a HEAD request only after checking destination rules. Record sanitized provenance. Do not download the body or include 2026 observations. Preserve historical failures. Do not repeat the failed October 2021 request without a new lead.
+For row 60 ([Q-023](../history/master-conversion/QUESTIONS.md#q-023-ruled)): Follow the January 2026 signed redirect in memory for a HEAD request only after checking destination rules. Record sanitized provenance. Do not download the body or include 2026 observations. Preserve historical failures. Do not repeat the failed October 2021 request without a new lead.
 
-For row 56 ([Q-024](../QUESTIONS.md#q-024-ruled)): Inventory and size the original compressed files and prepare automated downloading and publication. If selected, verify and publish the originals automatically as GitHub Release assets within platform limits. Keep the collector, file manifest, source and release addresses, sizes, checksums and provenance in Git. Do not filter job types or replace observations with aggregates. No manual download or further storage decision is required. Record concrete capacity or platform failures and the required remedy in `STATUS.md`. Continue unaffected work.
+For row 56 ([Q-024](../history/master-conversion/QUESTIONS.md#q-024-ruled)): Inventory and size the original compressed files and prepare automated downloading and publication. If selected, verify and publish the originals automatically as GitHub Release assets within platform limits. Keep the collector, file manifest, source and release addresses, sizes, checksums and provenance in Git. Do not filter job types or replace observations with aggregates. No manual download or further storage decision is required. Record concrete capacity or platform failures and the required remedy in `STATUS.md`. Continue unaffected work.
 
-For row 36 ([Q-027](../QUESTIONS.md#q-027-ruled)): Use the signed-out manual CAINC35 archive test in option (a). Record the public address, retrieval time, notices and size or the error. Request only headers and notices above 10 MB. Do not sign in, pay or accept an agreement.
+For row 36 ([Q-027](../history/master-conversion/QUESTIONS.md#q-027-ruled)): Use the signed-out manual CAINC35 archive test in option (a). Record the public address, retrieval time, notices and size or the error. Request only headers and notices above 10 MB. Do not sign in, pay or accept an agreement.
 
-For row 45 ([Q-028](../QUESTIONS.md#q-028-ruled)): Use the signed-out manual county modeled-estimates test in option (a). Inspect the README and codebook for notices. Record unsigned addresses, times, notices, status and exact size. Supply the unchanged original only if at most 10 MB and no additional restriction or agreement appears; otherwise report headers, notice or error. Do not use the legacy email form.
+For row 45 ([Q-028](../history/master-conversion/QUESTIONS.md#q-028-ruled)): Use the signed-out manual county modeled-estimates test in option (a). Inspect the README and codebook for notices. Record unsigned addresses, times, notices, status and exact size. Supply the unchanged original only if at most 10 MB and no additional restriction or agreement appears; otherwise report headers, notice or error. Do not use the legacy email form.
 
-For row 53 ([Q-029](../QUESTIONS.md#q-029-ruled)): Test and redistribute the county file under Meta’s license. Include the license with redistributed Atlas data and retain both citations. Comply with applicable law, avoid implying endorsement and do not use the data in any way that could identify an individual. For this county file check destination rules and handle any signed redirect in memory as in Q-021.
+For row 53 ([Q-029](../history/master-conversion/QUESTIONS.md#q-029-ruled)): Test and redistribute the county file under Meta’s license. Include the license with redistributed Atlas data and retain both citations. Comply with applicable law, avoid implying endorsement and do not use the data in any way that could identify an individual. For this county file check destination rules and handle any signed redirect in memory as in Q-021.
 
-For row 18 ([Q-030](../QUESTIONS.md#q-030-ruled)): If selected, publish the unchanged originals as public GitHub Release assets. Keep addresses, sizes, hashes and provenance in Git.
+For row 18 ([Q-030](../history/master-conversion/QUESTIONS.md#q-030-ruled)): If selected, publish the unchanged originals as public GitHub Release assets. Keep addresses, sizes, hashes and provenance in Git.
 
-For row 47 ([Q-031](../QUESTIONS.md#q-031-ruled)): If selected, publish the original release files as public GitHub Release assets. Split oversized files losslessly. Keep the ordered parts manifest, reassembly program, hashes, source addresses and provenance in Git.
+For row 47 ([Q-031](../history/master-conversion/QUESTIONS.md#q-031-ruled)): If selected, publish the original release files as public GitHub Release assets. Split oversized files losslessly. Keep the ordered parts manifest, reassembly program, hashes, source addresses and provenance in Git.
 
-For row 29 ([Q-032](../QUESTIONS.md#q-032-ruled)): If selected, publish the unchanged CMS Provider of Services originals as public GitHub Release assets. Keep the manifest, addresses, sizes and hashes in Git. Split oversized assets losslessly if necessary.
+For row 29 ([Q-032](../history/master-conversion/QUESTIONS.md#q-032-ruled)): If selected, publish the unchanged CMS Provider of Services originals as public GitHub Release assets. Keep the manifest, addresses, sizes and hashes in Git. Split oversized assets losslessly if necessary.
 
-For row 50 ([Q-033](../QUESTIONS.md#q-033-ruled)): If selected, publish unchanged historical FCC Form 477 fixed broadband deployment originals as public GitHub Release assets. Split oversized files losslessly. Keep source and asset addresses, sizes, hashes and reassembly instructions in Git. This does not establish access or rights to the later Broadband Data Collection files.
+For row 50 ([Q-033](../history/master-conversion/QUESTIONS.md#q-033-ruled)): If selected, publish unchanged historical FCC Form 477 fixed broadband deployment originals as public GitHub Release assets. Split oversized files losslessly. Keep source and asset addresses, sizes, hashes and reassembly instructions in Git. This does not establish access or rights to the later Broadband Data Collection files.
 
-Under [Q-042](../QUESTIONS.md#q-042-ruled), Luke accepts the Internet Archive agreement for row 10. Test the December 7, 2022 capture of the CDC CSV for the 36 missing ending months.
+Under [Q-042](../history/master-conversion/QUESTIONS.md#q-042-ruled), Luke accepts the Internet Archive agreement for row 10. Test the December 7, 2022 capture of the CDC CSV for the 36 missing ending months.
 
-Under [Q-043](../QUESTIONS.md#q-043-ruled), Luke accepts the Internet Archive agreement for row 27 for this research use. Test the indexed HRSA listings starting with the two September 2024 PDF captures. Register only verified publisher observations under Q-016.
+Under [Q-043](../history/master-conversion/QUESTIONS.md#q-043-ruled), Luke accepts the Internet Archive agreement for row 27 for this research use. Test the indexed HRSA listings starting with the two September 2024 PDF captures. Register only verified publisher observations under Q-016.
 
-Under [Q-044](../QUESTIONS.md#q-044-ruled), Luke accepts the Internet Archive access agreement for all queries related to SubstanceNet. This is acceptance of the archive access agreement, not a change to publisher use conditions.
+Under [Q-044](../history/master-conversion/QUESTIONS.md#q-044-ruled), Luke accepts the Internet Archive access agreement for all queries related to SubstanceNet. This is acceptance of the archive access agreement, not a change to publisher use conditions.
 
 ### 2.4 Test fetch
 
@@ -222,65 +222,65 @@ Run these checks before the run report. Report each one with its result.
 
 ## 3. Fixed source list
 
-[Q-034](../QUESTIONS.md#q-034-ruled) and the owner override at `288902b0442b021482931f3d4024a918114eaf20` selected 52 sources. The owner recovery instruction at `66a696c57d11d856d32b1c1c477823db78977f50` adds recovered row 15 for a total of 53. Use the permitted routes in the linked records and the source-specific rulings in section 2. No additional filter or aggregation is approved. Preserve whole originals. The same recovery instruction adds rows 34 and 35 through the Drive route authorized at `424286ed`, bringing the fixed list to 55. Rows 19, 20, 25, 30 and 60 remain Deferred outside this collection. Row 31 remains Out.
+[Q-034](../history/master-conversion/QUESTIONS.md#q-034-ruled) and the owner override at `288902b0442b021482931f3d4024a918114eaf20` selected 52 sources. The owner recovery instruction at `66a696c57d11d856d32b1c1c477823db78977f50` adds recovered row 15 for a total of 53. Use the permitted routes in the linked records and the source-specific rulings in section 2. No additional filter or aggregation is approved. Preserve whole originals. The same recovery instruction adds rows 34 and 35 through the Drive route authorized at `424286ed`, bringing the fixed list to 55. Rows 19, 20, 25, 30 and 60 remain Deferred outside this collection. Row 31 remains Out.
 
 | Row | Source and access record | Collection route |
 |---|---|---|
-| 1 | [Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](../access_test/row_01/record.md) | Bulk file |
-| 2 | [Census county population estimates](../access_test/row_02/record.md) | Bulk files only (Q-001). |
-| 3 | [OMB metropolitan and micropolitan delineation files](../access_test/row_03/record.md) | Bulk workbooks and bulletin PDFs |
-| 4 | [HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files](../access_test/row_04/record.md) | HUD dated ZIP-to-county API and Census relationship files. |
-| 5 | [HUD Continuum of Care boundary files](../access_test/row_05/record.md) | HUD GIS and the three approved national ZIP archives. |
-| 6 | [Census Gazetteer county file](../access_test/row_06/record.md) | Bulk national ZIP or state text file |
-| 7 | [NCHS Urban-Rural Classification Scheme for Counties](../access_test/row_07/record.md) | Two CDC bulk files |
-| 8 | [HIDTA county designations](../access_test/row_08/record.md) | Federal Register files, congressional reports, agency releases |
-| 9 | [CDC WONDER multiple cause of death](../access_test/row_09/record.md) | CDC WONDER county web form, including alcohol-induced deaths and suicides. |
-| 10 | [CDC provisional county overdose counts](../access_test/row_10/record.md) | API |
-| 11 | [NCHS model-based county overdose rates](../access_test/row_11/record.md) | County API |
-| 12 | [CDC provisional overdose counts by drug class](../access_test/row_12/record.md) | Two public APIs and CSV exports |
-| 13 | [NCHS provisional COVID-19 deaths by county](../access_test/row_13/record.md) | Public API and CSV export |
-| 14 | [CDC opioid dispensing rates](../access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md) | Authorized CDC tables and official archive under Q-011. For 2019–2024 use the unchanged owner-supplied county-map JSON, source page and provenance under Q-037. Preserve dates, source notes and unavailable markers. Any CSV made from the JSON is derived. No duplicate CSV export is required. |
-| 15 | [CDC buprenorphine and naloxone dispensing rates](../access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md) | Two official state-map JSON originals supplied under Q-012 and `66a696c5`; no duplicate CSV export. |
-| 16 | [CMS Medicare Part D opioid prescribing rates by geography](../access_test/row_16/record.md) | Public API and CSV |
-| 17 | [CMS Medicaid opioid prescribing rates by geography](../access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md) | API |
-| 18 | [CMS Medicare Part D prescribers](../access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md) | Dated API |
-| 21 | [DEA NFLIS-Drug public data](../access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md) | Signed-out annual ZIP archives only. |
-| 22 | [DEA ARCOS retail drug summary reports](../access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md) | Bulk PDF |
-| 23 | [CBP nationwide drug seizures](../access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md) | Bulk CSVs; manual historical attachments under Q-014. |
-| 24 | [CDC AtlasPlus](../access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/record.md) | Table query and CSV form |
-| 26 | [CMS NPPES provider registry](../access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md) | Public API |
-| 27 | [HRSA shortage area designations](../access_test/row_27/research_20261203T022819Z-35c5d659_5e9d2f028225/record.md) | Dated workbooks |
-| 28 | [HRSA health center sites](../access_test/row_28/research_20261203T022819Z-35c5d659_498793f20be4/record.md) | Direct XLSX or CSV. Under [Q-041](../QUESTIONS.md#q-041-ruled), publish the two recovered HRSA originals and derived tables under the HRSA direct-file notice. Luke accepted the archive access conditions for this research use. Cite the Internet Archive as the recovery route. |
-| 29 | [CMS Provider of Services file](../access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) | Dated API and CSV |
-| 32 | [CDC PLACES](../access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/record.md) | Public API and CSV |
-| 33 | [Census Small Area Health Insurance Estimates](../access_test/row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md) | Bulk ZIP |
-| 34 | [BLS Local Area Unemployment Statistics](../access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/record.md) | BLS original files through the owner-authorized Drive handoff. |
-| 35 | [BLS Quarterly Census of Employment and Wages](../access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md) | BLS original files through the owner-authorized Drive handoff. |
-| 36 | [BEA county personal income](../access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) | Public iTable for personal income and GDP; manual CAINC35 archive. |
-| 37 | [Census Small Area Income and Poverty Estimates](../access_test/row_37/research_20261203T022819Z-35c5d659_232b291b8bc1/record.md) | Annual files |
-| 38 | [Census County Business Patterns](../access_test/row_38/research_20261203T022819Z-35c5d659_7b3dd73e37cb/record.md) | Bulk ZIP |
-| 39 | [Census SNAP recipient estimates](../access_test/row_39/research_20261203T022819Z-35c5d659_34daddaa4e11/record.md) | County CSV and workbook |
-| 40 | [HUD Fair Market Rents](../access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md) | Official revision notices |
-| 41 | [FHFA House Price Index](../access_test/row_41/research_20261203T022819Z-35c5d659_b07f3f7247b1/record.md) | Bulk workbook |
-| 42 | [Census Building Permits Survey](../access_test/row_42/research_20261203T022819Z-35c5d659_992de5b12ed6/record.md) | Annual county file |
-| 43 | [HUD Comprehensive Housing Affordability Strategy](../access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) | HUD GIS query |
-| 44 | [HUD Point-in-Time counts](../access_test/row_44/research_20261203T022819Z-35c5d659_f03954fab8a2/record.md) | Annual Continuum of Care PDF |
-| 45 | [Eviction Lab](../access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) | Authorized signed-out manual county file route. Under Q-036 register the supplied proprietary county counts, estimates codebook and README. Keep proprietary counts separate from modeled estimates. |
-| 46 | [FBI Crime Data Explorer](../access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/record.md) | Under [Q-040](../QUESTIONS.md#q-040-ruled), use the official FBI broker to size and retrieve selected whole originals, including a predecessor once verified. Check destination access rules. Keep signed queries in memory only. Record the unsigned broker request, destination host and path, withheld-query label, retrieval time, byte count and digest. Do not use the embedded API key. |
-| 47 | [ACS 5-year county tables](../access_test/row_47/research_20261203T022819Z-35c5d659_7d56790aca18/record.md) | Public Summary File |
-| 48 | [CDC Social Vulnerability Index](../access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) | Direct county files; no systematic Esri retrieval. |
-| 49 | [USDA rural-urban continuum codes](../access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/record.md) | Bulk workbooks |
-| 50 | [FCC broadband data](../access_test/row_50/research_20261203T022819Z-35c5d659_04bab0d9fa1c/record.md) | Historical Form 477 only; no rights inferred for later files. |
-| 51 | [MIT Election Lab county presidential returns](../access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) | Only the three validated version 17 originals under Q-020 and Q-035. Versions 1–16 and version 20 are outside scope. |
-| 52 | [Joint Economic Committee social capital index](../access_test/row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/record.md) | Senate workbook and interactive maps |
-| 53 | [Opportunity Insights Social Capital Atlas](../access_test/row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) | Official county file with unchanged license. |
-| 54 | [Census county adjacency file](../access_test/row_54/research_20261203T022819Z-35c5d659_844314f43248/record.md) | National text files |
-| 55 | [ACS county-to-county commuting flows](../access_test/row_55/research_20261203T022819Z-35c5d659_7aa9bc56f9c5/record.md) | Public XLSX files |
-| 56 | [LEHD origin-destination files](../access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/record.md) | Bulk gzip CSV |
-| 57 | [IRS county-to-county migration](../access_test/row_57/research_20261203T022819Z-35c5d659_219f17b22c9a/record.md) | Excel, CSV and ZIP |
-| 58 | [ACS county-to-county migration flows](../access_test/row_58/research_20261203T022819Z-35c5d659_9d41da024169/record.md) | Bulk workbooks and fixed-width files |
-| 59 | [FHWA National Highway System](../access_test/row_59/research_20261203T022819Z-35c5d659_29babc761c0d/record.md) | Authorized May 2024 and August 2025 feature distributions with original metadata. |
-| 61 | [NOAA county climate series (nClimDiv)](../access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md) | Official fixed-width bulk files |
+| 1 | [Census county lists, geography change records, and the Connecticut county-to-planning-region crosswalk](../history/master-conversion/access_test/row_01/record.md) | Bulk file |
+| 2 | [Census county population estimates](../history/master-conversion/access_test/row_02/record.md) | Bulk files only (Q-001). |
+| 3 | [OMB metropolitan and micropolitan delineation files](../history/master-conversion/access_test/row_03/record.md) | Bulk workbooks and bulletin PDFs |
+| 4 | [HUD-USPS ZIP Code Crosswalk and Census ZCTA relationship files](../history/master-conversion/access_test/row_04/record.md) | HUD dated ZIP-to-county API and Census relationship files. |
+| 5 | [HUD Continuum of Care boundary files](../history/master-conversion/access_test/row_05/record.md) | HUD GIS and the three approved national ZIP archives. |
+| 6 | [Census Gazetteer county file](../history/master-conversion/access_test/row_06/record.md) | Bulk national ZIP or state text file |
+| 7 | [NCHS Urban-Rural Classification Scheme for Counties](../history/master-conversion/access_test/row_07/record.md) | Two CDC bulk files |
+| 8 | [HIDTA county designations](../history/master-conversion/access_test/row_08/record.md) | Federal Register files, congressional reports, agency releases |
+| 9 | [CDC WONDER multiple cause of death](../history/master-conversion/access_test/row_09/record.md) | CDC WONDER county web form, including alcohol-induced deaths and suicides. |
+| 10 | [CDC provisional county overdose counts](../history/master-conversion/access_test/row_10/record.md) | API |
+| 11 | [NCHS model-based county overdose rates](../history/master-conversion/access_test/row_11/record.md) | County API |
+| 12 | [CDC provisional overdose counts by drug class](../history/master-conversion/access_test/row_12/record.md) | Two public APIs and CSV exports |
+| 13 | [NCHS provisional COVID-19 deaths by county](../history/master-conversion/access_test/row_13/record.md) | Public API and CSV export |
+| 14 | [CDC opioid dispensing rates](../history/master-conversion/access_test/row_14/research_20261203T022819Z-35c5d659_76f17483a0d7/record.md) | Authorized CDC tables and official archive under Q-011. For 2019–2024 use the unchanged owner-supplied county-map JSON, source page and provenance under Q-037. Preserve dates, source notes and unavailable markers. Any CSV made from the JSON is derived. No duplicate CSV export is required. |
+| 15 | [CDC buprenorphine and naloxone dispensing rates](../history/master-conversion/access_test/row_15/research_20261203T022819Z-35c5d659_adcdb67934bb/record.md) | Two official state-map JSON originals supplied under Q-012 and `66a696c5`; no duplicate CSV export. |
+| 16 | [CMS Medicare Part D opioid prescribing rates by geography](../history/master-conversion/access_test/row_16/record.md) | Public API and CSV |
+| 17 | [CMS Medicaid opioid prescribing rates by geography](../history/master-conversion/access_test/row_17/research_20261203T022819Z-35c5d659_ab406352a3c5/record.md) | API |
+| 18 | [CMS Medicare Part D prescribers](../history/master-conversion/access_test/row_18/research_20261203T022819Z-35c5d659_70da8b8920f1/record.md) | Dated API |
+| 21 | [DEA NFLIS-Drug public data](../history/master-conversion/access_test/row_21/research_20261203T022819Z-35c5d659_32f1cda76e12/record.md) | Signed-out annual ZIP archives only. |
+| 22 | [DEA ARCOS retail drug summary reports](../history/master-conversion/access_test/row_22/research_20261203T022819Z-35c5d659_13c714513598/record.md) | Bulk PDF |
+| 23 | [CBP nationwide drug seizures](../history/master-conversion/access_test/row_23/research_20261203T022819Z-35c5d659_e09f04be5661/record.md) | Bulk CSVs; manual historical attachments under Q-014. |
+| 24 | [CDC AtlasPlus](../history/master-conversion/access_test/row_24/research_20261203T022819Z-35c5d659_105df0643213/record.md) | Table query and CSV form |
+| 26 | [CMS NPPES provider registry](../history/master-conversion/access_test/row_26/research_20261203T022819Z-35c5d659_2880855c15ca/record.md) | Public API |
+| 27 | [HRSA shortage area designations](../history/master-conversion/access_test/row_27/research_20261203T022819Z-35c5d659_5e9d2f028225/record.md) | Dated workbooks |
+| 28 | [HRSA health center sites](../history/master-conversion/access_test/row_28/research_20261203T022819Z-35c5d659_498793f20be4/record.md) | Direct XLSX or CSV. Under [Q-041](../history/master-conversion/QUESTIONS.md#q-041-ruled), publish the two recovered HRSA originals and derived tables under the HRSA direct-file notice. Luke accepted the archive access conditions for this research use. Cite the Internet Archive as the recovery route. |
+| 29 | [CMS Provider of Services file](../history/master-conversion/access_test/row_29/research_20261203T022819Z-35c5d659_c5757f3d645f/record.md) | Dated API and CSV |
+| 32 | [CDC PLACES](../history/master-conversion/access_test/row_32/research_20261203T022819Z-35c5d659_61f630071b82/record.md) | Public API and CSV |
+| 33 | [Census Small Area Health Insurance Estimates](../history/master-conversion/access_test/row_33/research_20261203T022819Z-35c5d659_87ca2ee69467/record.md) | Bulk ZIP |
+| 34 | [BLS Local Area Unemployment Statistics](../history/master-conversion/access_test/row_34/research_20261203T022819Z-35c5d659_f0b6a9e2fcce/record.md) | BLS original files through the owner-authorized Drive handoff. |
+| 35 | [BLS Quarterly Census of Employment and Wages](../history/master-conversion/access_test/row_35/research_20261203T022819Z-35c5d659_1089209081ad/record.md) | BLS original files through the owner-authorized Drive handoff. |
+| 36 | [BEA county personal income](../history/master-conversion/access_test/row_36/research_20261203T022819Z-35c5d659_72465491415d/record.md) | Public iTable for personal income and GDP; manual CAINC35 archive. |
+| 37 | [Census Small Area Income and Poverty Estimates](../history/master-conversion/access_test/row_37/research_20261203T022819Z-35c5d659_232b291b8bc1/record.md) | Annual files |
+| 38 | [Census County Business Patterns](../history/master-conversion/access_test/row_38/research_20261203T022819Z-35c5d659_7b3dd73e37cb/record.md) | Bulk ZIP |
+| 39 | [Census SNAP recipient estimates](../history/master-conversion/access_test/row_39/research_20261203T022819Z-35c5d659_34daddaa4e11/record.md) | County CSV and workbook |
+| 40 | [HUD Fair Market Rents](../history/master-conversion/access_test/row_40/research_20261203T022819Z-35c5d659_592b2e656b75/record.md) | Official revision notices |
+| 41 | [FHFA House Price Index](../history/master-conversion/access_test/row_41/research_20261203T022819Z-35c5d659_b07f3f7247b1/record.md) | Bulk workbook |
+| 42 | [Census Building Permits Survey](../history/master-conversion/access_test/row_42/research_20261203T022819Z-35c5d659_992de5b12ed6/record.md) | Annual county file |
+| 43 | [HUD Comprehensive Housing Affordability Strategy](../history/master-conversion/access_test/row_43/research_20261203T022819Z-35c5d659_a71e66695216/record.md) | HUD GIS query |
+| 44 | [HUD Point-in-Time counts](../history/master-conversion/access_test/row_44/research_20261203T022819Z-35c5d659_f03954fab8a2/record.md) | Annual Continuum of Care PDF |
+| 45 | [Eviction Lab](../history/master-conversion/access_test/row_45/research_20261203T022819Z-35c5d659_c9ed6c0211b8/record.md) | Authorized signed-out manual county file route. Under Q-036 register the supplied proprietary county counts, estimates codebook and README. Keep proprietary counts separate from modeled estimates. |
+| 46 | [FBI Crime Data Explorer](../history/master-conversion/access_test/row_46/research_20261203T022819Z-35c5d659_26c5d9302160/record.md) | Under [Q-040](../history/master-conversion/QUESTIONS.md#q-040-ruled), use the official FBI broker to size and retrieve selected whole originals, including a predecessor once verified. Check destination access rules. Keep signed queries in memory only. Record the unsigned broker request, destination host and path, withheld-query label, retrieval time, byte count and digest. Do not use the embedded API key. |
+| 47 | [ACS 5-year county tables](../history/master-conversion/access_test/row_47/research_20261203T022819Z-35c5d659_7d56790aca18/record.md) | Public Summary File |
+| 48 | [CDC Social Vulnerability Index](../history/master-conversion/access_test/row_48/research_20261203T022819Z-35c5d659_52da2aba29f6/record.md) | Direct county files; no systematic Esri retrieval. |
+| 49 | [USDA rural-urban continuum codes](../history/master-conversion/access_test/row_49/research_20261203T022819Z-35c5d659_eb8f5910591a/record.md) | Bulk workbooks |
+| 50 | [FCC broadband data](../history/master-conversion/access_test/row_50/research_20261203T022819Z-35c5d659_04bab0d9fa1c/record.md) | Historical Form 477 only; no rights inferred for later files. |
+| 51 | [MIT Election Lab county presidential returns](../history/master-conversion/access_test/row_51/research_20261203T022819Z-35c5d659_7c8699b13d42/record.md) | Only the three validated version 17 originals under Q-020 and Q-035. Versions 1–16 and version 20 are outside scope. |
+| 52 | [Joint Economic Committee social capital index](../history/master-conversion/access_test/row_52/research_20261203T022819Z-35c5d659_f57f008f87cd/record.md) | Senate workbook and interactive maps |
+| 53 | [Opportunity Insights Social Capital Atlas](../history/master-conversion/access_test/row_53/research_20261203T022819Z-35c5d659_dd1b5a43bce0/record.md) | Official county file with unchanged license. |
+| 54 | [Census county adjacency file](../history/master-conversion/access_test/row_54/research_20261203T022819Z-35c5d659_844314f43248/record.md) | National text files |
+| 55 | [ACS county-to-county commuting flows](../history/master-conversion/access_test/row_55/research_20261203T022819Z-35c5d659_7aa9bc56f9c5/record.md) | Public XLSX files |
+| 56 | [LEHD origin-destination files](../history/master-conversion/access_test/row_56/research_20261203T022819Z-35c5d659_f745f545cc0e/record.md) | Bulk gzip CSV |
+| 57 | [IRS county-to-county migration](../history/master-conversion/access_test/row_57/research_20261203T022819Z-35c5d659_219f17b22c9a/record.md) | Excel, CSV and ZIP |
+| 58 | [ACS county-to-county migration flows](../history/master-conversion/access_test/row_58/research_20261203T022819Z-35c5d659_9d41da024169/record.md) | Bulk workbooks and fixed-width files |
+| 59 | [FHWA National Highway System](../history/master-conversion/access_test/row_59/research_20261203T022819Z-35c5d659_29babc761c0d/record.md) | Authorized May 2024 and August 2025 feature distributions with original metadata. |
+| 61 | [NOAA county climate series (nClimDiv)](../history/master-conversion/access_test/row_61/research_20261203T022819Z-35c5d659_94c4d14ac47e/record.md) | Official fixed-width bulk files |
 
 ## 4. Collection
 

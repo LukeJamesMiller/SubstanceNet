@@ -1,39 +1,42 @@
 # SubstanceNet
 
-SubstanceNet preserves a closed collection of public data for later explicit scientific dataset construction.
+Source-native public data and reproducible scientific dataset construction for U.S. counties. The private portable master is stored separately from this repository. The reader preserves native tables and provenance; it does not harmonize data or construct county/time features.
 
-## Current work
+## Start here
 
-The `first-2025-12` collection, native-data census and storage cleanup are complete. The active deliverable is source-native Parquet and one indexed companion mapping output rows to the source document actually read. Public release packaging is separate.
+- [Open the Google Drive acceptance notebook in Colab](https://colab.research.google.com/github/LukeJamesMiller/SubstanceNet/blob/main/notebooks/Validate_SubstanceNet_Reader.ipynb) — bounded actual-master checks and a local JSON report.
+- [Install and use the Python reader](reader/README.md) — source discovery, native Parquet access, record IDs, provenance and optional verification.
+- [Scientific dataset specification](protocols/dataset_specification.md) — source list, conditions, and future construction requirements.
+- [Current project status](STATUS.md) — owner-confirmed backup, reader tests, and remaining acceptance work.
 
-**Substantial conversion output exists; the private master remains unfinished. The current run is stopped.** [STATUS.md](STATUS.md) gives the latest recorded state, observation time, active-work evidence, remaining work and spending. Published status does not by itself establish that a process is running on the droplet.
+Install the released reader without cloning the repository:
 
-## Project interfaces
+```bash
+python -m pip install https://raw.githubusercontent.com/LukeJamesMiller/SubstanceNet/main/releases/substancenet_reader-0.1.0-py3-none-any.whl
+```
 
-| Entry | Purpose |
-|---|---|
-| [STATUS.md](STATUS.md) | Overall progress, actual workers, blockers, budget and freshness |
-| [MASTER_PROGRESS.md](MASTER_PROGRESS.md) | Detailed conversion, repair, coverage and package evidence |
-| [QUESTIONS.md](QUESTIONS.md#open-questions) | Owner decisions, answers and recorded application |
-| [OVERRIDES.md](OVERRIDES.md#current-owner-directions) | Current owner directions and acknowledgement/application |
-| [Runtime source and provenance](runtime/README.md) | Reviewed controller sources, recovery changes, checksums and owner fetch instructions |
-| [Owner commands](MASTER.md#owner-commands) | Status, budget, workers, pause, resume, stop, updates and answers |
-| [AGENTS.md](AGENTS.md) | Concise objective, constraints, preferences and completion contract |
-| [MASTER.md](MASTER.md) | Current components, runtime operations and evidence locations |
+```python
+from substancenet_reader import SubstanceNetMaster
 
-The master preserves native grains, editions, values, time/geography definitions, missingness and uncertainty. Later `SubstanceNet` dataset builders choose scientific parameters explicitly. Standard Parquet access does not require PyTorch.
+with SubstanceNetMaster("/path/to/private/master") as master:
+    sources = master.list_sources()
+    tables = master.list_tables(source_row=46, limit=10)
+```
 
-## Portable master access
+## Repository layout
 
-Use the [SubstanceNet master reader](runtime/tools/MASTER_READER.md) to search source-native tables and read the portable private master from a local or mounted directory. The versioned reader wheel is independent of the collection and controller; it contains no private data. Scientific dataset construction remains separate.
+| Location | Purpose |
+| --- | --- |
+| [reader/](reader/) | Canonical production package, tests and build configuration |
+| [notebooks/](notebooks/) | Colab acceptance workflows |
+| [releases/](releases/) | Versioned installable reader wheel |
+| [protocols/](protocols/) | Scientific and source-use contracts |
+| [QUESTIONS.md](QUESTIONS.md) | Retained source-use decisions and stable ruling IDs |
+| [history/](history/) | Exact archived collection/conversion snapshot and recovery references |
+| [runtime/](runtime/) | Frozen compatibility paths for previously published reader URLs |
 
-## Data and reference contracts
+## Current scope
 
-- [Active Parquet representation and source-mapping requirements](protocols/parquet_master_handoff.md)
-- [Scientific requirements and source list](protocols/dataset_specification.md)
-- [Closed census manifest](census/first-2025-12/MANIFEST.json)
-- [Final cleanup restoration index](storage/cleanup/44f47fb56c17eb047092/AUDIT.json)
-- [Runtime environments and dependencies](RUNTIME_NOTES.md)
-- [Repository history and superseded workflows](docs/history/README.md)
+The owner reported that the private master was backed up to Google Drive. The reader is released and has passed offline regression tests. Actual-drive acceptance remains pending. The scientific SubstanceNet dataset constructor is separate work.
 
-The existing master epoch is `parquet-master-v1`, initially with a **$30 run limit and $200 cumulative project limit**. Its recorded spending continues across updates and runs. The epoch is not initialized again during this rework. Change limits through `substancenet budget` or the [settings table](OVERRIDES.md#supervisor-settings); JSON is internal storage. [Budget direction](OVERRIDES.md#master-budget-and-continuity)
+The earlier collection/conversion controller, source snapshots, census, detailed progress, repair journals and deployment tools remain preserved in [history](history/README.md). They are not active reader dependencies. Do not restart the historical controller or modify the master merely to run reader tests.

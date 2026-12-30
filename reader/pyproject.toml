@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "substancenet-reader"
+version = "0.1.0"
+description = "Read-only native table access to a portable private SubstanceNet master"
+requires-python = ">=3.10"
+dependencies = ["pyarrow>=14"]
+
+[project.scripts]
+substancenet-reader = "substancenet_reader.substancenet_dataset:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["substancenet_reader*"]

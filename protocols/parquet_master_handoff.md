@@ -1,4 +1,6 @@
-# SubstanceNet — active Parquet master handoff
+# SubstanceNet — retained Parquet master handoff
+
+> This is the historical conversion contract. Native-data preservation and provenance requirements remain applicable to reader work. Earlier execution and completion directions are retained for reference and do not authorize restarting the controller.
 
 ## Current deliverable
 
@@ -6,11 +8,11 @@ Convert the usable already collected structured data from the frozen `first-2025
 
 Reuse existing conversion receipts, census identities, accepted outputs and retained repair work. Collection, census and archival cleanup are complete. Preserve them. Release packaging and deposit are outside the active task.
 
-[AGENTS.md](../AGENTS.md) and the [current owner directions](../OVERRIDES.md#current-owner-directions) govern execution. The [historical December 14–16 handoff](https://github.com/LukeJamesMiller/SubstanceNet/blob/55129affa145cdc91203a585c44829791248553c/protocols/parquet_master_handoff.md) remains in history for context. Its additional verification, provenance registries, release plans and implementation sequences are superseded for this run.
+[AGENTS.md](../history/master-conversion/AGENTS.md) and the [current owner directions](../history/master-conversion/OVERRIDES.md#current-owner-directions) govern execution. The [historical December 14–16 handoff](https://github.com/LukeJamesMiller/SubstanceNet/blob/55129affa145cdc91203a585c44829791248553c/protocols/parquet_master_handoff.md) remains in history for context. Its additional verification, provenance registries, release plans and implementation sequences are superseded for this run.
 
 ## 6. Parquet representation contract
 
-Preserve native tables, record order/identity, data grain, types, values, lexical identifiers, duplicates, units, suppression and missingness. Use the existing source schema and reader metadata. Keep source-specific terms and existing rulings in [QUESTIONS.md](../QUESTIONS.md). Retain source conditions and metadata already available. Do not impose scientific defaults or harmonize, impute, merge, or otherwise reconstruct the data. Record concrete conversion exceptions, without inventing additional requirements for optional metadata.
+Preserve native tables, record order/identity, data grain, types, values, lexical identifiers, duplicates, units, suppression and missingness. Use the existing source schema and reader metadata. Keep source-specific terms and existing rulings in [QUESTIONS.md](../history/master-conversion/QUESTIONS.md). Retain source conditions and metadata already available. Do not impose scientific defaults or harmonize, impute, merge, or otherwise reconstruct the data. Record concrete conversion exceptions, without inventing additional requirements for optional metadata.
 
 ## 7. Provenance companion and stable identities
 

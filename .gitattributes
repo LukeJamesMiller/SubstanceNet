@@ -1,13 +1,3 @@
-# Preserve the source bytes, including the publisher's line endings.
-access_test/**/evidence/** -text
-access_test/row_09/q010_browser_20261203/** -text
-
-snapshots/**/row_02/cc-est*.csv -text -diff
-snapshots/**/row_02/*.part[0-9][0-9][0-9] binary
-snapshots/**/row_09/*.tsv -text -diff
-
-# The archive returned this HTTP error document with CRLF endings.
-collection_records/hrsa-sites/archive-recovery/robots-wayback-response.txt -text whitespace=cr-at-eol
-
-# Preserve the native July 2021 Census update CSV.
-snapshots/first-2025-12/row_02/co-est2020.csv -text -diff
+# Reader release files are binary. Original source-specific attributes are
+# preserved inside history/master-conversion/.gitattributes.
+*.whl binary

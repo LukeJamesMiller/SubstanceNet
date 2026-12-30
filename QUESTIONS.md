@@ -1,18 +1,20 @@
 # Questions and rulings
 
+> Source-use rulings remain binding within scope. The operational question queue below is retained history of the conversion run, not an active reader worklist. Exact original records are preserved in [the archived conversion tree](history/master-conversion/QUESTIONS.md). Stable ruling headings and recorded decisions remain unchanged.
+
 <a id="current-decisions"></a>
 
 ## Open questions
 
-The [operational question queue](#operational-questions) contains current owner decisions, their answers and application. Add a question only for information or a substantive decision that existing directions do not cover. Routine engineering failures belong in [STATUS.md](STATUS.md) and its linked repair records.
+The [operational question queue](#operational-questions) contains current owner decisions, their answers and application. Add a question only for information or a substantive decision that existing directions do not cover. Routine engineering failures belong in [STATUS.md](history/master-conversion/STATUS.md) and its linked repair records.
 
 Each new entry identifies the decision needed, affected deliverable/work, work continuing independently, the owner's **Answer:**, and the resulting application or remaining blocker. Keep its stable ID. Continue numbering after the highest issued ID; do not reopen resolved questions on unchanged evidence.
 
-The next paid production run and eventual public deposit follow their applicable authorization. Neither is a blanket blocker on already authorized engineering or deterministic work. [Current directions](OVERRIDES.md#current-owner-directions)
+The next paid production run and eventual public deposit follow their applicable authorization. Neither is a blanket blocker on already authorized engineering or deterministic work. [Current directions](history/master-conversion/OVERRIDES.md#current-owner-directions)
 
 ## Settled rulings
 
-Source rulings remain binding within their recorded scope. The original answers, conditions, options and application records are preserved in the [full source-ruling archive](docs/history/pre-census-20261212/QUESTIONS.md). The headings below preserve existing specification/source links. Earlier access and collection procedures remain historical where later instructions supersede them.
+Source rulings remain binding within their recorded scope. The original answers, conditions, options and application records are preserved in the [full source-ruling archive](history/master-conversion/docs/history/pre-census-20261212/QUESTIONS.md). The headings below preserve existing specification/source links. Earlier access and collection procedures remain historical where later instructions supersede them.
 
 <details>
 <summary>Q-001 through Q-044: resolved source rulings and permanent links</summary>
@@ -217,7 +219,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-045--census-credentials-needs-attention).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-045--census-credentials-needs-attention).
 
 ### Q-046 — Census credentials needs attention
 
@@ -227,7 +229,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-046--census-credentials-needs-attention).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-046--census-credentials-needs-attention).
 
 ### Q-047 — Census credentials needs attention
 
@@ -237,7 +239,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** Model requests succeeded with the current credential; the earlier authentication question is resolved.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-047--census-credentials-needs-attention).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-047--census-credentials-needs-attention).
 
 ### Q-048 — Census repair needs owner input
 
@@ -247,7 +249,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** This was a technical repair outcome. The agent owns its diagnosis and retry; no owner decision is required.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-048--census-repair-needs-owner-input).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-048--census-repair-needs-owner-input).
 
 ### Q-049 — GitHub publication needs attention
 
@@ -257,7 +259,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** GitHub publication is confirmed.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-049--github-publication-needs-attention).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-049--github-publication-needs-attention).
 
 ### Q-050 — Census repair needs owner input
 
@@ -267,7 +269,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** This was a technical repair outcome. The agent owns its diagnosis and retry; no owner decision is required.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-050--census-repair-needs-owner-input).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-050--census-repair-needs-owner-input).
 
 ### Q-051 — Census analysis needs attention
 
@@ -277,7 +279,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** The historical payload-header failure is superseded by the completed measurement receipts: all 537 group IDs and plan fingerprints match the completed plan, no groups failed or remain pending, and the receipts account for 76,355 prediction records. This does not remove scientific or native-evidence limitations.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-051--census-analysis-needs-attention).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-051--census-analysis-needs-attention).
 
 ### Q-052 — Original four-source baseline needs identification
 
@@ -287,7 +289,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** Not applicable: outside current census scope. The owner clarified this census does not build on the earlier four-source work; no comparison or replacement baseline is required.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-052--original-four-source-baseline-needs-identification).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-052--original-four-source-baseline-needs-identification).
 
 ### Q-053 — Private storage destination for quarantined originals
 
@@ -297,7 +299,7 @@ Edit **Answer:** on an open question and commit, or use the existing local answe
 
 **Resolution:** Owner supplied the Drive destination and completed rclone authentication. The deterministic cleanup worker verified a writable private destination and uses the existing cleanup authorization.
 
-[Full question, answer and application record](docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-053--private-storage-destination-for-quarantined-originals).
+[Full question, answer and application record](history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/QUESTIONS.md#q-053--private-storage-destination-for-quarantined-originals).
 
 </details>
 
@@ -400,7 +402,7 @@ Suggested answers:
 - Schedule orderly offline worktree maintenance and resume the same run
 - Supply independent working space instead
 
-**Answer:** Use the [working storage directions](OVERRIDES.md#working-storage) to recover space from reproducible working files. Astra may stop excess work and redo unfinished computation from preserved originals. Keep provenance, accepted output, useful repairs, the exact queued row-56 request and the ledger. Recovery need not wait for the historical worktree trim. This answer does not approve the tracked deletions, a paid launch or any budget change. Report measured space released on each device and whether the next batch fits.
+**Answer:** Use the [working storage directions](history/master-conversion/OVERRIDES.md#working-storage) to recover space from reproducible working files. Astra may stop excess work and redo unfinished computation from preserved originals. Keep provenance, accepted output, useful repairs, the exact queued row-56 request and the ledger. Recovery need not wait for the historical worktree trim. This answer does not approve the tracked deletions, a paid launch or any budget change. Report measured space released on each device and whether the next batch fits.
 
 ### Q-061 — Additional data-volume capacity for the 244-table ACS archive
 

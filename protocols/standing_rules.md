@@ -1,10 +1,12 @@
 # SubstanceNet standing rules
 
-[AGENTS.md](../AGENTS.md) is the current agent contract. [OVERRIDES.md](../OVERRIDES.md#current-owner-directions) records applicable owner directions and their application. This file is a supporting reference for scientific decisions, evidence and working conventions; it does not create a competing orchestration policy. Later owner directions supersede older procedures. The [dataset specification](dataset_specification.md) retains the source list and scientific requirements. [Exact earlier rules](../docs/history/pre-autonomy-20261215/original-documents/protocols/standing_rules.md) remain available.
+> Retained scientific and evidence conventions. References to the collection/conversion agent and its operational directives concern the archived run, not active reader development.
+
+[AGENTS.md](../AGENTS.md) is the current agent contract. [OVERRIDES.md](../history/master-conversion/OVERRIDES.md#current-owner-directions) records applicable owner directions and their application. This file is a supporting reference for scientific decisions, evidence and working conventions; it does not create a competing orchestration policy. Later owner directions supersede older procedures. The [dataset specification](dataset_specification.md) retains the source list and scientific requirements. [Exact earlier rules](../history/master-conversion/docs/history/pre-autonomy-20261215/original-documents/protocols/standing_rules.md) remain available.
 
 ## 1. Current phase and authority
 
-The `first-2025-12` collection, native-data census, and storage cleanup are complete. Build the authorized Parquet master interface under [AGENTS.md](../AGENTS.md), using [MASTER.md](../MASTER.md) as an implementation reference and the [scientific contract](parquet_master_handoff.md) for substantive requirements. Do not restart access testing, finished collection, census, cleanup, manual handoffs, or historical recovery tasks merely because old records describe them.
+The owner reported the private `first-2025-12` portable master backup complete. Current native-reader work follows [AGENTS.md](../AGENTS.md), while the retained [master reference](../history/master-conversion/MASTER.md) and [native-data contract](parquet_master_handoff.md) document source fidelity and provenance requirements. Do not restart access testing, finished collection, census, cleanup, manual handoffs, or historical recovery tasks merely because old records describe them.
 
 The owner decides scientific construction. The agent decides implementation methods and routine technical repairs. A change to a source, observation, geographic or temporal attribution, missing/suppressed-value treatment, normalization, graph edge, or scientific default requires an existing ruling or an explicit parameter. Do not silently make such choices to remove a blocker.
 
@@ -28,7 +30,7 @@ The active master task uses conversion results and direct row-to-source associat
 
 ## 4. Questions and reporting
 
-[QUESTIONS.md](../QUESTIONS.md#open-questions) contains the current owner decision queue, answers, application records and permanent links to settled rulings. Continue numbering after the highest issued ID there. Do not reopen a settled question without materially new evidence.
+[QUESTIONS.md](../history/master-conversion/QUESTIONS.md#open-questions) contains the current owner decision queue, answers, application records and permanent links to settled rulings. Continue numbering after the highest issued ID there. Do not reopen a settled question without materially new evidence.
 
 A new question states the date, one required decision, options, recommendation with evidence, affected work, and work continuing meanwhile. Leave the ruling to the owner. Routine parser, dependency, synchronization, or credential-availability problems are technical issues; report and repair them rather than inventing a new policy question.
 
@@ -38,7 +40,7 @@ Keep `STATUS.md` current and concise. Terminal and GitHub progress must derive f
 
 Use credentials through the environment or the existing authenticated transport. Never put their values in files, commands, reports, or commits. Honor the recorded `da57bab` incident acknowledgment without treating it as permission for new exposures. Preserve private evidence when applying the already authorized incidental-website-credential recovery procedure.
 
-Keep bulk work on the production volume and large data in approved permanent storage. Do not remove unpublished originals, active inputs, unintegrated outputs, recovery files, or unique evidence. Reclaim redundant reproducible working files under the current [owner storage directions](../OVERRIDES.md#working-storage). Preserve accepted outputs, originals, worklists, journals and useful repairs.
+Keep bulk work on the production volume and large data in approved permanent storage. Do not remove unpublished originals, active inputs, unintegrated outputs, recovery files, or unique evidence. Reclaim redundant reproducible working files under the current [owner storage directions](../history/master-conversion/OVERRIDES.md#working-storage). Preserve accepted outputs, originals, worklists, journals and useful repairs.
 
 Preserve local edits and published history. Commit completed work to `main` with a clear description using the established authenticated publication route. Do not force-push or reset work to resolve routine divergence. Do not change repository visibility, licensing, owner rulings, or scientific controls without an explicit owner instruction. The owner-authorized December 12 consolidation is recorded in the control archive.
 
