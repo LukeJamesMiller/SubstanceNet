@@ -23,6 +23,10 @@ The `first-2025-12` collection, native-data census and storage cleanup are compl
 
 The master preserves native grains, editions, values, time/geography definitions, missingness and uncertainty. Later `SubstanceNet` dataset builders choose scientific parameters explicitly. Standard Parquet access does not require PyTorch.
 
+## Portable master access
+
+Use the [SubstanceNet master reader](runtime/tools/MASTER_READER.md) to search source-native tables and read the portable private master from a local or mounted directory. The versioned reader wheel is independent of the collection and controller; it contains no private data. Scientific dataset construction remains separate.
+
 ## Data and reference contracts
 
 - [Active Parquet representation and source-mapping requirements](protocols/parquet_master_handoff.md)

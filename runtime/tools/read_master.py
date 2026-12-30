@@ -17,12 +17,33 @@ import sqlite3
 import tarfile
 
 
+class MasterIntegrityError(ValueError):
+    """Retained master metadata or data disagrees with its recorded identity."""
+
+
+class MasterLookupError(ValueError):
+    """An exact table or record identity could not be resolved."""
+
+
 def require(condition, message):
     if not condition:
-        raise ValueError(message)
+        raise MasterIntegrityError(message)
 
 
-def lookup(root, table, record):
+MEMBER_COLUMNS = (
+    'source_row', 'table_id', 'record_namespace', 'source_document_id',
+    'alternate', 'table_rows', 'manifest_archive', 'manifest_member',
+    'file_number', 'archive', 'member', 'size_bytes', 'sha256',
+)
+
+
+def lookup(root, table, record, *, member_rows=None):
+    root = Path(root).resolve()
+    if (table is None) == (record is None):
+        raise MasterLookupError('Supply exactly one table ID or record ID')
+    identifier = table if record is None else record
+    if not isinstance(identifier, str) or not identifier:
+        raise MasterLookupError('Expected a nonempty table ID or record ID')
     namespace = ordinal = association = None
     if record is not None:
         match = re.fullmatch(r'snmr-v1:([0-9a-f]{64}):([1-9][0-9]*)', record)
@@ -43,7 +64,8 @@ def lookup(root, table, record):
                 if association:
                     results = db.execute('SELECT payload,0 FROM tables WHERE table_id=? AND record_namespace=?',
                                          (association['table_id'],association['record_namespace'])).fetchall()
-        require(len(results) == 1, 'Unknown or ambiguous table or record namespace')
+        if len(results) != 1:
+            raise MasterLookupError('Unknown or ambiguous table or record namespace: ' + identifier)
         payload, alternate = results[0]
         loc = json.loads(payload)
         doc = db.execute('SELECT payload FROM documents WHERE source_document_id=?',
@@ -51,9 +73,15 @@ def lookup(root, table, record):
         require(doc, 'Missing source document')
         canonical = db.execute('SELECT record_namespace FROM tables WHERE table_id=?', (loc['table_id'],)).fetchone()
         require(canonical, 'Missing canonical table')
-    with (root / 'members.csv').open(encoding='utf-8-sig', newline='') as stream:
-        files = sorted((row for row in csv.DictReader(stream) if row['record_namespace'] == loc['record_namespace']),
-                       key=lambda row: int(row['file_number']))
+    if member_rows is None:
+        with (root / 'members.csv').open(encoding='utf-8-sig', newline='') as stream:
+            reader = csv.DictReader(stream)
+            require(reader.fieldnames is not None and len(set(reader.fieldnames)) == len(reader.fieldnames)
+                    and set(MEMBER_COLUMNS).issubset(reader.fieldnames), 'Invalid members.csv header')
+            files = [row for row in reader if row['record_namespace'] == loc['record_namespace']]
+    else:
+        files = member_rows(loc['record_namespace'])
+    files = sorted(files, key=lambda row: int(row['file_number']))
     require(files and len(files) == len(loc['data_files']), 'Missing or duplicate member entries')
     for number, (row, data) in enumerate(zip(files, loc['data_files']), 1):
         require(all(row[key] == str(loc[key]) for key in ('source_row', 'table_id', 'source_document_id'))
@@ -66,6 +94,11 @@ def lookup(root, table, record):
               'record_namespace', 'first_native_ordinal', 'native_table', 'locator_convention')}
     result.update(canonical_namespace=canonical[0], alternate=bool(alternate), source_document=json.loads(doc[0]),
                   files=files)
+    for key in ('reader', 'schema_id', 'census_schema_id', 'census_asset_id',
+                'source_occurrence_id', 'lineage_level', 'lineage_gaps', 'disposition',
+                'state', 'ordinal_runs', 'worksheet_member'):
+        if key in loc:
+            result[key] = loc[key]
     if association:
         require(association==loc.get('cms_occurrence') and association['occurrence_table_id']==table,
                 'Incorrect CMS occurrence target')
@@ -75,12 +108,18 @@ def lookup(root, table, record):
     return result, loc, ordinal
 
 
-@contextmanager
-def member_stream(root, archive, member):
-    require(archive.endswith('.tar') and ':' not in archive and chr(92) not in archive
+def archive_path(root, archive):
+    root = Path(root).resolve()
+    require(isinstance(archive, str) and archive.endswith('.tar') and ':' not in archive and chr(92) not in archive
             and not Path(archive).is_absolute() and '..' not in Path(archive).parts, 'Invalid volume path')
     path = (root / archive).resolve()
     require(path.is_relative_to(root), 'Volume path escapes download folder')
+    return path
+
+
+@contextmanager
+def member_stream(root, archive, member):
+    path = archive_path(root, archive)
     with tarfile.open(path, 'r:') as volume:
         # Uncompressed tar iteration seeks past payloads. Stop at the requested header.
         item = next((entry for entry in volume if entry.name == member), None)
@@ -115,11 +154,11 @@ def locate(loc, identity, ordinal):
 
 
 def extract(root, destination, files, raw, manifest):
-    destination.mkdir()
+    destination.mkdir(mode=0o700)
     created = []
     try:
         with (destination / 'TABLE.json').open('xb') as output:
-            created.append(output.name)
+            created.append(destination / 'TABLE.json')
             output.write(raw)
         for row, item in zip(files, manifest['data_files']):
             name = 'part-%05d.parquet' % int(row['file_number'])
@@ -129,7 +168,7 @@ def extract(root, destination, files, raw, manifest):
                     'Member differs from TABLE.json')
             h = hashlib.sha256()
             with member_stream(root, row['archive'], row['member']) as stream, (destination / name).open('xb') as out:
-                created.append(out.name)
+                created.append(destination / name)
                 require(stream.seek(0, 2) == size, 'Unexpected Parquet size')
                 stream.seek(0)
                 while block := stream.read(1024 * 1024):
@@ -138,24 +177,35 @@ def extract(root, destination, files, raw, manifest):
                 require(out.tell() == size and (not digest or h.hexdigest() == digest), 'Parquet size or SHA-256 mismatch')
             row['local_file'] = name
     except BaseException:
-        for name in created:
-            Path(name).unlink(missing_ok=True)
+        for path in created:
+            path.unlink(missing_ok=True)
         destination.rmdir()
         raise
 
 
-def read(root, *, table=None, record=None, destination=None):
+def read_manifest(root, result, loc):
+    row = result['files'][0]
+    with member_stream(root, row['manifest_archive'], row['manifest_member']) as stream:
+        raw = stream.read()
+    manifest = json.loads(raw)
+    identity = manifest['record_identity']
+    require(identity['namespace'] == loc['record_namespace'] and manifest['descriptor']['table_id'] == loc['table_id']
+            and identity['first_native_ordinal'] == loc['first_native_ordinal']
+            and manifest['row_count'] == loc['row_count'] and len(manifest['data_files']) == len(result['files'])
+            and manifest['build_fingerprint'] == loc['build_fingerprint'], 'Wrong table manifest')
+    for row, item in zip(result['files'], manifest['data_files']):
+        require(int(row['size_bytes']) == item['size']
+                and (not item.get('sha256') or item['sha256'] == row['sha256']),
+                'Member differs from TABLE.json')
+    return manifest, raw
+
+
+def read(root, *, table=None, record=None, destination=None, member_rows=None):
     root = Path(root).resolve()
-    result, loc, ordinal = lookup(root, table, record)
+    result, loc, ordinal = lookup(root, table, record, member_rows=member_rows)
     if record is not None or destination is not None:
-        row = result['files'][0]
-        with member_stream(root, row['manifest_archive'], row['manifest_member']) as stream:
-            raw = stream.read()
-        manifest = json.loads(raw)
+        manifest, raw = read_manifest(root, result, loc)
         identity = manifest['record_identity']
-        require(identity['namespace'] == loc['record_namespace'] and manifest['descriptor']['table_id'] == loc['table_id']
-                and manifest['row_count'] == loc['row_count'] and len(manifest['data_files']) == len(result['files'])
-                and manifest['build_fingerprint'] == loc['build_fingerprint'], 'Wrong table manifest')
         if record is not None:
             result.update(record_id=record, selector=locate(loc, identity, ordinal))
         if destination is not None:
@@ -175,3 +225,4 @@ if __name__ == '__main__':
         print(json.dumps(read(args.root, table=args.table, record=args.record, destination=args.extract), indent=2))
     except (OSError, ValueError, IndexError, KeyError, TypeError, sqlite3.Error, tarfile.TarError, csv.Error) as error:
         parser.exit(1, f'Reader stopped. {error}\n')
+
